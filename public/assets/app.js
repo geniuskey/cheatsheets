@@ -179,7 +179,7 @@
   function visibleFigs(){return figs.filter(function(f){return !f.closest('.is-hidden')&&!f.classList.contains('is-hidden')});}
   function fitZoom(){
     var c=zvis.firstElementChild;
-    if(!dlg.open||!c) return;
+    if(!dlg.open||!c||!c.classList.contains('stage')) return;
     var ref=+c.dataset.ref, ar=parseFloat(getComputedStyle(c).getPropertyValue('--ar'))||1.333;
     var height=window.innerHeight*(window.innerWidth>980?.84:.42);
     var k=Math.min((zvis.clientWidth-40)/ref,(height-24)*ar/ref,3);
@@ -208,15 +208,20 @@
     if(title&&$('small',title)) $('small',title).remove();
     var name=title?title.textContent.trim():'';
     dlg.setAttribute('aria-label',name+' 크게 보기');
-    act.innerHTML='<button type="button" data-a="name">이름 복사</button><button type="button" data-a="link">링크 복사</button>';
+    // The example sentence is what gets pasted to an AI, so it copies without its label and quotes.
+    var say=$('.say',ztxt), sayText='';
+    if(say){var sc=say.cloneNode(true), sb=$('b',sc); if(sb) sb.remove(); sayText=sc.textContent.trim().replace(/^[“"]|[”"]$/g,'');}
+    act.innerHTML='<button type="button" data-a="name">이름 복사</button>'+(sayText?'<button type="button" data-a="say">AI 문장 복사</button>':'')+'<button type="button" data-a="link">링크 복사</button>';
     act.addEventListener('click',function(e){var b=e.target.closest('button[data-a]'); if(!b) return;
       if(b.dataset.a==='name') copyText(name,b);
+      else if(b.dataset.a==='say') copyText(sayText,b);
       else copyText(location.origin+location.pathname+'#'+f.id,b);});
     if(h) act.appendChild(bookmark(f));
     ztxt.appendChild(act);
     updateBookmarks();
     ztxt.scrollTop=0;
     $$('.zoom-nav',dlg).forEach(function(b){b.hidden=vf.length<2;});
+    if(window.renderUIDemo) window.renderUIDemo(zvis,f,fitZoom);
     if(!dlg.open){ dlg.showModal(); dlg.tabIndex=-1; dlg.focus(); }
     fitZoom();
     history.replaceState(null,'','#'+f.id);
@@ -226,7 +231,10 @@
   $('.zoom-nav.prev',dlg).addEventListener('click',function(){step(-1)});
   $('.zoom-nav.next',dlg).addEventListener('click',function(){step(1)});
   dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close();});
-  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)} else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  dlg.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.target.closest('[data-demo]')) return;
+    if(e.key==='ArrowRight'){e.preventDefault();step(1)} else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+  });
   var INTERACTIVE='a,button,input,select,textarea,label,summary,[data-demo],[contenteditable]';
   figs.forEach(function(f){
     f.addEventListener('click',function(e){ if(e.target.closest(INTERACTIVE)) return; if(window.getSelection&&String(window.getSelection())) return; openZoom(f); });

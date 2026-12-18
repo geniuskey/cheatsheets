@@ -12,6 +12,8 @@ out = ROOT / topic / (slug + '.html')
 if out.exists(): sys.exit(f'{out} exists')
 src = (ROOT / 'ui-ux' / 'components.html').read_text(encoding='utf-8')
 head = src[:src.index('<header class="page-hero">')]
+if topic != 'ui-ux':
+    head = re.sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->\n', '', head, flags=re.S)
 foot = src[src.index('</div>\n</main>'):]
 url = f'{BASE}/{topic}/' + ('' if slug == 'index' else slug)
 e = lambda s: html.escape(s, quote=True)

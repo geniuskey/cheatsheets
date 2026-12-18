@@ -2,6 +2,14 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQJT3336"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI/UX Cheatsheet — 그림 보고 이름을 찾는 바이브코더용 UI/UX 사전</title>
 <meta name="description" content="머릿속 그림을 정확한 UI 이름으로. 컴포넌트, 레이아웃, 디자인 기초, UX 패턴·원칙, 스타일, 모션, CSS, 프롬프트를 그림 카드 수백 장으로 정리한 바이브코더용 시각 치트시트.">
@@ -24,6 +32,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/PretendardVariable-1.3.9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/ui-demos.css">
 <script>
 /* old single-page anchors → new pages */
 (function(){var h;try{h=decodeURIComponent(location.hash.slice(1));}catch(e){return;}if(!h)return;
@@ -45,18 +54,7 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 {"@context":"https://schema.org","@type":"CollectionPage","name":"UI/UX Cheatsheet","url":"https://cheatsheets.euiyun.com/ui-ux/","inLanguage":"ko","image":"https://cheatsheets.euiyun.com/ui-ux/og.jpg","description":"그림 보고 이름을 찾는 바이브코더용 UI/UX 사전","isPartOf":{"@type":"WebSite","name":"Cheatsheets","url":"https://cheatsheets.euiyun.com/"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"}}
 </script>
 <style>
-.hm-visual{border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-2);cursor:default}
-.hm-scene{position:relative;width:100%;height:100%}
-.hm-browser{position:absolute;left:0;top:0;width:298px;height:196px}
-.hm-toast{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;align-items:center;gap:6px;background:var(--m-ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:10px;font-weight:600;box-shadow:var(--m-sh-lg);outline:2px solid var(--sub);outline-offset:2px}
-.hm-toast b{color:var(--sub);margin-left:4px}
-.hm-tag{position:absolute;z-index:8;background:var(--sub);color:#fff;font:750 10.5px/1 var(--font);padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 3px 8px -2px rgba(255,90,54,.55)}
-.hm-combo{position:absolute;left:14px;top:150px;width:126px;z-index:6}
-.hm-ring{outline:2px solid var(--sub);outline-offset:2px;box-shadow:0 0 0 6px var(--sub-ring),var(--m-sh-lg)}
-.hm-phone{position:absolute;right:0;top:0;height:266px}
-.hm-sheet{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:3;background:var(--surface);border-radius:13px 13px 0 0;padding:6px 9px;display:flex;flex-direction:column;border:2px solid var(--sub);border-bottom:0;box-shadow:0 -6px 16px rgba(0,0,0,.14)}
 .hm-grab{display:block;width:26px;height:3px;border-radius:9px;background:var(--m-fill-3);margin:0 auto 6px;flex:none}
-.hm-share{width:22px;height:22px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--text-2)}
 .hm-mini{position:relative;width:86px;height:118px;border-radius:7px;background:var(--surface);border:1px solid var(--m-line);box-shadow:var(--m-sh);overflow:hidden;padding:8px 7px;display:flex;flex-direction:column;gap:5px}
 .hm-panel{position:absolute;z-index:3;background:var(--surface);border:1.5px solid var(--sub);box-shadow:0 0 0 4px var(--sub-ring),var(--m-sh-lg);display:flex;flex-direction:column;gap:3px;border-radius:7px}
 .hm-cap{position:absolute;bottom:9px;left:4px;right:4px;text-align:center;white-space:normal}
@@ -93,7 +91,8 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 <header class="topic-intro">
   <div>
     <h1>UI/UX 치트시트</h1>
-    <p>화면에 보이는 요소의 이름부터 배치와 동작을 설명하는 방법까지 찾아보세요.</p>
+    <p>화면 속 모든 것에는 이름이 있어요. 눌러 보며 이름을 찾고, 그 이름 그대로 AI에게 말하세요.</p>
+    <p class="ux-pitch"><s>“밑에서 올라오는 창 있잖아…”</s><i class="ico arrow-right" aria-hidden="true"></i><b>“공유 옵션은 <em>Bottom sheet</em>로.”</b></p>
     <div class="topic-examples">
       <button type="button" data-open-palette=""><i class="ico search lg" aria-hidden="true"></i> 전체 검색</button>
       <button type="button" data-open-palette="아래서 올라오는">아래서 올라오는 창</button>
@@ -103,59 +102,12 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
     </div>
   </div>
 
-  <div class="stage w plain hm-visual" style="--ref:470px" aria-hidden="true">
-    <div class="hm-scene">
-      <div class="scr hm-browser">
-        <div class="body" style="padding:9px 11px;gap:9px">
-          <div class="row between">
-            <span class="row g4"><span class="glyph" style="background:var(--m-ink);border-radius:4px"></span><b class="tx b">Acme</b></span>
-            <span class="row g8"><span class="ln" style="--w:24px"></span><span class="ln" style="--w:24px"></span><span class="ln" style="--w:24px"></span><span class="btn sm">시작하기</span></span>
-          </div>
-          <div class="col g4" style="padding:4px 0 2px">
-            <span class="ln k" style="--w:58%;height:9px"></span>
-            <span class="ln" style="--w:40%"></span>
-          </div>
-          <div class="row g8" style="align-items:stretch">
-            <div class="m col g4" style="padding:6px;flex:1"><span class="img" style="height:44px"></span><span class="ln t" style="--w:70%"></span><span class="ln s" style="--w:90%"></span></div>
-            <div class="m col g4" style="padding:6px;flex:1"><span class="img" style="height:44px;filter:hue-rotate(160deg)"></span><span class="ln t" style="--w:60%"></span><span class="ln s" style="--w:85%"></span></div>
-            <div class="m col g4" style="padding:6px;flex:1"><span class="img" style="height:44px;filter:hue-rotate(250deg)"></span><span class="ln t" style="--w:75%"></span><span class="ln s" style="--w:70%"></span></div>
-          </div>
-        </div>
-        <div class="hm-toast"><i class="ico check-circle sm"></i>저장했어요<b>실행 취소</b></div>
-      </div>
-      <span class="hm-tag" style="left:244px;top:136px">Toast</span>
-
-      <div class="hm-combo">
-        <span class="inp f" style="height:24px"><i class="ico search sm"></i><span class="v">서울</span><span class="caretblink"></span></span>
-        <div class="menu hm-ring" style="margin-top:4px">
-          <span class="li sel"><b>서울</b>&nbsp;강남구</span><span class="li"><b>서울</b>&nbsp;마포구</span><span class="li"><b>서울</b>&nbsp;송파구</span>
-        </div>
-      </div>
-      <span class="hm-tag" style="left:14px;top:250px">Combobox</span>
-
-      <div class="phone hm-phone">
-        <div class="body" style="padding:15px 8px 0;gap:6px">
-          <div class="row g4"><span class="av sm"></span><span class="lines"><span class="ln t" style="--w:60%"></span><span class="ln s" style="--w:40%"></span></span></div>
-          <span class="img" style="height:58px"></span>
-          <span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span>
-          <div class="ov"></div>
-          <div class="hm-sheet">
-            <span class="hm-grab"></span>
-            <b class="tx b" style="font-size:10px">공유하기</b>
-            <div class="row between" style="margin-top:7px">
-              <span class="hm-share"><i class="ico link sm"></i></span><span class="hm-share"><i class="ico mail sm"></i></span><span class="hm-share"><i class="ico chat sm"></i></span><span class="hm-share"><i class="ico more sm"></i></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <span class="hm-tag" style="right:96px;top:196px">Bottom sheet</span>
-    </div>
-  </div>
+  <div class="ux-home ux-demo" aria-label="UI 직접 해보기" role="group"></div>
 </header>
 
 <!-- ============ CATEGORIES ============ -->
 <section class="sec" id="categories">
-  <header class="sec-h"><h2 data-short="분야">분야별로 보기</h2></header>
+  <header class="sec-h"><h2 data-short="분야">분야별로 보기</h2><a class="ux-browse" href="/ui-ux/components?q=직접+해보기">컴포넌트 체험하기 <i class="ico arrow-right lg" aria-hidden="true"></i></a></header>
   <div class="cat-tiles">
 
     <a class="cat-tile" href="/ui-ux/components">
@@ -260,7 +212,7 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 
 <!-- ============ CONFUSING NAMES ============ -->
 <section class="sec" id="confusing">
-  <header class="sec-h"><h2 data-short="헷갈리는 이름">헷갈리는 이름, 그림으로 구분하기</h2><p>가장 많이 섞어 부르는 것들. 어디서 나타나는지, 무엇을 담는지가 이름을 가릅니다.</p></header>
+  <header class="sec-h"><h2 data-short="헷갈리는 이름">헷갈리는 이름, 그림으로 구분하기</h2><p>카드를 열고 예시를 바꿔 가며 동작의 차이를 비교해 보세요.</p></header>
   <div class="figs l">
 
     <figure class="fig" id="vs-modal-drawer-sheet" data-k="모달 드로어 바텀시트 차이 modal drawer bottom sheet side sheet 팝업 창 아래서 올라오는 창 옆에서 나오는 창 가운데 뜨는 창 팝업창">
@@ -608,6 +560,7 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="/assets/search-index.js"></script>
+<script src="/assets/ui-demos.js"></script>
 <script src="/assets/app.js"></script>
 </body>
 </html>

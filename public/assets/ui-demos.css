@@ -1,0 +1,257 @@
+/* Shared by the topic intro and interactive cards. */
+.ux-demo {font:500 15px/1.45 var(--font);color:var(--text);min-width:0;position:relative}
+.ux-demo[hidden],.ux-demo [hidden],.zoom-vis.ux-live>.stage {display:none!important}
+.ux-demo button,.ux-try,.ux-filter {
+  font:650 14px/1.2 var(--font);color:var(--text);background:var(--surface);border:1px solid var(--border-2);
+  border-radius:9px;min-height:38px;padding:8px 13px;display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  cursor:pointer;transition:background .15s,transform .15s,border-color .15s;
+}
+.ux-demo button:hover,.ux-try:hover,.ux-filter:hover {border-color:var(--accent)}
+.ux-demo button:active {transform:scale(.96)}
+.ux-demo button:disabled {opacity:.55;cursor:default}
+.ux-demo button.ux-main {background:var(--text);color:var(--bg);border-color:transparent}
+.ux-demo button[aria-pressed=true] {background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.ux-demo :is(input,select,textarea,progress) {accent-color:var(--accent);max-width:100%;min-width:0}
+.ux-demo :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea) {
+  font:500 16px var(--font);color:var(--text);background:var(--surface);border:1px solid var(--border-2);
+  border-radius:9px;padding:9px 11px;width:100%;
+}
+.ux-demo label {font-weight:600;font-size:14px;display:block}
+.ux-demo :is([type=checkbox],[type=radio]) {width:18px;height:18px;margin:0;cursor:pointer}
+.ux-demo .ux-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ux-demo .ux-row>strong:first-child {margin-right:auto}
+.ux-demo .ux-range {display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px}
+.ux-range output {color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ux-range input {grid-column:1/-1;width:100%;height:26px;cursor:pointer;margin:0}
+.ux-demo .ux-reset {font-size:13px;padding:6px;border-color:transparent;background:transparent;color:var(--text-2)}
+.ux-reset:hover {color:var(--accent-ink)}
+.ux-demo .ux-toast {
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);width:max-content;
+  max-width:95%;padding:8px 13px;display:flex;align-items:center;gap:8px;border-radius:10px;z-index:2;box-shadow:var(--shadow-2);
+  font-size:14px;animation:ux-in .19s ease-out;
+}
+.ux-demo .ux-toast button {background:none;color:inherit;padding:2px 4px;border:none;text-decoration:underline;min-height:28px}
+.ux-overlay {display:grid;place-items:center;position:absolute;inset:0;background:#12131c66;z-index:2;animation:ux-in .16s ease-out}
+.ux-panel {width:min(310px,92%);max-height:100%;overflow:auto;display:grid;gap:12px;padding:16px;background:var(--surface);border-radius:14px;box-shadow:var(--shadow-3);animation:ux-in .2s ease-out}
+.ux-panel>.ux-row:first-child button {border:0;padding:5px;min-width:34px;min-height:34px;background:var(--surface-2)}
+.ux-sheet .ux-panel {align-self:end;width:100%;border-radius:18px 18px 0 0;animation:ux-up .26s ease-out}
+.ux-drawer .ux-panel {justify-self:end;height:100%;width:min(78%,270px);border-radius:12px 0 0 12px;align-content:start;animation:ux-side .25s ease-out}
+@keyframes ux-in {from{opacity:0;translate:0 5px}}
+@keyframes ux-up {from{transform:translateY(100%)}}
+@keyframes ux-side {from{transform:translateX(100%)}}
+
+/* Interactive travel card */
+.topic-intro:has(.ux-home) {grid-template-columns:minmax(0,1fr) minmax(420px,42%);gap:34px}
+.ux-home,.ux-preview,.ux-inline {
+  background:radial-gradient(var(--stage-dot) 1px,transparent 1.2px) 7px 7px/14px 14px,var(--stage);
+}
+.ux-home {padding:5px 22px 14px;border:1px solid var(--border);border-radius:18px;display:grid;justify-items:center;gap:8px}
+.ux-home>.ux-row {width:100%;justify-content:space-between;font-size:14px;color:var(--accent-ink)}
+.ux-home>.ux-row b {display:flex;gap:6px;align-items:center}
+.ux-home-body {width:100%;display:grid;justify-items:center}
+.ux-home-body .ux-post {width:min(100%,390px)}
+.ux-post {position:relative;width:100%;overflow:hidden;border-radius:14px;box-shadow:var(--m-sh-lg);background:var(--surface)}
+.ux-photo {position:relative;overflow:hidden;isolation:isolate}
+.ux-strip {display:flex;height:clamp(145px,12vw,165px);transition:transform .33s ease;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
+.ux-strip:active {cursor:grabbing}
+.ux-strip svg {height:100%;width:100%;flex:none;pointer-events:none}
+.ux-demo .ux-photo>button {position:absolute;top:calc(50% - 19px);left:10px;width:38px;padding:0;border-radius:50%;background:#ffffffe6;color:#16171a;border:0;box-shadow:var(--shadow-2)}
+.ux-demo .ux-photo>button:hover {background:#fff}
+.ux-demo .ux-photo>button+button {right:10px;left:auto}
+.ux-dots {position:absolute;bottom:1px;left:50%;transform:translateX(-50%);display:flex}
+.ux-demo .ux-dots button {border:none;background:none;width:26px;min-height:32px;padding:0}
+.ux-dots button::after {content:"";width:7px;height:7px;border-radius:9px;background:#fffa;box-shadow:0 0 4px #0004;transition:width .2s}
+.ux-dots button[aria-pressed=true]::after {width:20px;background:white}
+.ux-post .ux-location {padding:7px 12px 7px 16px;gap:4px;flex-wrap:nowrap}
+.ux-post .ux-location strong:first-child {margin-right:4px;font-size:16px}
+.ux-count {margin-right:auto;font:550 12px var(--mono);color:var(--muted)}
+.ux-location button {width:40px;height:40px;padding:0;border-color:var(--border);border-radius:50%}
+.ux-location .ico {width:19px;height:19px}
+.ux-post .ux-panel {row-gap:5px;padding:8px 20px 12px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.ux-post .ux-toast {bottom:62px}
+.ux-lesson {margin-top:14px;min-height:50px;display:grid;justify-items:center;align-content:start;gap:1px;text-align:center;font-size:13.5px;color:var(--text-2)}
+.ux-lesson a {color:var(--accent-ink);display:inline-flex;align-items:baseline;gap:6px}
+.ux-lesson b {font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.ux-lesson small {font-size:13px;font-weight:600;color:var(--muted)}
+.ux-lesson .ico {width:15px;align-self:center}
+.ux-lesson a:hover b {text-decoration:underline;text-underline-offset:3px}
+.ux-names {margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.ux-names>span {flex-basis:100%;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.ux-names>span b {color:var(--accent-ink)}
+.ux-names>span a {color:var(--accent-ink);font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.ux-names>span .ico {width:14px}
+.ux-demo .ux-names button {min-height:32px;padding:5px 11px;border-radius:99px;font-size:13px;color:var(--text-2);border-style:dashed}
+.ux-demo .ux-names button.ux-found {border-style:solid;color:var(--text)}
+.ux-names button.ux-found::before {content:"";width:6px;height:6px;border-radius:50%;background:var(--sub)}
+.ux-demo .ux-names button[aria-pressed=true] {background:var(--sub);border-color:var(--sub);color:#fff}
+.ux-names button[aria-pressed=true]::before {background:#fff}
+@media(max-width:980px){
+  .topic-intro:has(.ux-home) {grid-template-columns:minmax(0,1fr);gap:20px}
+  .ux-home {padding:6px 14px 14px}
+}
+@media(max-width:420px){
+  .ux-lesson {font-size:13px;min-height:64px}
+  .ux-count {display:none}
+  .ux-post .ux-location strong:first-child {margin-right:auto}
+}
+.ux-post .ux-panel .ux-row {grid-column:1/-1}
+.ux-post .ux-overlay {background:transparent;align-items:end}
+
+/* Dictionary and zoom window */
+.ux-filter,.ux-try {color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;font-size:13px}
+.ux-filter {margin-top:10px}
+.ux-try {align-self:flex-start;margin-top:auto;min-height:32px;padding:5px 9px}
+.fig:has(.ux-try) figcaption {flex:1}
+.fig:has(.ux-try) figcaption>p {margin-bottom:9px}
+body.names-only .ux-try {display:none}
+.ux-enabled .zoom-vis {
+  grid-template-rows:auto auto 1fr;grid-template-columns:minmax(0,1fr);gap:12px;
+  min-height:min(470px,80dvh);align-content:center;position:relative;
+}
+.ux-enabled .zoom-vis>.stage {grid-row:3}
+.ux-tools {grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%}
+.ux-segments {display:flex;align-items:center;padding:3px;background:var(--surface-3);border-radius:10px;gap:2px}
+.ux-segments button,.ux-segments button[aria-pressed=true] {flex:1 auto;white-space:nowrap;background:transparent;color:var(--muted);border-color:transparent;padding:7px 10px;font-size:13px;min-height:32px}
+.ux-segments button[aria-pressed=true] {background:var(--surface);box-shadow:var(--shadow-1);color:var(--text)}
+.ux-segments button:hover {color:var(--text);border-color:transparent}
+.ux-tools .ux-segments button:first-child[aria-pressed=true] {color:var(--accent-ink)}
+.ux-preview {
+  grid-row:3;display:grid;place-items:center;align-self:stretch;isolation:isolate;width:100%;min-height:316px;
+  border:1px solid var(--border);border-radius:12px;padding:16px;overflow:hidden;
+}
+.ux-example {display:grid;gap:14px;width:min(100%,360px);min-width:0;grid-template-columns:minmax(0,1fr)}
+.ux-example .ux-example {width:100%}
+.ux-box {background:var(--surface);padding:18px;border:1px solid var(--border);box-shadow:var(--m-sh);border-radius:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.ux-example small {font-size:13px;color:var(--text-2)}
+.ux-help {grid-row:2;display:flex;align-items:baseline;gap:8px;font:600 14.5px/1.45 var(--font);color:var(--text)}
+.ux-help[hidden] {display:none}
+.ux-help b {flex:none;font-size:12px;font-weight:750;color:#fff;background:var(--sub);border-radius:6px;padding:2px 7px}
+.ux-demo .ux-center {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.ux-demo .ux-note {font-size:14px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:12px}
+.ux-demo .ux-success {color:var(--green)}
+.ux-demo .ux-error {color:var(--red)}
+.ux-demo [aria-invalid=true] {border-color:var(--red)!important}
+.ux-demo .ux-switch {border:0;padding:0;justify-content:space-between;gap:10px;text-align:left}
+.ux-switch::after {box-sizing:border-box;content:'';width:42px;height:25px;border:3px solid var(--m-fill-3);border-radius:20px;background:radial-gradient(circle at 9.5px 50%,white 9px,transparent 10px) var(--m-fill-3)}
+.ux-switch[aria-checked=true]::after {border-color:var(--green);background:radial-gradient(circle at 26.5px 50%,white 9px,transparent 10px) var(--green)}
+.ux-demo .ux-check {display:flex;gap:9px;align-items:center;min-height:32px;cursor:pointer}
+.ux-demo .ux-tabs {display:flex;gap:12px;border-bottom:1px solid var(--border)}
+.ux-demo .ux-tabs button {flex:auto;background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding-inline:2px}
+.ux-demo .ux-tabs button[aria-pressed=true] {border-color:var(--accent)}
+.ux-demo .ux-chip {border-radius:50px;min-height:34px;padding:7px 11px}
+.ux-demo .ux-badge {display:inline-block;padding:4px 8px;border-radius:6px;font-size:13px;color:var(--accent-ink);background:var(--accent-soft)}
+.ux-demo .ux-menu {display:grid;gap:4px;padding:5px;border-radius:12px;box-shadow:var(--shadow-3);background:var(--surface);border:1px solid var(--border)}
+.ux-menu button {justify-content:flex-start;border-color:transparent}
+.ux-menu button:hover {background:var(--surface-2)}
+.ux-demo .ux-chart {display:flex;align-items:end;gap:6px;height:80px}
+.ux-chart i {background:var(--accent);flex:1;border-radius:5px 5px 0 0;transition:height .25s}
+.ux-demo .ux-sample {display:grid;gap:6px;overflow:hidden;overflow-wrap:anywhere;width:100%}
+.ux-demo .ux-sample svg {width:100%;height:78px;border-radius:6px}
+@media(max-width:980px){
+  .ux-enabled .zoom-vis {padding:9px 14px 12px;min-height:0;max-height:62dvh;gap:8px;align-content:start}
+  .ux-enabled .zoom-vis.ux-live {display:block}
+  .ux-tools {padding-right:34px;margin-bottom:8px}
+  .ux-help {margin:0 2px 8px;font-size:13.5px}
+  .ux-preview {min-height:275px;padding:14px}
+  .ux-box {padding:13px;gap:9px}
+  .ux-segments button,.ux-segments button[aria-pressed=true] {padding:6px;font-size:12px;white-space:normal}
+  .ux-enabled .ux-reset {font-size:12px;flex-shrink:0}
+  .ux-enabled~.zoom-nav {top:28%}
+}
+@media(max-width:360px){
+  .ux-tools .ico {display:none}
+  .ux-preview {padding:10px}
+}
+@media print{.ux-demo,.ux-try,.ux-filter{display:none!important}}
+.ux-notice {background:var(--blue-soft);color:var(--blue);padding:8px 10px;font-size:14px;border-radius:9px}
+.ux-notice button {padding:6px;min-width:34px}
+.ux-banner {position:absolute;top:0;left:0;right:0;border-radius:0}
+.ux-list {max-height:160px;overflow-y:auto;overscroll-behavior:contain}
+.ux-list>div {padding:8px 4px;border-bottom:1px solid var(--border)}
+.ux-enabled .zoom-vis:not(.ux-live) {grid-template-rows:auto 1fr;min-height:0}
+.ux-enabled .zoom-vis:not(.ux-live)>.stage {margin:0;grid-row:2}
+.ux-enabled .zoom-vis:not(.ux-live) .ux-tools {margin-bottom:0}
+.ux-spacing {grid-template-columns:repeat(3,1fr);background:var(--accent-soft);border:1px dashed var(--accent);font-size:13px}
+.ux-spacing span,.ux-grid span {display:grid;place-items:center;height:44px;background:var(--surface);color:var(--text);border-radius:6px}
+.ux-groups {padding:24px 0}
+.ux-groups>div {width:56px}
+.ux-groups i {width:23px;height:23px;border-radius:50%;background:var(--accent)}
+.ux-aim {height:120px;display:flex;align-items:center;justify-content:space-between}
+.ux-aim button:last-child {background:var(--accent);border:0;padding:0;min-height:0;border-radius:50%}
+.ux-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin:auto}
+.ux-grid span {height:32px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
+.ux-grid span:first-child {background:var(--text);color:var(--bg);border-color:transparent}
+.ux-container {display:block;container-type:inline-size}
+.ux-container>div {display:grid;align-items:center;gap:10px}
+.ux-container svg {width:100%;height:85px;border-radius:8px}
+@container (min-width:240px) { .ux-container>div {grid-template-columns:1fr 1fr} }
+.ux-track {background:var(--surface-2);border-radius:30px;padding:5px;margin:10px 15px}
+.ux-track i {display:block;position:relative;width:28px;height:28px;background:var(--accent);border-radius:50%}
+@keyframes ux-move {from{left:0}to{left:calc(100% - 28px)}}
+
+/* Keep the illustration for print, narrow tiles and the zoom window. */
+.ux-frame {position:relative;container-type:inline-size}
+.ux-inline {display:none}
+@media screen{
+  @container (min-width:246px){
+    .ux-inline {display:grid;position:absolute;inset:0;place-items:center;padding:10px;border-bottom:1px solid var(--border);cursor:default}
+    .ux-inline::before {content:"여기서 바로 눌러 보세요";position:absolute;top:8px;left:9px;font:700 10.5px/1 var(--font);color:var(--accent-ink);background:var(--accent-soft);padding:4px 7px;border-radius:99px}
+    .ux-inline .ux-box {padding:12px;gap:8px}
+    .ux-inline .ux-example {width:min(100%,250px)}
+    .ux-inline .ux-note {padding:6px;font-size:13px}
+    .ux-inline button {padding:6px 9px;font-size:13px}
+    .ux-inline .ux-chart {height:50px}
+    .ux-inline .ux-switch {padding:0;min-height:34px}
+    .ux-inline .ux-row,.ux-inline .ux-center {gap:4px}
+    .ux-inline[data-demo=rating] button {padding:6px}
+  }
+}
+.ux-browse {display:flex;align-items:center;gap:4px;color:var(--accent-ink);font-size:14px;font-weight:700;margin-left:auto}
+.ux-sheet .ux-panel>.ux-row:first-child {cursor:grab;touch-action:none;user-select:none}
+.ux-sheet .ux-panel::before {content:"";position:absolute;left:calc(50% - 16px);width:32px;height:4px;border-radius:5px;background:var(--border-2);top:6px;pointer-events:none}
+.ux-sheet .ux-panel {position:relative}
+.ux-panes {display:grid;height:135px;font-size:13px;user-select:none}
+.ux-panes span {display:grid;place-items:center;border-radius:6px;background:var(--surface-2)}
+.ux-panes span:first-child {background:var(--accent-soft);color:var(--accent-ink)}
+.ux-panes button {cursor:col-resize;touch-action:none;padding:0;border:0}
+.ux-grip {display:grid;place-items:center;cursor:grab;touch-action:none;min-width:34px;height:38px}
+.ux-preview[data-demo=sortable-list] .ux-row {user-select:none;background:var(--surface);border-radius:8px;flex-wrap:nowrap;gap:3px}
+.ux-preview[data-demo=sortable-list] .ux-row button {padding:7px}
+.ux-preview[data-demo=sortable-list] strong {margin-right:auto}
+.ux-dragging {z-index:1;box-shadow:var(--shadow-3);outline:2px solid var(--accent)}
+.ux-fab {position:absolute;right:16px;bottom:16px;display:grid;gap:8px;justify-items:end}
+.ux-fab>div {display:grid;gap:6px;box-shadow:var(--shadow-2)}
+.ux-fab>button {background:var(--text);color:var(--bg);width:50px;height:50px;border-radius:50%;box-shadow:var(--shadow-3)}
+
+/* The named part: the drawings' orange ring, plus a name tag on things that appear. */
+:where(.ux-subject) {position:relative}
+.ux-demo .ux-subject {outline:2.5px solid var(--sub);outline-offset:3px}
+.ux-demo :is(.ux-row,.ux-center).ux-subject:not(.ux-notice) {width:fit-content}
+.ux-demo .ux-center.ux-subject {margin-inline:auto}
+.ux-demo .ux-switch.ux-subject {outline:0}
+.ux-switch.ux-subject::after {outline:2.5px solid var(--sub);outline-offset:3px}
+.ux-demo :is(.ux-overlay,.ux-banner,.ux-sheet .ux-panel,.ux-drawer .ux-panel).ux-subject {outline-offset:-3px}
+.ux-demo .ux-photo.ux-subject {outline:0}
+.ux-photo.ux-subject::after {content:"";position:absolute;inset:0;z-index:1;border:3px solid var(--sub);pointer-events:none}
+.ux-demo :is(.ux-row,.ux-center,.ux-sample,.ux-range,.ux-tabs,small,strong,[type=range]).ux-subject {border-radius:7px}
+.ux-demo .ux-fab.ux-subject {border-radius:26px}
+.ux-demo :is(.ux-panel,.ux-sample).ux-subject {overflow:visible}
+.ux-tag {
+  position:absolute;top:-12px;left:10px;z-index:4;pointer-events:none;white-space:nowrap;margin:0;
+  font:750 11.5px/1 var(--font);color:#fff;background:var(--sub);padding:4px 7px;border-radius:6px;
+  box-shadow:0 3px 8px -2px rgba(255,90,54,.55);animation:ux-in .2s ease-out;
+}
+.ux-photo>.ux-tag,.ux-overlay>.ux-tag {top:10px;left:10px}
+.ux-banner>.ux-tag {top:auto;bottom:-12px}
+.ux-drawer .ux-panel>.ux-tag {top:12px;left:auto;right:100%;margin-right:8px}
+.ux-range>.ux-tag {top:-3px;left:50%;transform:translateX(-50%)}
+.ux-spot {position:relative;display:inline-flex;border-radius:50%}
+.ux-spot>.ux-tag {top:50%;left:auto;right:100%;margin-right:10px;transform:translateY(-50%)}
+.ux-cue {animation:ux-cue 1.7s ease-out infinite}
+@keyframes ux-cue {0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sub) 60%,transparent)}75%,100%{box-shadow:0 0 0 13px transparent}}
+/* Intro: what a name is for. */
+.ux-pitch {display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:16px 0 0!important;font-size:14.5px!important}
+.ux-pitch s {color:var(--muted);text-decoration-color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.ux-pitch b {color:var(--text);background:var(--sub-soft);border-radius:7px;padding:3px 9px;font-weight:650}
+.ux-pitch b em {font-style:normal;font-weight:800;color:var(--accent-ink)}
+.ux-pitch .ico {width:16px;color:var(--muted)}
