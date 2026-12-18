@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none" stroke="#1a1b20" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <style>g[id]{display:none}g:target{display:inline}</style>
+  <defs>
+    <path id="sparkle" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z" fill="#fff"/>
+    <path id="disc" d="M-38 0V20C-38 39 38 39 38 20V0Z"/>
+  </defs>
+  <g id="ui-ux">
+    <g transform="translate(36 32) rotate(-6)">
+      <rect x="4" y="5" width="97" height="72" rx="8" fill="#1a1b20"/>
+      <rect width="97" height="72" rx="8" fill="#fff"/>
+      <path d="M0 16V8Q0 0 8 0H89Q97 0 97 8V16Z" fill="#ff805a"/>
+      <path d="M9 8h.2M17 8h.2M25 8h.2" stroke-width="3.8"/>
+      <rect x="10" y="26" width="33" height="35" rx="4" fill="#ffb799"/>
+      <path d="m10 52 11-11 9 8 5-5 8 8v5q0 4-4 4H14q-4 0-4-4Z" fill="#ff7040" stroke-width="2"/>
+      <path d="M54 30h31M54 39h22M54 48h28"/>
+    </g>
+    <path d="m106 61 41 24-18 4 9 19-11 5-9-19-13 12Z" fill="#ff6737"/>
+    <path d="M27 46 17 42M32 35 25 25M42 26 40 16M145 48h12m-14-11 9-7"/>
+  </g>
+  <g id="dev">
+    <g transform="translate(35 36) rotate(-8)">
+      <rect x="4" y="6" width="102" height="71" rx="9" fill="#1a1b20"/>
+      <rect width="102" height="71" rx="9" fill="#ad97ff"/>
+      <path d="M0 17V9Q0 0 9 0H93Q102 0 102 9V17Z" fill="#fff"/>
+      <path d="M10 9h.2M18 9h.2M26 9h.2" stroke-width="3.8"/>
+      <path d="m19 32 13 11-13 11m24 0h19" stroke-width="5"/>
+    </g>
+    <path d="m22 80-9 6m15 4-4 10m122-40 12-2"/>
+    <use href="#sparkle" transform="translate(137 90) scale(1.4)" fill="white"/>
+    <use href="#sparkle" transform="translate(35 24) scale(.7)"/>
+  </g>
+  <g id="web">
+    <g transform="translate(91 64) rotate(23)">
+      <circle r="43" cx="3" cy="3" fill="#1a1b20"/>
+      <circle r="43" fill="#82c5ff"/>
+      <ellipse rx="20" ry="43"/>
+      <path d="M0-43V43M-43 0H43M-36-23Q0-14 36-23M-36 23Q0 14 36 23" stroke-width="2.2"/>
+    </g>
+    <path d="M42 64C-17 119 145 64 154 33M140 28Q149 22 154 28" stroke-width="3.2"/>
+    <path d="m144 45 11-14 4 18" fill="#fff"/>
+    <use href="#sparkle" x="40" y="29"/>
+    <path d="m137 90 12 6m-20 3 6 10M32 39l-7 6"/>
+  </g>
+  <g id="ai">
+    <g transform="translate(88 71) rotate(-6)">
+      <path d="M0-27V-43"/><circle cy="-46" r="6" fill="#59cda7"/>
+      <rect x="-51" y="-10" width="102" height="24" rx="7" fill="#56c7a3"/>
+      <rect x="-39" y="-27" width="82" height="64" rx="19" fill="#1a1b20"/>
+      <rect x="-41" y="-31" width="82" height="64" rx="19" fill="#8ae1bf"/>
+      <rect x="-31" y="-20" width="62" height="36" rx="14" fill="#fff"/>
+      <path d="M-14-6v8M14-6v8" stroke-width="6"/>
+      <path d="M-5 2Q0 8 5 2M-7 25H7"/>
+    </g>
+    <use href="#sparkle" transform="translate(134 27) scale(1.15)"/>
+    <use href="#sparkle" transform="translate(33 98) scale(.78)"/>
+    <path d="m43 42-10-8m20 1-5-12m88 64 9 6"/>
+  </g>
+  <g id="data">
+    <g transform="translate(83 39) rotate(-6)">
+      <use href="#disc" y="39" fill="#1a1b20"/>
+      <use href="#disc" y="35" fill="#ffbc36"/>
+      <use href="#disc" y="17" fill="#ffd562"/>
+      <use href="#disc" fill="#ffd562"/>
+      <ellipse rx="38" ry="14.5" fill="#fff1ba"/>
+      <path d="M-23-1q9-5 25-5" stroke="#fff" stroke-width="4"/>
+      <path d="M-28 17h.2M-28 35h.2M-28 53h.2" stroke-width="4"/>
+    </g>
+    <g transform="translate(106 61) rotate(9)">
+      <rect x="2" y="3" width="47" height="39" rx="5" fill="#1a1b20"/>
+      <rect width="47" height="39" rx="5" fill="white"/>
+      <path d="M0 12V5Q0 0 5 0H42Q47 0 47 5V12Z" fill="#ffbd32"/>
+      <path d="M16 12V39M31 12V39M0 25H47" stroke-width="2"/>
+    </g>
+    <path d="m129 35 7-10m-2 20 12-5M33 71l-11 5M34 60l-12-3"/>
+  </g>
+</svg>

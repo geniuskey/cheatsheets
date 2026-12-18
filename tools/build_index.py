@@ -36,6 +36,8 @@ class P(HTMLParser):
             self.cap={'id':a['id'],'t':'','k':a.get('data-k',''),'depth':len(self.stack)}
         elif tag=='h3' and self.cap is not None and not self.cap['t']:
             self.mode='h3'; self.buf=[]; self.small=[]
+        elif tag=='p' and self.cap and self.stack[-2]=='figcaption' and 'summary' not in self.cap:
+            self.mode='summary'; self.buf=[]
         elif tag=='small' and self.mode=='h3':
             self.mode='small'
     def handle_startendtag(self, tag, a):
@@ -45,16 +47,19 @@ class P(HTMLParser):
         if tag=='small' and self.mode=='small': self.mode='h3'
         elif tag=='h3' and self.mode=='h3':
             self.cap['t']=' '.join(''.join(self.buf).split()); self.cap['kr']=' '.join(''.join(self.small).split()); self.mode=None
+        elif tag=='p' and self.mode=='summary':
+            self.cap['summary']=' '.join(''.join(self.buf).split()); self.mode=None
         elif tag=='h2' and self.mode=='h2':
             t=' '.join(''.join(self.buf).split()); self.sec['t']=t; self.mode=None
             self.items.append({'t':t,'id':self.sec['id'],'l':1})
         if self.cap is not None and len(self.stack)==self.cap['depth'] and tag in ('figure','div','article'):
             if self.cap['t']:
                 self.items.append({'t':self.cap['t'],'k':(self.cap.get('kr','')),'x':self.cap['k'],'id':self.cap['id'],'l':2,'s':self.sec['t'] if self.sec else ''})
+                if self.cap.get('summary'): self.items[-1]['d']=self.cap['summary']
             self.cap=None
         if self.stack: self.stack.pop()
     def handle_data(self, d):
-        if self.mode in ('h2','h3'): self.buf.append(d)
+        if self.mode in ('h2','h3','summary'): self.buf.append(d)
         elif self.mode=='small': self.small.append(d)
 
 out=[]

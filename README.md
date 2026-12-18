@@ -21,7 +21,9 @@
 
 ## 기능
 
-- `Ctrl/⌘ + K` 전체 검색: 모든 주제를 한 번에. 영어 이름, 한글 이름, “아래서 올라오는 창” 같은 묘사로도 찾기
+- 홈에서 전체 목차를 열어 세부 페이지로 바로 이동하거나 헷갈리는 개념 비교 모아 보기
+- `Ctrl/⌘ + K`로 모든 주제의 영문명, 한글명, 한 줄 설명, “아래서 올라오는 창” 같은 묘사 검색
+- 그림 카드의 북마크를 눌러 저장하고 상단의 **저장한 카드**에서 다시 찾기. 저장 목록은 해당 브라우저와 사이트 주소에서만 유지됩니다.
 - `/` 현재 페이지 검색(`?q=` 지원), Enter로 첫 카드 크게 보기
 - 카드 크게 보기: `←` `→`로 이웃 카드, 이름·링크 복사
 - “이름만” 보기로 그림과 이름만 빠르게 훑기
@@ -43,7 +45,7 @@ python3 tools/build_index.py     # 검색 색인(public/assets/search-index.js)�
 python3 tools/build_icons.py     # 아이콘 마스크를 public/assets/style.css에 생성
 node tools/qa.mjs /dev/git --shot out.png --clip "#rebase" [--dark] [--width 390]
                                  # 헤드리스 Chrome: 넘침·주인공 표시 누락·콘솔 오류 검사
-node tools/qa-all.mjs            # 모든 페이지 × 라이트·다크·모바일 검사
+node tools/qa-all.mjs            # 모든 페이지의 라이트·다크·모바일 화면과 주요 검색·저장 동작 검사
 ```
 
 ## 배포
@@ -58,3 +60,5 @@ Cloudflare Workers 정적 자산(`wrangler.jsonc`)으로 `cheatsheets.euiyun.com
 ---
 
 MIT License · © 2026 [Euiyun Lab](https://euiyun.com)
+
+사이트에 포함된 Pretendard Variable 1.3.9 글꼴에는 [SIL Open Font License 1.1](public/assets/Pretendard-LICENSE.txt)이 적용됩니다.

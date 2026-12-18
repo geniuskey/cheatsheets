@@ -20,8 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cheatsheets.euiyun.com/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" href="/assets/PretendardVariable-1.3.9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style id="dv-style">
@@ -69,10 +68,10 @@
   <div class="top-actions">
     <div class="search" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <input id="q" type="search" placeholder="페이지 검색" aria-label="이 페이지에서 찾기" autocomplete="off">
       <span class="hint"><kbd>/</kbd></span>
     </div>
-    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><i class="ico search lg" aria-hidden="true"></i><span>전체 검색</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
   </div>
@@ -227,7 +226,7 @@
   <header class="sec-h"><h2 data-short="합치기">합치기 — merge · rebase</h2><p>갈라진 브랜치를 다시 하나로. 병합 커밋을 남기느냐, 일렬로 옮기느냐의 차이예요.</p></header>
   <div class="figs l">
     <figure class="fig" id="fast-forward" data-k="빨리 감기 병합 fast-forward ff 병합 커밋 없이 이름표만 앞으로">
-      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="96" x2="102" y2="96"/><line class="dv-es" x1="102" y1="96" x2="164" y2="96"/><line class="dv-es" x1="164" y1="96" x2="226" y2="96"/><circle class="dv-n" cx="40" cy="96" r="6.5"/><circle class="dv-n" cx="102" cy="96" r="6.5"/><circle class="dv-ns sub" cx="164" cy="96" r="6.5"/><circle class="dv-ns sub" cx="226" cy="96" r="6.5"/><g class="dv-rg"><rect x="86.2" y="58.5" width="31.6" height="15" rx="4"/><text x="102" y="69">main</text></g><g class="dv-rs sub"><rect x="210.2" y="58.5" width="31.6" height="15" rx="4"/><text x="226" y="69">main</text></g><g class="dv-rb"><rect x="202.1" y="118.5" width="47.8" height="15" rx="4"/><text x="226" y="129">feature</text></g><defs><marker id="dvah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker><marker id="dvag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><path class="dv-es" d="M124 60 Q164 40 200 60" marker-end="url(#dvah)"/></svg></div>
+      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="96" x2="102" y2="96"/><line class="dv-es" x1="102" y1="96" x2="164" y2="96"/><line class="dv-es" x1="164" y1="96" x2="226" y2="96"/><circle class="dv-n" cx="40" cy="96" r="6.5"/><circle class="dv-n" cx="102" cy="96" r="6.5"/><circle class="dv-ns sub" cx="164" cy="96" r="6.5"/><circle class="dv-ns sub" cx="226" cy="96" r="6.5"/><g class="dv-rg"><rect x="86.2" y="58.5" width="31.6" height="15" rx="4"/><text x="102" y="69">main</text></g><g class="dv-rs sub"><rect x="210.2" y="58.5" width="31.6" height="15" rx="4"/><text x="226" y="69">main</text></g><g class="dv-rb"><rect x="202.1" y="118.5" width="47.8" height="15" rx="4"/><text x="226" y="129">feature</text></g><defs><marker id="dvah-fast-forward" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M124 60 Q164 40 200 60" marker-end="url(#dvah-fast-forward)"/></svg></div>
       <figcaption>
         <h3>Fast-forward merge<small>빨리 감기 병합</small></h3>
         <p>갈라진 적이 없으면 이름표만 앞으로. 병합 커밋이 없어요.</p>
@@ -255,7 +254,7 @@
       </figcaption>
     </figure>
     <figure class="fig" id="cherry-pick" data-k="체리픽 cherry-pick 커밋 하나만 가져오기 골라 담기 복사">
-      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="104" x2="85" y2="104"/><line class="dv-e" x1="85" y1="104" x2="140" y2="104"/><line class="dv-es" x1="140" y1="104" x2="195" y2="104"/><path class="dv-e" d="M30 104 C57.5 104 57.5 44 85 44"/><line class="dv-e" x1="85" y1="44" x2="140" y2="44"/><line class="dv-e" x1="140" y1="44" x2="195" y2="44"/><circle class="dv-n" cx="30" cy="104" r="6.5"/><circle class="dv-n" cx="85" cy="104" r="6.5"/><circle class="dv-n" cx="140" cy="104" r="6.5"/><circle class="dv-ns sub" cx="195" cy="104" r="6.5"/><circle class="dv-n" cx="85" cy="44" r="6.5"/><circle class="dv-n" cx="140" cy="44" r="6.5"/><circle class="dv-n" cx="195" cy="44" r="6.5"/><g class="dv-rb"><rect x="228.2" y="96.5" width="31.6" height="15" rx="4"/><text x="244" y="107">main</text></g><g class="dv-rb"><rect x="222.8" y="36.5" width="42.4" height="15" rx="4"/><text x="244" y="47">hotfix</text></g><defs><marker id="dvah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker><marker id="dvag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><path class="dv-es" d="M146 54 Q190 66 192 92" marker-end="url(#dvah)"/><text class="dv-gt" x="140" y="28" style="text-anchor:middle">Y</text><text class="dv-gs" x="195" y="130" style="text-anchor:middle">Y'</text></svg></div>
+      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="104" x2="85" y2="104"/><line class="dv-e" x1="85" y1="104" x2="140" y2="104"/><line class="dv-es" x1="140" y1="104" x2="195" y2="104"/><path class="dv-e" d="M30 104 C57.5 104 57.5 44 85 44"/><line class="dv-e" x1="85" y1="44" x2="140" y2="44"/><line class="dv-e" x1="140" y1="44" x2="195" y2="44"/><circle class="dv-n" cx="30" cy="104" r="6.5"/><circle class="dv-n" cx="85" cy="104" r="6.5"/><circle class="dv-n" cx="140" cy="104" r="6.5"/><circle class="dv-ns sub" cx="195" cy="104" r="6.5"/><circle class="dv-n" cx="85" cy="44" r="6.5"/><circle class="dv-n" cx="140" cy="44" r="6.5"/><circle class="dv-n" cx="195" cy="44" r="6.5"/><g class="dv-rb"><rect x="228.2" y="96.5" width="31.6" height="15" rx="4"/><text x="244" y="107">main</text></g><g class="dv-rb"><rect x="222.8" y="36.5" width="42.4" height="15" rx="4"/><text x="244" y="47">hotfix</text></g><defs><marker id="dvah-cherry-pick" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M146 54 Q190 66 192 92" marker-end="url(#dvah-cherry-pick)"/><text class="dv-gt" x="140" y="28" style="text-anchor:middle">Y</text><text class="dv-gs" x="195" y="130" style="text-anchor:middle">Y'</text></svg></div>
       <figcaption>
         <h3>Cherry-pick<small>체리픽 · 골라 가져오기</small></h3>
         <p>다른 브랜치의 커밋 하나만 복사해 오기.</p>
@@ -295,14 +294,14 @@
   <header class="sec-h"><h2 data-short="되돌리기">되돌리기</h2><p>되돌리는 방법마다 남는 것이 달라요. 이미 푸시했다면 revert가 안전해요.</p></header>
   <div class="figs l">
     <figure class="fig" id="revert" data-k="리버트 revert 되돌리기 취소 커밋 이력 남기고 되돌리기 안전한 취소">
-      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="84" x2="86" y2="84"/><line class="dv-e" x1="86" y1="84" x2="142" y2="84"/><line class="dv-e" x1="142" y1="84" x2="198" y2="84"/><line class="dv-es" x1="198" y1="84" x2="254" y2="84"/><circle class="dv-n" cx="30" cy="84" r="6.5"/><circle class="dv-n" cx="86" cy="84" r="6.5"/><circle class="dv-n" cx="142" cy="84" r="6.5"/><circle class="dv-n" cx="198" cy="84" r="6.5"/><circle class="dv-ns sub" cx="254" cy="84" r="6.5"/><g class="dv-rb"><rect x="238.2" y="104.5" width="31.6" height="15" rx="4"/><text x="254" y="115">main</text></g><text class="dv-gt" x="86" y="64" style="text-anchor:middle">B</text><text class="dv-gs" x="254" y="64" style="text-anchor:middle">B 취소</text><defs><marker id="dvah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker><marker id="dvag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><path class="dv-es" d="M86 96 Q170 140 248 96" style="stroke-dasharray:3 3" marker-end="url(#dvah)"/></svg></div>
+      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="84" x2="86" y2="84"/><line class="dv-e" x1="86" y1="84" x2="142" y2="84"/><line class="dv-e" x1="142" y1="84" x2="198" y2="84"/><line class="dv-es" x1="198" y1="84" x2="254" y2="84"/><circle class="dv-n" cx="30" cy="84" r="6.5"/><circle class="dv-n" cx="86" cy="84" r="6.5"/><circle class="dv-n" cx="142" cy="84" r="6.5"/><circle class="dv-n" cx="198" cy="84" r="6.5"/><circle class="dv-ns sub" cx="254" cy="84" r="6.5"/><g class="dv-rb"><rect x="238.2" y="104.5" width="31.6" height="15" rx="4"/><text x="254" y="115">main</text></g><text class="dv-gt" x="86" y="64" style="text-anchor:middle">B</text><text class="dv-gs" x="254" y="64" style="text-anchor:middle">B 취소</text><defs><marker id="dvah-revert" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M86 96 Q170 140 248 96" style="stroke-dasharray:3 3" marker-end="url(#dvah-revert)"/></svg></div>
       <figcaption>
         <h3>Revert<small>리버트 · 취소 커밋</small></h3>
         <p>지난 커밋을 반대로 하는 새 커밋. 이력은 그대로라 안전해요.</p>
       </figcaption>
     </figure>
     <figure class="fig" id="reset" data-k="리셋 reset 되감기 과거로 돌리기 커밋 지우기 되돌리기 HEAD~">
-      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="84" x2="106" y2="84"/><line class="dv-eg" x1="106" y1="84" x2="172" y2="84"/><line class="dv-eg" x1="172" y1="84" x2="238" y2="84"/><circle class="dv-n" cx="40" cy="84" r="6.5"/><circle class="dv-n" cx="106" cy="84" r="6.5"/><circle class="dv-ng" cx="172" cy="84" r="6.5"/><circle class="dv-ng" cx="238" cy="84" r="6.5"/><g class="dv-rg"><rect x="222.2" y="48.5" width="31.6" height="15" rx="4"/><text x="238" y="59">main</text></g><g class="dv-rs sub"><rect x="90.2" y="48.5" width="31.6" height="15" rx="4"/><text x="106" y="59">main</text></g><defs><marker id="dvah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker><marker id="dvag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><path class="dv-es" d="M216 46 Q172 22 130 46" marker-end="url(#dvah)"/><text class="dv-gt" x="172" y="118" style="text-anchor:middle">이력에서 빠짐</text></svg></div>
+      <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="84" x2="106" y2="84"/><line class="dv-eg" x1="106" y1="84" x2="172" y2="84"/><line class="dv-eg" x1="172" y1="84" x2="238" y2="84"/><circle class="dv-n" cx="40" cy="84" r="6.5"/><circle class="dv-n" cx="106" cy="84" r="6.5"/><circle class="dv-ng" cx="172" cy="84" r="6.5"/><circle class="dv-ng" cx="238" cy="84" r="6.5"/><g class="dv-rg"><rect x="222.2" y="48.5" width="31.6" height="15" rx="4"/><text x="238" y="59">main</text></g><g class="dv-rs sub"><rect x="90.2" y="48.5" width="31.6" height="15" rx="4"/><text x="106" y="59">main</text></g><defs><marker id="dvah-reset" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M216 46 Q172 22 130 46" marker-end="url(#dvah-reset)"/><text class="dv-gt" x="172" y="118" style="text-anchor:middle">이력에서 빠짐</text></svg></div>
       <figcaption>
         <h3>Reset<small>리셋 · 되감기</small></h3>
         <p>브랜치를 과거 커밋으로 되돌려요. 뒤 커밋은 이력에서 빠져요.</p>
@@ -348,7 +347,7 @@
   </div>
 </section>
 
-<section class="sec" id="remote">
+<section class="sec" id="remotes">
   <header class="sec-h"><h2 data-short="원격·협업">원격과 협업</h2><p>내 컴퓨터의 저장소와 GitHub의 저장소 사이를 오가는 말들.</p></header>
   <div class="figs l">
     <figure class="fig" id="remote" data-k="원격 저장소 remote origin 깃허브 GitHub 원격 서버 저장소 주소">
@@ -520,13 +519,6 @@
   <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
-  <div class="palette-box">
-    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
-    <div class="palette-list" id="paletteList" role="listbox"></div>
-    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
-  </div>
-</div>
 <script src="/assets/app.js"></script>
 </body>
 </html>

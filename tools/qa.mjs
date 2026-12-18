@@ -6,7 +6,7 @@
 // Prints a JSON report: figure count, figures whose drawing overflows its artboard,
 // figures without a highlighted subject (.hl/.hl-f/.hl-s/.hl-t/.sub), JS errors.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 import { serve, ROOT } from './serve.mjs';
 import { tmpdir } from 'node:os';
@@ -16,7 +16,7 @@ const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? (args[
 const page = args.find((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--') || ['full', 'dark'].includes(args[i - 1].slice(2))));
 if (!page) { console.error('usage: node tools/qa.mjs /ui-ux/components [--shot out.png] ...'); process.exit(2); }
 // accept a URL path (/ui-ux/components) or a file (public/ui-ux/components.html)
-let path = page.startsWith('/') && !existsSync(page) ? page : '/' + relative(ROOT, resolve(page)).replace(/\\/g, '/');
+let path = page.startsWith('/') && !page.startsWith(ROOT + '/') ? page : '/' + relative(ROOT, resolve(page)).replace(/\\/g, '/');
 path = path.replace(/index\.html$/, '').replace(/\.html$/, '');
 const W = +opt('width', 1400), H = +opt('height', 1600), full = !!opt('full', false);
 const shot = opt('shot', null), clip = opt('clip', null), evalJs = opt('eval', null), scale = +opt('scale', 1);
@@ -28,6 +28,7 @@ const base = process.env.QA_TMP || process.env.TMPDIR || tmpdir();
 const profile = mkdtempSync(join(base, 'qa-chrome-'));
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
   '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+chrome.once('exit', () => rmSync(profile, { recursive: true, force: true, maxRetries: 3 }));
 const wsUrl = await new Promise((res, rej) => {
   let buf = ''; const t = setTimeout(() => rej(new Error('chrome did not start')), 15000);
   chrome.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
@@ -56,18 +57,22 @@ await send('Runtime.enable', {}, s); await send('Page.enable', {}, s); await sen
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: scale, mobile: W < 600 }, s);
 const loaded = new Promise(r => listeners.push(m => { if (m.sessionId === s && m.method === 'Page.loadEventFired') r(); }));
 await send('Page.navigate', { url }, s);
-await Promise.race([loaded, sleep(10000)]);
+let timeout;
+await Promise.race([loaded, new Promise(r => { timeout = setTimeout(r, 10000); })]);
+clearTimeout(timeout);
 await sleep(900);
 const ev = async (expr) => (await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, s)).result?.value;
 
 const report = await ev(`(() => {
-  const out = { figs: 0, overflow: [], noSubject: [], missingId: 0 };
+  const ids = Array.from(document.querySelectorAll('[id]'), el => el.id);
+  const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+  const out = { figs: 0, overflow: [], noSubject: [], missingId: 0, duplicateIds };
   document.querySelectorAll('.fig').forEach(f => {
     out.figs++; if (!f.id) out.missingId++;
     const art = f.querySelector('.art') || f.querySelector('.stage');
     if (art) {
       const ar = art.getBoundingClientRect(); let bad = art.scrollWidth > art.clientWidth + 1 || art.scrollHeight > art.clientHeight + 1;
-      if (!bad) for (const el of art.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width && (r.right > ar.right + 2 || r.left < ar.left - 2 || r.bottom > ar.bottom + 2 || r.top < ar.top - 2)) { const cs = getComputedStyle(el); if (cs.position !== 'absolute' || true) { bad = true; break; } } }
+      if (!bad) for (const el of art.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width && (r.right > ar.right + 2 || r.left < ar.left - 2 || r.bottom > ar.bottom + 2 || r.top < ar.top - 2)) { bad = true; break; } }
       if (bad) out.overflow.push(f.id || '(no id)');
       if (!f.hasAttribute('data-nosub') && !art.querySelector('.hl,.hl-f,.hl-s,.hl-t,.sub,.ss,.vlabel,.cl.on')) out.noSubject.push(f.id);
     }
@@ -93,4 +98,4 @@ if (shot) {
 report.errors = errors;
 console.log(JSON.stringify(report, null, 1));
 ws.close(); chrome.kill('SIGTERM'); server.close();
-setTimeout(() => process.exit(0), 300);
+setTimeout(() => process.exit(0), 2000).unref();

@@ -18,8 +18,8 @@
 | `data` 데이터 | sql · regex · structures · formats |
 
 주제와 페이지 목록(상단 내비)은 `public/assets/app.js`의 `SITE` 한 곳에 있습니다. 페이지를 더하면 거기에도 더합니다.
-공용 파일: `public/assets/style.css`(디자인 토큰 + 그림 키트), `public/assets/app.js`(내비, 검색, 크게 보기),
-`public/assets/search-index.js`(생성물, 검색창을 열 때 불러옴). 페이지 전용 CSS는 그 페이지 `<head>`의 `<style>`에, 클래스 이름에 페이지 접두사를 붙여 넣습니다.
+공용 파일: `public/assets/style.css`(디자인 토큰 + 그림 키트), `public/assets/app.js`(내비, 검색, 저장, 크게 보기),
+`public/assets/search-index.js`(생성물, 주제 홈에서는 카드 수를 표시할 때, 그 외에는 검색창을 열 때 불러옴). 페이지 전용 CSS는 그 페이지 `<head>`의 `<style>`에, 클래스 이름에 페이지 접두사를 붙여 넣습니다.
 
 ```bash
 node tools/serve.mjs                       # http://127.0.0.1:8080/ 미리보기 (운영과 같은 주소 규칙)
@@ -28,7 +28,7 @@ node tools/qa.mjs /dev/git --clip "#branches" --shot /tmp/x.png   # 스크린샷
 node tools/qa.mjs /dev/git --dark --width 390                     # 다크 · 모바일
 ```
 
-`qa.mjs`는 그림 넘침(`overflow`), 주인공 표시 없는 그림(`noSubject`), 가로 넘침(`docOverflowX`), JS 오류(`errors`)를 JSON으로 알려 줍니다.
+`qa.mjs`는 그림 넘침(`overflow`), 주인공 표시 없는 그림(`noSubject`), 가로 넘침(`docOverflowX`), 중복 ID(`duplicateIds`), JS 오류(`errors`)를 JSON으로 알려 줍니다.
 `overflow`는 비어 있어야 합니다.
 
 ## 페이지 뼈대
@@ -65,7 +65,8 @@ python3 tools/new_page.py dev git "Git 그림 사전" "브랜치 그래프로 �
 - `h3` 첫 텍스트 = **AI에게 그대로 말할 이름**(영문 표준 명칭). `small` = 한글 이름 · 별칭.
 - `p`는 한 줄(약 45자 이내). 숫자·기준이 있으면 여기에.
 - `data-k`에는 사람들이 이 그림을 찾을 때 칠 법한 말(한글 묘사, 동의어)을 넣습니다. 화면에는 안 보이고 검색에만 쓰입니다.
-- `id`는 페이지 안에서 고유한 kebab-case.
+- `id`는 섹션, 카드, SVG를 통틀어 페이지 안에서 고유한 kebab-case로 정합니다. 저장 목록과 공유 링크는 페이지 경로와 카드 ID를 사용합니다.
+- 전체 검색은 제목, 별칭, `data-k`와 `figcaption` 바로 아래의 첫 `p`를 색인합니다. 주제 홈의 비교 카드는 `vs-`로 시작하는 ID를 쓰면 홈의 비교 목록에도 나타납니다.
 
 ## 아트보드
 

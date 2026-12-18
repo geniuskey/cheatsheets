@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 350" fill="none" stroke="#19191c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0V6" stroke-width="1.7"/>
+    </pattern>
+    <path id="cursor" d="M0 0 85 55 48 60 66 96 44 106 26 69 0 93Z"/>
+    <path id="spark" d="M0 -21Q2 -2 18 0Q2 1 0 21Q-2 2 -18 0Q-2 -2 0 -21Z"/>
+  </defs>
+  <path stroke-width="2.3" stroke-dasharray="6 8" d="M94 187C-15 208 4 289 57 272S63 220 49 258C20 342 251 329 346 247M416 74C514-14 566 104 461 153"/>
+  <!-- Browser -->
+  <g transform="translate(113 84) rotate(-8)">
+    <rect x="9" y="11" width="314" height="200" rx="16" fill="#19191c"/>
+    <rect width="314" height="200" rx="16" fill="#fffef9"/>
+    <path d="M0 34V16Q0 0 16 0H298Q314 0 314 16V34Z" fill="#ff6437"/>
+    <g fill="#fffef9" stroke-width="2.5">
+      <circle cx="20" cy="17" r="5"/><circle cx="38" cy="17" r="5"/><circle cx="56" cy="17" r="5"/>
+    </g>
+    <path d="M283 17H297" stroke-width="3"/>
+    <rect x="23" y="57" width="124" height="119" rx="8" fill="#ffe8b0"/>
+    <circle cx="107" cy="90" r="15" fill="#ff693b" stroke-width="3"/>
+    <path d="M23 142 62 101 100 142 119 124 147 150V168Q147 176 139 176H31Q23 176 23 168Z" fill="#ff8f60"/>
+    <path d="M24 155 62 115 99 155 119 137 147 162V168Q147 176 139 176H31Q23 176 23 168Z" stroke="none" fill="url(#shade)"/>
+    <path d="M174 67H271M174 81H242" stroke-width="7"/>
+    <path d="M173 103H287M173 114H280M173 125H250" stroke-width="3" />
+    <rect x="170" y="143" width="86" height="29" rx="14.5" fill="#ff6437"/>
+    <path d="M201 157H224M218 151 224 157 218 163" stroke-width="2.7"/>
+    <g stroke="#436deb" stroke-width="2">
+      <path d="M15 49H155V184H15Z" stroke-dasharray="5 4"/>
+      <path d="M10 44H20V54H10ZM150 44H160V54H150ZM10 179H20V189H10ZM150 179H160V189H150Z" fill="white"/>
+    </g>
+  </g>
+  <!-- Code key and toggle -->
+  <g transform="translate(62 70) rotate(12)">
+    <rect x="2" y="7" width="99" height="72" rx="15" fill="#19191c"/>
+    <rect width="99" height="72" rx="15" fill="#b59bff"/>
+    <path d="M30 26 18 36 30 46M69 26 81 36 69 46M56 19 43 53" stroke-width="5"/>
+  </g>
+  <g transform="translate(102 265) rotate(-13)">
+    <rect x="2" y="6" width="108" height="53" rx="26.5" fill="#19191c"/>
+    <rect width="108" height="53" rx="26.5" fill="#c5ed81"/>
+    <circle cx="81" cy="27" r="19" fill="white"/>
+    <path d="m20 27 7 7 14-15" stroke-width="4"/>
+  </g>
+  <g transform="translate(362 190) rotate(-10) scale(1.14)">
+    <use href="#cursor" x="5" y="6" fill="#19191c"/>
+    <use href="#cursor" fill="#739fff"/>
+    <path d="M8 16V73" stroke="white" stroke-width="2.5"/>
+  </g>
+  <path d="m330 196-13 5m18-22-15-8m33-4-4-16" stroke-width="4"/>
+  <use href="#spark" transform="translate(205 31) scale(.84)" fill="#ffce48"/>
+  <use href="#spark" transform="translate(480 179) scale(1.16)" fill="#ffce48"/>
+  <use href="#spark" transform="translate(298 299) scale(.68)" fill="#ff7548"/>
+  <path d="M460 51 473 34M471 65 493 59M444 44 446 27M39 156l13 9m-22 10 16 2" stroke-width="4"/>
+</svg>
