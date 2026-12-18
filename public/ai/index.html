@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI·바이브코딩 그림 사전 — 토큰, 컨텍스트, RAG, 에이전트, MCP, AI와 일하는 흐름을 그림으로 · Cheatsheets</title>
+<meta name="description" content="토큰, 컨텍스트, RAG, 에이전트, MCP, AI와 일하는 흐름을 그림으로">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/ai/">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="AI·바이브코딩 그림 사전 — 토큰, 컨텍스트, RAG, 에이전트, MCP, AI와 일하는 흐름을 그림으로">
+<meta property="og:description" content="토큰, 컨텍스트, RAG, 에이전트, MCP, AI와 일하는 흐름을 그림으로">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/ai/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style id="ai-css">
+/* ai- : AI·바이브코딩 topic */
+.ai-toks{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:220px}
+.ai-tok{display:inline-block;padding:1px 3px;border-radius:3px;font-size:11px;font-weight:650;line-height:1.4;color:var(--m-ink);background:color-mix(in srgb,var(--blue) 17%,transparent);white-space:pre}
+.ai-tok:nth-child(4n+2){background:color-mix(in srgb,var(--green) 20%,transparent)}
+.ai-tok:nth-child(4n+3){background:color-mix(in srgb,var(--amber) 24%,transparent)}
+.ai-tok:nth-child(4n+4){background:color-mix(in srgb,#a855f7 18%,transparent)}
+.ai-tok.sm{font-size:8.5px;padding:0 2px}
+.ai-tok.g{background:var(--m-fill-2)!important;color:var(--muted)}
+.ai-bub{display:block;max-width:150px;padding:4px 7px;border-radius:9px;font-size:9.5px;line-height:1.4;white-space:normal;background:var(--m-fill);color:var(--m-ink);text-align:left}
+.ai-bub.me{margin-left:auto;background:var(--m-ink);color:var(--bg);border-bottom-right-radius:3px}
+.ai-bub.bot{border-bottom-left-radius:3px;background:var(--surface);border:1px solid var(--m-line-2)}
+.ai-role{font:800 7.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ai-bars{display:flex;align-items:flex-end;gap:6px;height:84px}
+.ai-bars>span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:8.5px;font-weight:650;color:var(--text-2);height:100%}
+.ai-bars>span>i{display:block;width:20px;height:var(--v);background:var(--m-fill-3);border-radius:3px 3px 0 0}
+.ai-bars>span>em{font-style:normal;font-size:7.5px;color:var(--muted);font-family:var(--mono)}
+.ai-bars>span.sub>i{background:var(--sub)}.ai-bars>span.sub{color:var(--sub)}
+.ai-bars>span.off{opacity:.35}
+.ai-bars.sm{height:62px;gap:4px}.ai-bars.sm>span>i{width:13px}
+.ai-ctx{display:flex;height:38px;width:200px;border-radius:6px;overflow:hidden;border:2px solid var(--m-ink)}
+.ai-ctx>span{flex:var(--f,1);display:grid;place-items:center;font-size:8px;font-weight:700;color:var(--text-2);border-right:1px solid var(--surface);background:var(--m-fill-2);white-space:nowrap;overflow:hidden}
+.ai-ctx>span.a{background:color-mix(in srgb,var(--blue) 18%,var(--surface))}
+.ai-ctx>span.b{background:color-mix(in srgb,var(--green) 18%,var(--surface))}
+.ai-ctx>span.c{background:color-mix(in srgb,var(--amber) 22%,var(--surface))}
+.ai-ctx>span.e{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--m-fill) 4px 8px);color:var(--muted)}
+.ai-doc{background:var(--surface);border:1px solid var(--m-line-2);border-radius:5px;padding:6px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-1);flex:none}
+.ai-chk{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--text-2);white-space:nowrap}
+.ai-chk>i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--m-fill-3);flex:none;position:relative}
+.ai-chk.done{color:var(--muted);text-decoration:line-through}
+.ai-chk.done>i{background:var(--m-ink);border-color:var(--m-ink)}
+.ai-chk.done>i::after{content:"";position:absolute;left:2.5px;top:.5px;width:3px;height:5.5px;border:solid var(--bg);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.ai-chk.now{color:var(--sub);font-weight:700}.ai-chk.now>i{border-color:var(--sub)}
+.ai-x{color:var(--red);font-weight:800}
+.ai-ok{color:var(--green);font-weight:800}
+.ai-cap{font-size:8.5px;color:var(--muted);font-weight:600;white-space:nowrap;text-align:center}
+.ai-cap.sub{color:var(--sub)}
+.ai-dlg{background:var(--surface);border:1px solid var(--m-line-2);border-radius:8px;box-shadow:var(--m-sh-lg);padding:8px;display:flex;flex-direction:column;gap:6px}
+.ai-file{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:4px;border:1px solid var(--m-line-2);background:var(--surface);font:600 8.5px var(--mono);color:var(--text-2);white-space:nowrap;flex:none}
+.ai-file .ico{width:9px;height:9px}
+.ai-meter{width:120px;height:7px;border-radius:99px;background:var(--m-fill-2);overflow:hidden}
+.ai-meter>i{display:block;height:100%;width:var(--v);background:var(--m-ink);border-radius:99px}
+.ai-meter.sub>i{background:var(--sub)}
+.ai-loop{position:relative;width:180px;height:140px}
+.ai-loop>svg{position:absolute;inset:0}
+.ai-loop>.nd{position:absolute;transform:translate(-50%,-50%)}
+.ai-links a.card{color:var(--text);display:block;transition:border-color .15s,transform .15s}
+.ai-links a.card:hover{text-decoration:none;border-color:var(--border-2);transform:translateY(-2px)}
+.ai-links a.card p{margin:0;color:var(--muted);font-size:14px}
+/* topic home */
+.ai-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;padding:46px 0 8px}
+.ai-hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1;letter-spacing:-.04em;margin:16px 0 14px;font-weight:850}
+.ai-hero .ai-lead{font-size:17px;color:var(--text-2);margin:0 0 22px;max-width:520px}
+.ai-search{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;height:54px;padding:0 14px 0 18px;border-radius:14px;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-2);cursor:text;font-size:16px}
+.ai-search:hover{border-color:var(--text-2);box-shadow:var(--shadow-3)}
+.ai-search:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ai-search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.ai-search>span:nth-of-type(1){flex:1;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-search em{font-style:normal;color:var(--muted)}
+.ai-try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.ai-try button{font:600 12.5px var(--font);padding:5px 11px;border-radius:99px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);cursor:pointer}
+.ai-try button:hover{border-color:var(--text-2);color:var(--text)}
+.ai-hero .stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;color:var(--muted);font-size:14px}
+.ai-hero .stats b{color:var(--text);font-size:17px;margin-right:1px}
+.ai-visual{border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-2);cursor:default}
+.ai-scene{position:relative;width:442px;height:265px}
+.ai-tag{position:absolute;z-index:8;background:var(--sub);color:#fff;font:750 10.5px/1 var(--font);padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 3px 8px -2px rgba(255,90,54,.55)}
+.ai-mini{position:relative;width:100%;height:100%}
+@media (max-width:980px){.ai-hero{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:30px}}
+@media (max-width:560px){.ai-search{height:48px;font-size:15px}.ai-search .ai-keys{display:none}}
+.pagenav a.topic[aria-current="page"]{color:var(--bg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<!-- AI:BEGIN -->
+<header class="ai-hero">
+  <div>
+    <span class="eyebrow">AI · 바이브코딩</span>
+    <h1>그림으로 보는<br>AI 용어와 일하는 법</h1>
+    <p class="ai-lead">토큰, 컨텍스트, RAG, 에이전트, MCP… 들어는 봤는데 헷갈리는 말을 그림 한 장으로. 이름을 알면 AI에게 정확히 시킬 수 있어요.</p>
+    <button class="ai-search" type="button" data-open-palette="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>무엇을 찾으세요? <em>예: 대화가 길면 잊어버림</em></span>
+      <span class="ai-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </button>
+    <div class="ai-try">
+      <span>이렇게도 찾아져요</span>
+      <button type="button" data-open-palette="잊어버림">대화가 길면 잊어버림</button>
+      <button type="button" data-open-palette="지어냄">없는 함수를 지어냄</button>
+      <button type="button" data-open-palette="허용할까요">허용할까요?</button>
+      <button type="button" data-open-palette="같은 오류">같은 오류만 반복</button>
+    </div>
+    <div class="stats" id="homeStats"></div>
+  </div>
+
+  <div class="stage w plain ai-visual" style="--ref:470px" aria-hidden="true">
+    <div class="ai-scene">
+      <div class="term" style="position:absolute;left:0;top:0;width:282px"><div class="tb">~/shop · 코딩 에이전트</div><div class="bd" style="padding:8px 10px"><span class="l"><span class="tk-p">❯</span> 결제 금액 버그 고쳐 줘</span><span class="l tk-m">● 할 일 3개 만들기</span><span class="l"><span class="tk-v">●</span> Read <span class="tk-m">src/pay.ts</span></span><span class="l"><span class="tk-v">●</span> <span class="hl">Bash npm test</span> <span class="tk-e">2 failed</span></span><span class="l"><span class="tk-v">●</span> Edit <span class="tk-m">src/pay.ts</span> <span class="tk-g">+3</span> <span class="tk-e">−1</span></span><span class="l"><span class="tk-v">●</span> Bash npm test <span class="tk-g">✓ passed</span></span><span class="l"> </span><span class="l"><span class="tk-g">✓</span> 할인 계산 순서를 고쳤어요</span></div></div>
+      <svg style="position:absolute;left:240px;top:56px" width="34" height="70" viewBox="0 0 34 70"><path class="sub" d="M2 64 Q30 64 30 36 Q30 6 4 6" fill="none" stroke="var(--sub)" stroke-width="2"/><polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(4 6) rotate(180)"/></svg>
+      <span class="ai-tag" style="left:186px;top:136px">Agent loop</span>
+      <span class="ai-tag" style="left:28px;top:160px">Tool call</span>
+
+      <div class="m lift" style="position:absolute;right:0;top:4px;width:146px;padding:8px 10px;display:flex;flex-direction:column;gap:5px">
+        <span class="tx s b">컨텍스트 사용</span>
+        <div class="ai-meter sub" style="width:100%"><i style="--v:62%"></i></div>
+        <span class="tx s mute">62% · 여유 있음</span>
+      </div>
+      <span class="ai-tag" style="right:10px;top:66px">Context window</span>
+
+      <div class="grp" style="position:absolute;right:0;top:100px;width:146px;padding:16px 8px 8px"><span class="gl">MCP</span><div class="col g4"><span class="nd sm hl-s" style="justify-content:flex-start"><i class="ico globe xs"></i>GitHub</span><span class="nd sm hl-s" style="justify-content:flex-start"><i class="ico layers xs"></i>DB 조회</span></div></div>
+      <span class="ai-tag" style="right:8px;top:176px">MCP server</span>
+
+      <div class="ai-dlg" style="position:absolute;left:62px;bottom:0;width:226px;padding:7px 9px;gap:4px">
+        <span class="tx s b">git push 를 실행할까요?</span>
+        <div class="row g4"><span class="btn sm">허용</span><span class="btn sm o">이번만</span><span class="btn sm g">거절</span></div>
+      </div>
+      <span class="ai-tag" style="left:300px;bottom:22px">Permission prompt</span>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="pages">
+  <header class="sec-h"><h2 data-short="페이지">어디서 찾을까요</h2><p>세 개의 그림 사전. 모든 카드는 그림 → 이름 → 한 줄 순서예요.</p></header>
+  <div class="cat-tiles">
+
+    <a class="cat-tile" href="/ai/llm">
+      <div class="stage" aria-hidden="true">
+        <div class="col g8" style="align-items:center">
+          <div class="ai-toks"><span class="ai-tok">바</span><span class="ai-tok">이브</span><span class="ai-tok hl-f">코딩</span><span class="ai-tok">은</span><span class="ai-tok"> 재</span><span class="ai-tok">밌다</span></div>
+          <div class="ai-ctx" style="width:180px;height:24px"><span class="a">시스템</span><span class="b" style="--f:2">대화</span><span class="c">파일</span><span class="e">답변</span></div>
+        </div>
+      </div>
+      <div class="t"><b>LLM 기초 <em data-count="/ai/llm"></em></b><span>토큰, 컨텍스트 창, 온도, 임베딩, RAG</span></div>
+    </a>
+
+    <a class="cat-tile" href="/ai/agents">
+      <div class="stage" aria-hidden="true">
+        <div class="row g6">
+          <span class="nd k">LLM</span>
+          <div class="col g6"><span class="ar sub" style="--len:44px"><b>tool_use</b></span><span class="ar l" style="--len:44px"><b>result</b></span></div>
+          <div class="col g3"><span class="nd sm hl-s">GitHub</span><span class="nd sm hl-s">DB</span><span class="nd sm hl-s">파일</span></div>
+        </div>
+      </div>
+      <div class="t"><b>에이전트 <em data-count="/ai/agents"></em></b><span>도구 호출, 루프, MCP, 서브에이전트, 권한</span></div>
+    </a>
+
+    <a class="cat-tile" href="/ai/workflow">
+      <div class="stage" aria-hidden="true">
+        <div class="col g6" style="align-items:center">
+          <div class="row g3"><span class="nd sm">탐색</span><span class="ar" style="--len:12px"></span><span class="nd sm">계획</span><span class="ar" style="--len:12px"></span><span class="nd sm">구현</span><span class="ar" style="--len:12px"></span><span class="nd sm hl-f">검증</span></div>
+          <svg viewBox="0 0 190 30" width="190" height="30"><line x1="12" y1="15" x2="178" y2="15" stroke="var(--sub)" stroke-width="2"/><g fill="var(--sub)"><circle cx="12" cy="15" r="5"/><circle cx="54" cy="15" r="5"/><circle cx="96" cy="15" r="5"/><circle cx="138" cy="15" r="5"/><circle cx="178" cy="15" r="5"/></g></svg>
+        </div>
+      </div>
+      <div class="t"><b>작업 흐름 <em data-count="/ai/workflow"></em></b><span>계획, 작은 커밋, diff 확인, 되돌리기, 흔한 실패</span></div>
+    </a>
+
+  </div>
+</section>
+
+<section class="sec" id="confusing">
+  <header class="sec-h"><h2 data-short="헷갈리는 말">헷갈리는 말, 그림으로 구분하기</h2><p>비슷하게 들리지만 하는 일이 다른 것들. 어디에 붙고, 무엇이 바뀌는지가 이름을 가릅니다.</p></header>
+  <div class="figs l">
+
+    <figure class="fig" id="vs-rag-finetune" data-k="RAG 파인튜닝 차이 fine-tuning vs RAG 문서 붙이기 학습시키기 미세조정 비교 언제 뭘">
+      <div class="stage split" style="--ref:270px">
+        <div class="half"><span class="vlabel sub">RAG</span>
+          <div class="col g4" style="align-items:center">
+            <div class="row g3"><span class="ai-file hl">문서</span><span class="ar" style="--len:14px"></span><span class="nd sm f">질문</span></div>
+            <span class="ar d" style="--len:14px"><b>붙여서</b></span>
+            <span class="nd k sm">모델 그대로</span>
+            <span class="ai-cap">질문할 때마다 찾아 붙임</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel sub">Fine-tuning</span>
+          <div class="col g4" style="align-items:center">
+            <span class="nd sm f">예시 수천 개</span>
+            <span class="ar d" style="--len:14px"><b>학습</b></span>
+            <span class="nd sm hl-f">모델이 바뀜</span>
+            <span class="ai-cap">말투·형식이 몸에 밴</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>RAG · Fine-tuning<small>검색 증강 · 파인튜닝</small></h3>
+        <p>지식은 RAG로 붙이고, 말투·형식은 파인튜닝으로 익혀요.</p>
+        <div class="detail"><p><a href="/ai/llm#prompt-rag-finetune">프롬프트까지 세 가지 비교 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-system-user-prompt" data-k="시스템 프롬프트 사용자 프롬프트 차이 system prompt user prompt 메시지 지시 위치">
+      <div class="stage split" style="--ref:270px">
+        <div class="half"><span class="vlabel sub">System prompt</span>
+          <div class="col g3" style="width:118px">
+            <span class="ai-doc hl-s" style="padding:4px 6px"><span class="tx s">항상 존댓말, TS로</span></span>
+            <span class="ai-bub me" style="font-size:8px;opacity:.5">질문 1</span><span class="ai-bub me" style="font-size:8px;opacity:.5">질문 2</span><span class="ai-bub me" style="font-size:8px;opacity:.5">질문 3</span>
+            <span class="ai-cap sub">대화 내내 깔림</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel sub">User prompt</span>
+          <div class="col g3" style="width:118px">
+            <span class="ai-doc" style="padding:4px 6px;opacity:.5"><span class="tx s">항상 존댓말, TS로</span></span>
+            <span class="ai-bub me" style="font-size:8px;opacity:.5">질문 1</span><span class="ai-bub me" style="font-size:8px;opacity:.5">질문 2</span><span class="ai-bub me hl" style="font-size:8px">질문 3</span>
+            <span class="ai-cap sub">이번 한 번의 요청</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>System prompt · User prompt<small>시스템 프롬프트 · 사용자 프롬프트</small></h3>
+        <p>규칙은 시스템에 한 번, 이번 일은 사용자 메시지에.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-chatbot-workflow-agent" data-k="챗봇 워크플로 에이전트 차이 chatbot workflow agent 자동화 비교 정해진 순서 스스로 판단">
+      <div class="stage split three" style="--ref:290px">
+        <div class="half"><span class="vlabel">Chatbot</span>
+          <div class="col g3" style="align-items:center"><span class="nd sm f">질문</span><span class="ar d" style="--len:12px"></span><span class="nd sm k">LLM</span><span class="ar d" style="--len:12px"></span><span class="nd sm f">답</span><span class="ai-cap">한 번 묻고 답</span></div>
+        </div>
+        <div class="half"><span class="vlabel">Workflow</span>
+          <div class="col g3" style="align-items:center"><span class="nd sm">1 요약</span><span class="ar d" style="--len:10px"></span><span class="nd sm">2 번역</span><span class="ar d" style="--len:10px"></span><span class="nd sm">3 발송</span><span class="ai-cap">순서를 사람이 정함</span></div>
+        </div>
+        <div class="half"><span class="vlabel sub">Agent</span>
+          <div class="col g3" style="align-items:center">
+            <svg viewBox="0 0 70 62" width="70" height="62"><circle class="sub" cx="35" cy="31" r="22" fill="none" stroke="var(--sub)" stroke-width="2.2"/><polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(57 31) rotate(90)"/><polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(13 31) rotate(-90)"/><text x="35" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--text)">LLM</text></svg>
+            <span class="ai-cap sub">다음 단계를 스스로</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Chatbot · Workflow · Agent<small>챗봇 · 워크플로 · 에이전트</small></h3>
+        <p>누가 다음 단계를 정하느냐로 구분. 없음 / 사람 / 모델.</p>
+        <div class="detail"><p><a href="/ai/agents#agent-loop">에이전트 루프 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-mcp-api-plugin" data-k="MCP API 플러그인 차이 plugin extension 연결 방식 비교 MCP가 뭐야 API랑 뭐가 달라">
+      <div class="stage split three" style="--ref:290px">
+        <div class="half"><span class="vlabel">API</span>
+          <div class="col g3" style="align-items:center"><span class="nd sm">내 코드</span><span class="ar d" style="--len:12px"><b>전용 규칙</b></span><span class="nd sm f">서비스 A</span><span class="ai-cap">서비스마다 따로</span></div>
+        </div>
+        <div class="half"><span class="vlabel sub">MCP</span>
+          <div class="col g3" style="align-items:center"><div class="row g2"><span class="nd sm">앱 1</span><span class="nd sm">앱 2</span></div><span class="ar lr d sub" style="--len:12px"></span><span class="nd sm hl-f">공통 규격</span><div class="row g2"><span class="nd sm f">A</span><span class="nd sm f">B</span><span class="nd sm f">C</span></div></div>
+        </div>
+        <div class="half"><span class="vlabel">Plugin</span>
+          <div class="col g3" style="align-items:center"><div class="grp" style="padding:14px 5px 5px"><span class="gl">앱 X 전용</span><span class="nd sm f">확장</span></div><span class="ai-cap">그 앱 안에서만</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>MCP · API · Plugin<small>MCP · API · 플러그인</small></h3>
+        <p>API는 서비스별 문, 플러그인은 앱별 확장, MCP는 공용 콘센트.</p>
+        <div class="detail"><p><a href="/ai/agents#mcp">MCP 구조 자세히 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-token-word-char" data-k="토큰 단어 글자 차이 token word character 글자 수 토큰 수 다름 몇 토큰">
+      <div class="stage" style="--ref:270px">
+        <div class="col g8" style="align-items:center">
+          <div class="row g8"><span class="tx s b" style="width:36px">글자</span><span class="row g0 mono" style="font-size:12px;letter-spacing:2px">unbelievable</span><span class="pkt">12</span></div>
+          <div class="row g8"><span class="tx s b" style="width:36px">단어</span><span class="nd sm f mono">unbelievable</span><span class="pkt">1</span></div>
+          <div class="row g8"><span class="tx s b hl-t" style="width:36px">토큰</span><span class="row g2"><span class="ai-tok">un</span><span class="ai-tok">believ</span><span class="ai-tok">able</span></span><span class="pkt sub">3</span></div>
+          <span class="ai-cap">쪼개는 방식은 모델마다 달라요 (예시)</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Token · Word · Character<small>토큰 · 단어 · 글자</small></h3>
+        <p>한도와 요금은 글자도 단어도 아닌 토큰으로 세요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-context-memory" data-k="컨텍스트 메모리 차이 context window memory 기억 대화 안 기억 영구 기억 책상 서랍">
+      <div class="stage split" style="--ref:270px">
+        <div class="half"><span class="vlabel sub">Context window</span>
+          <div class="col g4" style="align-items:center"><div class="ai-ctx hl" style="width:110px;height:26px"><span class="a">지시</span><span class="b">대화</span><span class="c">파일</span></div><span class="ai-cap">작업 책상</span><span class="ai-cap">세션 끝나면 비워짐</span></div>
+        </div>
+        <div class="half"><span class="vlabel sub">Memory</span>
+          <div class="col g4" style="align-items:center"><div class="col g2"><span class="ai-file hl"><i class="ico file"></i>memory.md</span><span class="ai-file"><i class="ico file"></i>AGENTS.md</span></div><span class="ai-cap">서랍 속 메모</span><span class="ai-cap">다음에 다시 꺼내 읽음</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Context window · Memory<small>컨텍스트 창 · 메모리</small></h3>
+        <p>지금 보고 있는 것과 저장해 뒀다 다시 읽는 것.</p>
+        <div class="detail"><p><a href="/ai/agents#agent-memory">메모리 자세히 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-hallucination-cutoff" data-k="환각 지식 기준 시점 차이 hallucination knowledge cutoff 지어냄 옛날 정보 최신 버전 모름 틀린 답 이유">
+      <div class="stage split" style="--ref:270px">
+        <div class="half"><span class="vlabel sub">Hallucination</span>
+          <div class="col g4" style="align-items:center"><span class="ai-bub bot" style="max-width:116px;font-size:8.5px"><code class="mono hl-s" style="border:1px solid;border-radius:3px;padding:0 2px;font-size:8px">arr.smartSort()</code> 쓰세요</span><span class="ai-cap">없는 걸 지어냄</span></div>
+        </div>
+        <div class="half"><span class="vlabel sub">Knowledge cutoff</span>
+          <div class="col g4" style="align-items:center"><span class="ai-bub bot" style="max-width:116px;font-size:8.5px">최신 버전은 <span class="hl-t" style="font-weight:800">v2</span>예요</span><span class="ai-cap">실제로는 v4 · 옛날 정보</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Hallucination · Knowledge cutoff<small>환각 · 지식 기준 시점</small></h3>
+        <p>지어낸 것과 낡은 것. 둘 다 문서를 붙여 주면 줄어요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-subagent-parallel" data-k="서브에이전트 병렬 세션 차이 subagent parallel sessions 위임 동시 작업 여러 에이전트 비교">
+      <div class="stage split" style="--ref:270px">
+        <div class="half"><span class="vlabel sub">Subagent</span>
+          <div class="col g3" style="align-items:center"><span class="nd k sm">메인</span><div class="row g6"><span class="ar d sub" style="--len:16px"></span><span class="ar u" style="--len:16px"></span></div><span class="nd sm hl-s">서브</span><span class="ai-cap">한 세션 안 · 요약만 받음</span></div>
+        </div>
+        <div class="half"><span class="vlabel sub">Parallel sessions</span>
+          <div class="col g3" style="align-items:center"><div class="row g3"><span class="nd sm hl-s">세션 1</span><span class="nd sm hl-s">세션 2</span></div><div class="row g3"><span class="ai-file">브랜치 A</span><span class="ai-file">브랜치 B</span></div><span class="ai-cap">따로 돌고 사람이 합침</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Subagent · Parallel sessions<small>서브에이전트 · 병렬 세션</small></h3>
+        <p>조사를 맡기면 서브에이전트, 일을 나눠 맡기면 병렬 세션.</p>
+        <div class="detail"><p><a href="/ai/agents#multi">여러 에이전트 자세히 →</a></p></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <header class="sec-h"><h2 data-short="함께 보기">함께 보기</h2><p>AI를 화면에 붙일 때와 UI를 주문할 때 쓰는 그림은 UI/UX 사전에 있어요.</p></header>
+  <div class="grid ai-links">
+    <a class="card" href="/ui-ux/patterns#ai-ux"><h3>AI 기능 UX →</h3><p>스트리밍, 생성 중지, 출처, 피드백 같은 화면 패턴.</p></a>
+    <a class="card" href="/ui-ux/prompts"><h3>UI 프롬프트 →</h3><p>원하는 화면을 AI에게 정확히 주문하는 공식과 템플릿.</p></a>
+    <a class="card" href="/dev/"><h3>개발 도구 →</h3><p>에이전트가 쓰는 Git, 터미널, 에디터.</p></a>
+  </div>
+</section>
+<!-- AI:END -->
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/search-index.js"></script>
+<script src="/assets/app.js"></script>
+<script id="ai-count">
+(function(){var I=window.UXCS_INDEX||[],c={},tot=0;
+I.forEach(function(i){if(i.l===2&&i.p.indexOf('/ai/')===0&&i.p!=='/ai/'){c[i.p]=(c[i.p]||0)+1;tot++;}});
+document.querySelectorAll('[data-count]').forEach(function(e){var n=c[e.getAttribute('data-count')];if(n)e.textContent=n;else e.remove();});
+var hs=document.getElementById('homeStats');if(hs&&tot)hs.innerHTML='<span><b>'+tot+'</b>그림 카드</span><span><b>3</b>개 그림 사전</span><span>다크 모드 · 모바일</span>';
+try{var q=new URLSearchParams(location.search).get('q');if(q&&window.UXCS)UXCS.openPalette(q);}catch(e){}})();
+</script>
+</body>
+</html>

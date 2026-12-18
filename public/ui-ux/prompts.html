@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬프트 — AI에게 UI를 주문하는 법 · Cheatsheets</title>
+<meta name="description" content="AI에게 UI를 정확히 주문하는 6칸 공식, 작업 루프, 모호한 말 → 정확한 말 번역, 복사해서 쓰는 프롬프트 템플릿 12개, 출시 전 체크리스트, 외워둘 숫자, 추천 도구까지.">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/ui-ux/prompts">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="프롬프트 — AI에게 UI를 주문하는 법">
+<meta property="og:description" content="6칸 주문서, 작업 루프, 프롬프트 템플릿, 출시 전 체크리스트, 외워둘 숫자.">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/ui-ux/prompts">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/ui-ux/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/ui-ux/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* /ui-ux/prompts — page-only styles (prefix pm-) */
+.card h3 small{font-size:12.5px;color:var(--muted);font-weight:550;letter-spacing:0}
+.pm-tag{display:inline-block;font:650 8.5px/1.35 var(--mono);color:var(--dim);background:var(--dim-soft);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.pm-tag.sub{color:var(--sub);background:var(--sub-soft)}
+.pm-tag.no{color:var(--red);background:var(--red-soft)}
+.pm-tag.ok{color:var(--green);background:var(--green-soft)}
+.pm-bubble{background:var(--surface);border:1px solid var(--m-line);border-radius:10px 10px 10px 3px;padding:6px 9px;font-size:9.5px;color:var(--text);box-shadow:var(--m-sh);white-space:normal;line-height:1.4}
+.pm-bubble.me{background:var(--m-ink);color:var(--bg);border-color:transparent;border-radius:10px 10px 3px 10px}
+.pm-arrow{color:var(--muted);font-size:14px;font-weight:700;line-height:1}
+.pm-x{position:relative;opacity:.55}
+.pm-x::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:1.5px solid var(--red)}
+.pm-tile{background:var(--surface);border:1px solid var(--m-line);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;min-width:0}
+.pm-tile .tx{font-size:9px}
+.pm-circ{position:absolute;border:1.5px dashed var(--red);border-radius:50%;z-index:6}
+.pm-sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--m-line);flex:none}
+
+/* prompt formula order sheet */
+.pm-sheet{counter-reset:pm}
+.pm-order{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:baseline;font-size:13.5px}
+
+/* template cards */
+.pm-cards{--ref:400px}
+.pm-cards .card{display:flex;flex-direction:column}
+.pm-cards .card>.stage{--ar:2.6;border:1px solid var(--border);border-radius:9px;margin:2px 0 10px}
+.pm-cards .card .prompt{flex:1;display:flex;flex-direction:column}
+.pm-cards .card .prompt pre{flex:1;margin:0}
+
+/* translator */
+.pm-tr td:first-child{white-space:nowrap;font-weight:650;color:var(--text)}
+.pm-tr td:first-child::before{content:"“"}.pm-tr td:first-child::after{content:"”"}
+
+/* checklist */
+.pm-chk h3 .ico{width:16px;height:16px;color:var(--accent)}
+.pm-chk .card{padding-bottom:10px}
+.pm-chk-wrap .progress-row{position:sticky;top:var(--top-h,60px);z-index:5;background:var(--bg);padding:10px 0;margin:0 0 10px}
+
+/* numbers */
+.pm-nums{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.pm-num{display:flex;flex-direction:column;gap:2px;padding:14px 16px 12px}
+.pm-num .pm-big{font-size:30px;font-weight:850;letter-spacing:-.04em;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums}
+.pm-num .pm-big small{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
+.pm-num .pm-lbl{font-size:13.5px;font-weight:700;color:var(--text-2)}
+.pm-num .pm-sub{font-size:12px;color:var(--muted)}
+.pm-viz{height:34px;margin-top:8px;display:flex;align-items:flex-end;gap:6px;color:var(--muted)}
+.pm-viz i{display:block;background:var(--surface-3);border-radius:3px;flex:none}
+.pm-viz i.a{background:var(--accent)}
+.pm-viz .ln-g{display:flex;flex-direction:column;gap:var(--g,4px);width:100%;align-self:center}
+.pm-viz .ln-g i{height:3px;width:100%}
+.pm-viz span{font:650 10px var(--mono);color:var(--muted)}
+
+/* resources */
+.pm-res h3 .ico{width:16px;height:16px;color:var(--accent)}
+.pm-links{list-style:none;padding:0!important;margin:0!important}
+.pm-links li{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px dashed var(--border);margin:0!important}
+.pm-links li:last-child{border-bottom:0}
+.pm-links a{font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
+.pm-links a::after{content:"↗";font-size:11px;color:var(--muted)}
+.pm-links span{font-size:12.5px;color:var(--muted)}
+.pm-links .pm-multi{display:flex;flex-wrap:wrap;gap:2px 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<header class="page-hero">
+  <span class="eyebrow">08 · 프롬프트</span>
+  <h1>AI에게 UI를 주문하는 법</h1>
+  <p>6칸 주문서, 작업 순서, 모호한 말을 정확한 말로 바꾸는 표, 복사해서 쓰는 템플릿, 출시 전 체크리스트와 외워둘 숫자까지.</p>
+  <div class="stats" id="pageStats"></div>
+</header>
+
+<!-- ============ PROMPT FORMULA ============ -->
+<section class="sec" id="prompt-formula">
+  <header class="sec-h"><h2 data-short="6칸 공식">UI 프롬프트 6칸 공식</h2><p>좋은 UI 주문서는 이 여섯 칸을 채웁니다. 빈 칸은 AI가 평균값으로 메웁니다.</p></header>
+  <div class="figs m" style="--min:340px">
+
+    <figure class="fig" id="pf-goal" data-k="목적 goal 프롬프트 공식 무엇을 끝내야 하는가 전환 회원가입">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px">1</span>
+        <div class="col g8" style="align-items:center">
+          <div class="m col g6" style="width:150px;padding:11px">
+            <span class="tx t">무료로 시작하기</span>
+            <span class="inp"><span>이메일</span></span>
+            <span class="inp"><span>비밀번호</span></span>
+            <span class="btn a hl" style="width:100%">가입하기</span>
+          </div>
+          <span class="pm-tag sub">목적 = 회원가입 전환</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Goal<small>① 목적</small></h3>
+        <p>이 화면으로 사용자가 무엇을 끝내야 하나? “회원가입 전환”처럼 한 문장.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pf-audience" data-k="사용자 audience 누가 어떤 기기 얼마나 자주 페르소나 타깃">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px">2</span>
+        <div class="row g14">
+          <span class="av xl hl">김</span>
+          <div class="col g6 start">
+            <span class="chip on">40대 사장님</span>
+            <span class="chip"><i class="ico home xs"></i>모바일</span>
+            <span class="chip"><i class="ico clock xs"></i>하루 1번</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Audience<small>② 사용자</small></h3>
+        <p>누가, 어떤 기기로, 얼마나 자주? “40대 사장님, 모바일, 하루 1번”은 결과를 완전히 바꿔요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pf-layout" data-k="구조 layout 섹션 순서 컴포넌트 이름 navbar sidebar stat card data table">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px;z-index:9">3</span>
+        <div class="wf" style="width:206px;height:136px;grid-template-columns:40px repeat(4,1fr);grid-template-rows:18px 30px 1fr">
+          <i class="k" style="grid-column:1/-1">navbar</i>
+          <i style="grid-row:2/4">sidebar</i>
+          <i class="ss">stat</i><i class="ss">stat</i><i class="ss">stat</i><i class="ss">stat</i>
+          <i class="b" style="grid-column:2/-1">data table</i>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Layout<small>③ 구조</small></h3>
+        <p>위→아래 섹션 순서와 컴포넌트 이름. “상단 navbar, 왼쪽 sidebar, stat card 4개 + data table”.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pf-visual" data-k="스타일 visual 레퍼런스 키워드 주 색상 폰트 모서리 반경 밀도 compact comfortable">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px">4</span>
+        <div class="col g10" style="width:200px">
+          <div class="row g8"><span class="pm-sw hl" style="background:#2563eb"></span><span class="col g2"><span class="tx b">primary 1개</span><span class="tx s mute">#2563EB</span></span>
+            <span class="col g2" style="margin-left:auto;align-items:flex-end"><span class="tx b" style="font-size:15px">Aa</span><span class="tx s mute">Pretendard</span></span></div>
+          <div class="row g8"><span style="width:28px;height:20px;border:1.5px solid var(--m-ink);border-radius:8px"></span><span class="tx s mute">radius 8px</span><span class="chip" style="margin-left:auto">미니멀</span></div>
+          <div class="row g4"><span class="chip on">compact</span><span class="chip">comfortable</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Visual<small>④ 스타일</small></h3>
+        <p>레퍼런스 키워드, 주 색상 1개, 폰트, 모서리 반경, 밀도(compact/comfortable).</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pf-states" data-k="상태 states 로딩 빈 화면 에러 성공 비활성 AI가 빠뜨리는 부분 skeleton empty state">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px">5</span>
+        <div class="hl" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;width:196px;padding:4px;border-radius:9px">
+          <div class="pm-tile" style="height:56px;align-items:stretch"><span class="skel" style="height:7px;width:70%"></span><span class="skel" style="height:5px"></span><span class="skel" style="height:5px;width:80%"></span></div>
+          <div class="pm-tile" style="height:56px"><i class="ico folder"></i><span class="btn sm o">첫 청구서 만들기</span></div>
+          <div class="pm-tile" style="height:56px"><span class="tx b r row g3"><i class="ico alert sm"></i>불러오지 못했어요</span><span class="btn sm o">다시 시도</span></div>
+          <div class="pm-tile" style="height:56px"><span class="tx b g row g3"><i class="ico check-circle sm"></i>저장했어요</span><span class="btn sm dis">보내기</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>States<small>⑤ 상태</small></h3>
+        <p>로딩·빈 화면·에러·성공·비활성. AI가 가장 자주 빠뜨려서 꼭 적어야 해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pf-constraints" data-k="제약 constraints 기술 스택 반응형 기준 접근성 WCAG 하지 말 것 금지 목록">
+      <div class="stage">
+        <span class="pin sub abs" style="left:10px;top:10px">6</span>
+        <div class="col g6 start" style="width:204px">
+          <div class="row g4 wrapr"><span class="chip">Next.js</span><span class="chip">Tailwind</span><span class="chip">shadcn/ui</span></div>
+          <div class="row g4 wrapr"><span class="chip">&lt; 768px → drawer</span><span class="chip">WCAG AA</span></div>
+          <div class="row g4 wrapr hl" style="padding:4px;border-radius:7px"><span class="tx s b r">금지</span><span class="chip pm-x">이모지 아이콘</span><span class="chip pm-x">그라디언트</span><span class="chip pm-x">카드 안 카드</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Constraints<small>⑥ 제약</small></h3>
+        <p>기술 스택, 반응형 기준, 접근성(WCAG AA), 하지 말 것 목록.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <h3 class="sub-h">예시 — 6칸을 채운 주문서</h3>
+  <div class="prompt"><pre>[목적] 프리랜서가 이번 달 청구서 상태를 한눈에 확인하고 미수금을 독촉하는 대시보드.
+[사용자] 30~40대 1인 사업자, 주로 데스크톱, 주 2~3회 접속.
+[구조] 상단 navbar(로고·검색·프로필) / 좌측 sidebar(대시보드·청구서·고객·설정) /
+  본문: stat card 4개(총 청구·입금·미수·연체) → 최근 청구서 data table(상태 badge, 정렬, 페이지네이션).
+[스타일] 미니멀, 흰 배경, 주 색상 #2563EB 하나만, Pretendard, radius 8px, 그림자 최소, 8px 간격 체계.
+[상태] 로딩은 skeleton, 청구서 0건이면 empty state + "첫 청구서 만들기" 버튼, API 실패 시 inline 에러 + 재시도.
+[제약] Next.js App Router + Tailwind + shadcn/ui. 768px 미만에서 sidebar는 drawer로. 색 대비 WCAG AA.
+  이모지 아이콘 금지(lucide-react 사용), 그라디언트 금지, 카드 안에 카드 금지.</pre></div>
+  <p class="note tip"><b>팁</b> 한 번에 완벽하게 받으려 하지 말고 <b>구조 → 스타일 → 상태 → 디테일</b> 순서로 2~4번 나눠 요청하면 품질이 훨씬 좋아집니다.</p>
+</section>
+
+<!-- ============ WORK LOOP ============ -->
+<section class="sec" id="work-loop">
+  <header class="sec-h"><h2 data-short="작업 루프">바이브코딩 UI 작업 루프</h2><p>AI와 UI를 다듬을 때 효과가 검증된 순서.</p></header>
+  <div class="figs" style="--min:340px">
+
+    <figure class="fig" id="loop-reference" data-k="레퍼런스 먼저 스크린샷 붙여넣기 레이아웃만 참고 색은 우리 것">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">1</span>
+        <div class="row g6">
+          <div class="col g4" style="align-items:center"><div class="scr" style="width:80px;height:64px"><div class="body" style="padding:4px;gap:3px"><span class="img" style="height:22px;filter:hue-rotate(200deg)"></span><span class="row g3"><span class="glyph" style="width:20px;height:12px;background:#7c3aed"></span><span class="glyph" style="width:20px;height:12px;background:#7c3aed"></span><span class="glyph" style="width:20px;height:12px;background:#7c3aed"></span></span></div></div><span class="tx s mute">레퍼런스</span></div>
+          <span class="pm-arrow">→</span>
+          <div class="col g4" style="align-items:center"><div class="scr hl" style="width:80px;height:64px"><div class="body" style="padding:4px;gap:3px"><span class="img" style="height:22px"></span><span class="row g3"><span class="glyph sub" style="width:20px;height:12px"></span><span class="glyph sub" style="width:20px;height:12px"></span><span class="glyph sub" style="width:20px;height:12px"></span></span></div></div><span class="tx s b">우리 것</span></div>
+        </div>
+        <span class="pm-tag sub abs" style="left:50%;bottom:12px;transform:translateX(-50%)">레이아웃만 참고, 색은 우리 것</span>
+      </div>
+      <figcaption>
+        <h3>Reference first<small>1 · 레퍼런스 먼저</small></h3>
+        <p>말로 어려우면 스크린샷을. 무엇을 따라할지 범위를 지정하기.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="loop-wireframe" data-k="와이어프레임 회색 박스 구조만 먼저 배치 확인 그다음 스타일">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">2</span>
+        <div class="scr hl" style="width:170px;height:120px"><div class="body" style="padding:6px">
+          <div class="wf" style="grid-template-columns:repeat(3,1fr);grid-template-rows:12px 38px 1fr">
+            <i class="k" style="grid-column:1/-1"></i><i style="grid-column:1/-1">hero</i><i>card</i><i>card</i><i>card</i>
+          </div>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Wireframe<small>2 · 회색 박스로 구조만</small></h3>
+        <p>“회색 박스로 구조만 먼저” → 배치 확인 → 그다음 스타일. 구조는 나중에 바꾸면 비싸요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="loop-tokens" data-k="디자인 토큰 고정 CSS 변수 tailwind config 이 토큰만 사용 일관성">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">3</span>
+        <div class="m col g8 hl" style="width:168px;padding:10px">
+          <div class="row g4"><span class="pm-sw" style="background:#18181b;width:18px;height:18px"></span><span class="pm-sw" style="background:#2563eb;width:18px;height:18px"></span><span class="pm-sw" style="background:#f4f4f5;width:18px;height:18px"></span><span class="pm-sw" style="background:#dc2626;width:18px;height:18px"></span><span class="tx b" style="margin-left:auto;font-size:14px">Aa</span></div>
+          <div class="row g4" style="align-items:flex-end"><i style="display:block;width:4px;height:4px;background:var(--m-fill-3)"></i><i style="display:block;width:8px;height:8px;background:var(--m-fill-3)"></i><i style="display:block;width:16px;height:16px;background:var(--m-fill-3)"></i><i style="display:block;width:24px;height:24px;background:var(--m-fill-3)"></i><span style="width:24px;height:18px;border:1.5px solid var(--m-ink);border-radius:6px;margin-left:auto"></span></div>
+          <span class="row g4 tx s b"><i class="ico lock xs"></i>이 토큰만 사용</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Lock the tokens<small>3 · 디자인 토큰 고정</small></h3>
+        <p>색·간격·폰트·radius를 먼저 정의시키고 “이 토큰만 사용”으로 못박기.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="loop-one-change" data-k="한 번에 하나만 고치기 변경 단위 작게 동시 요청 금지">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">4</span>
+        <div class="col g6 start" style="width:170px">
+          <span class="row g6 m hl" style="padding:6px 8px;width:100%"><span class="cb on"></span><span class="tx b">카드 간격 16 → 24px</span></span>
+          <span class="row g6 muted-ctx" style="padding:0 9px"><span class="cb"></span><span class="tx">버튼 색</span><span class="pm-tag" style="margin-left:auto">다음에</span></span>
+          <span class="row g6 muted-ctx" style="padding:0 9px"><span class="cb"></span><span class="tx">애니메이션</span><span class="pm-tag" style="margin-left:auto">다음에</span></span>
+          <span class="row g6 muted-ctx" style="padding:0 9px"><span class="cb"></span><span class="tx">모바일 버그</span><span class="pm-tag" style="margin-left:auto">다음에</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>One change at a time<small>4 · 한 번에 하나만</small></h3>
+        <p>“간격 + 색 + 애니메이션 + 버그” 동시 요청은 무언가를 망가뜨려요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="loop-screenshot" data-k="스크린샷으로 검증 리뷰 시키기 정렬 어긋남 간격 불규칙 찾아줘">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">5</span>
+        <div class="scr" style="width:176px;height:122px"><div class="body" style="padding:8px 10px;gap:5px">
+          <span class="ln t" style="--w:50%"></span>
+          <span class="ln" style="--w:80%;margin-left:7px"></span>
+          <div class="row g4" style="margin-top:4px"><span class="m flat" style="width:44px;height:30px"></span><span class="m flat" style="width:44px;height:30px;margin-left:10px"></span><span class="m flat" style="width:44px;height:30px;margin-top:6px"></span></div>
+          <span class="btn sm" style="align-self:flex-start;margin-top:4px">시작하기</span>
+          <span class="pm-circ" style="left:2px;top:22px;width:28px;height:18px"></span>
+          <span class="pm-circ" style="left:52px;top:38px;width:26px;height:44px"></span>
+          <span class="pm-circ" style="left:112px;top:40px;width:56px;height:46px"></span>
+        </div></div>
+        <span class="pm-tag no abs hl" style="right:10px;bottom:10px">정렬·간격 3곳</span>
+      </div>
+      <figcaption>
+        <h3>Screenshot review<small>5 · 스크린샷으로 검증</small></h3>
+        <p>결과 스크린샷을 다시 붙여넣고 “정렬이 어긋난 곳, 간격이 불규칙한 곳을 찾아줘”.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="loop-edge-cases" data-k="상태 엣지케이스 마무리 긴 텍스트 0건 1000건 느린 네트워크 모바일 다크 모드 키보드">
+      <div class="stage">
+        <span class="pin sub abs" style="left:8px;top:8px;z-index:9">6</span>
+        <div class="hl" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:186px;padding:3px;border-radius:8px">
+          <div class="pm-tile" style="height:42px"><span class="tx b" style="max-width:48px;overflow:hidden;text-overflow:ellipsis">김수한무거북이</span><span class="tx s mute">긴 텍스트</span></div>
+          <div class="pm-tile" style="height:42px"><span class="tx b">0건</span><span class="tx s mute">빈 상태</span></div>
+          <div class="pm-tile" style="height:42px"><span class="tx b">1,000건</span><span class="tx s mute">많을 때</span></div>
+          <div class="pm-tile" style="height:42px"><span class="spinner" style="width:12px;height:12px"></span><span class="tx s mute">느린 망</span></div>
+          <div class="pm-tile" style="height:42px;background:#16181d;border-color:#2a2e36"><i class="ico moon sm" style="color:#e5e7eb"></i><span class="tx s" style="color:#9ca3af">다크</span></div>
+          <div class="pm-tile" style="height:42px"><span class="kbd">Tab</span><span class="tx s mute">키보드</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Edge cases<small>6 · 상태·엣지케이스 마무리</small></h3>
+        <p>긴 텍스트, 0건, 1000건, 느린 네트워크, 모바일, 다크 모드, 키보드만으로. 마지막에 <a href="#checklist">체크리스트</a>.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ TRANSLATOR ============ -->
+<section class="sec" id="translator">
+  <header class="sec-h"><h2 data-short="번역기">모호한 말 → 정확한 말</h2><p>왼쪽처럼 말하면 AI는 평균값을 내놓습니다. 오른쪽처럼 숫자와 이름으로 말하세요. 그림으로 보려면 <a href="/ui-ux/styles#vague-to-precise">스타일 페이지</a>.</p></header>
+  <div class="card wide"><div class="tbl-wrap"><table class="pm-tr"><thead><tr><th>이렇게 말하면</th><th>이렇게 바꿔 말하기</th></tr></thead><tbody>
+    <tr><td>더 예쁘게 해줘</td><td>여백을 늘리고(섹션 96px, 카드 padding 24px), 폰트 굵기를 400/600 두 개로 줄이고, 강조색은 CTA에만 써줘</td></tr>
+    <tr><td>깔끔하게</td><td>보더와 그림자를 하나만 쓰고, 색을 회색 계열 + primary 1개로 제한하고, 모든 요소를 왼쪽 정렬선에 맞춰줘</td></tr>
+    <tr><td>고급스럽게/프리미엄</td><td>여백 1.5배, 제목은 세리프(예: Fraunces) 큰 크기 + 좁은 자간, 채도 낮은 색, 얇은 1px 보더, 그림자 거의 없이, 애니메이션은 느리고 부드럽게(400ms ease-out)</td></tr>
+    <tr><td>모던하게</td><td>radius 12px, 넉넉한 여백, 산세리프 큰 제목(-0.03em), 서브틀한 그림자, 미묘한 hover 상승 효과</td></tr>
+    <tr><td>답답해 보여</td><td>요소 간 간격을 1.5배로, 한 줄 길이를 65ch로 제한하고, 한 화면의 요소 수를 줄여줘</td></tr>
+    <tr><td>밋밋해</td><td>제목과 본문 크기 대비를 키우고(48px vs 16px), 섹션 배경을 번갈아 두고, 핵심 숫자를 크게 강조해줘</td></tr>
+    <tr><td>정신없어</td><td>색을 3개 이하로, 폰트 크기를 5단계로 제한하고, 장식 아이콘과 배지를 제거하고, 그룹 사이 간격을 그룹 내부의 2배로</td></tr>
+    <tr><td>눈에 안 띄어</td><td>이 버튼만 primary 색으로 채우고, 크기를 lg(48px)로, 주변 버튼은 ghost로 낮춰줘</td></tr>
+    <tr><td>모바일에서 이상해</td><td>375px 폭에서 가로 스크롤 없게, 그리드는 1열, 터치 영역 44px, 본문 16px, 사이드바는 drawer로</td></tr>
+    <tr><td>촌스러워</td><td>그라디언트·그림자·이모지를 제거하고, 시스템 기본 파랑 대신 브랜드 색 하나, 폰트를 Pretendard로 통일</td></tr>
+    <tr><td>느낌 있게/감성적으로</td><td>에디토리얼 스타일: 비대칭 레이아웃, 큰 세리프 헤드라인, 따뜻한 오프화이트 배경(#faf8f5), 큰 사진</td></tr>
+    <tr><td>애니메이션 좀 넣어줘</td><td>카드 hover 시 translateY(-2px) + 그림자 증가 150ms, 모달은 scale .98→1 + fade 200ms ease-out, prefers-reduced-motion 대응</td></tr>
+    <tr><td>정렬이 안 맞아</td><td>모든 콘텐츠를 max-width 1200px 컨테이너와 같은 좌측선에 맞추고, 아이콘과 텍스트를 세로 가운데 정렬해줘</td></tr>
+    <tr><td>너무 커/너무 작아</td><td>제목을 36px → 28px로, 본문은 16px 유지, 버튼 높이 40px로</td></tr>
+    <tr><td>토스처럼/애플처럼</td><td>특정 브랜드 대신 특징을 말하기: “큰 제목 + 넓은 여백 + 한 화면 한 메시지 + 부드러운 전환”</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<!-- ============ TEMPLATES ============ -->
+<section class="sec" id="templates">
+  <header class="sec-h"><h2 data-short="템플릿">프롬프트 템플릿</h2><p>[대괄호]만 바꿔서 바로 쓰세요. 그림은 이 프롬프트가 만들어 내는 결과입니다.</p></header>
+  <div class="grid g2 pm-cards">
+
+    <div class="card" id="tpl-landing" data-k="랜딩 페이지 프롬프트 hero 가격 FAQ landing page template">
+      <h3>Landing page<small>랜딩 페이지</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="scr" style="width:360px;height:120px"><div class="body row" style="padding:8px 12px;gap:14px;align-items:center">
+          <div class="col g4" style="width:150px">
+            <span class="tx t" style="font-size:14px;white-space:normal;line-height:1.2">회의록을 5분 만에 할 일로</span>
+            <span class="ln" style="--w:85%"></span>
+            <span class="row g4" style="margin-top:4px"><span class="btn sm a hl">무료로 시작</span><span class="btn sm o">데모 보기</span></span>
+            <span class="row g6" style="margin-top:6px"><span class="ln s" style="--w:22px"></span><span class="ln s" style="--w:22px"></span><span class="ln s" style="--w:22px"></span><span class="ln s" style="--w:22px"></span></span>
+          </div>
+          <span class="img grow" style="height:86px"></span>
+        </div></div>
+      </div>
+      <div class="prompt"><pre>[제품명]의 랜딩 페이지를 만들어줘.
+- 제품: [한 줄 설명] / 타깃: [누구]
+- 섹션 순서: navbar → hero(헤드라인, 서브카피, CTA 2개, 제품 스크린샷) → 고객 로고 → 핵심 이점 3개 → 작동 방식 3단계 → 후기 3개 → 가격 3플랜(가운데 추천) → FAQ 아코디언 → 최종 CTA → footer
+- 스타일: [미니멀/에디토리얼/…], primary [#색상] 1개, 폰트 [Pretendard], radius 12px
+- 반응형(모바일 우선), 섹션 간 96px(모바일 64px), 시맨틱 HTML, 대비 WCAG AA
+- 이모지·보라 그라디언트·가짜 통계 금지. 카피는 구체적이고 짧게, 한국어로.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-dashboard" data-k="대시보드 프롬프트 관리자 sidebar KPI stat card chart data table dashboard template">
+      <h3>Dashboard<small>대시보드</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="scr" style="width:360px;height:120px"><div class="body" style="display:grid;grid-template-columns:52px 1fr">
+          <div class="col g4" style="padding:8px 6px;background:var(--surface-2);border-right:1px solid var(--m-line)"><span class="ln t" style="--w:70%"></span><span class="ln sub" style="--w:90%"></span><span class="ln" style="--w:80%"></span><span class="ln" style="--w:75%"></span></div>
+          <div class="col g5" style="padding:7px 8px;gap:5px">
+            <div class="row g4"><span class="m flat col g2" style="flex:1;padding:4px 5px"><span class="tx s mute">매출</span><span class="tx b">₩12.4M</span></span><span class="m flat col g2" style="flex:1;padding:4px 5px"><span class="tx s mute">주문</span><span class="tx b">1,284</span></span><span class="m flat col g2" style="flex:1;padding:4px 5px"><span class="tx s mute">전환</span><span class="tx b">3.2%</span></span><span class="m flat col g2 hl" style="flex:1;padding:4px 5px"><span class="tx s mute">미수</span><span class="tx b r">₩820K</span></span></div>
+            <svg viewBox="0 0 280 30" width="100%" height="26" preserveAspectRatio="none"><polyline points="0,24 30,20 60,22 90,14 120,16 150,9 180,12 210,6 240,8 280,3" fill="none" stroke="var(--blue)" stroke-width="2"/></svg>
+            <span class="ln" style="--w:100%"></span><span class="ln" style="--w:100%"></span>
+          </div>
+        </div></div>
+      </div>
+      <div class="prompt"><pre>[도메인] 관리자 대시보드를 만들어줘. 스택: [Next.js + Tailwind + shadcn/ui]
+- 레이아웃: 좌측 접이식 sidebar(240px ↔ 64px), 상단 header(검색, 알림, 사용자 메뉴)
+- 본문: KPI stat card 4개(값, 전주 대비 증감률) → [기간] 추세 line chart → 최근 [항목] data table(정렬, 검색, 상태 badge, 페이지네이션, 행 선택 시 bulk action bar)
+- 상태: skeleton 로딩, empty state, 에러 + 재시도
+- 밀도: compact, 숫자는 tabular-nums·우측 정렬, 다크 모드 지원
+- 768px 미만에서 sidebar는 drawer, table은 카드 리스트로</pre></div>
+    </div>
+
+    <div class="card" id="tpl-redesign" data-k="리디자인 프롬프트 기존 화면 개선 문제점 진단 redesign template">
+      <h3>Redesign<small>기존 화면 리디자인</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g10">
+          <div class="m col g3" style="width:140px;height:96px;padding:7px;transform:rotate(-1deg)">
+            <span class="ln t" style="--w:60%;background:#7c3aed"></span><span class="ln" style="--w:90%;margin-left:6px"></span>
+            <div class="row g3"><span class="btn sm" style="background:#16a34a;color:#fff">확인</span><span class="btn sm" style="background:#ea580c;color:#fff">신청</span><span class="btn sm" style="background:#2563eb;color:#fff">보기</span></div>
+            <span class="ln" style="--w:70%;margin-left:3px"></span><span class="ln" style="--w:85%"></span>
+            <span class="pm-tag no" style="align-self:flex-start">전</span>
+          </div>
+          <span class="pm-arrow">→</span>
+          <div class="m col g4 hl" style="width:140px;height:96px;padding:9px">
+            <span class="ln t" style="--w:60%"></span><span class="ln" style="--w:90%"></span>
+            <div class="row g4"><span class="btn sm a">신청하기</span><span class="btn sm o">보기</span></div>
+            <span class="ln" style="--w:70%"></span>
+            <span class="pm-tag ok" style="align-self:flex-start;margin-top:auto">후</span>
+          </div>
+        </div>
+      </div>
+      <div class="prompt"><pre>첨부한 스크린샷/현재 코드의 화면을 리디자인해줘. 기능과 정보 구조는 유지.
+먼저 문제점을 진단해서 목록으로 보여줘: 시각적 위계, 간격 일관성, 정렬, 색 대비, 타이포 스케일, 상태 누락.
+그다음 개선안 적용:
+- 8pt 간격 체계, 타입 스케일 [12/14/16/20/24/32]
+- 주 CTA 하나만 강조, 나머지 버튼 위계 낮추기
+- 색은 중립 회색 + [primary] 하나
+변경 전/후 차이를 요약해줘.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-design-system" data-k="디자인 시스템 먼저 토큰 정의 프롬프트 color type scale spacing radius design tokens template">
+      <h3>Design system first<small>디자인 시스템 먼저 만들기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 hl" style="padding:8px 12px;border-radius:10px">
+          <div class="col g4"><div class="row g3"><span class="pm-sw" style="background:#fff"></span><span class="pm-sw" style="background:#0a0a0a"></span><span class="pm-sw" style="background:#2563eb"></span></div><div class="row g3"><span class="pm-sw" style="background:#16a34a"></span><span class="pm-sw" style="background:#d97706"></span><span class="pm-sw" style="background:#dc2626"></span></div><span class="tx s mute">color · light/dark</span></div>
+          <div class="col g2" style="align-items:flex-start"><span class="tx b" style="font-size:22px;line-height:1">Aa</span><span class="tx b" style="font-size:14px">Aa</span><span class="tx s mute">type 7단계</span></div>
+          <div class="col g3"><span class="row g3" style="align-items:flex-end"><i style="display:block;width:4px;height:4px;background:var(--m-fill-3)"></i><i style="display:block;width:8px;height:8px;background:var(--m-fill-3)"></i><i style="display:block;width:16px;height:16px;background:var(--m-fill-3)"></i><i style="display:block;width:24px;height:24px;background:var(--m-fill-3)"></i></span><span class="tx s mute">4px base</span></div>
+          <div class="col g3"><span class="row g3"><span style="width:16px;height:16px;border:1.5px solid var(--m-ink);border-radius:3px"></span><span style="width:16px;height:16px;border:1.5px solid var(--m-ink);border-radius:6px"></span><span style="width:16px;height:16px;border:1.5px solid var(--m-ink);border-radius:9px"></span></span><span class="tx s mute">radius 3단계</span></div>
+        </div>
+      </div>
+      <div class="prompt"><pre>코드를 쓰기 전에 이 프로젝트의 디자인 토큰을 정의해줘.
+- 브랜드 성격: [신뢰감 있는 / 친근한 / 대담한]
+- 산출물: CSS 변수(또는 tailwind theme)로 color(역할 기반: background, foreground, muted, primary, border, ring, success, warning, destructive, 라이트/다크 둘 다), font family 2개, type scale 7단계, spacing(4px base), radius 3단계, shadow 3단계, duration/easing, z-index 계층
+- 각 토큰 옆에 용도 주석
+- 이후 모든 컴포넌트는 이 토큰만 사용. 임의 값(arbitrary value) 금지.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-ui-review" data-k="UI 리뷰 프롬프트 시니어 디자이너 관점 심각도 표 review template">
+      <h3>UI review<small>UI 리뷰 시키기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g10">
+          <div class="scr" style="width:140px;height:100px"><div class="body" style="padding:7px;gap:4px">
+            <span class="ln t" style="--w:55%"></span><span class="ln" style="--w:85%"></span>
+            <div class="row g4"><span class="m flat" style="width:36px;height:24px"></span><span class="m flat" style="width:36px;height:24px"></span><span class="m flat" style="width:36px;height:24px"></span></div>
+            <span class="btn sm" style="align-self:flex-start;opacity:.5">저장</span>
+            <span class="pin abs" style="left:58px;top:2px">1</span><span class="pin abs" style="left:110px;top:24px">2</span><span class="pin abs" style="left:46px;top:58px">3</span>
+          </div></div>
+          <div class="m col g0 hl" style="width:176px;padding:4px 6px">
+            <span class="row g6" style="padding:3px 0;border-bottom:1px solid var(--m-line)"><span class="tx s b" style="width:12px">#</span><span class="tx s b" style="width:34px">심각도</span><span class="tx s b">수정안</span></span>
+            <span class="row g6" style="padding:3px 0"><span class="tx s" style="width:12px">1</span><span style="width:34px"><span class="badge r">높음</span></span><span class="tx s">제목 24 → 32px</span></span>
+            <span class="row g6" style="padding:3px 0"><span class="tx s" style="width:12px">2</span><span style="width:34px"><span class="badge a">중간</span></span><span class="tx s">gap 12 → 16px</span></span>
+            <span class="row g6" style="padding:3px 0"><span class="tx s" style="width:12px">3</span><span style="width:34px"><span class="badge">낮음</span></span><span class="tx s">대비 3.1 → 4.5:1</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="prompt"><pre>이 화면을 시니어 프로덕트 디자이너 관점에서 리뷰해줘.
+다음 기준으로 문제를 찾고 심각도(높음/중간/낮음)와 구체적 수정안(CSS 값 포함)을 표로 정리:
+1. 시각적 위계 — 가장 먼저 보여야 할 것이 먼저 보이는가
+2. 간격·정렬 — 불규칙한 간격, 어긋난 정렬선
+3. 타이포 — 크기 단계 수, 행간, 한 줄 길이
+4. 색·대비 — WCAG AA 미달 텍스트
+5. 상태 — hover/focus/disabled/loading/empty/error 누락
+6. 모바일 — 375px에서 깨지는 곳, 터치 영역
+7. 카피 — 모호하거나 장황한 문구
+칭찬은 생략하고 문제만.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-responsive" data-k="반응형 고치기 프롬프트 모바일 우선 360 768 1280 hamburger drawer responsive template">
+      <h3>Responsive fix<small>반응형 고치기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14" style="align-items:flex-end">
+          <div class="col g3" style="align-items:center"><div class="phone sm hl"><div class="body" style="padding:12px 5px 5px;gap:4px"><span class="row between"><span class="ln t" style="--w:20px"></span><i class="ico menu xs"></i></span><span class="m flat" style="height:18px"></span><span class="m flat" style="height:18px"></span><span class="m flat" style="height:18px"></span></div></div><span class="pm-tag sub">360 · 1열</span></div>
+          <div class="col g3" style="align-items:center"><div class="m" style="width:84px;height:100px;padding:6px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:20px;gap:4px;align-content:start;border-radius:8px"><span class="ln t" style="grid-column:1/-1;align-self:center"></span><span class="m flat"></span><span class="m flat"></span><span class="m flat"></span><span class="m flat"></span></div><span class="pm-tag">768 · 2열</span></div>
+          <div class="col g3" style="align-items:center"><div class="scr" style="width:140px;height:84px"><div class="body" style="padding:6px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:22px;gap:4px;align-content:start"><span class="ln t" style="grid-column:1/-1;align-self:center;--w:40%"></span><span class="m flat"></span><span class="m flat"></span><span class="m flat"></span></div></div><span class="pm-tag">1280 · 3열</span></div>
+        </div>
+      </div>
+      <div class="prompt"><pre>이 페이지를 모바일 우선 반응형으로 고쳐줘.
+- 기준 폭: 360, 390, 768, 1024, 1280px에서 모두 확인
+- 가로 스크롤 0, 본문 16px 이상, 터치 타깃 44px 이상
+- [그리드]는 1열 → md 2열 → lg 3열
+- 내비는 768px 미만에서 hamburger + drawer
+- 테이블은 모바일에서 카드형으로
+- 100vh 대신 100dvh, 하단 고정 요소는 safe-area-inset 반영
+- hover 전용 기능은 터치에서도 접근 가능하게</pre></div>
+    </div>
+
+    <div class="card" id="tpl-a11y-audit" data-k="접근성 감사 프롬프트 WCAG 2.2 AA 키보드 aria 포커스 트랩 대비 a11y audit template">
+      <h3>Accessibility audit<small>접근성 감사</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14">
+          <div class="col g6" style="align-items:center"><span class="btn o ic" style="outline:2px solid var(--blue);outline-offset:2px"><i class="ico x"></i></span><span class="pm-tag">aria-label · focus</span></div>
+          <div class="col g6" style="align-items:center"><span class="row g4"><span class="m flat" style="background:#fff;padding:4px 8px;color:#a1a1aa;font-size:11px;font-weight:700">Aa</span><span class="pm-arrow">→</span><span class="m flat hl" style="background:#fff;padding:4px 8px;color:#3f3f46;font-size:11px;font-weight:700">Aa</span></span><span class="pm-tag ok">2.6 → 7.4:1</span></div>
+          <div class="col g4 start"><span class="row g4 tx s"><span class="cb on"></span>label 연결</span><span class="row g4 tx s"><span class="cb on"></span>키보드 조작</span><span class="row g4 tx s"><span class="cb on"></span>모달 포커스 트랩</span><span class="row g4 tx s"><span class="cb"></span>reduced-motion</span></div>
+        </div>
+      </div>
+      <div class="prompt"><pre>이 컴포넌트/페이지의 접근성을 WCAG 2.2 AA 기준으로 감사하고 수정해줘.
+- div 클릭 요소를 button/a로 교체
+- 모든 입력에 label 연결, 에러는 aria-describedby + aria-invalid
+- 아이콘 버튼 aria-label, 장식 아이콘 aria-hidden
+- 키보드만으로 전체 조작 가능, 포커스 순서, :focus-visible 링
+- 모달: 포커스 트랩, Esc 닫기, 닫힌 뒤 트리거로 포커스 복귀
+- 텍스트 대비 4.5:1, UI 3:1 미달 색 교체
+- prefers-reduced-motion 대응
+수정한 항목을 목록으로 알려줘.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-micro" data-k="마이크로 인터랙션 프롬프트 hover 상승 scale stagger 토스트 reduced motion micro interaction template">
+      <h3>Micro-interactions<small>마이크로 인터랙션</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14">
+          <div class="col g4" style="align-items:center"><div style="position:relative;width:86px;height:56px"><span class="m flat abs" style="left:0;top:8px;width:86px;height:46px;border-style:dashed;box-shadow:none;background:transparent"></span><span class="m abs hl" style="left:0;top:2px;width:86px;height:46px;box-shadow:0 10px 18px -8px rgb(0 0 0 / .35)"></span></div><span class="pm-tag">hover −2px · 200ms</span></div>
+          <div class="col g4" style="align-items:center"><span class="btn" style="transform:scale(.97)">저장</span><span class="pm-tag">active .97</span></div>
+          <div class="col g4" style="align-items:center"><svg viewBox="0 0 70 44" width="70" height="44"><path d="M2 42 C 20 4, 40 2, 68 2" fill="none" stroke="var(--sub)" stroke-width="2.5"/><line x1="2" y1="42" x2="68" y2="42" stroke="var(--m-line-2)"/></svg><span class="pm-tag sub">ease-out</span></div>
+        </div>
+      </div>
+      <div class="prompt"><pre>이 화면에 절제된 마이크로 인터랙션을 추가해줘.
+- 버튼: hover 배경 150ms, active scale(.97)
+- 카드: hover translateY(-2px) + 그림자 증가 200ms ease-out
+- 모달/드롭다운: opacity + scale(.98→1) 180ms, 닫힘은 120ms
+- 목록 첫 로드: 40ms 간격 stagger fade-in (최초 1회만)
+- 저장 성공: 체크 아이콘 morph + 토스트
+- transform/opacity만 사용, prefers-reduced-motion이면 모두 끄기
+- 과하지 않게. 스크롤 트리거 애니메이션은 히어로에만.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-component" data-k="컴포넌트 하나 제대로 프롬프트 variants sizes states props 데모 페이지 component template">
+      <h3>One component, done right<small>컴포넌트 하나 제대로</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="hl" style="display:grid;grid-template-columns:auto auto auto auto;gap:6px 8px;align-items:center;padding:8px;border-radius:9px">
+          <span class="btn sm">Primary</span><span class="btn sm s">Secondary</span><span class="btn sm g">Ghost</span><span class="btn sm d">Delete</span>
+          <span class="btn">Primary</span><span class="btn s">Secondary</span><span class="btn g">Ghost</span><span class="btn d">Delete</span>
+          <span class="btn" style="outline:2px solid var(--blue);outline-offset:2px">Focus</span><span class="btn dis">Disabled</span><span class="btn"><span class="spinner" style="width:10px;height:10px;border-color:rgb(255 255 255 / .3);border-top-color:var(--bg)"></span>Loading</span><span class="btn s" style="filter:brightness(.94)">Hover</span>
+        </div>
+      </div>
+      <div class="prompt"><pre>[컴포넌트명] 컴포넌트를 만들어줘.
+- variants: [primary, secondary, ghost, destructive]
+- sizes: [sm 32px, md 40px, lg 48px]
+- states: default, hover, focus-visible, active, disabled, loading
+- props: [목록]
+- 접근성: 키보드 조작, ARIA, 포커스 링
+- 다크 모드 대응, 디자인 토큰 사용
+- 모든 variant × size × state를 보여주는 데모 페이지도 함께</pre></div>
+    </div>
+
+    <div class="card" id="tpl-dark-mode" data-k="다크 모드 추가 프롬프트 CSS 변수 토글 FOUC 깜빡임 color-scheme dark mode template">
+      <h3>Add dark mode<small>다크 모드 추가</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g10">
+          <div class="col g4" style="width:120px;padding:9px;border-radius:9px;background:#fff;border:1px solid #e4e4e7"><span class="ln t" style="--w:60%;background:#27272a"></span><span class="ln" style="--w:90%;background:#e4e4e7"></span><span class="btn sm" style="align-self:flex-start;background:#2563eb;color:#fff">확인</span></div>
+          <div class="col g4 hl" style="width:120px;padding:9px;border-radius:9px;background:#0f1115;border:1px solid #2a2e36"><span class="ln t" style="--w:60%;background:#e5e7eb"></span><span class="ln" style="--w:90%;background:#2a2e36"></span><span class="btn sm" style="align-self:flex-start;background:#60a5fa;color:#0f1115">확인</span></div>
+          <div class="col g3"><span class="row g3 m" style="padding:3px;border-radius:99px"><span class="btn g ic sm"><i class="ico sun xs"></i></span><span class="btn ic sm"><i class="ico moon xs"></i></span><span class="btn g ic sm"><i class="ico settings xs"></i></span></span><span class="tx s mute" style="text-align:center">라이트 · 다크 · 시스템</span></div>
+        </div>
+      </div>
+      <div class="prompt"><pre>현재 사이트에 다크 모드를 추가해줘.
+- 하드코딩된 색을 모두 역할 기반 CSS 변수로 치환
+- 라이트/다크/시스템 3옵션 토글, localStorage 저장
+- head 인라인 스크립트로 깜빡임(FOUC) 방지
+- 다크 배경 #0f1115 계열(순검정 금지), 텍스트 #e5e7eb
+- 높이는 그림자 대신 표면 명도로 구분
+- primary 색은 다크에서 한 단계 밝게, 대비 AA 확인
+- color-scheme 속성으로 폼 컨트롤·스크롤바도 다크</pre></div>
+    </div>
+
+    <div class="card" id="tpl-screenshot" data-k="스크린샷 따라 만들기 프롬프트 레퍼런스 수치 읽기 컨테이너 폭 그리드 열 clone reference template">
+      <h3>Build from a screenshot<small>스크린샷 따라 만들기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g10">
+          <div class="scr" style="width:150px;height:100px"><div class="body" style="padding:8px 14px;gap:5px">
+            <span class="ln t" style="--w:60%;background:#7c3aed"></span>
+            <div class="row g4"><span class="glyph" style="width:34px;height:30px;background:#ede9fe"></span><span class="glyph" style="width:34px;height:30px;background:#ede9fe"></span><span class="glyph" style="width:34px;height:30px;background:#ede9fe"></span></div>
+            <span class="dim-x" style="left:14px;bottom:12px;width:122px"><b>1120px · 3열</b></span>
+          </div></div>
+          <span class="pm-arrow">→</span>
+          <div class="m col g0 hl" style="width:120px;padding:4px 7px">
+            <span class="row between" style="padding:3px 0;border-bottom:1px solid var(--m-line)"><span class="tx s mute">컨테이너</span><span class="tx s b">1120px</span></span>
+            <span class="row between" style="padding:3px 0;border-bottom:1px solid var(--m-line)"><span class="tx s mute">그리드</span><span class="tx s b">3열 · 24</span></span>
+            <span class="row between" style="padding:3px 0;border-bottom:1px solid var(--m-line)"><span class="tx s mute">섹션 간격</span><span class="tx s b">96px</span></span>
+            <span class="row between" style="padding:3px 0"><span class="tx s mute">폰트 단계</span><span class="tx s b">48/20/16</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="prompt"><pre>첨부한 레퍼런스의 [레이아웃 구조 / 간격 리듬 / 타이포 위계]만 참고해서 우리 서비스 화면을 만들어줘.
+색, 로고, 문구, 이미지는 따라하지 말고 우리 것 사용: [브랜드 색, 폰트, 콘텐츠].
+먼저 레퍼런스에서 읽어낸 수치(컨테이너 폭, 그리드 열, 섹션 간격, 폰트 크기 단계)를 표로 정리한 뒤 구현해줘.</pre></div>
+    </div>
+
+    <div class="card" id="tpl-debug" data-k="레이아웃 버그 디버깅 프롬프트 원인 후보 확인 방법 최소 수정 가로 스크롤 debug template">
+      <h3>Debug a layout bug<small>레이아웃 버그 디버깅</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14">
+          <div class="phone sm"><div class="body" style="padding:12px 5px 5px;gap:4px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span><span style="height:22px;width:130%;outline:1.5px solid var(--red);background:var(--red-soft);border-radius:3px"></span><span class="ln" style="--w:70%"></span></div></div>
+          <div class="col g4 start hl" style="padding:6px 8px;border-radius:8px">
+            <span class="tx s b">원인 후보</span>
+            <span class="row g4 tx s"><span class="cb on"></span>넘치는 요소 (100vw)</span>
+            <span class="row g4 tx s"><span class="cb"></span>stacking context</span>
+            <span class="row g4 tx s"><span class="cb"></span>flex 자식 min-width</span>
+            <span class="row g4 tx s"><span class="cb"></span>overflow 조상</span>
+          </div>
+        </div>
+      </div>
+      <div class="prompt"><pre>[증상: 모바일에서 가로 스크롤이 생김 / 모달이 헤더 뒤로 숨음 / 말줄임이 안 됨].
+추측으로 고치지 말고 먼저 원인 후보를 나열하고 각각 확인 방법을 알려줘.
+(예: 넘치는 요소 찾기, stacking context, flex 자식 min-width, overflow 조상)
+원인을 특정한 다음 최소한의 수정만 해줘. 다른 스타일은 건드리지 마.</pre></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TIPS ============ -->
+<section class="sec" id="tips">
+  <header class="sec-h"><h2 data-short="고급 팁">UI 프롬프트 고급 팁</h2><p>품질 기준선을 올리고 회귀 버그를 막는 아홉 가지 습관.</p></header>
+  <div class="figs" style="--min:340px">
+
+    <figure class="fig" id="tip-role" data-k="역할 부여 페르소나 시니어 프로덕트 디자이너 프론트엔드 엔지니어 품질 기준선">
+      <div class="stage">
+        <div class="col g8" style="width:196px">
+          <span class="pm-bubble me hl" style="align-self:flex-end;max-width:178px">너는 Linear와 Stripe에서 일한 시니어 프로덕트 디자이너야.</span>
+          <span class="row g6"><span class="av c2 sm"></span><span class="pm-bubble" style="max-width:150px">좋아요. 위계부터 볼게요.</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Give it a role<small>역할 부여</small></h3>
+        <p>“시니어 프로덕트 디자이너이자 프론트엔드 엔지니어” — 품질 기준선이 올라가요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-plan-first" data-k="먼저 계획 그다음 코드 승인 후 구현 레이아웃 구조 컴포넌트 목록 제안">
+      <div class="stage">
+        <div class="row g4">
+          <div class="m col g3 hl" style="width:58px;padding:6px"><span class="tx s b">계획</span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:80%"></span></div>
+          <span class="pm-arrow">→</span>
+          <div class="col g3" style="align-items:center"><span class="btn sm a"><i class="ico check xs"></i>승인</span><span class="tx s mute">내가</span></div>
+          <span class="pm-arrow">→</span>
+          <div class="m col g3" style="width:58px;padding:6px;font-family:var(--mono)"><span class="tx s b">코드</span><span class="ln k" style="--w:60%;height:4px"></span><span class="ln" style="--w:90%;margin-left:6px"></span><span class="ln" style="--w:70%;margin-left:6px"></span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Plan, then code<small>먼저 계획, 그다음 코드</small></h3>
+        <p>“구조와 컴포넌트 목록을 먼저 제안해줘. 내가 승인하면 구현해.”</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-numbers" data-k="수치로 말하기 숫자로 조금 더 대신 gap 16px 24px">
+      <div class="stage">
+        <div class="col g10" style="width:196px">
+          <div class="row g6"><span class="vlabel no" style="position:static">말</span><span class="tx pm-x">“간격 좀 늘려줘”</span></div>
+          <div class="row g6"><span class="vlabel ok" style="position:static">숫자</span><span class="tx b">카드 사이 gap 16 → 24px</span></div>
+          <div class="row" style="position:relative;gap:24px;padding-left:4px"><span class="m flat" style="width:46px;height:30px"></span><span class="m flat hl" style="width:46px;height:30px"></span><span class="m flat" style="width:46px;height:30px"></span><span class="dim-x" style="left:50px;top:15px;width:24px"><b>24</b></span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Speak in numbers<small>수치로 말하기</small></h3>
+        <p>“조금 더” 대신 숫자. “간격 늘려줘” → “카드 사이 gap 16px → 24px”.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-scope" data-k="범위 제한 다른 파일 건드리지 마 회귀 버그 헤더만 수정">
+      <div class="stage">
+        <div class="m col g0" style="width:170px;padding:5px 6px">
+          <span class="li"><i class="ico folder sm"></i>components</span>
+          <span class="li hl" style="padding-left:18px;color:var(--text);font-weight:700"><i class="ico file sm"></i>Header.tsx<span class="pm-tag sub" style="margin-left:auto">수정</span></span>
+          <span class="li muted-ctx" style="padding-left:18px"><i class="ico file sm"></i>Sidebar.tsx<i class="ico lock xs" style="margin-left:auto"></i></span>
+          <span class="li muted-ctx" style="padding-left:18px"><i class="ico file sm"></i>Footer.tsx<i class="ico lock xs" style="margin-left:auto"></i></span>
+          <span class="li muted-ctx"><i class="ico file sm"></i>globals.css<i class="ico lock xs" style="margin-left:auto"></i></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Limit the scope<small>범위 제한</small></h3>
+        <p>“헤더만 수정하고 다른 파일은 건드리지 마.” — 회귀 버그 1순위 원인 차단.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-variants" data-k="여러 안 받기 3가지 버전 variants 페이지 나란히 비교 히어로">
+      <div class="stage">
+        <div class="row g6">
+          <div class="col g3" style="align-items:center"><div class="m col g3" style="width:58px;height:56px;padding:5px;align-items:center;justify-content:center"><span class="ln t" style="--w:80%"></span><span class="ln s" style="--w:60%"></span><span class="btn sm" style="height:10px;width:24px;padding:0"></span></div><span class="tx s b">A</span></div>
+          <div class="col g3" style="align-items:center"><div class="m row g3 hl" style="width:58px;height:56px;padding:5px"><span class="col g3" style="flex:1"><span class="ln t"></span><span class="ln s" style="--w:80%"></span><span class="btn sm a" style="height:10px;width:20px;padding:0"></span></span><span class="img" style="width:20px;height:40px"></span></div><span class="tx s b hl-t">B</span></div>
+          <div class="col g3" style="align-items:center"><div class="m col g3" style="width:58px;height:56px;padding:0;overflow:hidden"><span class="img r0" style="height:30px"></span><span class="ln t" style="--w:60%;margin:0 5px"></span></div><span class="tx s b">C</span></div>
+        </div>
+        <span class="pm-tag abs" style="left:50%;bottom:12px;transform:translateX(-50%)">/variants</span>
+      </div>
+      <figcaption>
+        <h3>Ask for variants<small>여러 안 받기</small></h3>
+        <p>“히어로를 서로 다른 레이아웃 3가지로 만들어 /variants 페이지에 나란히.”</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-real-content" data-k="실제 콘텐츠 주기 Lorem ipsum 대신 긴 이름 0건 큰 숫자 레이아웃 문제 미리">
+      <div class="stage">
+        <div class="m col g0" style="width:184px;padding:4px">
+          <span class="li hl"><span class="av sm c3"></span><span class="grow" style="min-width:0;overflow:hidden;text-overflow:ellipsis">김수한무거북이와두루미삼천갑자</span><span class="tx s mute">관리자</span></span>
+          <span class="li"><span class="av sm c4"></span><span class="grow">이지</span><span class="tx b" style="font-variant-numeric:tabular-nums">₩12,345,678</span></span>
+          <span class="li"><span class="av sm c5"></span><span class="grow tx mute">초대한 팀원 0명</span><span class="btn sm o">초대</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Real content<small>실제 콘텐츠 주기</small></h3>
+        <p>Lorem ipsum 대신 실제 길이를. 긴 이름, 0건, 큰 숫자를 넣으면 문제가 미리 드러나요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-rules-file" data-k="규칙 파일 CLAUDE.md cursorrules AGENTS.md 디자인 규칙 매번 반복 금지 목록">
+      <div class="stage">
+        <div class="m col g4 hl" style="width:168px;padding:9px">
+          <span class="row g4 tx b" style="font-family:var(--mono)"><i class="ico file sm"></i>CLAUDE.md</span>
+          <span class="tx s b mute">## UI 규칙</span>
+          <span class="row g4"><span class="tx s mute">-</span><span class="ln" style="--w:80%"></span></span>
+          <span class="row g4"><span class="tx s mute">-</span><span class="ln" style="--w:65%"></span></span>
+          <span class="row g4"><span class="tx s mute">-</span><span class="ln" style="--w:75%"></span></span>
+          <span class="row g4"><span class="tx s mute">-</span><span class="ln" style="--w:55%"></span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Rules file<small>규칙 파일 만들기</small></h3>
+        <p>CLAUDE.md / .cursorrules / AGENTS.md에 토큰·금지 목록·라이브러리를 적어 두면 반복할 필요가 없어요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-visual-loop" data-k="시각적 검증 루프 브라우저 스크린샷 375px 1440px 스스로 찾아 고치기 에이전트">
+      <div class="stage">
+        <div class="row g10" style="align-items:flex-end">
+          <div class="col g3" style="align-items:center"><div class="phone sm"><div class="body" style="padding:12px 5px 5px;gap:4px"><span class="ln t" style="--w:60%"></span><span class="m flat" style="height:22px"></span><span class="m flat" style="height:22px"></span></div></div><span class="pm-tag">375</span></div>
+          <div class="col g3" style="align-items:center"><div class="scr" style="width:110px;height:76px"><div class="body" style="padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start"><span class="ln t" style="grid-column:1/-1;--w:40%"></span><span class="m flat" style="height:20px"></span><span class="m flat" style="height:20px"></span><span class="m flat" style="height:20px"></span></div></div><span class="pm-tag">1440</span></div>
+        </div>
+        <span class="btn a round ic abs hl" style="right:14px;top:14px"><i class="ico refresh sm"></i></span>
+      </div>
+      <figcaption>
+        <h3>Visual check loop<small>시각적 검증 루프</small></h3>
+        <p>“브라우저로 열어 375px와 1440px 스크린샷을 찍고 문제를 스스로 찾아 고쳐줘.”</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tip-component-names" data-k="컴포넌트 이름 사용 위에 뜨는 작은 거 Popover 아래서 올라오는 창 Bottom sheet">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="m col g3" style="padding:6px 9px;width:120px;box-shadow:var(--m-sh-lg)"><span class="tx b">공유 설정</span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span></div>
+          <span class="btn o sm" style="margin-top:-4px">공유</span>
+          <span class="row g6"><span class="tx s pm-x">“위에 뜨는 작은 거”</span><span class="pm-arrow">→</span><span class="tx b hl-t hl" style="padding:1px 5px">Popover</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Use component names<small>컴포넌트 이름 사용</small></h3>
+        <p>“위에 뜨는 작은 거” 대신 Popover, “아래서 올라오는 창” 대신 Bottom sheet. <a href="/ui-ux/components">컴포넌트 사전</a>에서 찾기.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <h3 class="sub-h">규칙 파일 예시 — CLAUDE.md / .cursorrules</h3>
+  <div class="prompt"><pre># CLAUDE.md / .cursorrules 에 넣을 디자인 규칙 예시
+## UI 규칙
+- 스택: Next.js App Router, Tailwind CSS v4, shadcn/ui, lucide-react
+- 색은 globals.css의 CSS 변수(역할 이름)만 사용. hex 하드코딩 금지
+- 간격은 Tailwind 기본 스케일만(4px 배수). arbitrary value 금지
+- radius: 컨트롤 rounded-md, 카드 rounded-xl
+- 폰트: Pretendard. 굵기 400/500/600만
+- 모든 인터랙티브 요소에 hover, focus-visible, disabled 상태
+- 데이터 UI에는 loading(skeleton), empty, error 상태 필수
+- 이모지 아이콘, 보라 그라디언트, 카드 안의 카드 금지
+- 모바일 우선, 375px에서 가로 스크롤 없어야 함
+- 한국어 UI 문구는 해요체, 버튼은 동사형</pre></div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="sec" id="checklist">
+  <header class="sec-h"><h2 data-short="체크리스트">출시 전 UI/UX 체크리스트</h2><p>배포 전에 한 번씩. 체크 상태는 이 브라우저에 자동 저장됩니다.</p></header>
+  <div data-checklist class="pm-chk-wrap">
+    <div class="progress-row"><div class="pbar"><i id="chkBar"></i></div><b id="chkText">0 / 0</b><button id="chkReset" type="button">초기화</button></div>
+    <div class="grid pm-chk">
+      <div class="card"><h3><i class="ico eye"></i>시각 디자인</h3>
+        <label class="chkl"><input type="checkbox" data-k="v1"><span>간격이 4/8px 배수로 일관된다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v2"><span>폰트 크기 단계가 7개 이하, 굵기 3개 이하</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v3"><span>색은 중립 + primary 1개 + 의미 색만</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v4"><span>화면마다 primary 버튼은 하나</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v5"><span>radius·그림자가 토큰 안에서만 쓰였다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v6"><span>아이콘이 한 세트, 같은 굵기·크기</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v7"><span>정렬선이 맞다 (좌측 기준선 통일)</span></label>
+        <label class="chkl"><input type="checkbox" data-k="v8"><span>스퀸트 테스트에서 핵심이 먼저 보인다</span></label>
+      </div>
+      <div class="card"><h3><i class="ico grid"></i>레이아웃 & 반응형</h3>
+        <label class="chkl"><input type="checkbox" data-k="r1"><span>360px에서 가로 스크롤이 없다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r2"><span>768 / 1024 / 1440px에서 어색한 공백이 없다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r3"><span>터치 타깃 44px 이상</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r4"><span>모바일 입력창 글씨 16px 이상</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r5"><span>본문 한 줄 길이 75자 이하</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r6"><span>긴 텍스트·긴 이름에서 깨지지 않는다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="r7"><span>노치·홈바 영역(safe-area) 대응</span></label>
+      </div>
+      <div class="card"><h3><i class="ico zap"></i>상호작용 & 상태</h3>
+        <label class="chkl"><input type="checkbox" data-k="s1"><span>모든 버튼·링크에 hover / focus / active</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s2"><span>로딩 상태 (skeleton 또는 spinner)</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s3"><span>빈 상태에 안내 + CTA</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s4"><span>에러 상태에 원인 + 재시도</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s5"><span>제출 중 중복 클릭 방지</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s6"><span>위험한 작업은 확인 또는 되돌리기</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s7"><span>작업 성공 피드백 (토스트 등)</span></label>
+        <label class="chkl"><input type="checkbox" data-k="s8"><span>404 / 오프라인 / 권한 없음 화면</span></label>
+      </div>
+      <div class="card"><h3><i class="ico edit"></i>폼</h3>
+        <label class="chkl"><input type="checkbox" data-k="f1"><span>모든 입력에 보이는 label</span></label>
+        <label class="chkl"><input type="checkbox" data-k="f2"><span>올바른 type / inputmode / autocomplete</span></label>
+        <label class="chkl"><input type="checkbox" data-k="f3"><span>blur 시 인라인 검증, 친절한 에러 문구</span></label>
+        <label class="chkl"><input type="checkbox" data-k="f4"><span>에러 시 입력값 유지</span></label>
+        <label class="chkl"><input type="checkbox" data-k="f5"><span>필수/선택 표시가 명확</span></label>
+        <label class="chkl"><input type="checkbox" data-k="f6"><span>Enter로 제출 가능</span></label>
+      </div>
+      <div class="card"><h3><i class="ico hand"></i>접근성</h3>
+        <label class="chkl"><input type="checkbox" data-k="a1"><span>텍스트 대비 4.5:1 이상</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a2"><span>키보드만으로 전체 사용 가능</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a3"><span>포커스 링이 보인다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a4"><span>이미지 alt, 아이콘 버튼 aria-label</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a5"><span>제목 구조 h1 → h2 → h3</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a6"><span>색만으로 정보를 전달하지 않는다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a7"><span>prefers-reduced-motion 대응</span></label>
+        <label class="chkl"><input type="checkbox" data-k="a8"><span>Lighthouse 접근성 90점 이상</span></label>
+      </div>
+      <div class="card"><h3><i class="ico trend"></i>성능</h3>
+        <label class="chkl"><input type="checkbox" data-k="p1"><span>이미지 WebP/AVIF, width/height 지정</span></label>
+        <label class="chkl"><input type="checkbox" data-k="p2"><span>첫 화면 밖 이미지 lazy loading</span></label>
+        <label class="chkl"><input type="checkbox" data-k="p3"><span>웹폰트 subset, font-display: swap</span></label>
+        <label class="chkl"><input type="checkbox" data-k="p4"><span>LCP 2.5초 이하, CLS 0.1 이하</span></label>
+        <label class="chkl"><input type="checkbox" data-k="p5"><span>애니메이션은 transform/opacity만</span></label>
+        <label class="chkl"><input type="checkbox" data-k="p6"><span>느린 3G에서도 사용 가능</span></label>
+      </div>
+      <div class="card"><h3><i class="ico quote"></i>콘텐츠 & 카피</h3>
+        <label class="chkl"><input type="checkbox" data-k="c1"><span>Lorem ipsum·더미 데이터가 남아있지 않다</span></label>
+        <label class="chkl"><input type="checkbox" data-k="c2"><span>버튼은 구체적 동사</span></label>
+        <label class="chkl"><input type="checkbox" data-k="c3"><span>용어·말투(해요체/합니다체) 통일</span></label>
+        <label class="chkl"><input type="checkbox" data-k="c4"><span>맞춤법·띄어쓰기 검사</span></label>
+        <label class="chkl"><input type="checkbox" data-k="c5"><span>숫자·날짜·통화 형식 일관</span></label>
+        <label class="chkl"><input type="checkbox" data-k="c6"><span>근거 없는 과장 문구 제거</span></label>
+      </div>
+      <div class="card"><h3><i class="ico globe"></i>SEO & 공유 & 신뢰</h3>
+        <label class="chkl"><input type="checkbox" data-k="o1"><span>페이지별 title · meta description</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o2"><span>OG 이미지(1200×630) · 파비콘</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o3"><span>sitemap.xml · robots.txt</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o4"><span>HTTPS, 깨진 링크 없음</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o5"><span>개인정보처리방침 · 이용약관 · 연락처</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o6"><span>다크 패턴 없음 (해지·거절이 쉽다)</span></label>
+        <label class="chkl"><input type="checkbox" data-k="o7"><span>실제 기기(iOS Safari, Android Chrome)에서 확인</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="sec" id="numbers">
+  <header class="sec-h"><h2 data-short="외울 숫자">외워두면 좋은 숫자</h2><p>한눈에 보는 UI 수치. 프롬프트에 그대로 쓰세요.</p></header>
+  <div class="grid pm-nums">
+    <div class="card pm-num" data-k="기본 간격 단위 spacing 4px 8px"><span class="pm-big">4 / 8<small>px</small></span><span class="pm-lbl">기본 간격 단위</span><div class="pm-viz"><i style="width:4px;height:4px"></i><i class="a" style="width:8px;height:8px"></i><i style="width:16px;height:16px"></i><i style="width:24px;height:24px"></i><i style="width:32px;height:32px"></i></div></div>
+    <div class="card pm-num" data-k="본문 글자 크기 16px 최소 14px"><span class="pm-big">16<small>px</small></span><span class="pm-lbl">본문 글자 크기</span><span class="pm-sub">최소 14px</span><div class="pm-viz" style="align-items:baseline"><b style="font-size:16px;color:var(--text)">가나다 Aa</b><span style="font-size:10px">16</span><b style="font-size:14px;color:var(--muted);margin-left:8px">가나다</b><span style="font-size:10px">14</span></div></div>
+    <div class="card pm-num" data-k="본문 행간 line-height 1.5 1.7"><span class="pm-big">1.5–1.7</span><span class="pm-lbl">본문 행간</span><div class="pm-viz"><div class="ln-g" style="--g:7px"><i></i><i style="width:90%"></i><i style="width:70%"></i></div></div></div>
+    <div class="card pm-num" data-k="한 줄 길이 45 75자 65ch"><span class="pm-big">45–75<small>자</small></span><span class="pm-lbl">한 줄 길이</span><span class="pm-sub">max-width: 65ch</span><div class="pm-viz"><div class="ln-g"><i></i><i></i><i class="a" style="width:60%"></i></div></div></div>
+    <div class="card pm-num" data-k="텍스트 대비 4.5:1 큰 글씨 3:1 contrast"><span class="pm-big">4.5<small>:1</small></span><span class="pm-lbl">텍스트 대비</span><span class="pm-sub">큰 글씨 3:1</span><div class="pm-viz" style="align-items:center"><b style="color:#767676;background:#fff;border:1px solid var(--border);padding:2px 8px;border-radius:5px">Aa 4.5</b><b style="color:#c4c4c4;background:#fff;border:1px solid var(--border);padding:2px 8px;border-radius:5px;text-decoration:line-through">Aa 1.7</b></div></div>
+    <div class="card pm-num" data-k="UI 요소 대비 3:1 보더 아이콘 입력창"><span class="pm-big">3<small>:1</small></span><span class="pm-lbl">UI 요소 대비</span><span class="pm-sub">보더·아이콘·포커스 링</span><div class="pm-viz" style="align-items:center"><i style="width:70px;height:24px;background:transparent;border:1.5px solid #949494;border-radius:6px"></i></div></div>
+    <div class="card pm-num" data-k="터치 타깃 44 44pt iOS 48dp Android"><span class="pm-big">44<small>pt</small></span><span class="pm-lbl">터치 타깃</span><span class="pm-sub">iOS 44×44pt · Android 48×48dp</span><div class="pm-viz"><i style="width:30px;height:30px;background:transparent;border:1.5px dashed var(--accent);border-radius:8px;display:grid;place-items:center"></i><span>아이콘이 작아도 영역은 크게</span></div></div>
+    <div class="card pm-num" data-k="버튼 높이 32 40 48px sm md lg"><span class="pm-big">32 / 40 / 48</span><span class="pm-lbl">버튼 높이</span><div class="pm-viz"><i style="width:40px;height:16px;background:var(--text);border-radius:4px"></i><i class="a" style="width:48px;height:20px;border-radius:5px"></i><i style="width:56px;height:24px;background:var(--text);border-radius:6px"></i></div></div>
+    <div class="card pm-num" data-k="입력창 높이 40 48px input height"><span class="pm-big">40–48<small>px</small></span><span class="pm-lbl">입력창 높이</span><div class="pm-viz"><i style="width:120px;height:22px;background:var(--surface);border:1.5px solid var(--border-2);border-radius:6px"></i></div></div>
+    <div class="card pm-num" data-k="아이콘 크기 16 20 24px icon size"><span class="pm-big">16 / 20 / 24</span><span class="pm-lbl">아이콘 크기</span><div class="pm-viz" style="align-items:flex-end;color:var(--text)"><i class="ico bell" style="width:16px;height:16px;background:currentColor"></i><i class="ico bell" style="width:20px;height:20px;background:var(--accent)"></i><i class="ico bell" style="width:24px;height:24px;background:currentColor"></i></div></div>
+    <div class="card pm-num" data-k="사이드바 폭 240 280px 접힘 64 72px sidebar width"><span class="pm-big">240–280<small>px</small></span><span class="pm-lbl">사이드바 폭</span><span class="pm-sub">접힘 64~72px</span><div class="pm-viz"><i class="a" style="width:40px;height:34px"></i><i style="width:12px;height:34px"></i><i style="flex:1;height:34px;background:var(--surface-2)"></i></div></div>
+    <div class="card pm-num" data-k="헤더 높이 56 72px header height"><span class="pm-big">56–72<small>px</small></span><span class="pm-lbl">헤더 높이</span><div class="pm-viz" style="flex-direction:column;align-items:stretch;gap:3px"><i class="a" style="height:10px;width:100%"></i><i style="height:21px;width:100%;background:var(--surface-2)"></i></div></div>
+    <div class="card pm-num" data-k="콘텐츠 최대 폭 1200 1280px container max width"><span class="pm-big">1200–1280<small>px</small></span><span class="pm-lbl">콘텐츠 최대 폭</span><div class="pm-viz" style="background:var(--surface-2);border-radius:4px;justify-content:center;align-items:stretch;padding:4px"><i class="a" style="width:70%;height:auto;opacity:.85"></i></div></div>
+    <div class="card pm-num" data-k="모달 폭 400 560 720px modal width"><span class="pm-big" style="font-size:26px">400 / 560 / 720</span><span class="pm-lbl">모달 폭</span><div class="pm-viz"><i style="width:40px;height:26px;border-radius:5px"></i><i class="a" style="width:56px;height:30px;border-radius:5px"></i><i style="width:72px;height:34px;border-radius:5px"></i></div></div>
+    <div class="card pm-num" data-k="애니메이션 시간 150 300ms 500ms 이하 duration"><span class="pm-big">150–300<small>ms</small></span><span class="pm-lbl">애니메이션</span><span class="pm-sub">500ms 이하</span><div class="pm-viz" style="align-items:center"><i style="width:30px;height:6px"></i><i class="a" style="width:60px;height:6px"></i><i style="width:40px;height:6px;opacity:.4"></i><span>500</span></div></div>
+    <div class="card pm-num" data-k="응답 체감 100ms 즉시 1s 흐름 유지 10s 집중 한계 response time"><span class="pm-big">0.1 · 1 · 10<small>s</small></span><span class="pm-lbl">응답 체감</span><span class="pm-sub">즉시 · 흐름 유지 · 집중 한계</span><div class="pm-viz" style="align-items:center;gap:3px"><i class="a" style="width:7px;height:7px;border-radius:50%"></i><i style="width:22px;height:2px"></i><i class="a" style="width:7px;height:7px;border-radius:50%"></i><i style="width:60px;height:2px"></i><i class="a" style="width:7px;height:7px;border-radius:50%"></i></div></div>
+    <div class="card pm-num" data-k="토스트 표시 시간 3 5초"><span class="pm-big">3–5<small>초</small></span><span class="pm-lbl">토스트 표시 시간</span><span class="pm-sub">액션이 있으면 더 길게</span><div class="pm-viz" style="align-items:center"><i style="width:120px;height:20px;background:var(--text);border-radius:6px"></i></div></div>
+    <div class="card pm-num" data-k="검색 디바운스 200 300ms debounce"><span class="pm-big">200–300<small>ms</small></span><span class="pm-lbl">검색 디바운스</span><span class="pm-sub">입력이 멈춘 뒤 검색</span><div class="pm-viz" style="align-items:center;gap:3px"><i style="width:3px;height:14px"></i><i style="width:3px;height:14px"></i><i style="width:3px;height:14px"></i><i style="width:3px;height:14px"></i><i style="width:46px;height:2px;margin:0 3px"></i><i class="ico search" style="width:14px;height:14px;background:var(--accent)"></i></div></div>
+    <div class="card pm-num" data-k="로더 지연 표시 300ms 후 spinner delay"><span class="pm-big">300<small>ms 후</small></span><span class="pm-lbl">로더 지연 표시</span><span class="pm-sub">빠른 응답엔 로더를 안 보여요</span><div class="pm-viz" style="align-items:center;gap:4px"><i style="width:56px;height:2px"></i><span>300</span><i style="width:14px;height:14px;border-radius:50%;background:transparent;border:2px solid var(--surface-3);border-top-color:var(--accent)"></i></div></div>
+    <div class="card pm-num" data-k="내비 항목 5 7개 탭바 3 5개 navigation items"><span class="pm-big">5–7<small>개</small></span><span class="pm-lbl">내비 항목</span><span class="pm-sub">탭바는 3~5개</span><div class="pm-viz" style="align-items:center"><i style="width:22px;height:6px"></i><i class="a" style="width:22px;height:6px"></i><i style="width:22px;height:6px"></i><i style="width:22px;height:6px"></i><i style="width:22px;height:6px"></i></div></div>
+    <div class="card pm-num" data-k="OG 이미지 1200 630px 공유 이미지 open graph"><span class="pm-big">1200×630</span><span class="pm-lbl">OG 이미지</span><div class="pm-viz"><i class="a" style="width:65px;height:34px;opacity:.85;border-radius:4px"></i><span>1.91 : 1</span></div></div>
+    <div class="card pm-num" data-k="Core Web Vitals LCP 2.5s INP 200ms CLS 0.1"><span class="pm-big" style="font-size:22px">2.5s · 200ms · 0.1</span><span class="pm-lbl">Core Web Vitals</span><span class="pm-sub">LCP ≤ 2.5s · INP ≤ 200ms · CLS ≤ 0.1</span></div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="sec" id="resources">
+  <header class="sec-h"><h2 data-short="도구">추천 도구 &amp; 레퍼런스</h2><p>레퍼런스를 찾고, 색과 폰트를 고르고, 결과를 검증하는 데 쓰는 사이트.</p></header>
+  <div class="grid pm-res">
+    <div class="card"><h3><i class="ico image"></i>디자인 레퍼런스<small>Inspiration</small></h3><ul class="pm-links">
+      <li><a href="https://mobbin.com" rel="noopener">Mobbin</a><span>실제 앱·웹 화면과 흐름 검색 (최고)</span></li>
+      <li><a href="https://refero.design" rel="noopener">Refero</a><span>웹 UI 레퍼런스, 컴포넌트별 검색</span></li>
+      <li><a href="https://pageflows.com" rel="noopener">Page Flows</a><span>가입·결제 등 사용자 흐름 녹화</span></li>
+      <li><div class="pm-multi"><a href="https://land-book.com" rel="noopener">Land-book</a><a href="https://www.lapa.ninja" rel="noopener">Lapa Ninja</a><a href="https://saaslandingpage.com" rel="noopener">SaaS Landing Page</a></div><span>랜딩 페이지</span></li>
+      <li><div class="pm-multi"><a href="https://godly.website" rel="noopener">Godly</a><a href="https://www.awwwards.com" rel="noopener">Awwwards</a></div><span>실험적·화려한 웹</span></li>
+      <li><a href="https://onepagelove.com" rel="noopener">One Page Love</a><span>원페이지 사이트</span></li>
+      <li><div class="pm-multi"><a href="https://dribbble.com" rel="noopener">Dribbble</a><a href="https://www.behance.net" rel="noopener">Behance</a></div><span>시안 (현실성은 낮음)</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico sparkles"></i>색상<small>Color</small></h3><ul class="pm-links">
+      <li><a href="https://www.realtimecolors.com" rel="noopener">Realtime Colors</a><span>실제 사이트에 팔레트를 입혀 미리보기</span></li>
+      <li><a href="https://uicolors.app" rel="noopener">UI Colors</a><span>색 하나로 50~950 Tailwind 램프 생성</span></li>
+      <li><div class="pm-multi"><a href="https://tailwindcss.com/docs/colors" rel="noopener">Tailwind Colors</a><a href="https://www.radix-ui.com/colors" rel="noopener">Radix Colors</a></div><span>검증된 팔레트</span></li>
+      <li><div class="pm-multi"><a href="https://coolors.co" rel="noopener">Coolors</a><a href="https://color.adobe.com" rel="noopener">Adobe Color</a></div><span>조합 생성</span></li>
+      <li><a href="https://oklch.com" rel="noopener">OKLCH Picker</a><span>OKLCH 색 공간</span></li>
+      <li><a href="https://webaim.org/resources/contrastchecker/" rel="noopener">WebAIM Contrast Checker</a><span>대비 검사</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico bold"></i>폰트<small>Type</small></h3><ul class="pm-links">
+      <li><a href="https://github.com/orioncactus/pretendard" rel="noopener">Pretendard</a><span>한글 기본 추천</span></li>
+      <li><a href="https://noonnu.cc" rel="noopener">눈누</a><span>상업용 무료 한글 폰트 모음</span></li>
+      <li><a href="https://fonts.google.com" rel="noopener">Google Fonts</a><span>다국어 웹폰트</span></li>
+      <li><a href="https://www.fontshare.com" rel="noopener">Fontshare</a><span>고품질 무료 영문 폰트</span></li>
+      <li><a href="https://typescale.com" rel="noopener">Typescale</a><span>타입 스케일 계산기</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico star"></i>아이콘·일러스트·이미지<small>Assets</small></h3><ul class="pm-links">
+      <li><div class="pm-multi"><a href="https://lucide.dev" rel="noopener">Lucide</a><a href="https://heroicons.com" rel="noopener">Heroicons</a><a href="https://phosphoricons.com" rel="noopener">Phosphor</a><a href="https://tabler.io/icons" rel="noopener">Tabler</a></div><span>아이콘 세트</span></li>
+      <li><a href="https://icon-sets.iconify.design" rel="noopener">Iconify</a><span>아이콘 통합 검색</span></li>
+      <li><a href="https://fonts.google.com/icons" rel="noopener">Material Symbols</a><span>Google 아이콘</span></li>
+      <li><div class="pm-multi"><a href="https://undraw.co" rel="noopener">unDraw</a><a href="https://storyset.com" rel="noopener">Storyset</a><a href="https://www.openpeeps.com" rel="noopener">Open Peeps</a></div><span>일러스트</span></li>
+      <li><div class="pm-multi"><a href="https://unsplash.com" rel="noopener">Unsplash</a><a href="https://www.pexels.com" rel="noopener">Pexels</a></div><span>무료 사진</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico box"></i>컴포넌트·블록<small>Components</small></h3><ul class="pm-links">
+      <li><a href="https://ui.shadcn.com" rel="noopener">shadcn/ui</a><span>컴포넌트 + Blocks(대시보드, 로그인 등)</span></li>
+      <li><a href="https://www.radix-ui.com" rel="noopener">Radix UI</a><span>접근성 프리미티브</span></li>
+      <li><a href="https://tailwindcss.com/plus" rel="noopener">Tailwind Plus</a><span>공식 유료 UI 블록</span></li>
+      <li><div class="pm-multi"><a href="https://www.hyperui.dev" rel="noopener">HyperUI</a><a href="https://flowbite.com" rel="noopener">Flowbite</a><a href="https://daisyui.com" rel="noopener">daisyUI</a></div><span>무료 Tailwind 컴포넌트</span></li>
+      <li><div class="pm-multi"><a href="https://magicui.design" rel="noopener">Magic UI</a><a href="https://ui.aceternity.com" rel="noopener">Aceternity UI</a></div><span>애니메이션 효과</span></li>
+      <li><a href="https://uiverse.io" rel="noopener">Uiverse</a><span>오픈소스 CSS 요소</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico sliders"></i>제작·검증 도구<small>Build &amp; check</small></h3><ul class="pm-links">
+      <li><a href="https://www.figma.com" rel="noopener">Figma</a><span>디자인·프로토타입</span></li>
+      <li><a href="https://v0.app" rel="noopener">v0</a><span>프롬프트로 React UI 생성</span></li>
+      <li><div class="pm-multi"><a href="https://excalidraw.com" rel="noopener">Excalidraw</a><a href="https://www.tldraw.com" rel="noopener">tldraw</a></div><span>손그림 와이어프레임</span></li>
+      <li><div class="pm-multi"><a href="https://squoosh.app" rel="noopener">Squoosh</a><a href="https://jakearchibald.github.io/svgomg/" rel="noopener">SVGOMG</a></div><span>이미지 압축 · SVG 최적화</span></li>
+      <li><a href="https://pagespeed.web.dev" rel="noopener">PageSpeed Insights</a><span>성능·Core Web Vitals</span></li>
+      <li><div class="pm-multi"><a href="https://wave.webaim.org" rel="noopener">WAVE</a><a href="https://www.deque.com/axe/devtools/" rel="noopener">axe DevTools</a></div><span>접근성 검사</span></li>
+      <li><div class="pm-multi"><a href="https://cubic-bezier.com" rel="noopener">cubic-bezier.com</a><a href="https://easings.net" rel="noopener">Easings.net</a></div><span>이징 곡선</span></li>
+      <li><a href="https://motion.dev" rel="noopener">Motion</a><span>React/JS 애니메이션</span></li>
+    </ul></div>
+    <div class="card"><h3><i class="ico bookmark"></i>더 배우기<small>Learn</small></h3><ul class="pm-links">
+      <li><a href="https://lawsofux.com" rel="noopener">Laws of UX</a><span>UX 법칙 모음</span></li>
+      <li><a href="https://www.refactoringui.com" rel="noopener">Refactoring UI</a><span>개발자를 위한 디자인 책 (강력 추천)</span></li>
+      <li><a href="https://www.nngroup.com/articles/" rel="noopener">Nielsen Norman Group</a><span>UX 리서치 아티클</span></li>
+      <li><div class="pm-multi"><a href="https://m3.material.io" rel="noopener">Material Design 3</a><a href="https://developer.apple.com/design/human-interface-guidelines" rel="noopener">Apple HIG</a></div><span>플랫폼 디자인 가이드</span></li>
+      <li><div class="pm-multi"><a href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener">WCAG 2.2 Quick Reference</a><a href="https://www.w3.org/WAI/ARIA/apg/" rel="noopener">ARIA Authoring Practices</a></div><span>접근성 기준·패턴</span></li>
+      <li><a href="https://www.a11yproject.com" rel="noopener">The A11Y Project</a><span>접근성 체크리스트</span></li>
+      <li><div class="pm-multi"><a href="https://web.dev" rel="noopener">web.dev</a><a href="https://developer.mozilla.org/ko/" rel="noopener">MDN</a></div><span>웹 표준</span></li>
+    </ul></div>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

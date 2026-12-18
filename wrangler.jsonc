@@ -1,0 +1,15 @@
+{
+  // 정적 자산만 서빙하는 Worker. 운영은 cheatsheets.euiyun.com, 미리보기는 workers.dev
+  // public/ 그대로 올린다(빌드 없음). /ui-ux/components.html → /ui-ux/components 로 서빙
+  "name": "cheatsheets",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // 운영 도메인. DNS 레코드와 인증서는 wrangler deploy가 만든다
+  "routes": [{ "pattern": "cheatsheets.euiyun.com", "custom_domain": true }]
+}

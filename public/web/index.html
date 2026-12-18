@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹·서비스 구조 그림 사전 — URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로 · Cheatsheets</title>
+<meta name="description" content="URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/web/">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="웹·서비스 구조 그림 사전 — URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
+<meta property="og:description" content="URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/web/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style id="wb-style">
+/* web topic — shared page classes (wb-) */
+.wb-url{display:inline-flex;align-items:center;gap:0;height:24px;padding:0 9px 0 7px;border-radius:99px;background:var(--surface);border:1px solid var(--m-line-2);box-shadow:var(--m-sh);font:500 8.2px/1 var(--mono);color:var(--muted);white-space:nowrap;flex:none;position:relative}
+.wb-url>.ico{color:var(--muted);margin-right:5px}
+.wb-url b{font-weight:600;color:var(--m-ink)}
+.wb-pt{position:relative;display:inline-block}
+.wb-pt.on{background:var(--sub);color:#fff;border-radius:3px;padding:3px 1px;margin:0 1px;font-weight:700}
+.wb-pt>em{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font:750 8.5px/1 var(--font);font-style:normal;color:var(--sub);white-space:nowrap}
+.wb-pt>em::before{content:"";position:absolute;left:50%;top:-8px;height:6px;border-left:1.5px solid var(--sub)}
+.wb-pt>em.up{top:auto;bottom:calc(100% + 10px)}
+.wb-pt>em.up::before{top:auto;bottom:-8px}
+.wb-pt>em.k{color:var(--muted)}.wb-pt>em.k::before{border-color:var(--m-fill-3)}
+.wb-pg{background:var(--surface);border:1px solid var(--m-line);border-radius:7px;box-shadow:var(--m-sh);padding:7px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;overflow:hidden}
+.wb-code{font:800 22px/1 var(--font);letter-spacing:-.02em;color:var(--m-ink)}
+.wb-code.sub{color:var(--sub)}
+.wb-cap{font:600 8.5px/1.3 var(--font);color:var(--muted);white-space:nowrap;text-align:center}
+.wb-x{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.wb-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;font:500 8.5px/1.45 var(--mono);color:var(--text-2);white-space:nowrap}
+.wb-kv>b{color:var(--m-ink);font-weight:650}
+.wb-strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px;opacity:.75}
+.wb-br{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wb-bad{color:var(--red)!important}
+.wb-ok{color:var(--green)!important}
+.wb-num{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:var(--dim);color:#fff;font:800 7.5px var(--font);flex:none}
+.wb-num.sub{background:var(--sub)}
+.term .tb,.cw .tb{white-space:nowrap}
+.cw .cl.wb-blank{min-height:.8em}
+.wb-brace{position:absolute;right:6px;display:flex;align-items:center;gap:4px;font:750 8px var(--font);color:var(--muted)}
+.wb-brace::before{content:"";width:5px;align-self:stretch;border:1.5px solid var(--m-fill-3);border-left:0;border-radius:0 4px 4px 0}
+.wb-brace.sub{color:var(--sub)}.wb-brace.sub::before{border-color:var(--sub)}
+.cw .bd>.cl:not(:has(>i:first-child)){padding-left:8px}
+.wb-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:44px;align-items:center;padding:46px 0 8px}
+.wb-copy h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-.04em;margin:16px 0 14px;font-weight:850}
+.wb-copy>p{font-size:17.5px;color:var(--text-2);margin:0 0 22px;max-width:520px}
+.wb-search{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;height:56px;padding:0 14px 0 18px;border-radius:14px;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-2);cursor:text;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.wb-search:hover{border-color:var(--text-2);box-shadow:var(--shadow-3)}
+.wb-search:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wb-search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.wb-search>span:nth-of-type(1){flex:1;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-search em{font-style:normal;color:var(--muted)}
+.wb-keys{display:flex;gap:3px;flex:none}
+.wb-try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.wb-try>span{margin-right:2px}
+.wb-try button{font:600 12.5px var(--font);padding:5px 11px;border-radius:99px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);cursor:pointer}
+.wb-try button:hover{border-color:var(--text-2);color:var(--text)}
+.wb-copy .stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;color:var(--muted);font-size:14px}
+.wb-copy .stats b{color:var(--text);font-size:17px;margin-right:1px;font-variant-numeric:tabular-nums}
+.wb-visual{border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-2);cursor:default}
+.wb-scene{position:relative;width:100%;height:100%}
+.wb-tag{position:absolute;z-index:8;background:var(--sub);color:#fff;font:750 10.5px/1 var(--font);padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 3px 8px -2px rgba(255,90,54,.55)}
+.wb-ring{outline:2px solid var(--sub);outline-offset:2px;box-shadow:0 0 0 6px var(--sub-ring)}
+.wb-mini{position:relative;width:86px;height:118px;border-radius:7px;background:var(--surface);border:1px solid var(--m-line);box-shadow:var(--m-sh);overflow:hidden;padding:8px 7px;display:flex;flex-direction:column;gap:5px}
+.wb-vcap{position:absolute;bottom:9px;left:4px;right:4px;text-align:center;white-space:normal}
+@media (max-width:980px){.wb-hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:30px}}
+@media (max-width:560px){.wb-copy>p{font-size:16px}.wb-search{height:52px;font-size:15px}.wb-search em{display:none}.wb-keys{display:none}}
+.wb-fr{width:56px;height:46px;border:1px solid var(--m-line-2);border-radius:5px;background:var(--surface);display:flex;flex-direction:column;gap:3px;padding:6px 5px 5px;position:relative;box-shadow:var(--m-sh);flex:none;overflow:hidden}
+.wb-fr::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--m-fill)}
+.wb-fr .ln{height:3.5px}
+.wb-fr .img{height:12px;border-radius:2px}
+.wb-fr.blank{background:var(--surface)}
+.wb-fr.hl{box-shadow:0 0 0 2px var(--sub)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<header class="wb-hero">
+  <div class="wb-copy">
+    <span class="eyebrow">웹·서비스</span>
+    <h1>그림으로 보는<br>웹 서비스의 구조</h1>
+    <p>주소창의 물음표 뒤, 빨간 CORS 오류, 도메인 연결 화면의 CNAME… 웹 서비스가 돌아가는 길목마다 붙은 이름을 그림에서 찾으세요.</p>
+    <button class="wb-search" type="button" data-open-palette="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>무엇을 찾으세요? <em>예: 물음표 뒤 부분</em></span>
+      <span class="wb-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </button>
+    <div class="wb-try">
+      <span>이렇게도 찾아져요</span>
+      <button type="button" data-open-palette="물음표">주소 물음표 뒤</button>
+      <button type="button" data-open-palette="로그인 필요">로그인이 필요해요</button>
+      <button type="button" data-open-palette="도메인 연결">도메인 연결</button>
+      <button type="button" data-open-palette="화면 밀림">화면이 밀려요</button>
+    </div>
+    <div class="stats" id="homeStats"></div>
+  </div>
+
+  <div class="stage w plain wb-visual" style="--ref:470px" aria-hidden="true">
+    <div class="wb-scene">
+      <div class="scr" style="position:absolute;left:0;top:14px;width:200px;height:170px">
+        <div class="body" style="padding:8px;gap:7px">
+          <span class="wb-url" style="height:20px;align-self:flex-start;font-size:8px"><i class="ico lock xs"></i>shop.example.com/shoes<span class="wb-pt on hl-f">?size=270</span></span>
+          <span class="ln t" style="--w:50%"></span>
+          <div class="row g4"><span class="img" style="height:40px;flex:1"></span><span class="img" style="height:40px;flex:1"></span><span class="img" style="height:40px;flex:1"></span></div>
+          <span class="ln" style="--w:86%"></span><span class="ln s" style="--w:62%"></span>
+        </div>
+      </div>
+      <span class="wb-tag" style="left:108px;top:0">Query string</span>
+      <span class="ar" style="position:absolute;left:206px;top:86px;--len:36px"><b>GET</b></span>
+      <span class="nd lg col wb-ring" style="position:absolute;left:240px;top:44px"><i class="ico globe sm"></i>서울 지점</span>
+      <span class="wb-tag" style="left:248px;top:16px">CDN</span>
+      <span class="nd k lg col" style="position:absolute;left:252px;top:110px">API 서버<small>/api/orders</small></span>
+      <span class="ar d" style="position:absolute;left:268px;top:80px;--len:28px"></span>
+      <span class="ar" style="position:absolute;left:338px;top:122px;--len:30px"></span>
+      <span class="nd db" style="position:absolute;left:372px;top:110px">DB</span>
+      <span class="nd f sm" style="position:absolute;left:376px;top:64px"><i class="ico zap xs"></i>Redis</span>
+      <span class="ar u sub" style="position:absolute;left:390px;top:86px;--len:22px"></span>
+      <span class="wb-tag" style="left:384px;top:40px">Cache</span>
+      <div class="term" style="position:absolute;left:12px;top:198px;width:250px;z-index:3"><div class="bd" style="padding:5px 7px"><span class="l tk-e">✕ blocked by CORS policy</span><span class="l tk-m">No 'Access-Control-Allow-Origin'</span></div></div>
+      <span class="wb-tag" style="left:200px;top:188px">CORS</span>
+      <span class="pkt sub" style="position:absolute;left:300px;top:206px;height:22px;font-size:10px">401 Unauthorized</span>
+      <span class="wb-tag" style="left:356px;top:242px">Status code</span>
+    </div>
+  </div>
+</header>
+
+<!-- WB:BEGIN -->
+<section class="sec" id="pages">
+  <header class="sec-h"><h2 data-short="페이지">어디서 찾을까요</h2><p>네 개의 그림 사전. 주소창부터 운영까지, 요청이 지나가는 순서대로예요.</p></header>
+  <div class="cat-tiles">
+
+    <a class="cat-tile" href="/web/http">
+      <div class="stage" aria-hidden="true">
+        <div class="col g10" style="align-items:center">
+          <span class="wb-url" style="font-size:8px"><i class="ico lock xs"></i>https://shop.example.com/shoes<span class="wb-pt on hl-f">?size=270</span></span>
+          <div class="row g4"><span class="pkt">200 OK</span><span class="pkt">301</span><span class="pkt sub">404 Not Found</span><span class="pkt">500</span></div>
+          <div class="cw flat" style="width:170px"><div class="bd" style="padding:3px 0"><span class="cl"> <b class="tk-k">GET</b> <span class="tk-f">/api/me</span> HTTP/1.1</span><span class="cl"> <span class="tk-v">Cookie</span>: sid=a8f3</span></div></div>
+        </div>
+      </div>
+      <div class="t"><b>URL·HTTP <em data-count="/web/http"></em></b><span>URL 구조, 요청·응답, 상태 코드, 쿠키, CORS</span></div>
+    </a>
+
+    <a class="cat-tile" href="/web/architecture">
+      <div class="stage" aria-hidden="true">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center"><span class="nd sm col"><i class="ico globe xs"></i>브라우저</span><span class="ar" style="--len:20px"></span><span class="nd sm hl-s">로드 밸런서</span><span class="ar" style="--len:20px"></span><span class="nd sm k">API</span><span class="ar" style="--len:16px"></span><span class="nd sm db">DB</span></div>
+          <div class="row g6"><span class="nd sm f"><i class="ico zap xs"></i>캐시</span><span class="nd sm f">큐</span><span class="nd sm f"><i class="ico lock xs"></i>인증</span><span class="nd sm f"><i class="ico image xs"></i>파일</span></div>
+        </div>
+      </div>
+      <div class="t"><b>서비스 구조 <em data-count="/web/architecture"></em></b><span>프론트·백엔드, 서버 구성, 저장소, 실시간, 로그인</span></div>
+    </a>
+
+    <a class="cat-tile" href="/web/rendering">
+      <div class="stage" aria-hidden="true">
+        <div class="col g10" style="align-items:center">
+          <div class="row g4" style="align-items:center">
+            <span class="wb-fr"></span><span class="ar" style="--len:14px"></span>
+            <span class="wb-fr"><span class="ln" style="height:5px;background:var(--m-fill-3);--w:50%" ></span><span class="ln s" style="--w:70%"></span></span><span class="ar" style="--len:14px"></span>
+            <span class="wb-fr hl"><span class="ln" style="height:5px;background:var(--m-fill-3);--w:50%" ></span><span class="ln" style="--w:80%"></span><span class="ln" style="--w:65%"></span><span class="ln s" style="--w:75%"></span></span>
+          </div>
+          <div class="row g6"><span class="pkt">CSR</span><span class="pkt sub">SSR</span><span class="pkt">SSG</span><span class="pkt">LCP ≤ 2.5s</span></div>
+        </div>
+      </div>
+      <div class="t"><b>렌더링·성능 <em data-count="/web/rendering"></em></b><span>CSR·SSR·SSG, Core Web Vitals, 최적화 기법</span></div>
+    </a>
+
+    <a class="cat-tile" href="/web/deploy">
+      <div class="stage" aria-hidden="true">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center"><span class="nd sm">push</span><span class="ar" style="--len:12px"></span><span class="nd sm"><i class="ico check-circle xs wb-ok"></i>테스트</span><span class="ar" style="--len:12px"></span><span class="nd sm"><i class="ico check-circle xs wb-ok"></i>빌드</span><span class="ar" style="--len:12px"></span><span class="nd sm hl-s">배포</span></div>
+          <table style="font-size:8.5px"><tr><td class="hl-f"><b>CNAME</b></td><td>www</td><td class="mono">my-app.pages.dev</td></tr><tr><td>A</td><td>@</td><td class="mono">203.0.113.7</td></tr></table>
+        </div>
+      </div>
+      <div class="t"><b>배포·운영 <em data-count="/web/deploy"></em></b><span>환경, CI/CD, 환경 변수, 도메인·DNS, 모니터링</span></div>
+    </a>
+
+  </div>
+</section>
+
+<section class="sec" id="confusing">
+  <header class="sec-h"><h2 data-short="헷갈리는 것">헷갈리는 이름, 그림으로 구분하기</h2><p>자주 섞어 쓰는 짝들. 그림 한 장으로 차이를 봐요.</p></header>
+  <div class="figs l">
+
+    <figure class="fig" id="vs-401-403" data-k="401 403 차이 로그인 필요 권한 없음 Unauthorized Forbidden 인증 인가">
+      <div style="--ref:250px" class="stage split">
+        <div class="half"><span class="vlabel sub">401</span>
+          <div class="col g4" style="align-items:center"><div class="wb-mini" style="height:96px;align-items:center;justify-content:center;gap:6px"><span class="av sm" style="background:var(--m-fill-2)"></span><span class="btn sm hl" style="height:14px;font-size:7.5px">로그인</span></div><span class="wb-cap">누구세요? → 로그인</span></div></div>
+        <div class="half"><span class="vlabel sub">403</span>
+          <div class="col g4" style="align-items:center"><div class="wb-mini" style="height:96px;align-items:center;justify-content:center;gap:6px"><span class="av sm c3"></span><span class="ctr hl" style="width:20px;height:20px;border-radius:50%;background:var(--sub-soft);color:var(--sub)"><i class="ico lock xs"></i></span></div><span class="wb-cap">알지만 안 돼요 → 권한</span></div></div>
+      </div>
+      <figcaption>
+        <h3>401 · 403<small>인증 필요 · 권한 없음</small></h3>
+        <p>모르는 사람이면 401, 아는 사람인데 못 하면 403.</p>
+        <div class="detail"><p><a href="/web/http#status">상태 코드 모두 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-301-302" data-k="301 302 차이 영구 리다이렉트 임시 리다이렉트 주소 이동 307 308 redirect">
+      <div style="--ref:250px" class="stage split">
+        <div class="half"><span class="vlabel sub">301</span>
+          <div class="col g4" style="align-items:center"><span class="pkt"><span class="wb-strike">old.com</span></span><span class="ar d sub" style="--len:16px"></span><span class="pkt">new.com</span><span class="wb-cap">영원히 이사 · 검색엔진도 갱신</span></div></div>
+        <div class="half"><span class="vlabel sub">302</span>
+          <div class="col g4" style="align-items:center"><span class="pkt">/mypage</span><span class="ar d dash sub" style="--len:16px"></span><span class="pkt">/login</span><span class="wb-cap">잠깐 들렀다 와요</span></div></div>
+      </div>
+      <figcaption>
+        <h3>301 · 302<small>영구 이동 · 임시 이동</small></h3>
+        <p>주소 이전은 301, 로그인으로 잠깐 보낼 땐 302.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-cookie-storage" data-k="쿠키 localStorage sessionStorage 차이 브라우저 저장소 로그인 토큰 어디에 저장 웹 스토리지">
+      <div style="--ref:250px" class="stage split three">
+        <div class="half"><span class="vlabel sub">Cookie</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm hl-s col"><i class="ico cookie xs"></i>4KB</span><span class="wb-cap">요청마다<br>서버로 감</span></div></div>
+        <div class="half"><span class="vlabel sub">Local</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm hl-s col">~5MB</span><span class="wb-cap">창 닫아도<br>계속 남음</span></div></div>
+        <div class="half"><span class="vlabel sub">Session</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm hl-s col">~5MB</span><span class="wb-cap">탭 닫으면<br>사라짐</span></div></div>
+      </div>
+      <figcaption>
+        <h3>Cookie · localStorage · sessionStorage<small>쿠키 · 로컬 스토리지 · 세션 스토리지</small></h3>
+        <p>서버로 따라가는가, 얼마나 남는가로 구분.</p>
+        <div class="detail"><p>로그인 토큰은 JS가 못 읽는 <b>HttpOnly 쿠키</b>가 안전해요. localStorage는 XSS로 털릴 수 있어요.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-csr-ssr-ssg" data-k="CSR SSR SSG 차이 렌더링 방식 비교 어디서 HTML 만드나 언제 만드나">
+      <div style="--ref:250px" class="stage split three">
+        <div class="half"><span class="vlabel sub">CSR</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm col hl-s"><i class="ico globe xs"></i>브라우저</span><span class="wb-cap">열 때마다<br>브라우저가</span></div></div>
+        <div class="half"><span class="vlabel sub">SSR</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm col hl-s"><i class="ico box xs"></i>서버</span><span class="wb-cap">요청마다<br>서버가</span></div></div>
+        <div class="half"><span class="vlabel sub">SSG</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm col hl-s"><i class="ico layers xs"></i>빌드</span><span class="wb-cap">배포 전에<br>한 번 미리</span></div></div>
+      </div>
+      <figcaption>
+        <h3>CSR · SSR · SSG<small>클라이언트 렌더링 · 서버 렌더링 · 정적 생성</small></h3>
+        <p>HTML을 누가, 언제 만드느냐의 차이.</p>
+        <div class="detail"><p><a href="/web/rendering#strategies">렌더링 방식 모두 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-realtime" data-k="웹소켓 폴링 SSE 차이 실시간 방식 비교 websocket polling server-sent events 채팅 알림">
+      <div style="--ref:250px" class="stage split three">
+        <div class="half"><span class="vlabel">Polling</span>
+          <div class="col g2" style="align-items:center"><span class="ar sub" style="--len:56px;height:10px"></span><span class="ar sub" style="--len:56px;height:10px"></span><span class="ar sub" style="--len:56px;height:10px"></span><span class="wb-cap" style="margin-top:4px">계속 물어봄</span></div></div>
+        <div class="half"><span class="vlabel">SSE</span>
+          <div class="col g2" style="align-items:center"><span class="ar l sub" style="--len:56px;height:10px"></span><span class="ar l sub" style="--len:56px;height:10px"></span><span class="ar l sub" style="--len:56px;height:10px"></span><span class="wb-cap" style="margin-top:4px">서버가 흘려보냄</span></div></div>
+        <div class="half"><span class="vlabel">WebSocket</span>
+          <div class="col g2" style="align-items:center"><span class="ar sub" style="--len:56px;height:10px"></span><span class="ar l sub" style="--len:56px;height:10px"></span><span class="ar sub" style="--len:56px;height:10px"></span><span class="wb-cap" style="margin-top:4px">양쪽 아무 때나</span></div></div>
+      </div>
+      <figcaption>
+        <h3>Polling · SSE · WebSocket<small>폴링 · 서버 전송 이벤트 · 웹소켓</small></h3>
+        <p>클라이언트가 묻나, 서버가 보내나, 둘 다 하나.</p>
+        <div class="detail"><p><a href="/web/architecture#async">실시간 방식 모두 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-cdn-cache" data-k="CDN 캐시 차이 Redis CDN 브라우저 캐시 어디에 저장 빠르게">
+      <div style="--ref:250px" class="stage split">
+        <div class="half"><span class="vlabel sub">CDN</span>
+          <div class="col g4" style="align-items:center"><div class="row g2"><span class="nd sm hl-s">서울</span><span class="nd sm hl-s">도쿄</span><span class="nd sm hl-s">런던</span></div><span class="wb-cap">사용자 가까이<br>이미지·JS 파일 복사</span></div></div>
+        <div class="half"><span class="vlabel sub">Cache</span>
+          <div class="col g4" style="align-items:center"><div class="row g2" style="align-items:center"><span class="nd sm k">서버</span><span class="ar" style="--len:12px"></span><span class="nd sm hl-s"><i class="ico zap xs"></i>Redis</span></div><span class="wb-cap">서버 옆에<br>자주 쓰는 값 보관</span></div></div>
+      </div>
+      <figcaption>
+        <h3>CDN · Cache<small>콘텐츠 전송 네트워크 · 캐시</small></h3>
+        <p>CDN도 캐시의 한 종류. 어디에 두는지가 달라요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-a-cname" data-k="A 레코드 CNAME 차이 도메인 연결 IP로 연결 이름으로 연결 DNS 설정">
+      <div style="--ref:300px" class="stage split v">
+        <div class="half"><span class="vlabel sub">A</span>
+          <div class="row g0" style="align-items:center"><span class="pkt">example.com</span><span class="ar sub" style="--len:30px"></span><span class="pkt">203.0.113.7</span><span class="wb-cap" style="margin-left:6px">숫자 IP로</span></div></div>
+        <div class="half"><span class="vlabel sub">CNAME</span>
+          <div class="row g0" style="align-items:center"><span class="pkt">www.example.com</span><span class="ar sub" style="--len:30px"></span><span class="pkt">my-app.pages.dev</span><span class="wb-cap" style="margin-left:6px">다른 이름으로</span></div></div>
+      </div>
+      <figcaption>
+        <h3>A · CNAME<small>A 레코드 · CNAME 레코드</small></h3>
+        <p>IP를 직접 적으면 A, 호스팅 주소를 따라가면 CNAME.</p>
+        <div class="detail"><p><a href="/web/deploy#domain-dns">DNS 레코드 모두 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-frontend-backend" data-k="프론트엔드 백엔드 차이 FE BE 화면 서버 어디서 도는 코드 풀스택">
+      <div style="--ref:250px" class="stage split">
+        <div class="half"><span class="vlabel sub">Frontend</span>
+          <div class="col g4" style="align-items:center"><div class="wb-mini" style="height:80px"><span class="ln t" style="--w:60%"></span><span class="img" style="height:22px"></span><span class="btn sm hl" style="height:12px;font-size:7px;align-self:flex-start">구매</span></div><span class="wb-cap">사용자 기기에서 · 보임</span></div></div>
+        <div class="half"><span class="vlabel sub">Backend</span>
+          <div class="col g4" style="align-items:center"><div class="row g2" style="align-items:center"><span class="nd sm hl-s">서버</span><span class="ar" style="--len:12px"></span><span class="nd sm db">DB</span></div><span class="wb-cap">회사 서버에서 · 안 보임</span></div></div>
+      </div>
+      <figcaption>
+        <h3>Frontend · Backend<small>프론트엔드 · 백엔드</small></h3>
+        <p>화면을 그리는 쪽과 데이터·비밀을 다루는 쪽.</p>
+        <div class="detail"><p>둘 다 하면 <b>풀스택(Full-stack)</b>. 비밀 키·결제 확인은 반드시 백엔드에서.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="vs-domain-hosting-server" data-k="도메인 호스팅 서버 차이 주소 집 땅 웹사이트 만들려면 뭐가 필요 hosting">
+      <div style="--ref:250px" class="stage split three">
+        <div class="half"><span class="vlabel sub">Domain</span>
+          <div class="col g4" style="align-items:center"><span class="pkt sub">example.com</span><span class="wb-cap">주소 · 이름표</span></div></div>
+        <div class="half"><span class="vlabel sub">Hosting</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm hl-s col">Vercel<small>Cloudflare</small></span><span class="wb-cap">자리 빌려주는<br>회사</span></div></div>
+        <div class="half"><span class="vlabel sub">Server</span>
+          <div class="col g4" style="align-items:center"><span class="nd sm hl-s col"><i class="ico box xs"></i>컴퓨터</span><span class="wb-cap">실제로 도는<br>기계</span></div></div>
+      </div>
+      <figcaption>
+        <h3>Domain · Hosting · Server<small>도메인 · 호스팅 · 서버</small></h3>
+        <p>주소(이름), 자리 빌려주는 곳, 실제 컴퓨터.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- WB:END -->
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/search-index.js"></script>
+<script src="/assets/app.js"></script>
+<!-- WB:TAIL -->
+<script>
+(function(){var I=window.UXCS_INDEX||[],c={},tot=0;
+I.forEach(function(i){if(i.l===2&&i.p.indexOf('/web/')===0&&i.p!=='/web/'){c[i.p]=(c[i.p]||0)+1;tot++;}});
+document.querySelectorAll('[data-count]').forEach(function(e){var n=c[e.getAttribute('data-count')];if(n)e.textContent=n;else e.remove();});
+var hs=document.getElementById('homeStats');if(hs&&tot)hs.innerHTML='<span><b>'+tot+'</b>그림 카드</span><span><b>4</b>개 그림 사전</span><span>다크 모드 · 모바일</span>';
+try{var q=new URLSearchParams(location.search).get('q');if(q&&window.UXCS)UXCS.openPalette(q);}catch(e){}})();
+</script>
+<!-- WB:TAILEND -->
+</body>
+</html>

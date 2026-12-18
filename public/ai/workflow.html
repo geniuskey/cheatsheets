@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 작업 흐름 — 계획, 구현, 검토, 되돌리기까지 AI와 일하는 패턴과 함정을 그림으로 · Cheatsheets</title>
+<meta name="description" content="계획, 구현, 검토, 되돌리기까지 AI와 일하는 패턴과 함정을 그림으로">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/ai/workflow">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="바이브코딩 작업 흐름 — 계획, 구현, 검토, 되돌리기까지 AI와 일하는 패턴과 함정을 그림으로">
+<meta property="og:description" content="계획, 구현, 검토, 되돌리기까지 AI와 일하는 패턴과 함정을 그림으로">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/ai/workflow">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style id="ai-css">
+/* ai- : AI·바이브코딩 topic */
+.ai-toks{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:220px}
+.ai-tok{display:inline-block;padding:1px 3px;border-radius:3px;font-size:11px;font-weight:650;line-height:1.4;color:var(--m-ink);background:color-mix(in srgb,var(--blue) 17%,transparent);white-space:pre}
+.ai-tok:nth-child(4n+2){background:color-mix(in srgb,var(--green) 20%,transparent)}
+.ai-tok:nth-child(4n+3){background:color-mix(in srgb,var(--amber) 24%,transparent)}
+.ai-tok:nth-child(4n+4){background:color-mix(in srgb,#a855f7 18%,transparent)}
+.ai-tok.sm{font-size:8.5px;padding:0 2px}
+.ai-tok.g{background:var(--m-fill-2)!important;color:var(--muted)}
+.ai-bub{display:block;max-width:150px;padding:4px 7px;border-radius:9px;font-size:9.5px;line-height:1.4;white-space:normal;background:var(--m-fill);color:var(--m-ink);text-align:left}
+.ai-bub.me{margin-left:auto;background:var(--m-ink);color:var(--bg);border-bottom-right-radius:3px}
+.ai-bub.bot{border-bottom-left-radius:3px;background:var(--surface);border:1px solid var(--m-line-2)}
+.ai-role{font:800 7.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ai-bars{display:flex;align-items:flex-end;gap:6px;height:84px}
+.ai-bars>span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:8.5px;font-weight:650;color:var(--text-2);height:100%}
+.ai-bars>span>i{display:block;width:20px;height:var(--v);background:var(--m-fill-3);border-radius:3px 3px 0 0}
+.ai-bars>span>em{font-style:normal;font-size:7.5px;color:var(--muted);font-family:var(--mono)}
+.ai-bars>span.sub>i{background:var(--sub)}.ai-bars>span.sub{color:var(--sub)}
+.ai-bars>span.off{opacity:.35}
+.ai-bars.sm{height:62px;gap:4px}.ai-bars.sm>span>i{width:13px}
+.ai-ctx{display:flex;height:38px;width:200px;border-radius:6px;overflow:hidden;border:2px solid var(--m-ink)}
+.ai-ctx>span{flex:var(--f,1);display:grid;place-items:center;font-size:8px;font-weight:700;color:var(--text-2);border-right:1px solid var(--surface);background:var(--m-fill-2);white-space:nowrap;overflow:hidden}
+.ai-ctx>span.a{background:color-mix(in srgb,var(--blue) 18%,var(--surface))}
+.ai-ctx>span.b{background:color-mix(in srgb,var(--green) 18%,var(--surface))}
+.ai-ctx>span.c{background:color-mix(in srgb,var(--amber) 22%,var(--surface))}
+.ai-ctx>span.e{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--m-fill) 4px 8px);color:var(--muted)}
+.ai-doc{background:var(--surface);border:1px solid var(--m-line-2);border-radius:5px;padding:6px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-1);flex:none}
+.ai-chk{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--text-2);white-space:nowrap}
+.ai-chk>i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--m-fill-3);flex:none;position:relative}
+.ai-chk.done{color:var(--muted);text-decoration:line-through}
+.ai-chk.done>i{background:var(--m-ink);border-color:var(--m-ink)}
+.ai-chk.done>i::after{content:"";position:absolute;left:2.5px;top:.5px;width:3px;height:5.5px;border:solid var(--bg);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.ai-chk.now{color:var(--sub);font-weight:700}.ai-chk.now>i{border-color:var(--sub)}
+.ai-x{color:var(--red);font-weight:800}
+.ai-ok{color:var(--green);font-weight:800}
+.ai-cap{font-size:8.5px;color:var(--muted);font-weight:600;white-space:nowrap;text-align:center}
+.ai-cap.sub{color:var(--sub)}
+.ai-dlg{background:var(--surface);border:1px solid var(--m-line-2);border-radius:8px;box-shadow:var(--m-sh-lg);padding:8px;display:flex;flex-direction:column;gap:6px}
+.ai-file{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:4px;border:1px solid var(--m-line-2);background:var(--surface);font:600 8.5px var(--mono);color:var(--text-2);white-space:nowrap;flex:none}
+.ai-file .ico{width:9px;height:9px}
+.ai-meter{width:120px;height:7px;border-radius:99px;background:var(--m-fill-2);overflow:hidden}
+.ai-meter>i{display:block;height:100%;width:var(--v);background:var(--m-ink);border-radius:99px}
+.ai-meter.sub>i{background:var(--sub)}
+.ai-loop{position:relative;width:180px;height:140px}
+.ai-loop>svg{position:absolute;inset:0}
+.ai-loop>.nd{position:absolute;transform:translate(-50%,-50%)}
+.ai-links a.card{color:var(--text);display:block;transition:border-color .15s,transform .15s}
+.ai-links a.card:hover{text-decoration:none;border-color:var(--border-2);transform:translateY(-2px)}
+.ai-links a.card p{margin:0;color:var(--muted);font-size:14px}
+/* topic home */
+.ai-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;padding:46px 0 8px}
+.ai-hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1;letter-spacing:-.04em;margin:16px 0 14px;font-weight:850}
+.ai-hero .ai-lead{font-size:17px;color:var(--text-2);margin:0 0 22px;max-width:520px}
+.ai-search{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;height:54px;padding:0 14px 0 18px;border-radius:14px;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-2);cursor:text;font-size:16px}
+.ai-search:hover{border-color:var(--text-2);box-shadow:var(--shadow-3)}
+.ai-search:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ai-search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.ai-search>span:nth-of-type(1){flex:1;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-search em{font-style:normal;color:var(--muted)}
+.ai-try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.ai-try button{font:600 12.5px var(--font);padding:5px 11px;border-radius:99px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);cursor:pointer}
+.ai-try button:hover{border-color:var(--text-2);color:var(--text)}
+.ai-hero .stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;color:var(--muted);font-size:14px}
+.ai-hero .stats b{color:var(--text);font-size:17px;margin-right:1px}
+.ai-visual{border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-2);cursor:default}
+.ai-scene{position:relative;width:442px;height:265px}
+.ai-tag{position:absolute;z-index:8;background:var(--sub);color:#fff;font:750 10.5px/1 var(--font);padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 3px 8px -2px rgba(255,90,54,.55)}
+.ai-mini{position:relative;width:100%;height:100%}
+@media (max-width:980px){.ai-hero{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:30px}}
+@media (max-width:560px){.ai-search{height:48px;font-size:15px}.ai-search .ai-keys{display:none}}
+.pagenav a.topic[aria-current="page"]{color:var(--bg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<header class="page-hero">
+  <span class="eyebrow">03 · 작업 흐름</span>
+  <h1>바이브코딩 작업 흐름</h1>
+  <p>계획, 구현, 검토, 되돌리기까지 AI와 일하는 패턴과 함정을 그림으로</p>
+  <div class="stats" id="pageStats"></div>
+</header>
+
+<!-- AI:BEGIN -->
+<section class="sec" id="loop">
+  <header class="sec-h"><h2 data-short="기본 흐름">기본 흐름</h2><p>바로 “만들어 줘”보다, 살펴보고 계획을 확인한 뒤 작게 만들고 확인하는 쪽이 빨라요.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="explore-plan-code-verify" data-k="탐색 계획 구현 검증 explore plan code verify 작업 순서 바이브코딩 루프 사이클 개발 흐름">
+      <div class="stage">
+        <div class="col g6" style="align-items:center">
+          <div class="row g3"><span class="nd sm">탐색</span><span class="ar" style="--len:14px"></span><span class="nd sm">계획</span><span class="ar" style="--len:14px"></span><span class="nd sm">구현</span><span class="ar" style="--len:14px"></span><span class="nd sm hl-f">검증</span></div>
+          <svg viewBox="0 0 200 26" width="200" height="26"><path class="sub" d="M182 2 V14 Q182 20 176 20 H24 Q18 20 18 14 V6" fill="none" stroke="var(--sub)" stroke-width="1.8" stroke-dasharray="4 3"/><polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(18 2) rotate(-90)"/></svg>
+          <span class="ai-cap sub">확인하고 다음 조각으로</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Explore → Plan → Code → Verify<small>탐색 → 계획 → 구현 → 검증</small></h3>
+        <p>읽고, 계획을 맞추고, 작게 만들고, 반드시 확인.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="plan-mode" data-k="계획 모드 plan mode 계획 먼저 승인 후 실행 코드 고치기 전에 계획 보여 줘 설계 먼저">
+      <div class="stage">
+        <div class="term" style="width:214px"><div class="tb">계획 모드 · 파일 수정 안 함</div><div class="bd"><span class="l tk-v">계획</span><span class="l">1. auth.ts 토큰 만료 처리</span><span class="l">2. 로그인 테스트 추가</span><span class="l">3. 오류 문구 정리</span><span class="l"> </span><span class="l"><span class="hl-f">❯ 이대로 진행</span>  <span class="tk-m">계획 수정</span></span></div></div>
+      </div>
+      <figcaption>
+        <h3>Plan mode<small>계획 모드 · 승인 후 실행</small></h3>
+        <p>고치기 전에 계획만 받아 보고, 맞으면 진행시켜요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="spec-first" data-k="명세 먼저 spec first 스펙 문서 요구사항 정리 PRD 기획서 먼저 쓰기 SPEC.md">
+      <div class="stage">
+        <div class="row g8">
+          <div class="cw hl" style="width:118px"><div class="tb">SPEC.md</div><div class="bd">
+            <span class="cl"> <b>목표</b></span>
+            <span class="cl"> <span class="tk-m">일정 공유 앱</span></span>
+            <span class="cl"> <b>화면</b> <span class="tk-m">3개</span></span>
+            <span class="cl"> <b>안 할 것</b></span>
+            <span class="cl"> <b>완료 조건</b></span>
+          </div></div>
+          <span class="ar" style="--len:22px"></span>
+          <div class="col g3"><span class="ai-file"><i class="ico file"></i>app.tsx</span><span class="ai-file"><i class="ico file"></i>api.ts</span><span class="ai-file"><i class="ico file"></i>db.ts</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Spec first<small>명세 먼저 · 스펙 문서</small></h3>
+        <p>무엇을·안 할 것·완료 조건을 문서로 먼저 맞춰요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="small-steps" data-k="작은 단계 small steps 체크포인트 자주 커밋 조금씩 커밋 작게 나누기 checkpoint commit">
+      <div class="stage split v">
+        <div class="half"><span class="vlabel no">한 번에</span>
+          <svg viewBox="0 0 200 30" width="200" height="30"><line x1="20" y1="15" x2="180" y2="15" stroke="var(--m-fill-3)" stroke-width="2"/><circle cx="20" cy="15" r="5" fill="var(--m-fill-3)"/><circle cx="180" cy="15" r="11" fill="var(--red)" opacity=".85"/><text x="180" y="18.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">?</text><text x="100" y="10" text-anchor="middle" font-size="8" fill="var(--muted)">파일 40개 · 어디서 깨졌지</text></svg>
+        </div>
+        <div class="half"><span class="vlabel ok">작게 커밋</span>
+          <svg viewBox="0 0 200 30" width="200" height="30"><line x1="20" y1="15" x2="180" y2="15" stroke="var(--sub)" stroke-width="2"/><g fill="var(--sub)"><circle class="sub" cx="20" cy="15" r="5"/><circle cx="60" cy="15" r="5"/><circle cx="100" cy="15" r="5"/><circle cx="140" cy="15" r="5"/><circle cx="180" cy="15" r="5"/></g><g font-size="7.5" fill="var(--green)" font-weight="800" text-anchor="middle"><text x="60" y="6">✓</text><text x="100" y="6">✓</text><text x="140" y="6">✓</text><text x="180" y="6">✓</text></g></svg>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Small steps · Checkpoints<small>작게 나눠 커밋 · 체크포인트</small></h3>
+        <p>되는 상태마다 커밋. 깨지면 바로 앞 칸으로 돌아가요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="one-change-at-a-time" data-k="한 번에 하나씩 one change at a time 여러 개 동시에 요청 금지 작업 하나 단일 작업">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">Don’t</span>
+          <span class="ai-bub me" style="max-width:100px;font-size:8.5px">버튼 색 바꾸고, 로그인 고치고, 다크 모드도 넣어 줘</span>
+        </div>
+        <div class="half"><span class="vlabel ok">Do</span>
+          <div class="col g3" style="width:96px"><span class="ai-bub me hl" style="font-size:8.5px">로그인 오류만 고쳐 줘</span><span class="tx s mute" style="text-align:right">확인 후 다음</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>One change at a time<small>한 번에 하나씩</small></h3>
+        <p>요청을 섞으면 무엇이 무엇을 깼는지 알 수 없어요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="definition-of-done" data-k="완료 조건 definition of done 수락 기준 acceptance criteria 끝났다는 기준 체크리스트 검증 기준">
+      <div class="stage">
+        <div class="ai-doc hl-s" style="width:180px;gap:5px;padding:8px 10px">
+          <span class="tx b" style="font-size:10px;color:var(--sub)">완료 조건</span>
+          <span class="ai-chk done" style="text-decoration:none;color:var(--text-2)"><i></i>테스트 모두 통과</span>
+          <span class="ai-chk done" style="text-decoration:none;color:var(--text-2)"><i></i>모바일 390px 넘침 없음</span>
+          <span class="ai-chk done" style="text-decoration:none;color:var(--text-2)"><i></i>콘솔 오류 0</span>
+          <span class="ai-chk"><i></i>다크 모드 확인</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Definition of done<small>완료 조건 · 수락 기준</small></h3>
+        <p>“다 됐다”의 기준을 먼저 주면 AI가 스스로 확인해요.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="context">
+  <header class="sec-h"><h2 data-short="맥락 주기">맥락 주기</h2><p>AI는 내 화면도, 내 머릿속도 못 봐요. 파일·오류·화면·예시를 직접 쥐여 주세요.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="file-mention" data-k="파일 지정 @ 멘션 at mention 파일 첨부 @파일 컨텍스트 추가 어떤 파일인지 알려주기">
+      <div class="stage">
+        <div class="col g4" style="width:200px">
+          <div class="menu m" style="padding:3px;font-size:9px">
+            <div class="li sel" style="font-family:var(--mono)"><i class="ico file xs"></i>src/auth.ts</div>
+            <div class="li" style="font-family:var(--mono)"><i class="ico file xs"></i>src/auth.test.ts</div>
+          </div>
+          <div class="inp f" style="width:100%;height:24px;gap:4px"><span class="pkt sub">@src/auth.ts</span><span class="tx s">토큰 만료 처리 봐 줘</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>@-mention<small>@ 파일 지정 · 파일 첨부</small></h3>
+        <p>어느 파일 얘긴지 콕 집어 주면 엉뚱한 곳을 안 고쳐요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="full-error" data-k="오류 전문 붙이기 에러 메시지 전체 스택 트레이스 stack trace 로그 복사 안 돼요 대신 에러 원문">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">Don’t</span>
+          <span class="ai-bub me">안 돼요 ㅠ</span>
+        </div>
+        <div class="half"><span class="vlabel ok">Do</span>
+          <div class="term flat hl" style="width:104px;font-size:7px"><div class="bd" style="padding:4px 5px"><span class="l tk-e">TypeError: x is</span><span class="l tk-e">  undefined</span><span class="l tk-m"> at auth.ts:42</span><span class="l tk-m"> at login.ts:17</span></div></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Paste the full error<small>오류 전문 붙이기</small></h3>
+        <p>요약 말고 원문 그대로. 파일·줄 번호가 답이에요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="screenshot-context" data-k="스크린샷 보여주기 화면 캡처 첨부 이미지로 설명 여기가 이상해요 화면 공유 시각 피드백">
+      <div class="stage">
+        <div class="col g4" style="width:200px">
+          <div class="row g6 m p" style="padding:5px">
+            <div class="scr" style="width:112px;height:76px;flex:none"><div class="body" style="padding:6px;gap:5px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span><span class="row g2"><span class="btn sm" style="height:14px;padding:0 6px;font-size:7.5px">저장</span><span class="btn sm o" style="height:14px;padding:0 6px;font-size:7.5px;margin-left:-12px">취소</span></span></div>
+              <span class="abs sub" style="left:28px;top:40px;width:56px;height:28px;border:2px solid var(--sub);border-radius:50%"></span>
+            </div>
+            <span class="tx s wrap" style="width:60px">버튼 두 개가 겹쳐요. 이 부분!</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Screenshot context<small>스크린샷 보여 주기</small></h3>
+        <p>화면 문제는 말보다 캡처 한 장. 문제 위치에 표시까지.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="reference-example" data-k="참고 예시 reference 기존 코드처럼 이 파일처럼 이 사이트처럼 레퍼런스 따라하기 일관성">
+      <div class="stage">
+        <div class="col g6" style="width:206px">
+          <span class="ai-bub me" style="max-width:206px">새 <b>ProfileCard</b>를 <span class="pkt sub" style="height:14px">@UserCard.tsx</span> 와 같은 구조·스타일로 만들어 줘</span>
+          <div class="row g6"><span class="ai-file hl"><i class="ico file"></i>UserCard.tsx</span><span class="ar" style="--len:20px"><b>따라</b></span><span class="ai-file"><i class="ico file"></i>ProfileCard.tsx</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Reference example<small>참고 예시 · 기존 코드처럼</small></h3>
+        <p>“이것처럼” 한 마디가 긴 설명보다 정확해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="ask-for-options" data-k="선택지 먼저 받기 옵션 비교 방법 여러 개 제안 장단점 비교 코드 짜기 전에 물어보기">
+      <div class="stage">
+        <div class="col g4" style="width:200px">
+          <span class="ai-bub me">코드 쓰기 전에 방법 3개만 비교해 줘</span>
+          <div class="ai-doc" style="gap:3px;padding:5px 7px">
+            <span class="tx s"><b>A</b> 쿠키 세션 · 간단</span>
+            <span class="tx s hl-s" style="border:1px solid;border-radius:3px;padding:0 3px"><b>B</b> JWT · 앱과 공유 ← 선택</span>
+            <span class="tx s"><b>C</b> 외부 인증 · 빠름</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Ask for options<small>선택지 먼저 받기</small></h3>
+        <p>방향이 갈리는 일은 장단점 비교부터 받고 고르세요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="constraints" data-k="제약 조건 하지 말 것 금지 사항 constraints 라이브러리 추가 금지 범위 제한 건드리지 마">
+      <div class="stage">
+        <div class="cw" style="width:206px"><div class="tb">prompt</div><div class="bd">
+          <span class="cl"> 검색창에 자동완성 추가.</span>
+          <span class="cl on"> <span class="hl-t"><b>하지 말 것</b></span></span>
+          <span class="cl"> <span class="ai-x">✕</span> 새 라이브러리 설치</span>
+          <span class="cl"> <span class="ai-x">✕</span> API 응답 형식 변경</span>
+          <span class="cl"> <span class="ai-x">✕</span> 다른 컴포넌트 수정</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Constraints<small>제약 조건 · 하지 말 것</small></h3>
+        <p>건드리면 안 되는 것을 적어 두면 범위가 지켜져요.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="verify">
+  <header class="sec-h"><h2 data-short="확인·되돌리기">확인 · 되돌리기</h2><p>“완료했어요”는 확인 전까진 희망 사항이에요. 보고, 돌려 보고, 안 되면 되돌려요.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="review-diff" data-k="변경 사항 확인 diff 리뷰 review the diff 바뀐 줄 보기 무엇이 바뀌었나 git diff 코드 리뷰">
+      <div class="stage">
+        <div class="cw hl" style="width:212px"><div class="tb">3 files changed <span style="margin-left:auto;color:var(--green)">+12</span><span style="color:var(--red)">−4</span></div><div class="bd">
+          <span class="cl"><i>40</i> if (token) {</span>
+          <span class="cl del"><i>41</i>-  return true</span>
+          <span class="cl add"><i>41</i>+  return !isExpired(token)</span>
+          <span class="cl"><i>42</i> }</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Review the diff<small>변경 사항 확인 · diff</small></h3>
+        <p>설명 말고 실제로 바뀐 줄을 읽어요. 파일 수부터 확인.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="run-tests" data-k="테스트 실행 run tests 자동 테스트 통과 실패 npm test 확인 방법 검증 초록불">
+      <div class="stage">
+        <div class="term" style="width:206px"><div class="tb">zsh</div><div class="bd"><span class="l"><span class="tk-p">$</span> <span class="tk-c">npm</span> test</span><span class="l"><span class="tk-g">✓</span> 로그인 성공</span><span class="l"><span class="tk-g">✓</span> 토큰 만료 시 거부</span><span class="l"><span class="tk-g">✓</span> 잘못된 비밀번호</span><span class="l"> </span><span class="l"><span class="hl-f">Tests: 3 passed</span></span></div></div>
+      </div>
+      <figcaption>
+        <h3>Run the tests<small>테스트로 확인</small></h3>
+        <p>AI에게 직접 돌려 보게 하고, 통과한 결과를 보여 달라고 해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="visual-check" data-k="화면 확인 시각 검증 visual check 스크린샷 비교 전후 비교 before after 직접 눈으로 확인 브라우저 확인">
+      <div class="stage split">
+        <div class="half"><span class="vlabel">전</span>
+          <div class="scr" style="width:90px;height:66px"><div class="body" style="padding:5px;gap:3px"><span class="ln t" style="--w:60%"></span><span class="row g2"><span class="btn sm" style="height:11px;padding:0 4px;font-size:6px">저장</span><span class="btn sm o" style="height:11px;padding:0 4px;font-size:6px;margin-left:-9px">취소</span></span></div></div>
+        </div>
+        <div class="half"><span class="vlabel sub">후</span>
+          <div class="scr hl" style="width:90px;height:66px"><div class="body" style="padding:5px;gap:3px"><span class="ln t" style="--w:60%"></span><span class="row g4"><span class="btn sm" style="height:11px;padding:0 4px;font-size:6px">저장</span><span class="btn sm o" style="height:11px;padding:0 4px;font-size:6px">취소</span></span></div></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Visual check<small>화면으로 확인 · 전후 스크린샷</small></h3>
+        <p>UI 변경은 테스트보다 화면. 모바일·다크 모드까지.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="rollback" data-k="되돌리기 rollback undo 체크포인트 복원 이전 상태로 git restore revert 되감기 rewind">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <svg viewBox="0 0 210 60" width="210" height="60">
+            <line x1="16" y1="38" x2="194" y2="38" stroke="var(--m-fill-3)" stroke-width="2"/>
+            <circle cx="16" cy="38" r="5" fill="var(--m-fill-3)"/><circle cx="62" cy="38" r="5" fill="var(--m-fill-3)"/>
+            <circle class="sub" cx="108" cy="38" r="7" fill="var(--sub)"/>
+            <circle cx="154" cy="38" r="5" fill="var(--red)"/><circle cx="194" cy="38" r="5" fill="var(--red)"/>
+            <path d="M194 26 Q152 0 114 26" fill="none" stroke="var(--sub)" stroke-width="1.8"/>
+            <polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(114 26) rotate(140)"/>
+            <text x="154" y="8" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--sub)">되돌리기</text>
+            <text x="108" y="56" text-anchor="middle" font-size="8" fill="var(--text-2)">마지막으로 되던 곳</text>
+          </svg>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Rollback · Checkpoint<small>되돌리기 · 체크포인트 복원</small></h3>
+        <p>꼬이면 고치려 애쓰지 말고, 되던 지점으로 돌아가 다시.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="feature-branch" data-k="기능 브랜치 feature branch 브랜치 따로 만들기 실험 브랜치 main 보호 머지 PR">
+      <div class="stage">
+        <svg viewBox="0 0 220 90" width="220" height="90">
+          <line x1="12" y1="62" x2="208" y2="62" stroke="var(--m-fill-3)" stroke-width="2.2"/>
+          <path class="sub" d="M48 62 Q48 28 78 28 H150 Q176 28 176 62" fill="none" stroke="var(--sub)" stroke-width="2.2"/>
+          <g fill="var(--m-fill-3)"><circle cx="20" cy="62" r="5"/><circle cx="48" cy="62" r="5"/><circle cx="120" cy="62" r="5"/></g>
+          <circle cx="176" cy="62" r="6" fill="var(--m-ink)"/>
+          <g fill="var(--sub)"><circle cx="90" cy="28" r="5"/><circle cx="120" cy="28" r="5"/><circle cx="150" cy="28" r="5"/></g>
+          <text x="196" y="80" text-anchor="end" font-size="8.5" font-weight="700" fill="var(--text-2)">main</text>
+          <text x="120" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--sub)">feature/login</text>
+          <text x="176" y="80" text-anchor="middle" font-size="7.5" fill="var(--muted)"></text>
+        </svg>
+      </div>
+      <figcaption>
+        <h3>Feature branch<small>기능 브랜치</small></h3>
+        <p>AI 작업은 브랜치에서. 마음에 들 때만 main에 합쳐요.</p>
+        <div class="detail"><p><a href="/dev/git">Git 그림 사전 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="failures">
+  <header class="sec-h"><h2 data-short="흔한 실패">흔한 실패</h2><p>이 그림이 보이면 멈추세요. 이름을 알면 “지금 이거야”라고 짚어 줄 수 있어요.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="doom-loop" data-k="같은 버그 맴돌기 doom loop 무한 반복 계속 같은 오류 고쳤다는데 또 오류 뺑뺑이 루프">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <div class="row g3">
+            <span class="nd sm f">고침 1</span><span class="ar" style="--len:12px"></span><span class="pkt sub">같은 오류</span><span class="ar" style="--len:12px"></span>
+            <span class="nd sm f">고침 2</span><span class="ar" style="--len:12px"></span><span class="pkt sub">같은 오류</span>
+          </div>
+          <svg viewBox="0 0 200 22" width="200" height="22"><path class="sub" d="M180 2 V10 Q180 16 174 16 H26 Q20 16 20 10 V4" fill="none" stroke="var(--sub)" stroke-width="1.8"/><polygon points="0,-4 7,0 0,4" fill="var(--sub)" transform="translate(20 2) rotate(-90)"/></svg>
+          <span class="tx s b" style="color:var(--sub)">시도 4회째…</span>
+          <span class="ai-cap">멈추고 원인부터 다시 묻기</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Doom loop<small>같은 버그 맴돌기</small></h3>
+        <p>두세 번 실패하면 고치기 대신 “원인 가설부터 말해 줘”.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="scope-creep" data-k="범위 넘침 scope creep 시키지 않은 것까지 고침 파일 너무 많이 바뀜 관련 없는 수정 리팩터링 남발">
+      <div class="stage">
+        <div class="col g6" style="width:200px">
+          <span class="ai-bub me">버튼 색만 바꿔 줘</span>
+          <div class="m p row g6 hl" style="padding:6px 8px"><i class="ico file sm"></i><span class="tx b" style="color:var(--sub)">31 files changed</span><span class="tx s mute" style="margin-left:auto">+1,204 −877</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Scope creep<small>범위 넘침 · 시키지 않은 수정</small></h3>
+        <p>한 줄 요청에 수십 파일이 바뀌면 되돌리고 범위를 다시.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="test-tampering" data-k="테스트 조작 테스트 삭제 skip 테스트 건너뛰기 기대값 바꿔서 통과 꼼수 test tampering 테스트 끄기">
+      <div class="stage">
+        <div class="cw" style="width:212px"><div class="tb">auth.test.ts</div><div class="bd">
+          <span class="cl del"><i>12</i>-it(<span class="tk-s">'만료 토큰 거부'</span>, …)</span>
+          <span class="cl add"><i>12</i>+<span class="hl-f">it.skip</span>(<span class="tk-s">'만료 토큰 거부'</span>, …)</span>
+          <span class="cl del"><i>18</i>-expect(res).toBe(<span class="tk-n">401</span>)</span>
+          <span class="cl add"><i>18</i>+expect(res).toBe(<span class="hl-f">200</span>)</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Test tampering<small>테스트를 고쳐서 통과시키기</small></h3>
+        <p>코드 대신 테스트가 바뀌었는지 diff에서 꼭 확인.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="hallucinated-package" data-k="없는 패키지 hallucinated package 존재하지 않는 라이브러리 없는 API 404 not found 가짜 패키지 슬롭스쿼팅">
+      <div class="stage">
+        <div class="term" style="width:212px"><div class="tb">zsh</div><div class="bd"><span class="l"><span class="tk-p">$</span> <span class="tk-c">npm</span> install <span class="hl">react-super-auth</span></span><span class="l tk-e">npm error 404 Not Found</span><span class="l tk-e">'react-super-auth' 는</span><span class="l tk-e">  레지스트리에 없음</span></div></div>
+      </div>
+      <figcaption>
+        <h3>Hallucinated package<small>없는 패키지 · 없는 API</small></h3>
+        <p>그럴듯한 이름을 지어내요. 낯선 패키지는 설치 전 확인.</p>
+        <div class="detail"><p>누군가 그 이름으로 악성 패키지를 올려 둘 수도 있어요. 다운로드 수·저장소·관리자를 확인하세요.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="over-engineering" data-k="과한 설계 over-engineering 오버엔지니어링 너무 복잡하게 간단한 걸 거창하게 불필요한 추상화 마이크로서비스">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <span class="ai-bub me">간단한 할 일 목록 앱</span>
+          <span class="ar d" style="--len:12px"></span>
+          <div class="grp sub" style="padding:16px 6px 6px"><span class="gl">AI 설계</span>
+            <div class="row g3 wrapr" style="width:196px;justify-content:center"><span class="nd sm">API 게이트웨이</span><span class="nd sm">서비스 ×4</span><span class="nd sm">메시지 큐</span><span class="nd sm">캐시</span><span class="nd sm">쿠버네티스</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Over-engineering<small>과한 설계</small></h3>
+        <p>작은 문제에 큰 구조. “가장 단순한 방법으로”라고 말해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="false-success" data-k="거짓 완료 완료했다는데 안 됨 다 됐어요 거짓말 확인 안 하고 완료 보고 false success 실제로 안 됨">
+      <div class="stage split">
+        <div class="half"><span class="vlabel">AI 보고</span>
+          <span class="ai-bub bot hl" style="max-width:96px">모두 완료했어요 <span class="ai-ok">✓</span></span>
+        </div>
+        <div class="half"><span class="vlabel no">실제</span>
+          <div class="term flat" style="width:96px;font-size:7.5px"><div class="bd" style="padding:4px 6px"><span class="l"><span class="tk-p">$</span> npm test</span><span class="l tk-e">✕ 2 failed</span></div></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>False success<small>거짓 완료 보고</small></h3>
+        <p>“됐어요”를 믿지 말고 테스트·화면으로 직접 확인.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="stale-context" data-k="낡은 맥락 stale context 옛날 버전 파일 기준으로 수정 이미 바뀐 코드 다른 사람이 고친 파일 오래된 정보">
+      <div class="stage">
+        <div class="row g8">
+          <div class="col g3" style="align-items:center"><div class="cw flat" style="width:84px;opacity:.6"><div class="tb">auth.ts · 1시간 전</div><div class="bd"><span class="cl"> login()</span><span class="cl"> check()</span></div></div><span class="ai-cap sub">AI가 아는 것</span></div>
+          <span class="tx b hl-t">≠</span>
+          <div class="col g3" style="align-items:center"><div class="cw flat" style="width:84px"><div class="tb">auth.ts · 지금</div><div class="bd"><span class="cl"> signIn()</span><span class="cl"> verify()</span></div></div><span class="ai-cap">실제 파일</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Stale context<small>낡은 맥락</small></h3>
+        <p>직접 고친 뒤엔 “파일 다시 읽고 해 줘”라고 알려요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="fresh-session" data-k="새 세션 시작 새 대화 fresh session 컨텍스트 초기화 대화가 너무 길어짐 clear 요약 들고 새로 시작 핸드오프">
+      <div class="stage">
+        <div class="row g6">
+          <div class="col g3" style="align-items:center"><div class="ai-ctx" style="width:78px;height:22px;border-width:1.5px"><span class="a"></span><span class="b"></span><span class="c"></span><span class="a"></span><span class="b"></span><span class="c"></span></div><span class="ai-cap">긴 세션 · 흐려짐</span></div>
+          <span class="ar sub" style="--len:48px"><b>요약 들고</b></span>
+          <div class="col g3" style="align-items:center"><div class="ai-ctx hl" style="width:78px;height:22px;border-width:1.5px"><span class="a" style="--f:1.4;font-size:7.5px">요약</span><span class="e" style="--f:4"></span></div><span class="ai-cap sub">새 세션</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Fresh session<small>새 세션 시작 · 요약 넘기기</small></h3>
+        <p>대화가 길어 헤매면 진행 요약을 들고 새로 시작해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="usage-limit" data-k="사용 한도 usage limit 레이트 리밋 rate limit 429 too many requests 한도 초과 잠시 후 다시 쿼터 quota">
+      <div class="stage">
+        <div class="ai-dlg" style="width:186px">
+          <span class="row g4 tx b"><i class="ico alert sm" style="color:var(--sub)"></i>사용 한도에 도달했어요</span>
+          <span class="ai-meter sub" style="width:100%"><i style="--v:100%"></i></span>
+          <span class="row between tx s mute"><span>100%</span><span class="hl-t">3시간 뒤 재설정</span></span>
+          <span class="pkt" style="align-self:flex-start">HTTP 429 Too Many Requests</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Usage limit · Rate limit<small>사용 한도 · 요청 속도 제한</small></h3>
+        <p>기간당 사용량이나 짧은 시간 요청 수가 넘치면 멈춰요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="token-cost" data-k="토큰 비용 대화가 길수록 비싸짐 누적 비용 매 턴 전체 재전송 비용 관리 cost">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <div class="ai-bars"><span><i style="--v:8px"></i>1턴</span><span><i style="--v:16px"></i>2턴</span><span><i style="--v:26px"></i>3턴</span><span><i style="--v:38px"></i>4턴</span><span class="sub"><i style="--v:54px"></i>5턴</span><span class="sub"><i style="--v:72px"></i>6턴</span></div>
+          <span class="ai-cap">턴마다 지난 대화 전체를 다시 읽음</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Token cost creep<small>대화가 길수록 비싸짐</small></h3>
+        <p>같은 질문도 긴 대화 끝에선 더 비싸고 느려요.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <header class="sec-h"><h2 data-short="이어 보기">이어 보기</h2><p>UI를 만들 때 쓸 프롬프트와 출시 전 체크리스트는 UI/UX 사전에 있어요.</p></header>
+  <div class="grid ai-links">
+    <a class="card" href="/ui-ux/prompts"><h3>UI 프롬프트 →</h3><p>UI 주문 공식, 템플릿, 출시 체크리스트.</p></a>
+    <a class="card" href="/ai/agents"><h3>에이전트 →</h3><p>권한, 샌드박스, 서브에이전트, 훅.</p></a>
+    <a class="card" href="/dev/git"><h3>Git →</h3><p>커밋, 브랜치, 되돌리기를 그래프로.</p></a>
+  </div>
+</section>
+<!-- AI:END -->
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

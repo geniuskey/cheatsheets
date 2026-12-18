@@ -1,39 +1,55 @@
-# UI/UX Cheatsheet
+# Cheatsheets
 
-바이브코더를 위한 UI/UX 치트시트 — AI에게 원하는 UI를 정확히 말하는 법.
+그림 보고 이름을 찾는 바이브코더용 시각 사전. 머릿속 그림을 정확한 이름으로 바꿔 AI에게 말하세요.
 
-**👉 https://pages.euiyun.com/ui-ux-cheatsheet/**
+**👉 https://cheatsheets.euiyun.com**
 
-단일 `index.html` 하나로 된 한 페이지 레퍼런스입니다. 빌드 과정이 없습니다.
+모든 항목은 **그림 → 이름 → 한 줄** 순서의 카드입니다. 그림에서 주황색으로 표시된 부분이 그 이름의 주인공이고,
+카드를 누르면 크게 보며 쓰임새를 볼 수 있습니다. 빌드 과정이 없는 정적 사이트입니다.
 
-## 담긴 내용
+## 주제
 
-| 카테고리 | 내용 |
+| 주제 | 페이지 |
 | --- | --- |
-| 시작하기 | UI 프롬프트 공식, 바이브코딩 작업 루프, 디자인 용어 사전 |
-| 기초 | 레이아웃·그리드, 간격, 타이포그래피, 색상, 대비, 그림자, radius, 아이콘, 이미지 |
-| 컴포넌트 | 실제로 동작하는 미리보기가 붙은 컴포넌트 이름 사전, 해부도·상태, 라이브러리 비교 |
-| 패턴 | 내비게이션, 폼, 화면 상태, 피드백, 차트, 랜딩, 대시보드, 온보딩, 검색, 모바일, AI 기능, UX 라이팅 |
-| 원칙 | UX 법칙, 게슈탈트, 닐슨 휴리스틱, 시각적 위계, 다크 패턴 |
-| 모션·반응형 | 이징·지속 시간, 브레이크포인트·단위, 다크 모드 |
-| 접근성 | WCAG 기본, ARIA 치트시트 |
-| 코드 | CSS 레시피, 리셋, 디자인 토큰, Tailwind 클래스, z-index·레이아웃 버그 |
-| 프롬프트 | 모호한 말 → 정확한 말, 스타일 키워드, AI 티 안 나게, 복사용 템플릿 |
-| 리소스 · 체크리스트 | 추천 도구, 출시 전 체크리스트(브라우저에 저장), 외워둘 숫자 |
+| [UI/UX](https://cheatsheets.euiyun.com/ui-ux/) | 컴포넌트, 레이아웃, 디자인 기초, UX 패턴, UX 원칙, 스타일·모션, 코드, 프롬프트 |
+| [개발 도구](https://cheatsheets.euiyun.com/dev/) | Git, 터미널, 에디터, 브라우저 개발자 도구 |
+| [웹·서비스](https://cheatsheets.euiyun.com/web/) | URL·HTTP, 서비스 구조, 렌더링·성능, 배포·운영 |
+| [AI·바이브코딩](https://cheatsheets.euiyun.com/ai/) | LLM 기초, 에이전트, 작업 흐름 |
+| [데이터](https://cheatsheets.euiyun.com/data/) | SQL, 정규식, 자료구조, 데이터 형식 |
+
+예전 주소(`pages.euiyun.com/ui-ux-cheatsheet/…`)와 그 시절 앵커(`#components`, `#ux-laws` 등)는 새 주소로 자동 연결됩니다.
 
 ## 기능
 
-- `/` 전체 검색(실시간 필터·하이라이트, `?q=` URL 파라미터 지원)
-- `Ctrl/⌘ + K` 커맨드 팔레트로 섹션·카드·용어 바로 이동
-- 상단 카테고리 메뉴 + 스크롤 위치를 따라가는 사이드바
-- 코드·프롬프트 복사 버튼, 다크 모드, 모바일 드로어, 인쇄 스타일
+- `Ctrl/⌘ + K` 전체 검색: 모든 주제를 한 번에. 영어 이름, 한글 이름, “아래서 올라오는 창” 같은 묘사로도 찾기
+- `/` 현재 페이지 검색(`?q=` 지원), Enter로 첫 카드 크게 보기
+- 카드 크게 보기: `←` `→`로 이웃 카드, 이름·링크 복사
+- “이름만” 보기로 그림과 이름만 빠르게 훑기
+- 다크 모드(`?theme=dark`), 모바일, 인쇄, 체크리스트 진행 상황 저장
 
 ## 로컬에서 보기
 
 ```bash
-open index.html        # 또는
-python3 -m http.server # http://localhost:8000
+node tools/serve.mjs      # http://127.0.0.1:8080/ (운영과 같은 주소 규칙)
 ```
+
+## 만들기
+
+`public/`이 그대로 배포됩니다. 그림 카드 작성 규칙, 목업·도식 키트, 새 페이지 만드는 법은 [AUTHORING.md](AUTHORING.md)에 있습니다.
+
+```bash
+python3 tools/new_page.py <주제> <페이지> "<제목>" "<한 줄 설명>" "<eyebrow>"   # 빈 페이지 만들기
+python3 tools/build_index.py     # 검색 색인(public/assets/search-index.js)과 sitemap.xml 갱신
+python3 tools/build_icons.py     # 아이콘 마스크를 public/assets/style.css에 생성
+node tools/qa.mjs /dev/git --shot out.png --clip "#rebase" [--dark] [--width 390]
+                                 # 헤드리스 Chrome: 넘침·주인공 표시 누락·콘솔 오류 검사
+node tools/qa-all.mjs            # 모든 페이지 × 라이트·다크·모바일 검사
+```
+
+## 배포
+
+Cloudflare Workers 정적 자산(`wrangler.jsonc`)으로 `cheatsheets.euiyun.com`에 배포합니다.
+`npm run deploy`는 색인을 만들고 전체 검사를 통과한 뒤 `wrangler deploy`를 실행합니다(`npm run deploy:preview`는 미리보기 버전만 올림).
 
 ## 기여
 
@@ -41,4 +57,4 @@ python3 -m http.server # http://localhost:8000
 
 ---
 
-MIT License · by [Euiyun Lab](https://euiyun.com)
+MIT License · © 2026 [Euiyun Lab](https://euiyun.com)

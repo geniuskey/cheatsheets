@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드 — 결과를 보며 고르는 CSS·Tailwind·접근성 · Cheatsheets</title>
+<meta name="description" content="가운데 정렬, 말줄임, sticky 헤더, 컨테이너 쿼리 같은 CSS 레시피와 흔한 레이아웃 버그 처방, z-index 체계, 디자인 토큰, Tailwind 클래스, 접근성·ARIA를 결과 미리보기와 함께 보는 코드 치트시트.">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/ui-ux/code">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="코드 — 결과를 보며 고르는 CSS·Tailwind·접근성">
+<meta property="og:description" content="CSS 레시피, 레이아웃 버그 처방, z-index, 디자인 토큰, Tailwind, 접근성·ARIA를 결과 그림과 함께.">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/ui-ux/code">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/ui-ux/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/ui-ux/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* /ui-ux/code — page-only styles (prefix cd-) */
+.card h3 small{font-size:12.5px;color:var(--muted);font-weight:550;letter-spacing:0}
+.card>.stage{border:1px solid var(--border);border-radius:9px;margin:4px 0 10px}
+.card>.cd-note{font-size:13.5px;color:var(--text-2);margin:-2px 0 8px}
+.cd-cards{--ref:400px}
+.cd-cards .stage{--ar:2.5}
+.cd-cards .card{display:flex;flex-direction:column}
+.cd-cards .card pre{margin-bottom:0;flex:1}
+.cd-split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.cd-split>.stage{--ar:1.25;border:1px solid var(--border);border-radius:9px}
+@media (max-width:900px){.cd-split{grid-template-columns:1fr}}
+.cd-codes{margin-top:14px}
+
+/* drawing helpers inside stages */
+.cd-box{border:1.5px dashed var(--m-line-2);border-radius:8px;background:var(--surface);position:relative}
+.cd-box.solid{border-style:solid;border-width:1px;border-color:var(--m-line)}
+.cd-box.bad{border-color:var(--red)}
+.cd-guide-h{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--dim);opacity:.6}
+.cd-guide-v{position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--dim);opacity:.6}
+.cd-tag{display:inline-block;font:650 8.5px/1.35 var(--mono);color:var(--dim);background:var(--dim-soft);padding:1px 5px;border-radius:3px;white-space:nowrap;letter-spacing:-.01em}
+.cd-tag.sub{color:var(--sub);background:var(--sub-soft)}
+.cd-tag.no{color:var(--red);background:var(--red-soft)}
+.cd-tag.ok{color:var(--green);background:var(--green-soft)}
+.cd-tag.k{color:var(--bg);background:var(--m-ink)}
+.cd-hatch{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--dim) 30%,transparent) 0 2px,transparent 2px 5px)}
+.cd-hatch.r{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--red) 40%,transparent) 0 2px,transparent 2px 5px)}
+.cd-mono{font-family:var(--mono);letter-spacing:-.02em}
+.cd-sr{display:inline-flex;align-items:center;gap:4px;background:var(--m-ink);color:var(--bg);font-size:9px;font-weight:650;padding:3px 7px;border-radius:8px;white-space:nowrap;position:relative;line-height:1.3}
+.cd-sr::after{content:"";position:absolute;left:10px;bottom:-4px;border:4px solid transparent;border-top-color:var(--m-ink);border-bottom:0}
+.cd-sr.up::after{bottom:auto;top:-4px;border-top:0;border-bottom:4px solid var(--m-ink)}
+.cd-ring{outline:2px solid var(--blue);outline-offset:2px}
+.cd-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:5px;padding:6px}
+.cd-auto i{height:30px;border-radius:5px;background:var(--m-fill-2)}
+.cd-auto i:first-child{background:var(--sub-soft);outline:1.5px solid var(--sub);outline-offset:-1.5px}
+.cd-clamp1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cd-clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.cd-cq{container-type:inline-size}
+.cd-cqcard{display:grid;gap:5px;padding:6px;background:var(--surface);border:1px solid var(--m-line);border-radius:7px}
+.cd-cqcard .img{height:34px}
+@container (min-width:180px){.cd-cqcard{grid-template-columns:64px 1fr;align-items:center}.cd-cqcard .img{height:44px}}
+.cd-glass-bg{position:relative;overflow:hidden;border-radius:10px;background:#1e1b4b}
+.cd-blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.cd-glass{position:relative;background:rgb(255 255 255 / .28);backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);border:1px solid rgb(255 255 255 / .45);border-radius:12px;color:#fff;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
+.cd-gradtext{background:linear-gradient(90deg,#f97316,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd-mesh{background:radial-gradient(at 20% 20%,#fde68a 0,transparent 50%),radial-gradient(at 80% 0%,#fbcfe8 0,transparent 50%),radial-gradient(at 70% 100%,#bfdbfe 0,transparent 55%),#fff;border-radius:10px;border:1px solid var(--m-line)}
+.cd-snap{display:flex;gap:8px;padding:8px 0 8px 12px;overflow:hidden}
+.cd-snap>div{flex:0 0 118px}
+.cd-native{accent-color:var(--sub);margin:0}
+.cd-native[type=range]{width:110px}
+.cd-fit{width:96px;height:68px;border-radius:6px;background:var(--m-fill);border:1px solid var(--m-line);display:block}
+.cd-iso text{font:700 9px var(--mono);fill:var(--text-2)}
+.cd-iso text.n{fill:var(--muted);font-weight:600}
+.cd-iso text.sub{fill:var(--sub)}
+.cd-scroll-v{position:absolute;right:0;top:13px;bottom:0;width:6px;background:var(--m-fill);border-left:1px solid var(--m-line)}
+.cd-scroll-v::after{content:"";position:absolute;left:1px;right:1px;top:6px;height:28px;border-radius:9px;background:var(--m-fill-3)}
+.cd-scroll-h{position:absolute;left:0;right:6px;bottom:0;height:6px;background:var(--red-soft);border-top:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
+.cd-scroll-h::after{content:"";position:absolute;top:1px;bottom:1px;left:4px;width:70%;border-radius:9px;background:var(--red)}
+.cd-tw-row{display:grid;grid-template-columns:34px 1fr 30px;align-items:center;gap:6px}
+.cd-tw-row i{display:block;height:9px;border-radius:2px;background:var(--m-fill-3)}
+.cd-tw-row.on i{background:var(--sub)}
+.cd-swatch{display:flex;flex-direction:column;gap:2px;font:650 8px var(--mono);color:var(--muted);min-width:0}
+.cd-swatch i{display:block;height:22px;border-radius:5px;border:1px solid var(--m-line)}
+.cd-gauge{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 96%,var(--m-fill-2) 96% 100%);position:relative}
+.cd-gauge::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.cd-gauge b{position:relative;font-size:15px;color:var(--green);font-weight:800}
+.cd-h{font-weight:800;color:var(--text);white-space:nowrap}
+.cd-split>.stage{--ref:250px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<header class="page-hero">
+  <span class="eyebrow">07 · 코드</span>
+  <h1>결과를 보고, 코드를 고르세요</h1>
+  <p>자주 찾는 CSS 한 줄, 흔한 레이아웃 버그 처방, z-index, 디자인 토큰, Tailwind, 접근성·ARIA. 모든 코드 위에 그 결과가 있습니다.</p>
+  <div class="stats" id="pageStats"></div>
+</header>
+
+<!-- ============ CSS RECIPES ============ -->
+<section class="sec" id="css-recipes">
+  <header class="sec-h"><h2 data-short="CSS 레시피">CSS 레시피</h2><p>결과 그림을 보고 고르세요. 아래 코드가 그 결과를 만듭니다.</p></header>
+  <div class="grid g2 cd-cards">
+
+    <div class="card" id="rc-center" data-k="가운데 정렬 center 중앙 place-items margin auto 가로 세로">
+      <h3>Center<small>가운데 정렬</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14">
+          <div class="cd-box" style="width:170px;height:110px;display:grid;place-items:center">
+            <span class="cd-guide-h"></span><span class="cd-guide-v"></span>
+            <span class="hl" style="display:block;width:46px;height:32px;border-radius:7px;background:var(--sub)"></span>
+            <span class="cd-tag abs" style="left:6px;top:6px">place-items: center</span>
+          </div>
+          <div class="cd-box" style="width:170px;height:110px">
+            <span class="m flat abs" style="left:36px;top:34px;width:95px;height:48px"></span>
+            <span class="cd-hatch abs" style="left:0;top:34px;width:36px;height:48px"></span>
+            <span class="cd-hatch abs" style="right:0;top:34px;width:36px;height:48px"></span>
+            <span class="cd-tag abs" style="left:6px;top:6px">margin-inline: auto</span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 가로세로 가운데 — grid */</span>
+.center { display: grid; place-items: center; }
+<span class="c-c">/* flex */</span>
+.center { display: flex; align-items: center; justify-content: center; }
+<span class="c-c">/* 블록 가로 가운데 */</span>
+.box { margin-inline: auto; max-width: 720px; }
+<span class="c-c">/* 절대 위치 가운데 */</span>
+.abs { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-flex" data-k="flexbox flex 가로 배치 오른쪽 끝 밀기 margin-left auto space-between no-shrink grow">
+      <h3>Flex row<small>가로 배치 · 오른쪽으로 밀기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="col g10" style="width:352px">
+          <div class="m row g8" style="padding:0 10px;height:36px">
+            <span class="tx b">Acme</span><span class="tx mute">제품</span><span class="tx mute">가격</span>
+            <span class="grow cd-hatch" style="align-self:stretch;margin:6px 0;border-radius:3px;display:grid;place-items:center"><span class="cd-tag">margin-left: auto</span></span>
+            <span class="row g4 hl" style="border-radius:6px"><span class="btn g sm">로그인</span><span class="btn sm">시작하기</span></span>
+          </div>
+          <div class="m row g8" style="padding:0 10px;height:38px">
+            <span class="av"></span>
+            <span class="tx b cd-clamp1 grow">2026 연간 사업계획서 — 마케팅·영업·제품 로드맵 최종본</span>
+            <span class="cd-tag">flex: 1; min-width: 0</span>
+            <span class="btn o sm">열기</span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code>.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }  <span class="c-c">/* 양 끝 정렬 */</span>
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }   <span class="c-c">/* 남은 공간 + 말줄임 허용 */</span>
+.no-shrink { flex: none; }         <span class="c-c">/* 아이콘·아바타 찌그러짐 방지 */</span>
+.push-right { margin-left: auto; } <span class="c-c">/* 오른쪽 끝으로 밀기 */</span></code></pre>
+    </div>
+
+    <div class="card" id="rc-auto-grid" data-k="자동 반응형 그리드 auto-fit auto-fill minmax 미디어쿼리 없이 카드 그리드">
+      <h3>Auto-fit grid<small>미디어쿼리 없는 반응형 카드 그리드</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 start">
+          <div class="col g4 start"><span class="cd-tag">넓은 칸 → 4열</span>
+            <div class="cd-box solid cd-auto" style="width:232px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="col g4 start"><span class="cd-tag">좁은 칸 → 2열</span>
+            <div class="cd-box solid cd-auto" style="width:112px"><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+<pre data-lang="css"><code>.auto  { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+<span class="c-c">/* 칸이 240px보다 좁은 화면에서도 넘치지 않게 */</span>
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.span-2 { grid-column: span 2; }
+.full   { grid-column: 1 / -1; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-sidebar-layout" data-k="사이드바 레이아웃 sidebar layout grid 260px minmax 0 1fr 대시보드">
+      <h3>Sidebar layout<small>사이드바 + 본문</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="scr" style="width:344px;height:122px">
+          <div class="body" style="display:grid;grid-template-columns:100px minmax(0,1fr)">
+            <div class="col g4" style="padding:9px 8px;background:var(--surface-2);border-right:1px solid var(--m-line)">
+              <span class="ln t" style="--w:55%;margin-bottom:3px"></span>
+              <span class="ln sub" style="--w:80%"></span><span class="ln" style="--w:65%"></span><span class="ln" style="--w:72%"></span><span class="ln" style="--w:58%"></span>
+            </div>
+            <div class="col g6" style="padding:9px 10px">
+              <span class="ln t" style="--w:40%"></span>
+              <div class="row g4"><span class="m flat grow" style="height:26px"></span><span class="m flat grow" style="height:26px"></span><span class="m flat grow" style="height:26px"></span></div>
+              <span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span>
+            </div>
+          </div>
+          <span class="dim-x" style="left:0;bottom:12px;width:100px"><b>260px</b></span>
+          <span class="dim-x" style="left:100px;bottom:12px;width:244px"><b>minmax(0, 1fr)</b></span>
+        </div>
+      </div>
+<pre data-lang="css"><code>.sidebar-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+<span class="c-c">/* 1fr 대신 minmax(0, 1fr): 긴 표·코드가 본문을 밀어내지 않게 */</span>
+@media (max-width: 767px) { .sidebar-layout { grid-template-columns: 1fr; } }  <span class="c-c">/* 모바일: 사이드바는 drawer로 */</span></code></pre>
+    </div>
+
+    <div class="card" id="rc-sticky-footer" data-k="푸터 하단 고정 sticky footer grid-template-rows auto 1fr auto 100dvh 짧은 페이지">
+      <h3>Sticky footer<small>내용이 짧아도 푸터는 바닥에</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 start">
+          <div class="col g4 start"><span class="cd-tag no">기본: 푸터가 중간에 뜸</span>
+            <div class="scr" style="width:164px;height:104px"><div class="body">
+              <span style="height:12px;background:var(--m-fill-3);flex:none"></span>
+              <div class="col g3" style="padding:7px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span></div>
+              <span style="height:15px;background:var(--m-fill-2);flex:none;border-block:1px solid var(--m-line)"></span>
+            </div></div></div>
+          <div class="col g4 start"><span class="cd-tag ok">grid rows: auto 1fr auto</span>
+            <div class="scr" style="width:164px;height:104px"><div class="body" style="display:grid;grid-template-rows:auto 1fr auto">
+              <span style="height:12px;background:var(--m-fill-3)"></span>
+              <div class="col g3" style="padding:7px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span></div>
+              <span class="hl-s" style="height:15px;border-top:1px solid"></span>
+            </div></div></div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 헤더·본문·푸터 (푸터 하단 고정) */</span>
+body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-truncate" data-k="말줄임 한 줄 truncate ellipsis text-overflow 점점점 긴 파일명 긴 URL 넘침">
+      <h3>Truncate<small>한 줄 말줄임 · 긴 URL 넘침 방지</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="m col g0" style="width:300px;padding:4px">
+          <div class="li hl"><i class="ico file sm"></i><span class="cd-clamp1 grow tx b">2026_연간_사업계획서_최종_진짜최종_v3.pdf</span><span class="tx mute">2.4MB</span></div>
+          <div class="li"><i class="ico file sm"></i><span class="cd-clamp1 grow tx">고객사_미팅_회의록_12월_둘째주_정리본.docx</span><span class="tx mute">88KB</span></div>
+          <div class="li"><i class="ico file sm"></i><span class="cd-clamp1 grow tx">디자인_시스템_컴포넌트_가이드라인_초안.fig</span><span class="tx mute">12MB</span></div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 한 줄 말줄임 (flex 자식이면 min-width: 0도 필요) */</span>
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+<span class="c-c">/* 긴 URL·영문 넘침 방지 */</span>
+.break { overflow-wrap: anywhere; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-line-clamp" data-k="여러 줄 말줄임 line clamp 2줄 -webkit-line-clamp 카드 설명">
+      <h3>Line clamp<small>여러 줄 말줄임</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="m row g10 start" style="width:344px;padding:9px">
+          <span class="img" style="width:78px;height:60px;flex:none"></span>
+          <div class="col g3 grow">
+            <span class="tx t">제주 한 달 살기, 직접 해보니</span>
+            <span class="tx cd-clamp2 hl" style="line-height:1.45;border-radius:3px">숙소 구하기부터 동네 마트, 렌터카, 아이 학교까지 한 달 동안 직접 살면서 알게 된 비용과 팁을 정리했어요. 생각보다 돈이 덜 든 항목과 더 든 항목을 비교해 보면</span>
+            <span class="tx s mute">여행 · 8분 읽기</span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 여러 줄 말줄임 (Tailwind: line-clamp-2) */</span>
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-text-wrap" data-k="text-wrap balance pretty 제목 줄바꿈 균형 고아 단어 한 단어만 남는 줄 keep-all">
+      <h3>text-wrap: balance<small>제목 줄 길이 맞추기 · 외톨이 단어 방지</small></h3>
+      <div class="stage split" aria-hidden="true">
+        <div class="half"><span class="vlabel">기본</span><span class="cd-h" style="font-size:13px;line-height:1.35">30분 만에 끝내는 디자인 시스템<br>입문</span></div>
+        <div class="half"><span class="vlabel sub">balance</span><span class="cd-h hl" style="font-size:13px;line-height:1.35;border-radius:3px">30분 만에 끝내는<br>디자인 시스템 입문</span></div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 제목 줄바꿈 균형, 본문 고아 단어 방지 */</span>
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+<span class="c-c">/* 한글은 단어 중간에서 끊지 않기 */</span>
+body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-sticky-header" data-k="sticky header 고정 헤더 블러 반투명 backdrop-filter blur 스크롤해도 위에 붙는">
+      <h3>Sticky header<small>스크롤해도 붙어 있는 반투명 헤더</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="scr" style="width:344px;height:124px">
+          <div class="body" style="overflow:hidden">
+            <div class="col g4" style="padding:0 10px;margin-top:8px">
+              <span class="img" style="height:58px"></span>
+              <span class="ln t" style="--w:50%"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span>
+            </div>
+            <div class="row g8 abs" style="left:0;right:0;top:0;height:30px;padding:0 10px;background:color-mix(in srgb,var(--surface) 58%,transparent);backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%);border-bottom:1.5px solid var(--sub)">
+              <span class="tx b">Acme</span><span class="ln s" style="--w:22px;background:var(--m-fill-3)"></span><span class="ln s" style="--w:22px;background:var(--m-fill-3)"></span><span class="ln s" style="--w:22px;background:var(--m-fill-3)"></span>
+              <span class="btn sm" style="margin-left:auto">시작하기</span>
+            </div>
+            <span class="cd-tag sub abs" style="right:8px;top:36px">sticky · blur(12px)</span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code>.header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgb(255 255 255 / .8); }</code></pre>
+    </div>
+
+    <div class="card" id="rc-scroll-snap" data-k="캐러셀 가로 스크롤 scroll snap 스냅 슬라이더 넘기기 peek">
+      <h3>Scroll snap<small>딱딱 멈추는 가로 스크롤</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="cd-box solid" style="width:350px;height:112px;overflow:hidden">
+          <div class="cd-snap">
+            <div class="m col g3 hl" style="padding:5px"><span class="img" style="height:50px"></span><span class="ln t" style="--w:70%"></span><span class="ln s" style="--w:50%"></span></div>
+            <div class="m col g3" style="padding:5px"><span class="img" style="height:50px;filter:hue-rotate(160deg)"></span><span class="ln t" style="--w:60%"></span><span class="ln s" style="--w:45%"></span></div>
+            <div class="m col g3" style="padding:5px"><span class="img" style="height:50px;filter:hue-rotate(260deg)"></span><span class="ln t" style="--w:70%"></span><span class="ln s" style="--w:50%"></span></div>
+          </div>
+          <span class="abs" style="left:12px;top:0;bottom:0;border-left:1.5px dashed var(--sub)"></span>
+          <span class="cd-tag sub abs" style="left:16px;bottom:5px">scroll-snap-align: start</span>
+          <span class="abs row g3 tx mute" style="right:10px;bottom:6px"><i class="ico arrow-left sm"></i>스와이프</span>
+        </div>
+      </div>
+<pre data-lang="css"><code>.carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.carousel > * { flex: 0 0 80%; scroll-snap-align: start; }  <span class="c-c">/* 다음 카드가 살짝 보이게(peek) */</span></code></pre>
+    </div>
+
+    <div class="card" id="rc-scroll-lock" data-k="스크롤 잠금 모달 열렸을 때 배경 스크롤 overscroll-behavior scrollbar-gutter stable 레이아웃 흔들림">
+      <h3>Scroll lock<small>모달 뒤 스크롤 잠금 · 스크롤 전파 막기</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="scr" style="width:344px;height:124px">
+          <div class="body">
+            <div class="col g4" style="padding:8px 16px 0 10px"><span class="ln t" style="--w:40%"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:75%"></span><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span></div>
+            <div class="ov"></div>
+            <div class="m lift abs col g4" style="z-index:3;left:120px;top:10px;width:160px;padding:8px">
+              <span class="tx b">알림 설정</span>
+              <div class="row g4" style="height:44px">
+                <div class="col g4 grow" style="overflow:hidden"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span><span class="ln" style="--w:80%"></span></div>
+                <span style="width:4px;align-self:stretch;border-radius:9px;background:var(--m-fill);position:relative"><span style="position:absolute;left:0;right:0;top:4px;height:18px;border-radius:9px;background:var(--sub)"></span></span>
+              </div>
+              <span class="cd-tag sub">overscroll-behavior: contain</span>
+            </div>
+          </div>
+          <span class="row g3 abs cd-tag k" style="left:10px;bottom:8px;z-index:4"><i class="ico lock xs"></i> overflow: hidden</span>
+        </div>
+      </div>
+<pre data-lang="css"><code>.modal-open { overflow: hidden; }          <span class="c-c">/* 배경 스크롤 잠금 */</span>
+.scroll { overscroll-behavior: contain; }  <span class="c-c">/* 안쪽 끝에 닿아도 배경으로 전파 안 됨 */</span>
+.stable { scrollbar-gutter: stable; }      <span class="c-c">/* 스크롤바로 인한 레이아웃 흔들림 방지 */</span></code></pre>
+    </div>
+
+    <div class="card" id="rc-glass" data-k="글래스모피즘 glassmorphism 유리 반투명 블러 backdrop-filter frosted glass">
+      <h3>Glassmorphism<small>반투명 + 블러 유리 효과</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="cd-glass-bg" style="width:350px;height:122px;display:grid;place-items:center">
+          <span class="cd-blob" style="width:116px;height:116px;left:52px;top:-24px;background:#a78bfa"></span>
+          <span class="cd-blob" style="width:92px;height:92px;left:176px;top:52px;background:#f472b6"></span>
+          <span class="cd-blob" style="width:84px;height:84px;right:34px;top:-14px;background:#fb923c"></span>
+          <div class="cd-glass col g4 hl" style="width:176px;padding:12px 14px">
+            <span style="color:#fff;font-size:12.5px;font-weight:800">Glass card</span>
+            <span class="ln" style="--w:85%;background:rgb(255 255 255 / .65)"></span><span class="ln" style="--w:60%;background:rgb(255 255 255 / .5)"></span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 화려한 배경 위에서만 효과가 납니다 */</span>
+.glass { background: rgb(255 255 255 / .6); backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgb(255 255 255 / .3); }</code></pre>
+    </div>
+
+    <div class="card" id="rc-gradient-text" data-k="그라디언트 텍스트 gradient text background-clip text 글자 그라데이션">
+      <h3>Gradient text<small>그라디언트 글자</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="col g4 start hl-t" style="width:344px">
+          <span class="cd-gradtext" style="font-size:38px;font-weight:850;letter-spacing:-.045em;line-height:1.08">Ship faster.</span>
+          <span class="cd-gradtext" style="font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.2">회의록을 5분 만에 할 일로</span>
+          <span class="cd-tag" style="margin-top:4px">background-clip: text · 핵심 한 줄에만</span>
+        </div>
+      </div>
+<pre data-lang="css"><code>.grad-text { background: linear-gradient(90deg, #f97316, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-mesh" data-k="메시 그라디언트 mesh gradient 배경 radial-gradient 부드러운 배경 헤어라인 hairline 1px 테두리">
+      <h3>Mesh gradient<small>부드러운 그라디언트 배경 · 헤어라인</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="cd-mesh col g6 start hl" style="width:350px;height:118px;padding:16px 18px;justify-content:center">
+          <span style="font-size:18px;font-weight:850;letter-spacing:-.03em;color:#16171a;line-height:1.2">팀 일정을 한곳에서</span>
+          <span class="ln" style="--w:55%;background:rgb(0 0 0 / .12)"></span>
+          <span class="row g6"><span class="btn sm" style="background:#16171a;color:#fff">시작하기</span><span class="cd-tag">radial-gradient × 3</span></span>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 노이즈 없는 부드러운 그라디언트 배경 */</span>
+.mesh { background: radial-gradient(at 20% 20%, #fde68a 0, transparent 50%), radial-gradient(at 80% 0%, #fbcfe8 0, transparent 50%), #fff; }
+<span class="c-c">/* 1px 헤어라인 보더 (레이아웃에 영향 없음) */</span>
+.hairline { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }</code></pre>
+    </div>
+
+    <div class="card" id="rc-has" data-k=":has 부모 선택자 :is :where 모던 CSS 선택자 nesting 중첩 구분선 invalid">
+      <h3>:has() · modern selectors<small>자식 상태로 부모 꾸미기 · :is · :where · 중첩</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 start">
+          <div class="col g3 start" style="width:150px"><span class="lbl">이메일</span><span class="inp"><span class="v">you@company.com</span></span><span class="cd-tag ok" style="margin-top:3px">input:valid</span></div>
+          <div class="col g3 start" style="width:150px"><span class="lbl hl" style="color:var(--red);border-radius:3px">이메일</span><span class="inp e"><span class="v">you@company</span></span><span class="cd-tag no" style="margin-top:3px">.field:has(input:invalid)</span></div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* :has — 자식 상태로 부모 스타일 */</span>
+.field:has(input:invalid) label { color: var(--danger); }
+.card:has(img) { padding-top: 0; }
+<span class="c-c">/* :is / :where — 선택자 묶기 (where는 우선순위 0) */</span>
+:is(h1, h2, h3) { line-height: 1.2; }
+<span class="c-c">/* 마지막 아이템 제외 구분선 */</span>
+.list > * + * { border-top: 1px solid var(--border); }
+<span class="c-c">/* 중첩 (네이티브 CSS nesting) */</span>
+.card { &amp;:hover { box-shadow: var(--shadow-lg); } .title { font-weight: 600; } }</code></pre>
+    </div>
+
+    <div class="card" id="rc-form-reset" data-k="폼 리셋 accent-color 체크박스 색 라디오 슬라이더 font inherit placeholder disabled cursor field-sizing 자동 높이">
+      <h3>Form reset<small>폼 요소 리셋 · accent-color</small></h3>
+      <div class="stage" aria-hidden="true" inert>
+        <div class="col g10" style="width:340px">
+          <div class="row g14">
+            <label class="row g4 tx b"><input class="cd-native" type="checkbox" checked tabindex="-1"> 약관 동의</label>
+            <label class="row g4 tx b"><input class="cd-native" type="radio" checked tabindex="-1"> 월간</label>
+            <input class="cd-native" type="range" value="65" tabindex="-1">
+            <span class="cd-tag sub hl">accent-color</span>
+          </div>
+          <div class="row g8">
+            <span class="inp" style="width:150px"><span>예: 홍길동</span></span><span class="cd-tag">::placeholder</span>
+            <span class="btn dis" style="margin-left:auto">저장</span><span class="cd-tag">not-allowed</span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code>input, button, textarea, select { font: inherit; color: inherit; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--primary); }
+::placeholder { color: var(--muted); opacity: 1; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+textarea { field-sizing: content; min-height: 3lh; } <span class="c-c">/* 자동 높이 (지원 브라우저) */</span></code></pre>
+    </div>
+
+    <div class="card" id="rc-object-fit" data-k="이미지 비율 aspect-ratio object-fit cover contain 썸네일 찌그러짐 잘림">
+      <h3>aspect-ratio + object-fit<small>비율 고정 썸네일 · 찌그러짐 방지</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 start">
+          <div class="col g4" style="align-items:center"><img class="cd-fit hl" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%23fde2d4'/%3E%3Ccircle cx='150' cy='30' r='14' fill='%23fff7e0'/%3E%3Cpath d='M0 100V70l45-35 35 27 38-34 47 38 35-20v54z' fill='%23f2b79e'/%3E%3Cpath d='M0 100V86l60-26 50 20 50-22 40 17v25z' fill='%23e99d80'/%3E%3C/svg%3E" style="object-fit:cover"><span class="cd-tag sub">cover · 꽉 채움</span></div>
+          <div class="col g4" style="align-items:center"><img class="cd-fit" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%23fde2d4'/%3E%3Ccircle cx='150' cy='30' r='14' fill='%23fff7e0'/%3E%3Cpath d='M0 100V70l45-35 35 27 38-34 47 38 35-20v54z' fill='%23f2b79e'/%3E%3Cpath d='M0 100V86l60-26 50 20 50-22 40 17v25z' fill='%23e99d80'/%3E%3C/svg%3E" style="object-fit:contain"><span class="cd-tag">contain · 로고</span></div>
+          <div class="col g4" style="align-items:center"><img class="cd-fit" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%23fde2d4'/%3E%3Ccircle cx='150' cy='30' r='14' fill='%23fff7e0'/%3E%3Cpath d='M0 100V70l45-35 35 27 38-34 47 38 35-20v54z' fill='%23f2b79e'/%3E%3Cpath d='M0 100V86l60-26 50 20 50-22 40 17v25z' fill='%23e99d80'/%3E%3C/svg%3E" style="object-fit:fill"><span class="cd-tag no">fill · 찌그러짐</span></div>
+        </div>
+      </div>
+<pre data-lang="css"><code>img { max-width: 100%; height: auto; display: block; }
+.thumb { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.logo  { object-fit: contain; }
+<span class="c-c">/* 이미지 위 텍스트 가독성 */</span>
+.hero::after { background: linear-gradient(to top, rgb(0 0 0 / .65), transparent 60%); }</code></pre>
+    </div>
+
+    <div class="card" id="rc-fluid-type" data-k="유동 타이포 clamp fluid typography 반응형 글자 크기 vw 미디어쿼리 없이 섹션 여백">
+      <h3>Fluid type · clamp()<small>화면 폭 따라 부드럽게 커지는 글자</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14">
+          <svg class="cd-iso" viewBox="0 0 230 124" width="230" height="124">
+            <line x1="26" y1="102" x2="222" y2="102" stroke="var(--m-line-2)"/>
+            <line x1="26" y1="8" x2="26" y2="102" stroke="var(--m-line-2)"/>
+            <line x1="26" y1="89" x2="222" y2="89" stroke="var(--m-fill-2)" stroke-dasharray="3 3"/>
+            <line x1="26" y1="25" x2="222" y2="25" stroke="var(--m-fill-2)" stroke-dasharray="3 3"/>
+            <polyline points="26,89 46,89 166,25 222,25" fill="none" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="2" y="92" class="n">32</text><text x="2" y="28" class="n">56</text>
+            <text x="28" y="116" class="n">360</text><text x="92" y="116" class="n">768</text><text x="196" y="116" class="n">1440</text>
+            <text x="32" y="82" class="sub">2rem</text>
+            <text x="88" y="70" class="sub" transform="rotate(-28 88 70)">1.2rem + 3.5vw</text>
+            <text x="176" y="19" class="sub">3.5rem</text>
+          </svg>
+          <div class="col g6 start">
+            <span class="row g6" style="align-items:baseline"><span class="cd-h" style="font-size:15px">Aa</span><span class="cd-tag">360 → 32px</span></span>
+            <span class="row g6" style="align-items:baseline"><span class="cd-h" style="font-size:21px">Aa</span><span class="cd-tag">768 → 44px</span></span>
+            <span class="row g6" style="align-items:baseline"><span class="cd-h hl-t" style="font-size:27px">Aa</span><span class="cd-tag sub">1440 → 56px</span></span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 화면 폭에 따라 32px ~ 56px 사이로 부드럽게 */</span>
+h1 { font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+p  { max-width: 65ch; line-height: 1.7; text-wrap: pretty; }
+<span class="c-c">/* 미디어쿼리 없는 유동 여백 */</span>
+section { padding-block: clamp(48px, 8vw, 112px); }</code></pre>
+    </div>
+
+    <div class="card" id="rc-container-query" data-k="컨테이너 쿼리 container query @container 부모 크기에 반응 카드 레이아웃 cqi">
+      <h3>Container query<small>화면이 아니라 부모 크기에 반응</small></h3>
+      <div class="stage" aria-hidden="true">
+        <div class="row g14 start">
+          <div class="col g4 start"><span class="cd-tag">사이드바 칸 → 세로</span>
+            <div class="cd-box cd-cq" style="width:118px;padding:6px"><div class="cd-cqcard"><span class="img"></span><span class="col g3"><span class="ln t" style="--w:80%"></span><span class="ln s" style="--w:60%"></span></span></div></div></div>
+          <div class="col g4 start"><span class="cd-tag sub">본문 칸 → 가로</span>
+            <div class="cd-box cd-cq hl" style="width:220px;padding:6px"><div class="cd-cqcard"><span class="img"></span><span class="col g3"><span class="ln t" style="--w:80%"></span><span class="ln s" style="--w:90%"></span><span class="ln s" style="--w:60%"></span></span></div></div></div>
+        </div>
+      </div>
+<pre data-lang="css"><code>.card-wrap { container-type: inline-size; }
+@container (min-width: 420px) {
+  .card { display: grid; grid-template-columns: 140px 1fr; }
+}</code></pre>
+    </div>
+
+    <div class="card" id="rc-focus-visible" data-k="포커스 링 focus-visible outline 키보드 탭 포커스 표시 마우스 클릭 시 링 없음">
+      <h3>:focus-visible<small>키보드일 때만 보이는 포커스 링</small></h3>
+      <div class="stage split" aria-hidden="true">
+        <div class="half"><span class="vlabel">마우스 클릭</span>
+          <div class="col g8" style="align-items:center">
+            <div class="row g6" style="position:relative"><span class="btn o">취소</span><span class="btn">저장</span><i class="ico cursor abs" style="right:-6px;bottom:-12px;color:var(--m-ink)"></i></div>
+            <span class="cd-tag" style="margin-top:6px">링 없음</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel sub">키보드 Tab</span>
+          <div class="col g8" style="align-items:center">
+            <div class="row g6"><span class="btn o">취소</span><span class="btn cd-ring">저장</span></div>
+            <span class="row g4" style="margin-top:6px"><span class="kbd">Tab</span><span class="cd-tag sub">:focus-visible</span></span>
+          </div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* outline: none 금지. 키보드 포커스에만 링 */</span>
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }</code></pre>
+    </div>
+
+    <div class="card" id="rc-scroll-padding" data-k="앵커 이동 고정 헤더에 가림 scroll-padding-top scroll-behavior smooth 목차 링크 제목이 가려짐">
+      <h3>scroll-padding-top<small>앵커로 이동해도 제목이 헤더에 안 가리게</small></h3>
+      <div class="stage split" aria-hidden="true">
+        <div class="half"><span class="vlabel no">보정 없음</span>
+          <div class="scr bare" style="width:150px;height:96px"><div class="body">
+            <div class="col g4" style="padding:4px 9px 0"><span class="tx t" style="opacity:.35">요금제 비교</span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:80%"></span><span class="ln" style="--w:60%"></span></div>
+            <span class="abs row" style="left:0;right:0;top:0;height:16px;background:var(--m-ink);padding:0 7px"><span class="ln s" style="--w:26px;background:var(--bg);opacity:.6"></span></span>
+            <span class="abs" style="left:4px;right:4px;top:2px;height:16px;border:1.5px dashed var(--red);border-radius:4px"></span>
+          </div></div>
+        </div>
+        <div class="half"><span class="vlabel ok">scroll-padding</span>
+          <div class="scr bare" style="width:150px;height:96px"><div class="body">
+            <div class="col g4" style="padding:30px 9px 0"><span class="tx t hl-t">요금제 비교</span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:80%"></span></div>
+            <span class="abs row" style="left:0;right:0;top:0;height:16px;background:var(--m-ink);padding:0 7px"><span class="ln s" style="--w:26px;background:var(--bg);opacity:.6"></span></span>
+            <span class="dim-y" style="right:14px;top:16px;height:14px"><b>72px</b></span>
+          </div></div>
+        </div>
+      </div>
+<pre data-lang="css"><code><span class="c-c">/* 고정 헤더 높이만큼 앵커 위치 보정 */</span>
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LAYOUT BUGS ============ -->
+<section class="sec" id="layout-bugs">
+  <header class="sec-h"><h2 data-short="레이아웃 버그">흔한 레이아웃 버그</h2><p>왼쪽이 증상, 오른쪽이 처방. AI에게 고쳐 달라고 할 때 처방 한 줄을 그대로 말하세요.</p></header>
+  <div class="figs l">
+
+    <figure class="fig" id="bug-flex-min-width" data-k="flex 말줄임 안 됨 텍스트가 넘침 min-width 0 ellipsis truncate 안됨 카드 밖으로">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8 start" style="width:100%">
+            <div class="m row g4" style="width:96px;padding:6px;border-color:var(--red)"><span class="av sm"></span><span class="tx b">아주 긴 프로젝트 이름</span></div>
+            <span class="cd-tag no">min-width: auto (기본)</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8 start" style="width:100%">
+            <div class="m row g4" style="width:96px;padding:6px"><span class="av sm"></span><span class="tx b cd-clamp1 hl-t">아주 긴 프로젝트 이름</span></div>
+            <span class="cd-tag ok">min-width: 0</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Flex item overflow<small>flex 자식 말줄임이 안 됨 · min-width: 0</small></h3>
+        <p>flex 자식은 내용보다 작아지지 않아요. 줄어들 자식에 <code>min-width: 0</code>.</p>
+        <div class="detail"><p><code>.grow { flex: 1; min-width: 0; }</code>에 <code>.truncate</code>를 함께 쓰면 말줄임이 됩니다.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-grid-blowout" data-k="그리드 열 넘침 grid blowout 1fr 넘침 minmax 0 1fr 긴 URL 코드 블록이 레이아웃을 밀어냄">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8 start" style="width:100%">
+            <div class="cd-box solid bad" style="width:100px;padding:4px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+                <span class="tx cd-mono" style="font-size:8px;background:var(--red-soft);color:var(--red);padding:4px 3px;border-radius:3px">https://ex.com/aaaa.png</span>
+                <span class="tx b" style="background:var(--m-fill);padding:4px 5px;border-radius:3px">B</span>
+              </div>
+            </div>
+            <span class="cd-tag no">1fr = minmax(auto, 1fr)</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8 start" style="width:100%">
+            <div class="cd-box solid hl" style="width:100px;padding:4px">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px">
+                <span class="tx cd-mono" style="font-size:8px;white-space:normal;overflow-wrap:anywhere;background:var(--m-fill);padding:4px 3px;border-radius:3px">https://ex.com/aaaa.png</span>
+                <span class="tx b" style="background:var(--m-fill);padding:4px 5px;border-radius:3px">B</span>
+              </div>
+            </div>
+            <span class="cd-tag ok">minmax(0, 1fr)</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Grid blowout<small>grid 열이 넘침 · minmax(0, 1fr)</small></h3>
+        <p>긴 URL·코드가 1fr 열을 밀어내요. <code>minmax(0, 1fr)</code> + <code>overflow-wrap: anywhere</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-image-gap" data-k="이미지 아래 틈 빈 공간 inline 이미지 gap under image display block 몇 픽셀">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div class="cd-box solid" style="width:112px;overflow:hidden;border-radius:6px"><span class="img r0" style="display:block;height:62px"></span><span class="cd-hatch r" style="display:block;height:7px"></span></div>
+            <span class="cd-tag no">img는 inline → 아래 틈</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div class="cd-box solid hl" style="width:112px;overflow:hidden;border-radius:6px"><span class="img r0" style="display:block;height:62px"></span></div>
+            <span class="cd-tag ok">img { display: block }</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Gap under image<small>이미지 아래 몇 px 틈 · display: block</small></h3>
+        <p>이미지는 글자처럼 줄 위에 앉아 아래가 떠요. <code>display: block</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-100vw" data-k="가로 스크롤 생김 100vw 모바일 가로 스크롤 horizontal scroll 넘치는 요소 찾기 outline red">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div class="scr" style="width:124px;height:100px">
+              <div class="body"><div class="col g3" style="padding:6px 12px 0 7px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span></div>
+                <span class="abs" style="left:0;width:calc(100% + 12px);top:30px;height:32px;background:var(--sub)"></span></div>
+              <span class="cd-scroll-v"></span><span class="cd-scroll-h"></span>
+            </div>
+            <span class="cd-tag no">width: 100vw</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div class="scr" style="width:124px;height:100px">
+              <div class="body"><div class="col g3" style="padding:6px 12px 0 7px"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:85%"></span></div>
+                <span class="abs hl-s" style="left:0;right:6px;top:30px;height:32px;border:1px solid"></span></div>
+              <span class="cd-scroll-v"></span>
+            </div>
+            <span class="cd-tag ok">width: 100%</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>100vw overflow<small>모바일 가로 스크롤 · 100vw 금지</small></h3>
+        <p><code>100vw</code>는 스크롤바 폭까지 포함해요. 전체 폭은 <code>100%</code>로.</p>
+        <div class="detail"><p>넘치는 요소 찾기: 개발자 도구에서 <code>* { outline: 1px solid red }</code>를 잠깐 넣어 보면 화면 밖으로 삐져나온 상자가 보입니다.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-sticky-overflow" data-k="sticky 안 됨 sticky가 안 먹어요 overflow hidden 조상 스크롤 헤더 고정 안 됨">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div class="scr" style="width:124px;height:104px"><div class="body">
+              <div class="col g4" style="margin:5px;padding:5px;border:1.5px dashed var(--red);border-radius:5px;height:calc(100% - 10px)">
+                <span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span>
+              </div>
+              <span class="cd-tag no abs" style="left:9px;bottom:9px">overflow: hidden</span>
+            </div></div>
+            <span class="cd-tag no">헤더가 같이 스크롤됨</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div class="scr" style="width:124px;height:104px"><div class="body">
+              <span class="hl-s row" style="height:17px;border-bottom:1.5px solid;padding:0 6px;flex:none"><span class="ln s" style="--w:30px;background:var(--sub)"></span></span>
+              <div class="col g4" style="padding:6px 10px"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span></div>
+            </div></div>
+            <span class="cd-tag ok">조상 overflow 확인</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Sticky not sticking<small>sticky가 안 붙음 · 조상의 overflow</small></h3>
+        <p>조상 중 <code>overflow: hidden/auto</code>가 있으면 그 안에서만 붙어요. 제거하거나 <code>overflow: clip</code>.</p>
+        <div class="detail"><ul><li><code>top: 0</code> 같은 기준값이 있어야 동작</li><li>부모 높이가 자식과 같으면 붙을 공간이 없음</li><li><code>overflow: clip</code>은 스크롤 컨테이너를 만들지 않아 sticky를 깨지 않음</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-stacking-context" data-k="z-index 안 먹음 모달이 헤더 뒤로 숨음 stacking context 쌓임 맥락 transform opacity portal">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div class="cd-box solid" style="width:124px;height:100px;overflow:hidden">
+              <div class="abs" style="left:14px;top:9px;width:94px;height:66px;border:1.5px dashed var(--red);border-radius:6px"></div>
+              <div class="m lift abs col g3" style="left:20px;top:14px;width:82px;padding:6px"><span class="tx b" style="font-size:9px;margin-top:9px">z-index: 9999</span><span class="ln" style="--w:80%"></span><span class="row g3 end"><span class="btn sm o">취소</span></span></div>
+              <span class="abs row" style="left:0;right:0;top:0;height:22px;background:var(--m-ink);padding:0 6px;z-index:2"><span class="tx s" style="color:var(--bg)">header · z 100</span></span>
+              <span class="cd-tag no abs" style="left:18px;bottom:6px;z-index:3">부모: transform</span>
+            </div>
+            <span class="cd-tag no">모달이 헤더 뒤로</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div class="cd-box solid" style="width:124px;height:100px;overflow:hidden">
+              <span class="abs row" style="left:0;right:0;top:0;height:22px;background:var(--m-ink);padding:0 6px"><span class="tx s" style="color:var(--bg)">header</span></span>
+              <div class="ov" style="z-index:2"></div>
+              <div class="m lift abs col g3 hl" style="z-index:3;left:20px;top:22px;width:82px;padding:6px"><span class="tx b" style="font-size:9px">삭제할까요?</span><span class="ln" style="--w:80%"></span><span class="row g3 end"><span class="btn sm d">삭제</span></span></div>
+            </div>
+            <span class="cd-tag ok">Portal → body</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Stacking context trap<small>z-index가 안 먹음 · 모달이 헤더 뒤로</small></h3>
+        <p>부모가 쌓임 맥락을 만들면 9999도 그 안에 갇혀요. 모달·토스트는 <b>Portal</b>로 body에.</p>
+        <div class="detail"><ul><li>쌓임 맥락을 만드는 것: <code>transform</code>, <code>opacity &lt; 1</code>, <code>filter</code>, <code>isolation</code>, z-index가 있는 positioned 요소</li><li><code>position</code>이 static이면 z-index 무시 (flex/grid 자식은 예외)</li><li>Radix·shadcn/ui의 Dialog는 기본으로 Portal 사용</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-dropdown-clip" data-k="드롭다운이 잘림 메뉴 잘림 overflow hidden 카드 안 드롭다운 portal clipped menu">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div class="m col g4" style="width:118px;height:76px;padding:8px;overflow:hidden;border-bottom:1.5px dashed var(--red)">
+              <div class="row between"><span class="ln t" style="--w:50%"></span><span class="btn g ic sm"><i class="ico more sm"></i></span></div>
+              <span class="ln" style="--w:80%"></span>
+              <div class="menu" style="margin-left:34px;width:76px;box-shadow:var(--m-sh)"><span class="li on">편집</span><span class="li">복제</span><span class="li r">삭제</span></div>
+            </div>
+            <span class="cd-tag no">메뉴가 카드에 잘림</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div style="position:relative;width:118px;height:76px">
+              <div class="m col g4" style="width:118px;height:76px;padding:8px;overflow:hidden">
+                <div class="row between"><span class="ln t" style="--w:50%"></span><span class="btn g ic sm"><i class="ico more sm"></i></span></div>
+                <span class="ln" style="--w:80%"></span>
+              </div>
+              <div class="menu abs hl" style="left:42px;top:30px;width:76px;z-index:4"><span class="li on">편집</span><span class="li">복제</span><span class="li r">삭제</span></div>
+            </div>
+            <span class="cd-tag ok" style="margin-top:30px">Portal로 밖에 렌더</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Clipped dropdown<small>드롭다운이 잘림 · Portal</small></h3>
+        <p><code>overflow: hidden</code> 부모 안의 메뉴는 잘려요. 메뉴를 Portal로 body에 렌더.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bug-margin-collapse" data-k="마진 겹침 margin collapse 마진 상쇄 간격이 예상과 다름 gap 사용">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">증상</span>
+          <div class="col g8" style="align-items:center">
+            <div style="position:relative;width:96px;height:90px">
+              <span class="m flat abs" style="left:0;top:0;width:96px;height:30px;background:var(--m-fill)"></span>
+              <span class="cd-hatch r abs" style="left:0;top:30px;width:96px;height:24px"></span>
+              <span class="m flat abs" style="left:0;top:54px;width:96px;height:30px;background:var(--m-fill)"></span>
+              <span class="dim-y" style="left:-8px;top:30px;height:24px"><b>24</b></span>
+              <span class="dim-y" style="right:-8px;top:38px;height:16px"><b>16</b></span>
+            </div>
+            <span class="cd-tag no">24 + 16 = 24?</span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">처방</span>
+          <div class="col g8" style="align-items:center">
+            <div style="position:relative;width:96px;height:90px">
+              <span class="m flat abs" style="left:0;top:7px;width:96px;height:30px;background:var(--m-fill)"></span>
+              <span class="cd-hatch abs" style="left:0;top:37px;width:96px;height:16px"></span>
+              <span class="m flat abs hl" style="left:0;top:53px;width:96px;height:30px;background:var(--m-fill)"></span>
+              <span class="dim-y" style="left:-8px;top:37px;height:16px"><b>16</b></span>
+            </div>
+            <span class="cd-tag ok">flex · gap: 16px</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Margin collapse<small>마진 겹침 · gap으로 해결</small></h3>
+        <p>위아래 마진은 더해지지 않고 큰 쪽만 남아요. 간격은 flex/grid <code>gap</code>으로.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============ Z-INDEX ============ -->
+<section class="sec" id="z-index">
+  <header class="sec-h"><h2 data-short="z-index">Z-index 체계</h2><p>층을 정해 두고 토큰으로만 쓰세요. <code>z-index: 99999</code> 경쟁이 사라집니다.</p></header>
+  <div class="figs l">
+
+    <figure class="fig" id="z-layers" data-k="z-index 계층 레이어 순서 드롭다운 스티키 오버레이 모달 토스트 툴팁 쌓임 순서">
+      <div class="stage">
+        <svg class="cd-iso" viewBox="0 0 292 212" width="292" height="212">
+          <defs><g id="cd-plane"><rect width="120" height="80" rx="6" fill="none" stroke="var(--m-line-2)" stroke-dasharray="4 3"/></g></defs>
+          <g transform="matrix(.62 .31 -.62 .31 60 138)"><rect width="120" height="80" rx="6" fill="var(--surface)" stroke="var(--m-line-2)"/><rect x="10" y="10" width="60" height="7" rx="3" fill="var(--m-fill-3)"/><rect x="10" y="24" width="100" height="5" rx="2.5" fill="var(--m-fill-2)"/><rect x="10" y="34" width="85" height="5" rx="2.5" fill="var(--m-fill-2)"/><rect x="10" y="48" width="45" height="24" rx="4" fill="var(--m-fill)"/><rect x="62" y="48" width="48" height="24" rx="4" fill="var(--m-fill)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 116)"><use href="#cd-plane"/><rect x="62" y="14" width="40" height="40" rx="4" fill="var(--surface)" stroke="var(--m-line-2)"/><rect x="68" y="22" width="26" height="4" rx="2" fill="var(--m-fill-3)"/><rect x="68" y="31" width="22" height="4" rx="2" fill="var(--m-fill-2)"/><rect x="68" y="40" width="24" height="4" rx="2" fill="var(--m-fill-2)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 94)"><use href="#cd-plane"/><rect width="120" height="14" rx="5" fill="var(--m-ink)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 72)"><rect width="120" height="80" rx="6" fill="rgba(14,16,20,.32)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 50)"><use href="#cd-plane"/><rect x="28" y="18" width="64" height="44" rx="6" fill="var(--surface)" stroke="var(--sub)" stroke-width="2.5"/><rect x="36" y="26" width="34" height="5" rx="2.5" fill="var(--m-fill-3)"/><rect x="62" y="48" width="22" height="8" rx="3" fill="var(--sub)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 28)"><use href="#cd-plane"/><rect x="34" y="60" width="56" height="12" rx="6" fill="var(--m-ink)"/></g>
+          <g transform="matrix(.62 .31 -.62 .31 60 6)"><use href="#cd-plane"/><rect x="72" y="6" width="34" height="11" rx="3" fill="var(--m-ink)"/></g>
+          <g>
+            <text x="190" y="45">500</text><text x="214" y="45" class="n">tooltip</text>
+            <text x="190" y="67">400</text><text x="214" y="67" class="n">toast</text>
+            <text x="190" y="89" class="sub">300</text><text x="214" y="89" class="sub">modal</text>
+            <text x="190" y="111">200</text><text x="214" y="111" class="n">overlay</text>
+            <text x="190" y="133">100</text><text x="214" y="133" class="n">sticky</text>
+            <text x="190" y="155">50</text><text x="214" y="155" class="n">dropdown</text>
+            <text x="190" y="177">0–1</text><text x="214" y="177" class="n">content</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        <h3>Z-index scale<small>z-index 계층 · 레이어 순서</small></h3>
+        <p>content 0–1 · dropdown 50 · sticky 100 · overlay 200 · modal 300 · toast 400 · tooltip 500.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="z-context" data-k="쌓임 맥락 stacking context z-index가 안 먹어요 transform opacity filter isolation portal position static">
+      <div class="stage">
+        <div class="row g14" style="align-items:center">
+          <div class="cd-box solid col g6" style="width:150px;padding:8px">
+            <span class="cd-tag k" style="align-self:flex-start">body</span>
+            <span class="row between" style="height:20px;border-radius:5px;background:var(--m-ink);padding:0 6px"><span class="tx s" style="color:var(--bg)">header</span><span class="tx s" style="color:var(--bg)">z 100</span></span>
+            <div class="col g4" style="border:1.5px dashed var(--red);border-radius:6px;padding:6px">
+              <span class="cd-tag no" style="align-self:flex-start">div · transform</span>
+              <span class="m row between hl" style="padding:5px 6px"><span class="tx b">modal</span><span class="tx s mute">z 9999</span></span>
+              <span class="tx s r" style="text-align:center">이 상자 밖으로 못 나감</span>
+            </div>
+          </div>
+          <div class="col g4 start">
+            <span class="tx b" style="margin-bottom:2px">쌓임 맥락을 만드는 것</span>
+            <span class="cd-tag">transform</span><span class="cd-tag">opacity &lt; 1</span><span class="cd-tag">filter</span><span class="cd-tag">isolation: isolate</span><span class="cd-tag">position + z-index</span>
+            <span class="cd-tag ok" style="margin-top:4px">해결: Portal → body</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Stacking context<small>쌓임 맥락 · “z-index가 안 먹어요”</small></h3>
+        <p>z-index는 같은 맥락 안에서만 비교돼요. 갇히면 Portal로 꺼내기.</p>
+        <div class="detail"><ul><li><code>position</code>이 static이면 z-index가 무시됨 (flex/grid 자식은 예외)</li><li>부모가 <code>transform</code>, <code>opacity&lt;1</code>, <code>filter</code>, <code>isolation</code>을 가지면 그 안에 갇힘</li><li>모달·토스트는 Portal로 <code>body</code> 바로 아래 렌더 (Radix, shadcn은 기본)</li><li><code>overflow: hidden</code> 부모 안 드롭다운이 잘리는 것도 Portal로 해결</li></ul></div>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card" id="z-tokens" data-k="z-index 토큰 변수 z-dropdown z-modal">
+      <h3>z-index tokens<small>토큰으로 고정</small></h3>
+<pre data-lang="css"><code>:root {
+  --z-dropdown: 50;  --z-sticky: 100;  --z-overlay: 200;
+  --z-modal: 300;    --z-toast: 400;   --z-tooltip: 500;
+}
+.header  { position: sticky; top: 0; z-index: var(--z-sticky); }
+.dialog  { z-index: var(--z-modal); }</code></pre>
+    </div>
+    <div class="card" id="z-table" data-k="z-index 계층 표">
+      <h3>z-index layers<small>레이어 표</small></h3>
+      <div class="tbl-wrap"><table><thead><tr><th>레이어</th><th>값</th></tr></thead><tbody>
+        <tr><td>기본 콘텐츠</td><td>0~1</td></tr><tr><td>드롭다운·팝오버</td><td>50</td></tr><tr><td>스티키 헤더</td><td>100</td></tr><tr><td>오버레이(스크림)</td><td>200</td></tr><tr><td>모달·드로어</td><td>300</td></tr><tr><td>토스트</td><td>400</td></tr><tr><td>툴팁</td><td>500</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN TOKENS ============ -->
+<section class="sec" id="design-tokens">
+  <header class="sec-h"><h2 data-short="디자인 토큰">디자인 토큰 · 리셋</h2><p>AI에게 “이 토큰만 써”라고 붙여넣는 시작점. shadcn/ui 변수 이름과 호환됩니다.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="tok-color" data-k="색 토큰 color token 역할 이름 background foreground primary muted border ring destructive">
+      <div class="stage">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px;width:224px">
+          <span class="cd-swatch"><i style="background:#ffffff"></i>background</span>
+          <span class="cd-swatch"><i style="background:#0a0a0a"></i>foreground</span>
+          <span class="cd-swatch"><i style="background:#ffffff"></i>card</span>
+          <span class="cd-swatch"><i style="background:#f4f4f5"></i>muted</span>
+          <span class="cd-swatch"><i style="background:#71717a"></i>muted-fg</span>
+          <span class="cd-swatch hl-t"><i class="hl" style="background:#18181b"></i>primary</span>
+          <span class="cd-swatch"><i style="background:#fafafa"></i>primary-fg</span>
+          <span class="cd-swatch"><i style="background:#f4f4f5"></i>accent</span>
+          <span class="cd-swatch"><i style="background:#dc2626"></i>destructive</span>
+          <span class="cd-swatch"><i style="background:#e4e4e7"></i>border</span>
+          <span class="cd-swatch"><i style="background:#e4e4e7"></i>input</span>
+          <span class="cd-swatch"><i style="background:#a1a1aa"></i>ring</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Color tokens<small>색 토큰 · 역할 이름</small></h3>
+        <p>HEX 대신 역할 이름으로. 다크 모드는 값만 바꾸면 끝.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tok-type" data-k="타입 스케일 토큰 text-xs text-sm text-base 글자 크기 단계 font size scale">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g6" style="align-items:baseline">
+            <span class="cd-h" style="font-size:7.5px">Aa</span><span class="cd-h" style="font-size:8.75px">Aa</span><span class="cd-h hl-t" style="font-size:10px">Aa</span><span class="cd-h" style="font-size:11.25px">Aa</span><span class="cd-h" style="font-size:12.5px">Aa</span><span class="cd-h" style="font-size:15px">Aa</span><span class="cd-h" style="font-size:18.75px">Aa</span><span class="cd-h" style="font-size:22.5px">Aa</span><span class="cd-h" style="font-size:30px">Aa</span>
+          </div>
+          <div class="row g4 wrapr" style="justify-content:center;width:220px">
+            <span class="cd-tag">xs 12</span><span class="cd-tag">sm 14</span><span class="cd-tag sub">base 16</span><span class="cd-tag">lg 18</span><span class="cd-tag">xl 20</span><span class="cd-tag">2xl 24</span><span class="cd-tag">3xl 30</span><span class="cd-tag">4xl 36</span><span class="cd-tag">5xl 48</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Type scale tokens<small>글자 크기 토큰</small></h3>
+        <p>.75 · .875 · 1 · 1.125 · 1.25 · 1.5 · 1.875 · 2.25 · 3rem.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tok-space" data-k="간격 토큰 spacing 4px base space-1 space-4 8pt 그리드">
+      <div class="stage">
+        <div class="col g3 start" style="width:200px">
+          <span class="cd-tw-row"><span class="cd-tag">1</span><i style="width:4px"></i><span class="tx s mute">4</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">2</span><i style="width:8px"></i><span class="tx s mute">8</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">3</span><i style="width:12px"></i><span class="tx s mute">12</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">4</span><i style="width:16px"></i><span class="tx s mute">16</span></span>
+          <span class="cd-tw-row on"><span class="cd-tag sub">6</span><i style="width:24px"></i><span class="tx s b">24</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">8</span><i style="width:32px"></i><span class="tx s mute">32</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">12</span><i style="width:48px"></i><span class="tx s mute">48</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">16</span><i style="width:64px"></i><span class="tx s mute">64</span></span>
+          <span class="cd-tw-row"><span class="cd-tag">24</span><i style="width:96px"></i><span class="tx s mute">96</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Spacing tokens<small>간격 토큰 · 4px 단위</small></h3>
+        <p>4px 배수만. 임의 값(13px, 17px) 금지.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tok-shape" data-k="radius shadow duration easing 토큰 모서리 그림자 지속 시간 이징">
+      <div class="stage">
+        <div class="col g10" style="width:220px">
+          <div class="row between">
+            <span class="col g2" style="align-items:center"><span style="width:26px;height:26px;background:var(--m-fill-2);border-radius:4px"></span><span class="tx s mute">4</span></span>
+            <span class="col g2" style="align-items:center"><span class="hl" style="width:26px;height:26px;background:var(--sub-soft);border-radius:8px"></span><span class="tx s b">8</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:26px;height:26px;background:var(--m-fill-2);border-radius:12px"></span><span class="tx s mute">12</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:26px;height:26px;background:var(--m-fill-2);border-radius:16px 16px 4px 4px"></span><span class="tx s mute">16</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:26px;height:26px;background:var(--m-fill-2);border-radius:99px"></span><span class="tx s mute">full</span></span>
+          </div>
+          <div class="row between">
+            <span class="m" style="width:56px;height:26px;box-shadow:0 1px 2px rgb(0 0 0 / .08)"></span>
+            <span class="m" style="width:56px;height:26px;box-shadow:0 4px 12px -2px rgb(0 0 0 / .14)"></span>
+            <span class="m" style="width:56px;height:26px;box-shadow:0 16px 30px -8px rgb(0 0 0 / .28)"></span>
+          </div>
+          <div class="col g3">
+            <span class="row g4"><span class="tx s mute" style="width:34px">120ms</span><span class="bar" style="--w:40px"><i style="--v:100%"></i></span></span>
+            <span class="row g4"><span class="tx s b" style="width:34px">200ms</span><span class="bar" style="--w:66px"><i style="--v:100%;background:var(--sub)"></i></span></span>
+            <span class="row g4"><span class="tx s mute" style="width:34px">320ms</span><span class="bar" style="--w:106px"><i style="--v:100%"></i></span></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Radius · shadow · motion<small>모서리 · 그림자 · 지속 시간 토큰</small></h3>
+        <p>radius 4/8/12/16/full, shadow 3단계, 120/200/320ms.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card" id="tok-template" data-k="디자인 토큰 템플릿 CSS 변수 shadcn globals.css">
+      <h3>Design tokens template<small>토큰 템플릿 · 붙여넣기용</small></h3>
+<pre data-lang="css"><code>:root {
+  <span class="c-c">/* Color — 역할 기반 */</span>
+  --background: #ffffff;   --foreground: #0a0a0a;
+  --card: #ffffff;         --card-foreground: #0a0a0a;
+  --muted: #f4f4f5;        --muted-foreground: #71717a;
+  --primary: #18181b;      --primary-foreground: #fafafa;
+  --accent: #f4f4f5;       --accent-foreground: #18181b;
+  --destructive: #dc2626;  --border: #e4e4e7;  --input: #e4e4e7;  --ring: #a1a1aa;
+
+  <span class="c-c">/* Typography */</span>
+  --font-sans: "Pretendard Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --text-xs: .75rem; --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.25rem; --text-2xl: 1.5rem; --text-3xl: 1.875rem; --text-4xl: 2.25rem; --text-5xl: 3rem;
+
+  <span class="c-c">/* Spacing (4px base) */</span>
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+  <span class="c-c">/* Radius · Shadow · Motion · Z */</span>
+  --radius-sm: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .05);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / .08);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / .16);
+  --duration-fast: 120ms; --duration: 200ms; --duration-slow: 320ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --z-dropdown: 50; --z-sticky: 100; --z-overlay: 200; --z-modal: 300; --z-toast: 400; --z-tooltip: 500;
+}</code></pre>
+    </div>
+    <div class="card" id="tok-reset" data-k="모던 CSS 리셋 reset normalize 기본 스타일 box-sizing">
+      <h3>Modern CSS reset<small>새 프로젝트 첫 줄에 넣는 기본값</small></h3>
+<pre data-lang="css"><code>*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
+body { min-height: 100dvh; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAILWIND ============ -->
+<section class="sec" id="tailwind">
+  <header class="sec-h"><h2 data-short="Tailwind">Tailwind 클래스</h2><p>AI가 만든 Tailwind 코드를 읽고 직접 고치기 위한 최소 지식. 숫자 1 = 4px.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="tw-spacing" data-k="tailwind 간격 스케일 p-4 p-6 gap 숫자 1 = 4px spacing scale">
+      <div class="stage">
+        <div class="col g3 start" style="width:206px">
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-1</span><i style="width:4px"></i><span class="tx s mute">4px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-2</span><i style="width:8px"></i><span class="tx s mute">8px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-3</span><i style="width:12px"></i><span class="tx s mute">12px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-4</span><i style="width:16px"></i><span class="tx s mute">16px</span></span>
+          <span class="cd-tw-row on" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag sub">p-6</span><i style="width:24px"></i><span class="tx s b">24px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-8</span><i style="width:32px"></i><span class="tx s mute">32px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-12</span><i style="width:48px"></i><span class="tx s mute">48px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-16</span><i style="width:64px"></i><span class="tx s mute">64px</span></span>
+          <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-24</span><i style="width:96px"></i><span class="tx s mute">96px</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Spacing scale<small>Tailwind 간격 · 1 = 4px</small></h3>
+        <p><code>p-6</code> = 24px. <code>p-[18px]</code> 같은 임의 값은 피하기.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tw-variants" data-k="tailwind 상태 변형 hover focus-visible active disabled dark md group-hover peer-checked variant prefix">
+      <div class="stage">
+        <div style="display:grid;grid-template-columns:auto auto;gap:7px 10px;align-items:center">
+          <span class="cd-tag">hover:</span><span class="btn" style="opacity:.82">저장</span>
+          <span class="cd-tag">focus-visible:</span><span class="btn cd-ring">저장</span>
+          <span class="cd-tag">active:</span><span class="btn" style="transform:scale(.95)">저장</span>
+          <span class="cd-tag">disabled:</span><span class="btn dis">저장</span>
+          <span class="cd-tag sub">dark:</span><span class="btn hl" style="background:#e9eaec;color:#16171a">저장</span>
+          <span class="cd-tag">md:</span><span class="row g3"><span class="glyph" style="width:14px;height:10px"></span><span class="glyph" style="width:14px;height:10px"></span><span class="tx s mute">768px부터</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>State variants<small>상태 · 다크 · 반응형 접두사</small></h3>
+        <p><code>hover:</code> <code>focus-visible:</code> <code>active:</code> <code>disabled:</code> <code>dark:</code> <code>md:</code> <code>group-hover:</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tw-opacity" data-k="tailwind 투명도 bg-primary/10 색 투명도 opacity 슬래시">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g6">
+            <span class="col g2" style="align-items:center"><span style="width:34px;height:28px;border-radius:6px;background:color-mix(in srgb,var(--sub) 10%,transparent)"></span><span class="cd-tag sub">/10</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:34px;height:28px;border-radius:6px;background:color-mix(in srgb,var(--sub) 20%,transparent)"></span><span class="cd-tag">/20</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:34px;height:28px;border-radius:6px;background:color-mix(in srgb,var(--sub) 50%,transparent)"></span><span class="cd-tag">/50</span></span>
+            <span class="col g2" style="align-items:center"><span style="width:34px;height:28px;border-radius:6px;background:var(--sub)"></span><span class="cd-tag">100</span></span>
+          </div>
+          <span class="badge hl" style="background:color-mix(in srgb,var(--sub) 12%,transparent);color:var(--sub);height:18px;font-size:10px;padding:0 9px">bg-primary/10 · text-primary</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Color opacity<small>bg-primary/10 · 투명도 변형</small></h3>
+        <p>배지·선택 배경은 주 색상 10~20%로. 새 색을 만들지 않기.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card" id="tw-space-size"><h3>Spacing · sizing<small>간격 · 크기</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
+      <tr><td><code>p-4</code> / <code>px-4</code> / <code>py-2</code></td><td>padding 16 / 좌우 16 / 상하 8</td></tr>
+      <tr><td><code>m-auto</code> / <code>mx-auto</code></td><td>margin auto / 가로 가운데</td></tr>
+      <tr><td><code>gap-6</code> / <code>space-y-4</code></td><td>gap 24 / 자식 세로 간격 16</td></tr>
+      <tr><td><code>w-full</code> / <code>max-w-3xl</code></td><td>100% / 768px</td></tr>
+      <tr><td><code>h-screen</code> / <code>min-h-dvh</code></td><td>100vh / 100dvh</td></tr>
+      <tr><td><code>size-10</code></td><td>width·height 40px</td></tr>
+      <tr><td><code>p-[18px]</code></td><td>임의 값 (가급적 피하기)</td></tr></tbody></table></div></div>
+    <div class="card" id="tw-layout"><h3>Layout<small>레이아웃</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
+      <tr><td><code>flex items-center justify-between</code></td><td>가로 배치, 세로 가운데, 양끝</td></tr>
+      <tr><td><code>flex-col</code> / <code>flex-1</code> / <code>shrink-0</code></td><td>세로 / 남은 공간 / 줄지 않음</td></tr>
+      <tr><td><code>grid grid-cols-3</code> / <code>col-span-2</code></td><td>3열 그리드 / 2칸 차지</td></tr>
+      <tr><td><code>sticky top-0</code> / <code>fixed inset-0</code></td><td>스티키 / 전체 덮기</td></tr>
+      <tr><td><code>absolute right-2 top-2</code></td><td>절대 위치</td></tr>
+      <tr><td><code>hidden md:block</code></td><td>모바일 숨김, 768+ 보임</td></tr>
+      <tr><td><code>overflow-hidden</code> / <code>truncate</code></td><td>넘침 숨김 / 한 줄 말줄임</td></tr></tbody></table></div></div>
+    <div class="card" id="tw-type"><h3>Typography<small>타이포</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
+      <tr><td><code>text-sm</code> / <code>text-base</code> / <code>text-4xl</code></td><td>14 / 16 / 36px</td></tr>
+      <tr><td><code>font-medium</code> / <code>font-semibold</code></td><td>500 / 600</td></tr>
+      <tr><td><code>leading-tight</code> / <code>leading-relaxed</code></td><td>1.25 / 1.625</td></tr>
+      <tr><td><code>tracking-tight</code></td><td>letter-spacing -0.025em</td></tr>
+      <tr><td><code>text-muted-foreground</code></td><td>보조 텍스트 색 (shadcn)</td></tr>
+      <tr><td><code>line-clamp-2</code> / <code>text-balance</code></td><td>2줄 말줄임 / 균형 줄바꿈</td></tr>
+      <tr><td><code>tabular-nums</code></td><td>고정폭 숫자</td></tr></tbody></table></div></div>
+    <div class="card" id="tw-effects"><h3>Effects · states<small>시각 효과 · 상태</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
+      <tr><td><code>rounded-lg</code> / <code>rounded-full</code></td><td>8px / 원형</td></tr>
+      <tr><td><code>border border-border</code></td><td>1px 보더</td></tr>
+      <tr><td><code>shadow-sm</code> / <code>shadow-xl</code></td><td>그림자</td></tr>
+      <tr><td><code>bg-primary/10</code></td><td>primary 10% 투명도</td></tr>
+      <tr><td><code>hover:</code> <code>focus-visible:</code> <code>active:</code> <code>disabled:</code></td><td>상태 변형</td></tr>
+      <tr><td><code>dark:bg-zinc-900</code></td><td>다크 모드 변형</td></tr>
+      <tr><td><code>group-hover:</code> / <code>peer-checked:</code></td><td>부모 hover / 형제 상태</td></tr>
+      <tr><td><code>transition-colors duration-150</code></td><td>색 전환 150ms</td></tr>
+      <tr><td><code>motion-reduce:transition-none</code></td><td>모션 줄이기 대응</td></tr></tbody></table></div></div>
+    <div class="card wide" id="tw-good-card" data-k="tailwind 카드 예시 잘 만든 카드 article rounded-xl border p-6 shadow-sm group hover">
+      <h3>A well-built card<small>잘 만든 카드 한 개 — 간격·위계·상태가 모두 들어간 예</small></h3>
+      <div class="cd-split">
+        <div class="stage" aria-hidden="true">
+          <div style="position:relative;padding-left:22px">
+            <div class="m col g4 hl" style="width:176px;padding:14px;border-radius:12px">
+              <span class="tx s b mute" style="letter-spacing:.08em">가이드</span>
+              <span class="tx t" style="font-size:13.5px;margin-top:2px">첫 대시보드를 30분 만에</span>
+              <span class="tx mute cd-clamp2" style="line-height:1.45">템플릿을 고르고 데이터를 연결하는 가장 빠른 방법.</span>
+              <span class="tx b bl row g3" style="margin-top:6px">읽기 <i class="ico arrow-right sm"></i></span>
+            </div>
+            <span class="pin" style="left:0;top:-4px">1</span>
+            <span class="pin" style="left:0;top:16px">2</span>
+            <span class="pin" style="left:0;top:36px">3</span>
+            <span class="pin" style="left:0;top:60px">4</span>
+            <span class="pin" style="left:0;top:94px">5</span>
+          </div>
+        </div>
+<pre data-lang="html"><code><span class="c-c">&lt;!-- ① 카드 ② 오버라인 ③ 제목 ④ 설명 ⑤ 링크 --&gt;</span>
+&lt;article class="group rounded-xl border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"&gt;
+  &lt;p class="text-xs font-medium uppercase tracking-wider text-muted-foreground"&gt;가이드&lt;/p&gt;
+  &lt;h3 class="mt-2 text-lg font-semibold leading-snug text-balance"&gt;첫 대시보드를 30분 만에&lt;/h3&gt;
+  &lt;p class="mt-2 line-clamp-2 text-sm text-muted-foreground"&gt;템플릿을 고르고 데이터를 연결하는 가장 빠른 방법.&lt;/p&gt;
+  &lt;a href="#" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary focus-visible:outline-2"&gt;
+    읽기 &lt;span class="transition group-hover:translate-x-0.5" aria-hidden="true"&gt;→&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/article&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A11Y ============ -->
+<section class="sec" id="a11y">
+  <header class="sec-h"><h2 data-short="접근성">접근성 (a11y)</h2><p>햇빛 아래 폰을 보는 사람, 팔에 깁스한 사람, 노안이 온 부모님 모두를 위한 것. 검색엔진과 AI 에이전트도 시맨틱 HTML을 읽습니다.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="a11y-pour" data-k="POUR WCAG 4원칙 인식 조작 이해 견고 perceivable operable understandable robust">
+      <div class="stage">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:226px">
+          <div class="m col g2" style="padding:7px 8px"><span class="row g4"><b class="hl-t" style="font-size:18px;font-weight:850">P</b><i class="ico eye"></i></span><span class="tx b">인식</span><span class="tx s mute">대체 텍스트 · 자막 · 대비</span></div>
+          <div class="m col g2" style="padding:7px 8px"><span class="row g4"><b class="hl-t" style="font-size:18px;font-weight:850">O</b><i class="ico hand"></i></span><span class="tx b">조작</span><span class="tx s mute">키보드 · 충분한 시간</span></div>
+          <div class="m col g2" style="padding:7px 8px"><span class="row g4"><b class="hl-t" style="font-size:18px;font-weight:850">U</b><i class="ico help"></i></span><span class="tx b">이해</span><span class="tx s mute">쉬운 말 · 예측 가능</span></div>
+          <div class="m col g2" style="padding:7px 8px"><span class="row g4"><b class="hl-t" style="font-size:18px;font-weight:850">R</b><i class="ico shield"></i></span><span class="tx b">견고</span><span class="tx s mute">표준 HTML · 보조기기</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>POUR<small>WCAG 4원칙</small></h3>
+        <p>인식할 수 있고, 조작할 수 있고, 이해할 수 있고, 견고하게.</p>
+        <div class="detail"><ul><li><b>Perceivable 인식</b> — 대체 텍스트, 자막, 대비</li><li><b>Operable 조작</b> — 키보드, 충분한 시간, 발작 유발 금지</li><li><b>Understandable 이해</b> — 쉬운 언어, 예측 가능, 입력 도움</li><li><b>Robust 견고</b> — 보조기기 호환, 표준 HTML</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-semantic" data-k="시맨틱 HTML div onClick button 버튼 대신 div 금지 a href 링크 네이티브 HTML ARIA 제1규칙">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">div</span>
+          <div class="col g6" style="align-items:center">
+            <span class="btn">저장</span>
+            <span class="cd-tag no">&lt;div onClick&gt;</span>
+            <span class="col g2 tx s mute" style="align-items:center"><span>Tab 이동 ✕</span><span>Enter·Space ✕</span><span>읽기: “저장”</span></span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">button</span>
+          <div class="col g6" style="align-items:center">
+            <span class="btn hl">저장</span>
+            <span class="cd-tag ok">&lt;button&gt;</span>
+            <span class="col g2 tx s" style="align-items:center"><span>Tab 이동 ✓</span><span>Enter·Space ✓</span><span>읽기: “저장, 버튼”</span></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Semantic HTML<small>시맨틱 HTML · button과 a</small></h3>
+        <p>클릭되는 건 <code>&lt;button&gt;</code>, 이동은 <code>&lt;a href&gt;</code>. 생김새가 같아도 기능이 달라요.</p>
+        <div class="detail"><ul><li>랜드마크: <code>header nav main aside footer</code></li><li>목록은 <code>ul/ol</code>, 표는 <code>table</code></li><li>폼은 <code>label for</code>와 <code>id</code> 연결</li><li><b>ARIA의 제1규칙: 쓸 수 있으면 네이티브 HTML을 써라</b></li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-landmarks" data-k="랜드마크 landmark header nav main aside footer 시맨틱 영역 스크린 리더 이동">
+      <div class="stage">
+        <div class="wf" style="width:220px;height:150px;grid-template-columns:52px 1fr 48px;grid-template-rows:22px 1fr 18px">
+          <i style="grid-column:1/-1">&lt;header&gt;</i>
+          <i class="b">&lt;nav&gt;</i>
+          <i class="ss">&lt;main&gt;</i>
+          <i>&lt;aside&gt;</i>
+          <i style="grid-column:1/-1">&lt;footer&gt;</i>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Landmarks<small>랜드마크 · 페이지 영역 태그</small></h3>
+        <p>스크린 리더는 영역 단위로 건너뛰어요. div 대신 영역 태그로.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-headings" data-k="제목 구조 heading h1 h2 h3 순서 건너뛰기 금지 h1 하나 문서 개요">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">건너뜀</span>
+          <div class="col g4 start" style="width:100%">
+            <span class="row g4"><span class="cd-tag no">h1</span><span class="ln t" style="--w:50px"></span></span>
+            <span class="row g4"><span class="cd-tag no">h1</span><span class="ln t" style="--w:44px"></span></span>
+            <span class="row g4" style="padding-left:14px"><span class="cd-tag no">h4</span><span class="ln" style="--w:40px"></span></span>
+            <span class="row g4" style="padding-left:6px"><span class="cd-tag">h2</span><span class="ln" style="--w:46px"></span></span>
+          </div>
+        </div>
+        <div class="half"><span class="vlabel ok">차례대로</span>
+          <div class="col g4 start" style="width:100%">
+            <span class="row g4 hl" style="border-radius:3px"><span class="cd-tag ok">h1</span><span class="ln t" style="--w:50px"></span></span>
+            <span class="row g4" style="padding-left:8px"><span class="cd-tag ok">h2</span><span class="ln t" style="--w:44px"></span></span>
+            <span class="row g4" style="padding-left:16px"><span class="cd-tag ok">h3</span><span class="ln" style="--w:40px"></span></span>
+            <span class="row g4" style="padding-left:8px"><span class="cd-tag ok">h2</span><span class="ln" style="--w:46px"></span></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Heading order<small>제목 구조 · h1 → h2 → h3</small></h3>
+        <p>h1은 페이지에 하나, 단계를 건너뛰지 않기. 크기는 CSS로.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-focus-order" data-k="포커스 순서 탭 순서 tab order 키보드 이동 순서 시각적 순서 tabindex">
+      <div class="stage">
+        <div style="position:relative;padding-left:20px">
+          <div class="m col g6" style="width:176px;padding:10px">
+            <span class="col g2"><span class="lbl">이름</span><span class="inp"></span></span>
+            <span class="col g2"><span class="lbl">이메일</span><span class="inp cd-ring"><span class="v">you@</span><span class="caretblink"></span></span></span>
+            <span class="row g6 end"><span class="btn o sm">취소</span><span class="btn sm">보내기</span></span>
+          </div>
+          <span class="pin" style="left:0;top:24px">1</span>
+          <span class="pin sub" style="left:0;top:56px">2</span>
+          <span class="pin" style="left:96px;top:92px">3</span>
+          <span class="pin" style="left:188px;top:92px">4</span>
+          <span class="kbd abs" style="right:-30px;top:4px">Tab</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Focus order<small>포커스 순서 · 탭 순서 = 보이는 순서</small></h3>
+        <p><kbd>Tab</kbd>만으로 모든 기능에 닿고, 순서는 화면 읽는 순서대로.</p>
+        <div class="detail"><ul><li>양수 <code>tabindex</code>(1, 2…)로 순서를 억지로 바꾸지 않기</li><li>메뉴·탭은 화살표 키로 이동</li><li><kbd>Esc</kbd>로 모달·메뉴 닫기</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-focus-ring" data-k="포커스 링 지우지 말 것 outline none 금지 focus visible 포커스 표시 키보드 사용자">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">outline: none</span>
+          <div class="col g8" style="align-items:center"><span class="row g4"><span class="btn o sm">이전</span><span class="btn o sm">다음</span><span class="btn sm">완료</span></span><span class="tx b r" style="font-size:16px">?</span><span class="tx s mute">지금 어디?</span></div>
+        </div>
+        <div class="half"><span class="vlabel ok">focus-visible</span>
+          <div class="col g8" style="align-items:center"><span class="row g4"><span class="btn o sm">이전</span><span class="btn o sm cd-ring">다음</span><span class="btn sm">완료</span></span><span class="kbd">Tab</span><span class="tx s">여기!</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Focus ring<small>포커스 링 · 절대 지우지 않기</small></h3>
+        <p><code>outline: none</code> 금지. 스타일은 <code>:focus-visible</code>로 바꾸기.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-modal-focus" data-k="모달 포커스 가두기 focus trap Esc 닫기 포커스 복귀 dialog 키보드 inert">
+      <div class="stage">
+        <div class="cd-box solid" style="width:220px;height:150px;overflow:hidden">
+          <span class="btn sm abs" style="left:10px;top:10px">삭제</span>
+          <div class="ov"></div>
+          <div class="m lift col g4 abs hl" style="z-index:3;left:44px;top:32px;width:132px;padding:9px">
+            <span class="tx b">삭제할까요?</span><span class="ln" style="--w:85%"></span>
+            <span class="row g4 end" style="margin-top:4px"><span class="btn o sm cd-ring">취소</span><span class="btn d sm">삭제</span></span>
+          </div>
+          <span class="callout abs" style="left:52px;top:124px;z-index:5;color:#fff">Tab은 모달 안에서만 순환</span>
+          <span class="kbd abs" style="right:8px;top:8px;z-index:5">Esc</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Focus trap<small>모달 포커스 가두기 · 닫으면 원래 버튼으로</small></h3>
+        <p>열리면 안으로 포커스, 안에서만 순환, <kbd>Esc</kbd>로 닫고 트리거로 복귀.</p>
+        <div class="detail"><p>네이티브 <code>&lt;dialog&gt;</code>의 <code>showModal()</code>은 포커스 가두기와 Esc 닫기를 기본 제공합니다. 모달 뒤 배경은 <code>inert</code>로 비활성.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-alt" data-k="대체 텍스트 alt text 이미지 설명 장식 이미지 alt 빈 값 링크 이미지 스크린 리더">
+      <div class="stage">
+        <div class="row g8 start">
+          <div class="col g4" style="width:76px;align-items:center">
+            <div class="m hl" style="width:70px;height:48px;display:flex;align-items:flex-end;gap:5px;padding:6px 9px"><span style="flex:1;height:30%;background:var(--m-fill-3);border-radius:2px"></span><span style="flex:1;height:55%;background:var(--m-fill-3);border-radius:2px"></span><span style="flex:1;height:90%;background:var(--sub);border-radius:2px"></span></div>
+            <span class="tx s b">정보 이미지</span><span class="tx s mute wrap" style="text-align:center;line-height:1.35">alt="3분기 매출 20% 증가 그래프"</span>
+          </div>
+          <div class="col g4" style="width:66px;align-items:center">
+            <div class="m" style="width:66px;height:48px;display:grid;place-items:center"><svg viewBox="0 0 60 20" width="52" height="18"><path d="M2 10 Q 12 0 22 10 T 42 10 T 58 10" fill="none" stroke="var(--m-fill-3)" stroke-width="2"/></svg></div>
+            <span class="tx s b">장식 이미지</span><span class="tx s mute">alt=""</span>
+          </div>
+          <div class="col g4" style="width:66px;align-items:center">
+            <div class="m" style="width:66px;height:48px;display:grid;place-items:center"><span class="row g3 tx b"><span class="glyph lg"></span>Acme</span></div>
+            <span class="tx s b">링크 로고</span><span class="tx s mute">alt="홈으로"</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Alt text<small>대체 텍스트 · 정보 / 장식 / 링크</small></h3>
+        <p>정보는 내용을, 장식은 <code>alt=""</code>, 링크는 갈 곳을.</p>
+        <div class="detail"><ul><li>“이미지:”, “사진:” 접두어 쓰지 않기</li><li><code>alt</code>를 생략하지 말고 빈 값으로 (생략하면 파일명을 읽음)</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-icon-label" data-k="아이콘 버튼 aria-label 스크린 리더 이름 없는 버튼 닫기 버튼 접근성 이름">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">이름 없음</span>
+          <div class="col g10" style="align-items:center"><span class="cd-sr">“버튼”</span><span class="btn o ic"><i class="ico x"></i></span></div>
+        </div>
+        <div class="half"><span class="vlabel ok">aria-label</span>
+          <div class="col g10" style="align-items:center"><span class="cd-sr">“닫기, 버튼”</span><span class="btn o ic hl"><i class="ico x"></i></span><span class="cd-tag ok">aria-label="닫기"</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Accessible name<small>아이콘 버튼 aria-label</small></h3>
+        <p>글자 없는 버튼은 이름이 없어요. <code>aria-label</code> + 툴팁, 장식 아이콘은 <code>aria-hidden</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-skip-link" data-k="본문으로 건너뛰기 skip link 키보드 첫 탭 메뉴 건너뛰기">
+      <div class="stage">
+        <div class="scr" style="width:220px;height:150px"><div class="body">
+          <div class="row g6" style="height:24px;padding:0 8px;border-bottom:1px solid var(--m-line)"><span class="tx b">Acme</span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span></div>
+          <div class="col g4" style="padding:30px 10px 0"><span class="ln t" style="--w:45%;background:var(--sub)"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:75%"></span></div>
+          <span class="btn sm abs hl" style="left:8px;top:4px;z-index:3">본문으로 건너뛰기</span>
+          <span class="callout sub abs" style="left:10px;top:42px">↓ main으로 바로</span>
+          <span class="kbd abs" style="right:8px;top:30px">Tab</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Skip link<small>본문으로 건너뛰기 링크</small></h3>
+        <p>첫 <kbd>Tab</kbd>에 나타나 메뉴를 건너뛰게 해 주는 링크.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-link-text" data-k="링크 텍스트 여기를 클릭 금지 링크만 읽어도 의미 링크 목록 스크린 리더">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">모호함</span>
+          <div class="col g6 start" style="width:100%"><span class="tx wrap">요금은 <span class="tx bl" style="text-decoration:underline">여기</span>를 클릭하세요.</span><span class="cd-sr up" style="margin-top:4px">링크: “여기”</span></div>
+        </div>
+        <div class="half"><span class="vlabel ok">구체적</span>
+          <div class="col g6 start" style="width:100%"><span class="tx wrap"><span class="tx bl hl" style="text-decoration:underline;border-radius:2px">요금제 비교 보기</span></span><span class="cd-sr up" style="margin-top:4px">링크: “요금제 비교 보기”</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Link text<small>링크 문구 · “여기” 금지</small></h3>
+        <p>링크만 모아 읽어도 어디로 가는지 알 수 있게.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="a11y-tools" data-k="접근성 테스트 도구 lighthouse axe wave voiceover nvda talkback 키보드 테스트 점수">
+      <div class="stage">
+        <div class="row g14">
+          <div class="col g4" style="align-items:center"><span class="cd-gauge hl" style="border-radius:50%"><b>96</b></span><span class="tx s b">Lighthouse</span></div>
+          <div class="col g4 start">
+            <span class="cd-tag">axe DevTools</span><span class="cd-tag">WAVE</span>
+            <span class="row g3"><span class="cd-tag">VoiceOver</span><span class="kbd">⌘</span><span class="kbd">F5</span></span>
+            <span class="cd-tag">NVDA · TalkBack</span>
+            <span class="cd-tag sub">마우스 없이 10분</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>A11y testing<small>접근성 테스트 도구</small></h3>
+        <p>Lighthouse 90점 이상 + axe 검사 + 키보드만으로 10분 써 보기.</p>
+        <div class="detail"><ul><li><b>Lighthouse</b> (Chrome DevTools) 접근성 점수</li><li><b>axe DevTools</b> 확장, <b>WAVE</b> 웹 접근성 평가</li><li>스크린 리더: macOS <b>VoiceOver</b> (<kbd>⌘</kbd>+<kbd>F5</kbd>), Windows <b>NVDA</b>, 모바일 <b>TalkBack</b></li></ul></div>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card" id="a11y-perception" data-k="시각 인지 접근성 대비 색만으로 200% 확대 자동 재생 시간 제한">
+      <h3>Vision &amp; cognition<small>시각 · 인지 체크</small></h3>
+      <ul><li>텍스트 대비 4.5:1, UI 요소 3:1</li><li>색만으로 정보 전달 금지 — 아이콘·글자 함께</li><li>200% 확대해도 깨지지 않게 (rem 사용)</li><li>애니메이션 줄이기 설정 존중 (<code>prefers-reduced-motion</code>)</li><li>자동 재생 영상·소리 금지</li><li>시간 제한이 있으면 연장 가능하게</li><li>링크 텍스트만 읽어도 의미 있게 (“여기” 금지)</li></ul>
+    </div>
+    <div class="card" id="a11y-alt-code" data-k="alt 코드 aria-hidden 장식 아이콘 aria-label 아이콘 버튼 예시 skip link 코드">
+      <h3>Name it in code<small>대체 텍스트 · 이름 붙이기</small></h3>
+<pre data-lang="html"><code>&lt;img src="q3.png" alt="3분기 매출 20% 증가 막대 그래프"&gt;
+&lt;img src="divider.svg" alt=""&gt;              <span class="c-c">&lt;!-- 장식: 빈 값 --&gt;</span>
+&lt;a href="/"&gt;&lt;img src="logo.svg" alt="홈으로"&gt;&lt;/a&gt;
+&lt;button aria-label="닫기"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;&lt;/button&gt;
+&lt;a class="skip" href="#main"&gt;본문으로 건너뛰기&lt;/a&gt;</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARIA ============ -->
+<section class="sec" id="aria">
+  <header class="sec-h"><h2 data-short="ARIA">ARIA 치트시트</h2><p>네이티브 HTML로 안 될 때만. 잘못 쓴 ARIA는 안 쓴 것보다 나쁩니다. 말풍선은 스크린 리더가 읽는 말입니다.</p></header>
+  <div class="figs">
+
+    <figure class="fig" id="aria-expanded" data-k="aria-expanded 펼침 상태 아코디언 드롭다운 버튼 aria-controls">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <span class="cd-sr">“배송 안내, 버튼, 펼쳐짐”</span>
+          <div class="m" style="width:180px">
+            <span class="row between hl" style="padding:7px 9px;border-radius:8px 8px 0 0"><span class="tx b">배송 안내</span><i class="ico chev-up sm"></i></span>
+            <span class="col g3" style="padding:7px 9px;border-top:1px solid var(--m-line)"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:65%"></span></span>
+          </div>
+          <span class="cd-tag sub">aria-expanded="true"</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>aria-expanded<small>펼침 상태</small></h3>
+        <p>아코디언·드롭다운 버튼이 열렸는지 알려줘요. 대상은 <code>aria-controls</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="aria-current" data-k="aria-current page 현재 페이지 내비 활성 항목">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <span class="cd-sr">“가격, 링크, 현재 페이지”</span>
+          <div class="m row g10" style="padding:7px 12px"><span class="tx mute">제품</span><span class="tx b hl" style="border-bottom:2px solid var(--m-ink);padding-bottom:2px">가격</span><span class="tx mute">블로그</span><span class="tx mute">문의</span></div>
+          <span class="cd-tag sub">aria-current="page"</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>aria-current<small>현재 페이지 표시</small></h3>
+        <p>내비의 활성 링크에. 색만으로 표시하면 읽히지 않아요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="aria-live" data-k="aria-live polite role status role alert 토스트 읽어주기 검색 결과 수 변경 알림">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <span class="cd-sr">“저장했어요”</span>
+          <span class="row g6 hl" style="background:var(--m-ink);color:var(--bg);padding:7px 11px;border-radius:9px;box-shadow:var(--m-sh-lg)"><i class="ico check-circle sm"></i><span class="tx b" style="color:var(--bg)">저장했어요</span></span>
+          <span class="row g4"><span class="cd-tag sub">role="status"</span><span class="cd-tag">aria-live="polite"</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>aria-live<small>바뀐 내용 읽어주기 · role="status"</small></h3>
+        <p>토스트·검색 결과 수처럼 조용히 바뀌는 것. 급한 에러는 <code>role="alert"</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="aria-invalid" data-k="aria-invalid aria-describedby 에러 메시지 연결 입력창 도움말 스크린 리더 role alert">
+      <div class="stage">
+        <div class="col g6" style="align-items:center">
+          <span class="cd-sr" style="white-space:normal;max-width:196px">“이메일, 잘못된 입력, 이메일에 @가 빠졌어요”</span>
+          <div class="col g3" style="width:170px"><span class="lbl">이메일</span><span class="inp e hl"><span class="v">you.company.com</span></span><span class="help e">이메일에 @가 빠졌어요</span></div>
+          <span class="row g4"><span class="cd-tag sub">aria-invalid</span><span class="cd-tag">aria-describedby</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>aria-invalid + describedby<small>에러를 입력창에 연결</small></h3>
+        <p>틀렸다는 상태와 이유를 입력창과 함께 읽게 해요.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card wide" id="aria-table" data-k="ARIA 속성 표 aria-label labelledby describedby expanded controls current selected pressed invalid hidden live role alert dialog status inert">
+      <h3>ARIA attributes<small>자주 쓰는 ARIA 속성</small></h3>
+      <div class="tbl-wrap"><table><thead><tr><th>속성</th><th>용도</th><th>예시</th></tr></thead><tbody>
+        <tr><td><code>aria-label</code></td><td>보이는 텍스트가 없는 요소의 이름</td><td><code>&lt;button aria-label="검색"&gt;</code> + 아이콘</td></tr>
+        <tr><td><code>aria-labelledby</code></td><td>다른 요소의 텍스트를 이름으로</td><td>모달 제목 id 연결</td></tr>
+        <tr><td><code>aria-describedby</code></td><td>추가 설명 연결</td><td>입력창 ↔ 도움말/에러</td></tr>
+        <tr><td><code>aria-expanded</code></td><td>펼침 상태</td><td>아코디언, 드롭다운 버튼</td></tr>
+        <tr><td><code>aria-controls</code></td><td>제어하는 대상 id</td><td>메뉴 버튼 → 메뉴</td></tr>
+        <tr><td><code>aria-current="page"</code></td><td>현재 페이지 링크</td><td>내비 활성 항목</td></tr>
+        <tr><td><code>aria-selected</code></td><td>선택 상태</td><td>탭</td></tr>
+        <tr><td><code>aria-pressed</code></td><td>토글 버튼 상태</td><td>굵게(B) 버튼</td></tr>
+        <tr><td><code>aria-invalid</code></td><td>유효하지 않은 입력</td><td>에러 필드</td></tr>
+        <tr><td><code>aria-hidden="true"</code></td><td>보조기기에서 숨김</td><td>장식 아이콘</td></tr>
+        <tr><td><code>aria-live="polite"</code></td><td>변경 내용을 읽어줌</td><td>토스트, 검색 결과 수</td></tr>
+        <tr><td><code>role="alert"</code></td><td>즉시 읽어야 할 중요 메시지</td><td>폼 에러</td></tr>
+        <tr><td><code>role="dialog"</code> + <code>aria-modal</code></td><td>모달 (가능하면 <code>&lt;dialog&gt;</code>)</td><td>커스텀 모달</td></tr>
+        <tr><td><code>role="status"</code></td><td>상태 메시지</td><td>“저장됨”</td></tr>
+        <tr><td><code>inert</code></td><td>영역 전체 비활성 (포커스·클릭 차단)</td><td>모달 뒤 배경</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card" id="aria-dialog-code" data-k="네이티브 dialog showModal 모달 코드 포커스 가두기 Esc">
+      <h3>Native dialog<small>포커스 가두기·Esc 닫기 기본 제공</small></h3>
+<pre data-lang="html"><code>&lt;dialog id="confirm" aria-labelledby="confirm-title"&gt;
+  &lt;h2 id="confirm-title"&gt;삭제할까요?&lt;/h2&gt;
+  &lt;form method="dialog"&gt;&lt;button value="cancel"&gt;취소&lt;/button&gt;&lt;button value="ok"&gt;삭제&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;
+&lt;script&gt;document.getElementById('confirm').showModal();&lt;/script&gt;</code></pre>
+    </div>
+    <div class="card" id="aria-sronly-code" data-k="sr-only 스크린 리더 전용 텍스트 visually hidden focus-visible 링 코드">
+      <h3>sr-only · focus ring<small>스크린 리더 전용 텍스트 · 포커스 링</small></h3>
+<pre data-lang="html"><code><span class="c-c">&lt;!-- 화면엔 안 보이고 스크린 리더만 읽음 --&gt;</span>
+&lt;span class="sr-only"&gt;새 알림 3개&lt;/span&gt;</code></pre>
+<pre data-lang="css"><code>.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNITS ============ -->
+<section class="sec" id="units">
+  <header class="sec-h"><h2 data-short="CSS 단위">CSS 단위 고르기</h2><p>폰트·간격은 rem, 보더는 px, 글 폭은 ch, 모바일 전체 높이는 dvh.</p></header>
+  <div class="figs">
+
+    <figure class="fig" id="unit-rem" data-k="rem px 차이 글꼴 크기 설정 사용자 글꼴 확대 접근성 rem 쓰는 이유">
+      <div class="stage">
+        <div class="col g8" style="width:200px">
+          <span class="row g4 tx s mute"><i class="ico settings sm"></i>브라우저 글꼴: 보통 → <b class="tx b">크게</b></span>
+          <div class="m row between" style="padding:8px 10px"><span class="tx" style="font-size:10.5px">고정된 글자</span><span class="cd-tag no">14px</span></div>
+          <div class="m row between hl" style="padding:8px 10px"><span class="tx b" style="font-size:13.5px">함께 커진 글자</span><span class="cd-tag ok">.875rem</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>rem vs px<small>사용자 글꼴 설정 존중</small></h3>
+        <p>rem은 사용자가 키운 글꼴을 따라가요. 폰트·간격은 rem, 보더·그림자는 px.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="unit-ch" data-k="ch 단위 한 줄 길이 65ch max-width 본문 폭 measure">
+      <div class="stage">
+        <div class="col g4" style="width:200px;position:relative;padding-top:16px">
+          <span class="ln" style="--w:100%"></span><span class="ln" style="--w:96%"></span><span class="ln" style="--w:100%"></span><span class="ln" style="--w:88%"></span><span class="ln" style="--w:100%"></span><span class="ln sub" style="--w:60%"></span>
+          <span class="dim-x" style="left:0;top:5px;width:200px"><b>max-width: 65ch</b></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>ch<small>글자 폭 단위 · 본문 최대 폭</small></h3>
+        <p><code>max-width: 65ch</code>면 한 줄이 읽기 좋은 길이(45~75자)로.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="unit-dvh" data-k="100vh 문제 dvh svh 모바일 주소창 전체 높이 하단 버튼 가려짐 dynamic viewport">
+      <div class="stage split">
+        <div class="half"><span class="vlabel no">100vh</span>
+          <div class="phone sm"><div class="body">
+            <div class="col g3" style="flex:1;padding:6px;background:var(--red-soft)"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:80%"></span></div>
+            <span class="abs" style="left:4px;right:4px;bottom:16px;height:14px;border-radius:4px;background:var(--red);opacity:.9"></span>
+            <span class="abs" style="left:0;right:0;bottom:0;height:22px;background:var(--surface-2);border-top:1px solid var(--m-line)"></span>
+          </div></div>
+        </div>
+        <div class="half"><span class="vlabel ok">100dvh</span>
+          <div class="phone sm"><div class="body">
+            <div class="col g3" style="height:calc(100% - 22px);padding:6px;background:var(--sub-soft);position:relative"><span class="ln t" style="--w:60%"></span><span class="ln" style="--w:80%"></span><span class="hl-f abs" style="left:4px;right:4px;bottom:5px;height:14px;border-radius:4px"></span></div>
+            <span class="abs" style="left:0;right:0;bottom:0;height:22px;background:var(--surface-2);border-top:1px solid var(--m-line)"></span>
+          </div></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>dvh<small>모바일 전체 높이 · 100vh 대신</small></h3>
+        <p><code>100vh</code>는 주소창·툴바 뒤까지 넘쳐 하단 버튼이 가려져요. <code>100dvh</code>.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="unit-fr" data-k="fr 단위 그리드 남은 공간 분배 퍼센트 % 부모 대비 gap 포함">
+      <div class="stage">
+        <div class="col g10" style="width:200px">
+          <div class="col g3"><span class="cd-tag" style="align-self:flex-start">60px 1fr 2fr</span>
+            <div style="display:grid;grid-template-columns:60px 1fr 2fr;gap:4px"><span class="glyph" style="width:auto;height:26px"></span><span class="glyph sub" style="width:auto;height:26px"></span><span class="glyph" style="width:auto;height:26px;background:var(--sub-soft)"></span></div>
+          </div>
+          <div class="col g3"><span class="cd-tag no" style="align-self:flex-start">50% 50% + gap → 넘침</span>
+            <div style="width:188px;position:relative;height:26px;border-right:1.5px dashed var(--red)"><span class="glyph abs" style="left:0;width:94px;height:26px"></span><span class="glyph abs" style="left:100px;width:94px;height:26px;background:var(--red-soft);outline:1px solid var(--red)"></span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>fr<small>그리드 남은 공간 나누기</small></h3>
+        <p>fr은 gap을 빼고 남은 공간을 나눠요. %로 나누면 gap만큼 넘쳐요.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+  <div class="grid g2 cd-codes">
+    <div class="card wide" id="units-table" data-k="CSS 단위 표 rem em px % ch vw vh dvh svh fr cqi">
+      <h3>CSS units<small>단위별 쓰임</small></h3>
+      <div class="tbl-wrap"><table><thead><tr><th>단위</th><th>사용</th></tr></thead><tbody>
+        <tr><td><code>rem</code></td><td>폰트, 간격 (사용자 글꼴 설정 존중)</td></tr>
+        <tr><td><code>em</code></td><td>버튼 padding 등 글자 크기에 비례</td></tr>
+        <tr><td><code>px</code></td><td>보더, 그림자, 아주 작은 값</td></tr>
+        <tr><td><code>%</code></td><td>부모 대비 너비</td></tr>
+        <tr><td><code>ch</code></td><td>텍스트 최대 폭 (65ch)</td></tr>
+        <tr><td><code>vw / vh</code></td><td>뷰포트 비율 (clamp와 함께)</td></tr>
+        <tr><td><code>dvh / svh</code></td><td>모바일 전체 높이 (주소창 고려)</td></tr>
+        <tr><td><code>fr</code></td><td>그리드 남은 공간 분배</td></tr>
+        <tr><td><code>cqi</code></td><td>컨테이너 쿼리 기준 너비</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

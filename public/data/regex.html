@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정규식 그림 사전 — 기호마다 문장의 어디에 맞는지 표시해서 보여 줘요 · Cheatsheets</title>
+<meta name="description" content="기호마다 문장의 어디에 맞는지 표시해서 보여 줘요">
+<link rel="canonical" href="https://cheatsheets.euiyun.com/data/regex">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheatsheets">
+<meta property="og:title" content="정규식 그림 사전 — 기호마다 문장의 어디에 맞는지 표시해서 보여 줘요">
+<meta property="og:description" content="기호마다 문장의 어디에 맞는지 표시해서 보여 줘요">
+<meta property="og:url" content="https://cheatsheets.euiyun.com/data/regex">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheatsheets.euiyun.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='32' y='14' width='20' height='16' rx='4' fill='%23ff5a36'/%3E%3Crect x='32' y='34' width='20' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* data topic — dt- */
+.dt-t{width:auto!important;border:1px solid var(--m-line-2);border-radius:6px;border-collapse:separate!important;border-spacing:0;overflow:hidden;box-shadow:var(--shadow-1);flex:none}
+.dt-t th,.dt-t td{padding:2.5px 6px!important;font-size:9px!important;line-height:1.35!important}
+.dt-t th{font-size:8px!important}
+.dt-t.lg th,.dt-t.lg td{padding:3.5px 8px!important;font-size:10px!important}
+.dt-t.lg th{font-size:9px!important}
+.dt-t td:first-child{font-weight:500}
+.dt-t td.k,.dt-t th.k{font-family:var(--mono)}
+.dt-tn{font:700 8.5px/1 var(--mono);color:var(--muted);margin:0 0 3px 2px;display:flex;gap:4px;align-items:center;white-space:nowrap}
+.dt-tn.sub{color:var(--sub)}
+.dt-null{color:var(--muted)!important;font:italic 500 8px var(--mono)!important}
+.dt-t tr.dt-dim td,.dt-t td.dt-dim{opacity:.32}
+.dt-t tr.dt-x td{opacity:.35;text-decoration:line-through}
+.dt-t tr.hl-s td{background:var(--sub-soft)}
+.dt-t tr.hl-s td:first-child{box-shadow:inset 2px 0 var(--sub)}
+.dt-t td.hl-s,.dt-t th.hl-s{background:var(--sub-soft)!important;color:var(--sub)!important}
+.dt-t th.hl-s{font-weight:800}
+.dt-q{font-size:8.5px;line-height:1.5;padding:4px 8px;white-space:pre;box-shadow:none;flex:none}
+.dt-q.lg{font-size:9.5px;padding:5px 9px}
+.dt-q .tk-k{font-weight:700}
+.dt-pat{display:inline-flex;align-items:center;gap:1px;font:700 15px/1 var(--mono);color:var(--m-ink);background:var(--surface);border:1.5px solid var(--m-line-2);border-radius:8px;padding:6px 10px;white-space:pre;flex:none;box-shadow:var(--shadow-1)}
+.dt-pat .sl{color:var(--m-fill-3);font-weight:500}
+.dt-pat .fl{color:var(--blue);font-weight:600;margin-left:1px}
+.dt-pat .sub{color:var(--sub)}
+.dt-pat.sm{font-size:12px;padding:5px 8px}
+.dt-sample{font:500 11px/1.9 var(--mono);color:var(--text-2);background:var(--surface);border:1px solid var(--m-line);border-radius:7px;padding:5px 9px;white-space:pre;flex:none;text-align:left}
+.dt-sample.sm{font-size:10px}
+.dt-sample .l{display:block}
+.dt-m{background:var(--sub-soft);color:var(--sub);border-radius:3px;box-shadow:inset 0 -2px var(--sub);font-weight:700}
+.dt-m.alt{background:color-mix(in srgb,var(--sub) 32%,transparent);color:var(--m-ink)}
+.dt-g1{background:var(--sub);color:#fff;border-radius:3px;font-weight:700;box-shadow:none}
+.dt-g2{background:var(--blue);color:#fff;border-radius:3px;font-weight:700}
+.dt-cap{font:650 9px var(--font);color:var(--muted);white-space:nowrap}
+.dt-cap.sub{color:var(--sub)}
+.dt-arrowtxt{font:700 10px var(--mono);color:var(--muted)}
+.dt-box{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border:1.5px solid var(--m-line-2);background:var(--surface);border-radius:5px;font:700 10px var(--mono);color:var(--m-ink);flex:none;position:relative}
+.dt-box.f{background:var(--m-fill);border-color:var(--m-fill-2)}
+.dt-box.e{border-style:dashed;background:transparent;color:var(--muted)}
+.dt-box.k{background:var(--m-ink);color:var(--bg);border-color:var(--m-ink)}
+.dt-box.sm{min-width:18px;height:18px;font-size:8.5px;border-radius:4px;padding:0 3px}
+.dt-idx{font:600 7.5px var(--mono);color:var(--muted);text-align:center}
+.dt-svg{display:block;overflow:visible}
+.dt-svg text{font-family:var(--font);fill:var(--text-2)}
+.dt-svg .mono{font-family:var(--mono)}
+.dt-vlbl{font:800 8px var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-vlbl.sub{color:var(--sub)}
+.dt-bad{color:var(--red)!important}
+.dt-good{color:var(--green)!important}
+.dt-file{font:700 8.5px var(--mono);color:var(--muted);margin-bottom:2px}
+.dt-cw{font-size:9px;line-height:1.55}
+.dt-cw .bd{padding:4px 0}
+
+.dt-zw{display:inline-block;width:2px;height:1.25em;background:var(--sub);vertical-align:-.28em;margin:0 2px;border-radius:1px;position:relative}
+.dt-zw::before{content:"";position:absolute;left:-3px;top:-3px;border:4px solid transparent;border-top-color:var(--sub)}
+.dt-g3{background:var(--green);color:#fff;border-radius:3px;font-weight:700}
+.dt-res{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:230px}
+.dt-ws{opacity:.75}
+.dt-sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-left:2px;border:1px solid var(--m-line-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="페이지 메뉴" aria-expanded="false" aria-controls="pagenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Cheatsheets 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Cheatsheets</span></a>
+  <nav class="pagenav" id="pagenav" aria-label="페이지"></nav>
+  <div class="top-actions">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기" autocomplete="off">
+      <span class="hint"><kbd>/</kbd></span>
+    </div>
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="전체 검색 (Ctrl+K)" title="전체 검색 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V5a3 3 0 1 0-3 3h1m2-2h6M9 6v12m6-12V5a3 3 0 1 1 3 3h-1m-2-2v12m0 0v1a3 3 0 1 0 3-3h-1m-2 2H9m0 0v1a3 3 0 1 1-3-3h1"/></svg></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마 전환"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="icon-btn" href="https://github.com/geniuskey/cheatsheets" aria-label="GitHub 저장소" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+</header>
+<main id="content">
+<nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<div class="wrap">
+<div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
+
+<header class="page-hero">
+  <span class="eyebrow">02 · 정규식</span>
+  <h1>정규식 그림 사전</h1>
+  <p>패턴의 기호마다 문장의 어디에 맞는지 주황으로 표시해서 보여 줘요.</p>
+  <div class="stats" id="pageStats"></div>
+</header>
+
+<section class="sec" id="chars">
+  <header class="sec-h"><h2 data-short="글자">글자 하나</h2><p>어떤 글자 하나에 맞는지. 주황이 찾은 부분, 번갈아 색은 따로 찾은 덩어리.</p></header>
+  <div class="figs m">
+<figure class="fig" id="literal" data-k="리터럴 literal 글자 그대로 찾기 일반 문자 검색 단어">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">커피</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">커피</span> 두 잔, 아이스<span class="dt-m alt">커피</span> 한 잔</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Literal<small>리터럴 · 글자 그대로</small></h3>
+    <p>특수 기호가 아닌 글자는 그 글자 자체를 찾는다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="dot" data-k="점 dot 마침표 아무 글자 하나 와일드카드 any character">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>c<span class="sub">.</span>t<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">cat</span> <span class="dt-m alt">cot</span> <span class="dt-m">cut</span> <span class="dt-m alt">c.t</span> ct</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Dot .<small>아무 글자 하나 · Any character</small></h3>
+    <p>줄바꿈만 빼고 어떤 글자든 한 개.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="digit" data-k="숫자 digit \d 0-9 숫자 하나 숫자만">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">\d</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">주문 <span class="dt-m">3</span>건, <span class="dt-m alt">1</span><span class="dt-m">2</span>,<span class="dt-m alt">5</span><span class="dt-m">0</span><span class="dt-m alt">0</span>원</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>\d · Digit<small>숫자 한 글자 · [0-9]</small></h3>
+    <p>0부터 9까지 한 글자. 여러 자리는 \d+.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="word-char" data-k="단어 문자 word character \w 영문 숫자 밑줄 한글 안 됨">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">\w</span>+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">user_01</span> 안녕 <span class="dt-m alt">v2</span>!</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>\w · Word character<small>단어 글자 · [A-Za-z0-9_]</small></h3>
+    <p>영문·숫자·밑줄. JS에서 한글은 \w가 아니다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="whitespace" data-k="공백 whitespace \s 띄어쓰기 탭 줄바꿈 빈칸">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">\s</span>+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">이름:<span class="dt-m"><span class="dt-ws">·</span><span class="dt-ws">·</span></span>민지<span class="dt-m alt"><span class="dt-ws">→</span></span>서울</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>\s · Whitespace<small>공백 · 띄어쓰기 · 탭 · 줄바꿈</small></h3>
+    <p>보이지 않는 빈칸 전부.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="negated-shorthand" data-k="대문자 반대 \D \W \S 숫자 아닌 것 not digit">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">\D</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">010<span class="dt-m">-</span>1234<span class="dt-m alt">-</span>5678</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>\D \W \S<small>대문자 = 반대 · 숫자 아닌 것</small></h3>
+    <p>대문자로 쓰면 뜻이 뒤집힌다. \D = 숫자 빼고.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="char-class" data-k="문자 클래스 character class 대괄호 이 중 하나 세트 [abc] 모음">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">[aeiou]</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">r<span class="dt-m">e</span>g<span class="dt-m alt">u</span>l<span class="dt-m">a</span>r <span class="dt-m alt">e</span>xpr<span class="dt-m">e</span>ss<span class="dt-m alt">i</span><span class="dt-m">o</span>n</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Character class [ ]<small>문자 클래스 · 이 중 하나</small></h3>
+    <p>대괄호 안의 글자 중 하나.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="negated-class" data-k="부정 문자 클래스 negated class [^ ] 제외 빼고 캐럿">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>[<span class="sub">^</span>0-9 ]<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">A</span>1<span class="dt-m alt">-</span><span class="dt-m">B</span>2 <span class="dt-m alt">C</span>3</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Negated class [^ ]<small>부정 클래스 · 이것만 빼고</small></h3>
+    <p>[ 바로 뒤의 ^는 “이것 빼고”.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="range" data-k="범위 range [a-z] 소문자 대문자 하이픈 범위">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>[<span class="sub">a-z</span>]+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">H<span class="dt-m">ello</span> W<span class="dt-m alt">orld</span> 2026</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Range [a-z]<small>범위 · 소문자 a부터 z까지</small></h3>
+    <p>하이픈으로 범위. [A-Z] [0-9] [a-zA-Z].</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="hangul" data-k="한글 [가-힣] 한글만 한국어 완성형 글자 정규식">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>[<span class="sub">가-힣</span>]+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">Seoul <span class="dt-m">서울</span> 2026<span class="dt-m alt">년</span> ㅋㅋ</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Hangul range [가-힣]<small>한글 완성형 범위</small></h3>
+    <p>완성된 한글 글자만. 자모(ㅋ)는 [ㄱ-ㅎㅏ-ㅣ].</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="escape" data-k="이스케이프 escape 역슬래시 백슬래시 특수문자 그대로 점 찾기">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>3<span class="sub">\.</span>14<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">3.14</span>  3x14  3-14</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Escape \<small>이스케이프 · 특수 문자를 글자로</small></h3>
+    <p>. * + ? ( ) [ ] 를 글자로 찾으려면 앞에 \.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="anchors">
+  <header class="sec-h"><h2 data-short="위치">위치 (앵커)</h2><p>글자가 아니라 자리를 지정한다.</p></header>
+  <div class="figs m">
+<figure class="fig" id="start-anchor" data-k="시작 앵커 ^ caret 문자열 시작 맨 앞 starts with">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">^</span>Hi<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">Hi</span> there. Hi again.</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>^ · Start<small>시작 앵커 · 맨 앞</small></h3>
+    <p>맨 앞에서만 맞는다. 뒤쪽 Hi는 무시.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="end-anchor" data-k="끝 앵커 $ dollar 문자열 끝 맨 뒤 ends with">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>\d+<span class="sub">$</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">v1 v2 v<span class="dt-m">3</span></span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>$ · End<small>끝 앵커 · 맨 뒤</small></h3>
+    <p>맨 끝에서만 맞는다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="word-boundary" data-k="단어 경계 word boundary \b 단어 단위 전체 단어만 whole word">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">\b</span>cat<span class="sub">\b</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">cat</span> catalog bobcat <span class="dt-m alt">cat</span>.</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>\b · Word boundary<small>단어 경계</small></h3>
+    <p>단어가 시작·끝나는 자리. 다른 단어 속 cat은 제외.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="multiline" data-k="여러 줄 모드 multiline m 플래그 줄마다 시작 끝 각 줄">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">^</span>- <span class="sl">/</span><span class="fl">gm</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">- </span>우유</span><span class="l"><span class="dt-m alt">- </span>빵</span><span class="l">  - 잼</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Multiline flag m<small>여러 줄 모드</small></h3>
+    <p>^와 $가 줄마다 맞는다.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="quantifiers">
+  <header class="sec-h"><h2 data-short="반복">반복 (수량자)</h2><p>앞 글자를 몇 번 반복할지.</p></header>
+  <div class="figs m">
+<figure class="fig" id="star" data-k="별표 * 0번 이상 반복 있어도 없어도 여러 개 zero or more">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>ab<span class="sub">*</span>c<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">ac</span> <span class="dt-m alt">abc</span> <span class="dt-m">abbbc</span> adc</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>* · Zero or more<small>0번 이상</small></h3>
+    <p>앞 글자가 없어도, 여러 번 있어도.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="plus" data-k="더하기 + 1번 이상 반복 하나 이상 one or more">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>ab<span class="sub">+</span>c<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">ac <span class="dt-m">abc</span> <span class="dt-m alt">abbbc</span> adc</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>+ · One or more<small>1번 이상</small></h3>
+    <p>앞 글자가 적어도 한 번.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="optional" data-k="물음표 ? 있어도 없어도 선택 0번 또는 1번 optional">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>colou<span class="sub">?</span>r<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">color</span> <span class="dt-m alt">colour</span> colouur</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>? · Optional<small>있거나 없거나 · 0~1번</small></h3>
+    <p>앞 글자가 있어도 되고 없어도 된다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="exact-count" data-k="정확히 n번 {n} 중괄호 반복 횟수 네 자리">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>\d<span class="sub">{4}</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">2026</span>-12-18</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>{n} · Exactly n<small>정확히 n번</small></h3>
+    <p>앞 글자를 딱 n번.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="range-count" data-k="범위 반복 {n,m} 최소 최대 몇 번에서 몇 번">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>\d<span class="sub">{2,3}</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">1 <span class="dt-m">12</span> <span class="dt-m alt">123</span> <span class="dt-m">123</span>4</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>{n,m} · Between n and m<small>n번 이상 m번 이하</small></h3>
+    <p>{2,}는 2번 이상. 1234는 123과 4로 잘린다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="greedy-lazy" data-k="욕심 많은 게으른 greedy lazy 최소 일치 .*? 탐욕적 non-greedy 태그 하나만">
+  <div class="stage w">
+    <div class="col g6" style="align-items:flex-start">
+      <div class="row g8"><span class="dt-vlbl" style="width:34px">Greedy</span><span class="dt-pat sm"><span class="sl">/</span>&lt;.<span class="sub">+</span>&gt;<span class="sl">/</span></span></div>
+      <div style="margin-left:42px"><div class="dt-sample"><span class="l"><span class="dt-m">&lt;b&gt;굵게&lt;/b&gt;</span></span></div></div>
+      <div class="row g8" style="margin-top:4px"><span class="dt-vlbl sub" style="width:34px">Lazy</span><span class="dt-pat sm"><span class="sl">/</span>&lt;.<span class="sub">+?</span>&gt;<span class="sl">/</span><span class="fl">g</span></span></div>
+      <div style="margin-left:42px"><div class="dt-sample"><span class="l"><span class="dt-m">&lt;b&gt;</span>굵게<span class="dt-m alt">&lt;/b&gt;</span></span></div></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Greedy vs lazy<small>욕심 많은 · 게으른 · .* 와 .*?</small></h3>
+    <p>기본은 최대한 길게. 뒤에 ?를 붙이면 최대한 짧게.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="groups">
+  <header class="sec-h"><h2 data-short="그룹">그룹 · 선택 · 탐색</h2><p>묶고, 꺼내고, 앞뒤를 확인한다.</p></header>
+  <div class="figs m">
+<figure class="fig" id="capture-group" data-k="캡처 그룹 capture group 괄호 묶기 잡기 $1 $2 그룹 추출">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">(\d{4})-(\d{2})-(\d{2})</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">마감 <span class="dt-g1">2026</span><span class="dt-m">-</span><span class="dt-g2">12</span><span class="dt-m">-</span><span class="dt-g3">18</span></span></div>
+      <div class="dt-res"><span class="pkt dt-g1">$1 2026</span><span class="pkt dt-g2">$2 12</span><span class="pkt dt-g3">$3 18</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Capturing group ( )<small>캡처 그룹 · $1 $2 $3</small></h3>
+    <p>괄호로 묶은 부분을 따로 꺼내 쓴다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="non-capturing" data-k="비캡처 그룹 non capturing group (?: ) 묶기만 반복 묶음">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">(?:</span>ha)+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">hahaha</span> <span class="dt-m alt">ha</span>! <span class="dt-m">ha</span>h</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Non-capturing group (?: )<small>묶기만 하는 그룹</small></h3>
+    <p>반복·선택을 위해 묶되 $1로 저장하지 않는다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="named-group" data-k="이름 있는 그룹 named group (?&lt;name&gt; ) groups.year 그룹 이름">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span>(<span class="sub">?&lt;y&gt;</span>\d{4})-(<span class="sub">?&lt;m&gt;</span>\d{2})<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-g1">2026</span><span class="dt-m">-</span><span class="dt-g2">12</span></span></div>
+      <div class="dt-res"><span class="pkt dt-g1">groups.y 2026</span><span class="pkt dt-g2">groups.m 12</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Named group (?&lt;name&gt; )<small>이름 붙인 그룹</small></h3>
+    <p>번호 대신 이름으로 꺼낸다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="backreference" data-k="역참조 backreference \1 같은 글자 반복 중복 글자 연속 두 번">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>(\w)<span class="sub">\1</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">b<span class="dt-m">oo</span>k a<span class="dt-m alt">pp</span>le co<span class="dt-m">ff</span><span class="dt-m alt">ee</span></span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Backreference \1<small>역참조 · 앞에서 잡은 것 다시</small></h3>
+    <p>\1 = 1번 그룹과 똑같은 글자.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="alternation" data-k="또는 alternation 파이프 | or 둘 중 하나 선택">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>고양이<span class="sub">|</span>강아지<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">고양이</span>와 <span class="dt-m alt">강아지</span>와 토끼</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Alternation |<small>또는 · 선택</small></h3>
+    <p>왼쪽 또는 오른쪽. 범위를 좁히려면 (a|b).</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="lookahead" data-k="전방 탐색 lookahead (?= ) 뒤에 오는 조건 원 앞 숫자 positive">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>\d+<span class="sub">(?=원)</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">3개 <span class="dt-m">12000</span>원 <span class="dt-m alt">5000</span>원</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Lookahead (?= )<small>전방 탐색 · 뒤에 ~가 오는</small></h3>
+    <p>뒤를 확인만 하고 결과에는 넣지 않는다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="negative-lookahead" data-k="부정 전방 탐색 negative lookahead (?! ) 뒤에 오지 않는 제외 확장자">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span>\w+\.<span class="sub">(?!exe)</span>\w+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">a.txt</span> b.exe <span class="dt-m alt">c.png</span></span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Negative lookahead (?! )<small>부정 전방 탐색 · 뒤에 ~가 안 오는</small></h3>
+    <p>뒤에 그것이 오면 탈락.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="lookbehind" data-k="후방 탐색 lookbehind (?&lt;= ) 앞에 있는 조건 원화 기호 뒤 숫자 negative lookbehind (?&lt;! )">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">(?&lt;=₩)</span>\d+<span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">₩<span class="dt-m">5000</span> $30 ₩<span class="dt-m alt">700</span></span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Lookbehind (?&lt;= )<small>후방 탐색 · 앞에 ~가 있는</small></h3>
+    <p>앞을 확인만 한다. 반대는 (?&lt;! ).</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="flags">
+  <header class="sec-h"><h2 data-short="플래그">플래그</h2><p>/패턴/ 뒤에 붙이는 동작 스위치.</p></header>
+  <div class="figs m">
+<figure class="fig" id="global-flag" data-k="전역 플래그 global g 전부 찾기 모두 바꾸기 replaceAll 첫 번째만">
+  <div class="stage w">
+    <div class="col g6" style="align-items:flex-start">
+      <div class="row g8"><span style="width:52px"><span class="dt-pat sm"><span class="sl">/</span><span class="sub">a</span><span class="sl">/</span></span></span><div class="dt-sample"><span class="l">b<span class="dt-m">a</span>nana</span></div><span class="dt-cap">첫 번째만</span></div>
+      <div class="row g8"><span style="width:52px"><span class="dt-pat sm"><span class="sl">/</span><span class="sub">a</span><span class="sl">/</span><span class="fl sub">g</span></span></span><div class="dt-sample"><span class="l">b<span class="dt-m">a</span>n<span class="dt-m alt">a</span>n<span class="dt-m">a</span></span></div><span class="dt-cap sub">전부</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Global flag g<small>전역 · 전부 찾기</small></h3>
+    <p>g가 없으면 첫 번째 하나에서 멈춘다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="ignore-case" data-k="대소문자 무시 ignore case i 플래그 대문자 소문자 구분 안 함">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span>seoul<span class="sl">/</span><span class="fl">g<span class="sub">i</span></span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m">Seoul</span> <span class="dt-m alt">SEOUL</span> <span class="dt-m">seoul</span> Busan</span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Ignore case i<small>대소문자 무시</small></h3>
+    <p>대문자·소문자를 같게 본다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="dotall-flag" data-k="도트올 dotall s 플래그 점이 줄바꿈도 여러 줄 매칭 single line">
+  <div class="stage split">
+    <div class="half"><span class="vlabel" style="text-transform:none">/…/g</span><div class="col g4" style="align-items:center"><div class="dt-sample"><span class="l">&lt;p&gt;첫 줄</span><span class="l">둘째 줄&lt;/p&gt;</span></div><span class="dt-cap">못 찾음</span></div></div>
+    <div class="half"><span class="vlabel sub" style="text-transform:none">/…/gs</span><div class="col g4" style="align-items:center"><div class="dt-sample"><span class="l"><span class="dt-m">&lt;p&gt;첫 줄</span></span><span class="l"><span class="dt-m">둘째 줄&lt;/p&gt;</span></span></div><span class="dt-cap sub">줄을 넘어 찾음</span></div></div>
+  </div>
+  <figcaption>
+    <h3>Dot-all flag s<small>도트올 · 점이 줄바꿈까지</small></h3>
+    <p>. 은 원래 줄바꿈을 못 넘는다. s를 붙이면 넘는다.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="recipes">
+  <header class="sec-h"><h2 data-short="자주 쓰는 패턴">자주 쓰는 패턴</h2><p>AI에게 “이 정규식 만들어 줘” 할 때 쓰는 이름.</p></header>
+  <div class="figs l">
+<figure class="fig" id="email-pattern" data-k="이메일 정규식 email regex 메일 주소 찾기 검증 골뱅이">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">[\w.+-]+@[\w-]+\.[\w.]+</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample sm"><span class="l">문의: <span class="dt-m">help@example.com</span>, <span class="dt-m alt">a.b+tag@ex.co.kr</span></span></div>
+      <div class="dt-res"><span class="pkt sub">help@example.com</span><span class="pkt sub">a.b+tag@ex.co.kr</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Email pattern<small>이메일 주소</small></h3>
+    <p>실용판. 완벽한 검증은 정규식보다 인증 메일로.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="phone-pattern" data-k="전화번호 정규식 휴대폰 번호 010 하이픈 phone number korea">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">01[016789]-?\d{3,4}-?\d{4}</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample sm"><span class="l"><span class="dt-m">010-1234-5678</span>, <span class="dt-m alt">01098765432</span>, 02-123-4567</span></div>
+      <div class="dt-res"><span class="pkt sub">010-1234-5678</span><span class="pkt sub">01098765432</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Korean mobile number<small>휴대폰 번호</small></h3>
+    <p>-? 로 하이픈이 있어도 없어도.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="url-pattern" data-k="URL 정규식 링크 찾기 http https 주소 추출">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">https?://[^\s]+</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample sm"><span class="l">문서는 <span class="dt-m">https://example.com/docs?id=3</span> 참고</span></div>
+      <div class="dt-res"><span class="pkt sub">https://example.com/docs?id=3</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>URL pattern<small>링크 주소</small></h3>
+    <p>http 또는 https 뒤로 공백 전까지.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="hex-color-pattern" data-k="색상 코드 정규식 hex color 헥스 # 6자리 3자리">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">#(?:[0-9a-fA-F]{3}){1,2}\b</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l">color: <span class="dt-m">#ff5a36</span>; bg: <span class="dt-m alt">#FFF</span>; #12345g</span></div>
+      <div class="dt-res"><span class="pkt sub">#ff5a36<i class="dt-sw" style="background:#ff5a36"></i></span><span class="pkt sub">#FFF<i class="dt-sw" style="background:#fff"></i></span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Hex color pattern<small>색상 코드</small></h3>
+    <p># 뒤 16진수 3자리 또는 6자리.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="date-pattern" data-k="날짜 정규식 yyyy-mm-dd 날짜 형식 찾기">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">\d{4}-\d{2}-\d{2}</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample sm"><span class="l">기간: <span class="dt-m">2026-12-18</span> ~ <span class="dt-m alt">2027-01-05</span></span></div>
+      <div class="dt-res"><span class="pkt sub">2026-12-18</span><span class="pkt sub">2027-01-05</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Date pattern<small>날짜 YYYY-MM-DD</small></h3>
+    <p>형식만 본다. 13월 같은 값은 따로 검사.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="replace-groups" data-k="치환 replace $1 그룹 참조 바꾸기 날짜 형식 변환 순서 바꾸기">
+  <div class="stage w">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q lg">s.<span class="tk-fn">replace</span>(
+  <span class="tk-s">/(\d{4})-(\d{2})-(\d{2})/</span>,
+  <span class="tk-s hl" style="border-radius:3px">"$3/$2/$1"</span>
+)</div>
+      <div class="row g8"><div class="dt-sample"><span class="l"><span class="dt-g1">2026</span><span class="dt-m">-</span><span class="dt-g2">12</span><span class="dt-m">-</span><span class="dt-g3">18</span></span></div><span class="ar sub" style="--len:26px"></span><div class="dt-sample"><span class="l"><span class="dt-g3">18</span>/<span class="dt-g2">12</span>/<span class="dt-g1">2026</span></span></div></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Replace with $1<small>치환 · 그룹 참조</small></h3>
+    <p>찾은 그룹을 $1 $2로 다시 배치한다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="trim-pattern" data-k="앞뒤 공백 제거 trim 정규식 양쪽 공백">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat"><span class="sl">/</span><span class="sub">^\s+|\s+$</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="dt-sample"><span class="l"><span class="dt-m"><span class="dt-ws">·</span><span class="dt-ws">·</span><span class="dt-ws">·</span></span>안녕하세요<span class="dt-m alt"><span class="dt-ws">·</span><span class="dt-ws">·</span><span class="dt-ws">·</span></span></span></div>
+      
+    </div>
+  </div>
+  <figcaption>
+    <h3>Trim pattern<small>앞뒤 공백</small></h3>
+    <p>앞 공백 또는 뒤 공백. 보통은 trim()으로 충분.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="thousands-pattern" data-k="천 단위 콤마 쉼표 숫자 세 자리 구분 정규식 1,000">
+  <div class="stage w">
+    <div class="col g10" style="align-items:center">
+      <span class="dt-pat sm"><span class="sl">/</span><span class="sub">\B(?=(\d{3})+(?!\d))</span><span class="sl">/</span><span class="fl">g</span></span>
+      <div class="row g8"><div class="dt-sample"><span class="l">1<span class="dt-zw"></span>234<span class="dt-zw"></span>567</span></div><span class="ar" style="--len:22px"></span><div class="dt-sample"><span class="l">1<span class="hl-t">,</span>234<span class="hl-t">,</span>567</span></div></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Thousands separator<small>천 단위 쉼표 자리</small></h3>
+    <p>글자가 아니라 “자리”를 찾는다. 보통은 toLocaleString().</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+
+</div>
+</main>
+<footer class="site">
+  <span>Cheatsheets — 그림 보고 이름을 찾는 시각 사전 · 오류 제보는 <a href="https://github.com/geniuskey/cheatsheets">GitHub</a></span>
+  <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="전체 검색">
+  <div class="palette-box">
+    <input id="paletteInput" type="text" placeholder="모든 주제에서 찾기… (예: 바텀시트, rebase, 조인)" autocomplete="off" aria-label="전체 검색" aria-controls="paletteList">
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 열기</span><span><kbd>Esc</kbd> 닫기</span></div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
