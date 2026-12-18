@@ -51,9 +51,13 @@ listeners.push(m => {
   if (m.sessionId !== s) return;
   if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
-  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '')) errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
+  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '') && !ANALYTICS.test(m.params.entry.url || '')) errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
 });
 await send('Runtime.enable', {}, s); await send('Page.enable', {}, s); await send('Log.enable', {}, s);
+// QA visits are not real visits: keep them out of the analytics property.
+const ANALYTICS = /googletagmanager\.com|google-analytics\.com/;
+await send('Network.enable', {}, s);
+await send('Network.setBlockedURLs', { urls: ['*googletagmanager.com*', '*google-analytics.com*'] }, s);
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: scale, mobile: W < 600 }, s);
 const loaded = new Promise(r => listeners.push(m => { if (m.sessionId === s && m.method === 'Page.loadEventFired') r(); }));
 await send('Page.navigate', { url }, s);
