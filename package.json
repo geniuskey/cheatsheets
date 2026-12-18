@@ -2,11 +2,17 @@
   "name": "cheatsheets",
   "private": true,
   "description": "Cheatsheets — 그림 보고 이름을 찾는 바이브코더용 시각 사전 (cheatsheets.euiyun.com)",
+  "engines": {
+    "node": ">=22.19"
+  },
   "scripts": {
     "dev": "node tools/serve.mjs",
     "build": "python3 tools/build_index.py",
     "qa": "node tools/qa-all.mjs",
-    "deploy:preview": "python3 tools/build_index.py && node tools/qa-all.mjs && npx wrangler versions upload",
-    "deploy": "python3 tools/build_index.py && node tools/qa-all.mjs && npx wrangler deploy"
+    "deploy:preview": "npm run build && npm run qa && wrangler versions upload",
+    "deploy": "npm run build && npm run qa && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
   }
 }

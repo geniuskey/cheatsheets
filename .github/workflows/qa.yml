@@ -1,0 +1,27 @@
+name: QA
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Generated files are up to date
+        # sitemap.xml dates come from git history, which a shallow checkout does not have.
+        run: |
+          python3 tools/build_index.py
+          git diff --exit-code -- . ':(exclude)public/sitemap.xml' || {
+            echo "::error::Run 'npm run build' and commit the generated files."; exit 1; }
+      - name: Pages (light, dark, mobile) and interactions
+        run: node tools/qa-all.mjs

@@ -38,11 +38,6 @@
     d.setAttribute('data-theme',t); store.set('uxcs-theme',t);
   });
 
-  if(window.UXCS_INDEX){
-    var counts={};
-    window.UXCS_INDEX.forEach(function(it){if(it.l===2) counts[it.p]=(counts[it.p]||0)+1;});
-    $$('[data-count]').forEach(function(el){el.textContent=counts[el.dataset.count]||'';});
-  }
   var main=$('main');
   var secs=$$('main section.sec[id]');
 
@@ -89,13 +84,23 @@
   window.addEventListener('storage',function(e){if(!e.key||e.key===savedKey) updateBookmarks();});
 
   /* ---------- Figure ids & a11y ---------- */
+  // The whole card opens on click; keyboard and screen-reader users get a real button after the title.
+  // It is visually hidden and its focus ring is drawn on the card (.fig:has(.fig-open:focus-visible)).
+  function cardName(f){ var h=$('h3',f); return h&&h.firstChild?h.firstChild.textContent.trim():''; }
   secs.forEach(function(s){
     $$('.fig',s).forEach(function(f,i){
       if(!f.id) f.id=s.id+'-'+(i+1);
-      f.tabIndex=0;
-      var caption=$('figcaption',f);
-      if(caption&&$('h3',caption)) caption.appendChild(bookmark(f));
-      f.setAttribute('aria-haspopup','dialog');
+      f.tabIndex=-1;
+      var caption=$('figcaption',f), h=caption&&$('h3',caption);
+      if(h){
+        var open=document.createElement('button');
+        open.type='button'; open.className='fig-open';
+        open.setAttribute('aria-label',cardName(f)+' 크게 보기');
+        open.setAttribute('aria-haspopup','dialog');
+        open.addEventListener('click',function(){openZoom(f)});
+        h.after(open);
+        caption.appendChild(bookmark(f));
+      }
       var st=$('.stage',f); if(st&&!st.hasAttribute('aria-hidden')) st.setAttribute('aria-hidden','true');
     });
   });
@@ -238,7 +243,6 @@
   var INTERACTIVE='a,button,input,select,textarea,label,summary,[data-demo],[contenteditable]';
   figs.forEach(function(f){
     f.addEventListener('click',function(e){ if(e.target.closest(INTERACTIVE)) return; if(window.getSelection&&String(window.getSelection())) return; openZoom(f); });
-    f.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===f){e.preventDefault();openZoom(f);} });
   });
 
   /* ---------- On-page search ---------- */
@@ -476,7 +480,7 @@
   function jump(id){
     var el=document.getElementById(id); if(!el) return;
     el.scrollIntoView({block:'start'});
-    if(el.classList.contains('fig')){ el.focus({preventScroll:true}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    if(el.classList.contains('fig')){ ($('.fig-open',el)||el).focus({preventScroll:true}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
     history.replaceState(null,'','#'+id);
   }
   if(location.hash.length>1){

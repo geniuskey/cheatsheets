@@ -148,7 +148,8 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:4px 14px}
 .figs.m{--min:300px}.figs.l{--min:380px}.figs.xl{--min:520px}
 .fig{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-1);transition:border-color .15s,box-shadow .2s,transform .2s;cursor:zoom-in;min-width:0;position:relative}
 .fig:hover{border-color:var(--border-2);box-shadow:var(--shadow-2)}
-.fig:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fig:focus-visible,.fig:has(.fig-open:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.fig-open{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .fig.span2{grid-column:span 2}
 .fig.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,30%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow-1)}}

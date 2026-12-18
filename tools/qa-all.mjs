@@ -96,6 +96,12 @@ async function interactions() {
       check(one('#table .save-card').getAttribute('aria-pressed') === 'true', 'save from zoom');
       one('#clearSearch').click();
       check(!one('#subnav .is-hidden') && !location.search.includes('q='), 'clear search');
+      const open = one('#table .fig-open');
+      check(one('#table').tabIndex === -1 && open.getAttribute('aria-label') === 'Table 크게 보기', 'card open button');
+      open.focus(); open.click();
+      check(one('.zoom[open]') && location.hash === '#table', 'open button opens zoom');
+      one('.zoom').close();
+      check(document.activeElement === open, 'focus returns to the card');
       await new Promise(UXCS.ensureIndex);
       one('.library').click();
       check(one('#result-0')?.hash === '#table', 'saved list');
@@ -106,7 +112,7 @@ async function interactions() {
 const run = ([p, m]) => new Promise(ok => execFile('node', [join(here, 'qa.mjs'), p, ...m,
   ...(testInteractions(p) ? ['--eval', '(' + interactions + ')()'] : [])], { maxBuffer: 1 << 24 }, (e, out) => {
   let r; try { r = JSON.parse(out); } catch { r = { errors: [String(e || out)] }; }
-  const bad = ['overflow', 'noSubject', 'duplicateIds', 'errors'].filter(k => r[k]?.length).map(k => `${k}: ${r[k].join(', ')}`);
+  const bad = ['overflow', 'noSubject', 'noOpenButton', 'duplicateIds', 'meta', 'errors'].filter(k => r[k]?.length).map(k => `${k}: ${r[k].join(', ')}`);
   if (testInteractions(p) && r.evalResult !== 'ok') bad.push(r.evalResult || 'interaction checks failed');
   if (r.missingId) bad.push(`missingId: ${r.missingId}`);
   if (r.docOverflowX) bad.push('docOverflowX');

@@ -4,7 +4,8 @@
 //                     [--dark] [--clip "#section-id"] [--eval "js expression"] [--scale 1]
 // Pages are served from public/ by tools/serve.mjs (same URL rules as production).
 // Prints a JSON report: figure count, figures whose drawing overflows its artboard,
-// figures without a highlighted subject (.hl/.hl-f/.hl-s/.hl-t/.sub), JS errors.
+// figures without a highlighted subject (.hl/.hl-f/.hl-s/.hl-t/.sub), figures without a keyboard open button,
+// title/description/canonical problems (meta), JS errors. Set CHROME_PATH to use a specific browser.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
@@ -23,14 +24,23 @@ const shot = opt('shot', null), clip = opt('clip', null), evalJs = opt('eval', n
 const server = await serve(0);
 let url = `http://127.0.0.1:${server.address().port}` + path.replace(/(#.*)?$/, (opt('dark', false) ? '?theme=dark' : '') + '$1');
 
-const CHROME = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
+// CHROME_PATH picks a browser explicitly; otherwise the usual install locations are tried.
+const CHROME = [process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+].find(p => p && existsSync(p));
+if (!CHROME) { console.error('qa: Chrome or Chromium not found. Install it or set CHROME_PATH to its executable.'); server.close(); process.exit(2); }
 const base = process.env.QA_TMP || process.env.TMPDIR || tmpdir();
 const profile = mkdtempSync(join(base, 'qa-chrome-'));
+// CI runners (e.g. Ubuntu 24.04) block the user namespaces Chrome's sandbox needs; the pages under test are our own.
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+  ...(process.env.CI ? ['--no-sandbox'] : []),
   '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 chrome.once('exit', () => rmSync(profile, { recursive: true, force: true, maxRetries: 3 }));
 const wsUrl = await new Promise((res, rej) => {
-  let buf = ''; const t = setTimeout(() => rej(new Error('chrome did not start')), 15000);
+  let buf = ''; const t = setTimeout(() => rej(new Error('chrome did not start: ' + buf.trim().split('\n').slice(-3).join(' | '))), 15000);
+  chrome.once('error', e => { clearTimeout(t); rej(new Error(`could not run ${CHROME}: ${e.message}`)); });
   chrome.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
 });
 const ws = new WebSocket(wsUrl);
@@ -46,6 +56,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
 const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
+// QA visits are not real visits: keep them out of the analytics property.
+const ANALYTICS = /googletagmanager\.com|google-analytics\.com/;
 const errors = [];
 listeners.push(m => {
   if (m.sessionId !== s) return;
@@ -54,8 +66,6 @@ listeners.push(m => {
   if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '') && !ANALYTICS.test(m.params.entry.url || '')) errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
 });
 await send('Runtime.enable', {}, s); await send('Page.enable', {}, s); await send('Log.enable', {}, s);
-// QA visits are not real visits: keep them out of the analytics property.
-const ANALYTICS = /googletagmanager\.com|google-analytics\.com/;
 await send('Network.enable', {}, s);
 await send('Network.setBlockedURLs', { urls: ['*googletagmanager.com*', '*google-analytics.com*'] }, s);
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: scale, mobile: W < 600 }, s);
@@ -70,7 +80,7 @@ const ev = async (expr) => (await send('Runtime.evaluate', { expression: expr, a
 const report = await ev(`(() => {
   const ids = Array.from(document.querySelectorAll('[id]'), el => el.id);
   const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
-  const out = { figs: 0, overflow: [], noSubject: [], missingId: 0, duplicateIds };
+  const out = { figs: 0, overflow: [], noSubject: [], noOpenButton: [], missingId: 0, duplicateIds };
   document.querySelectorAll('.fig').forEach(f => {
     out.figs++; if (!f.id) out.missingId++;
     const art = f.querySelector('.art') || f.querySelector('.stage');
@@ -78,10 +88,21 @@ const report = await ev(`(() => {
       const ar = art.getBoundingClientRect(); let bad = art.scrollWidth > art.clientWidth + 1 || art.scrollHeight > art.clientHeight + 1;
       if (!bad) for (const el of art.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.width && (r.right > ar.right + 2 || r.left < ar.left - 2 || r.bottom > ar.bottom + 2 || r.top < ar.top - 2)) { bad = true; break; } }
       if (bad) out.overflow.push(f.id || '(no id)');
+      if (f.querySelector('figcaption h3') && !f.querySelector('.fig-open[aria-label]')) out.noOpenButton.push(f.id);
       if (!f.hasAttribute('data-nosub') && !art.querySelector('.hl,.hl-f,.hl-s,.hl-t,.sub,.ss,.vlabel,.cl.on')) out.noSubject.push(f.id);
     }
   });
   out.docOverflowX = Math.max(document.documentElement.scrollWidth, innerWidth) > ${W} + 1; // mobile viewports silently widen to fit overflowing content
+  // Search snippets: a title Google shows whole, a description that adds to it, and links that name this page.
+  const meta = [], title = document.title, desc = document.querySelector('meta[name="description"]')?.content || '';
+  if (title.length > 60) meta.push('title is ' + title.length + ' chars (max 60)');
+  if (desc.length < 50 || desc.length > 160) meta.push('description is ' + desc.length + ' chars (50–160)');
+  if (desc && title.includes(desc)) meta.push('description repeats the title');
+  for (const [sel, attr] of [['link[rel="canonical"]', 'href'], ['meta[property="og:url"]', 'content']]) {
+    const v = document.querySelector(sel)?.getAttribute(attr);
+    if (!v || new URL(v).pathname !== location.pathname) meta.push(sel + ' is ' + v);
+  }
+  out.meta = meta;
   return out;
 })()`);
 if (evalJs) { report.evalResult = await ev(evalJs); await sleep(600); }

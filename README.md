@@ -32,6 +32,8 @@
 
 ## 로컬에서 보기
 
+Node.js 22.19 이상, Python 3, 그리고 검사용으로 Chrome(또는 Chromium)이 필요합니다.
+
 ```bash
 node tools/serve.mjs      # http://127.0.0.1:8080/ (운영과 같은 주소 규칙)
 ```
@@ -41,22 +43,27 @@ node tools/serve.mjs      # http://127.0.0.1:8080/ (운영과 같은 주소 규�
 `public/`이 그대로 배포됩니다. 그림 카드 작성 규칙, 목업·도식 키트, 새 페이지 만드는 법은 [AUTHORING.md](AUTHORING.md)에 있습니다.
 
 ```bash
-python3 tools/new_page.py <주제> <페이지> "<제목>" "<한 줄 설명>" "<eyebrow>"   # 빈 페이지 만들기
-python3 tools/build_index.py     # 검색 색인(public/assets/search-index.js)과 sitemap.xml 갱신
+python3 tools/new_page.py <주제> <페이지> "<제목>" "<짧은 설명>" "<eyebrow>" "<검색 설명>"   # 빈 페이지 만들기
+python3 tools/build_index.py     # 검색 색인, 주제 홈의 카드 수, sitemap.xml 갱신 (= npm run build)
 python3 tools/build_icons.py     # 아이콘 마스크를 public/assets/style.css에 생성
 node tools/qa.mjs /dev/git --shot out.png --clip "#rebase" [--dark] [--width 390]
-                                 # 헤드리스 Chrome: 넘침·주인공 표시 누락·콘솔 오류 검사
-node tools/qa-all.mjs            # 모든 페이지의 라이트·다크·모바일 화면과 주요 검색·저장 동작 검사
+                                 # 헤드리스 Chrome: 넘침·주인공 표시 누락·제목/설명·콘솔 오류 검사
+node tools/qa-all.mjs            # 모든 페이지의 라이트·다크·모바일 화면과 주요 검색·저장 동작 검사 (= npm run qa)
 ```
+
+Chrome을 찾지 못하면 `CHROME_PATH=/경로/chrome node tools/qa-all.mjs`처럼 실행 파일을 알려 주세요.
 
 ## 배포
 
 Cloudflare Workers 정적 자산(`wrangler.jsonc`)으로 `cheatsheets.euiyun.com`에 배포합니다.
+처음 한 번 `npm ci`로 버전이 고정된 wrangler를 설치합니다.
 `npm run deploy`는 색인을 만들고 전체 검사를 통과한 뒤 `wrangler deploy`를 실행합니다(`npm run deploy:preview`는 미리보기 버전만 올림).
+색인을 만든 뒤 바뀐 파일(`search-index.js`, 주제 홈, `sitemap.xml`)은 함께 커밋합니다.
 
 ## 기여
 
 오류나 추가하고 싶은 내용은 Issue나 Pull Request로 보내 주세요.
+Pull Request마다 GitHub Actions가 생성물이 최신인지 확인하고 `tools/qa-all.mjs` 전체 검사를 실행합니다.
 
 ---
 

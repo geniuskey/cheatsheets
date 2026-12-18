@@ -11,15 +11,15 @@
 </script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>웹·서비스 구조 그림 사전 — URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로 · Cheatsheets</title>
-<meta name="description" content="URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
+<title>웹·서비스 치트시트 — HTTP, 서비스 구조, 배포 · Cheatsheets</title>
+<meta name="description" content="URL과 HTTP 상태 코드, 프론트엔드·백엔드·DB로 이어지는 서비스 구조, CSR·SSR 렌더링과 Core Web Vitals, CI/CD와 DNS까지 그림으로 봐요. 401과 403처럼 헷갈리는 개념도 나란히 비교해요.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/web/">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
-<meta property="og:title" content="웹·서비스 구조 그림 사전 — URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
-<meta property="og:description" content="URL부터 서버, 데이터베이스, 배포까지 웹 서비스가 돌아가는 구조를 그림으로">
+<meta property="og:title" content="웹·서비스 치트시트 — HTTP, 서비스 구조, 배포">
+<meta property="og:description" content="URL과 HTTP 상태 코드, 프론트엔드·백엔드·DB로 이어지는 서비스 구조, CSR·SSR 렌더링과 Core Web Vitals, CI/CD와 DNS까지 그림으로 봐요. 401과 403처럼 헷갈리는 개념도 나란히 비교해요.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/web/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -149,7 +149,7 @@
           <div class="cw flat" style="width:170px"><div class="bd" style="padding:3px 0"><span class="cl"> <b class="tk-k">GET</b> <span class="tk-f">/api/me</span> HTTP/1.1</span><span class="cl"> <span class="tk-v">Cookie</span>: sid=a8f3</span></div></div>
         </div>
       </div>
-      <div class="t"><b>URL·HTTP <em data-count="/web/http"></em></b><span>URL 구조, 요청·응답, 상태 코드, 쿠키, CORS</span></div>
+      <div class="t"><b>URL·HTTP <em data-count="/web/http">57</em></b><span>URL 구조, 요청·응답, 상태 코드, 쿠키, CORS</span></div>
     </a>
 
     <a class="cat-tile" href="/web/architecture">
@@ -159,7 +159,7 @@
           <div class="row g6"><span class="nd sm f"><i class="ico zap xs"></i>캐시</span><span class="nd sm f">큐</span><span class="nd sm f"><i class="ico lock xs"></i>인증</span><span class="nd sm f"><i class="ico image xs"></i>파일</span></div>
         </div>
       </div>
-      <div class="t"><b>서비스 구조 <em data-count="/web/architecture"></em></b><span>프론트·백엔드, 서버 구성, 저장소, 실시간, 로그인</span></div>
+      <div class="t"><b>서비스 구조 <em data-count="/web/architecture">36</em></b><span>프론트·백엔드, 서버 구성, 저장소, 실시간, 로그인</span></div>
     </a>
 
     <a class="cat-tile" href="/web/rendering">
@@ -173,7 +173,7 @@
           <div class="row g6"><span class="pkt">CSR</span><span class="pkt sub">SSR</span><span class="pkt">SSG</span><span class="pkt">LCP ≤ 2.5s</span></div>
         </div>
       </div>
-      <div class="t"><b>렌더링·성능 <em data-count="/web/rendering"></em></b><span>CSR·SSR·SSG, Core Web Vitals, 최적화 기법</span></div>
+      <div class="t"><b>렌더링·성능 <em data-count="/web/rendering">29</em></b><span>CSR·SSR·SSG, Core Web Vitals, 최적화 기법</span></div>
     </a>
 
     <a class="cat-tile" href="/web/deploy">
@@ -183,7 +183,7 @@
           <table style="font-size:8.5px"><tr><td class="hl-f"><b>CNAME</b></td><td>www</td><td class="mono">my-app.pages.dev</td></tr><tr><td>A</td><td>@</td><td class="mono">203.0.113.7</td></tr></table>
         </div>
       </div>
-      <div class="t"><b>배포·운영 <em data-count="/web/deploy"></em></b><span>환경, CI/CD, 환경 변수, 도메인·DNS, 모니터링</span></div>
+      <div class="t"><b>배포·운영 <em data-count="/web/deploy">30</em></b><span>환경, CI/CD, 환경 변수, 도메인·DNS, 모니터링</span></div>
     </a>
 
   </div>
@@ -336,7 +336,6 @@
   <span>© 2026 <a href="https://euiyun.com">Euiyun Lab</a></span>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<script src="/assets/search-index.js"></script>
 <script src="/assets/app.js"></script>
 </body>
 </html>

@@ -19,26 +19,32 @@
 
 주제와 페이지 목록(상단 내비)은 `public/assets/app.js`의 `SITE` 한 곳에 있습니다. 페이지를 더하면 거기에도 더합니다.
 공용 파일: `public/assets/style.css`(디자인 토큰 + 그림 키트), `public/assets/app.js`(내비, 검색, 저장, 크게 보기),
-`public/assets/search-index.js`(생성물, 주제 홈에서는 카드 수를 표시할 때, 그 외에는 검색창을 열 때 불러옴). 페이지 전용 CSS는 그 페이지 `<head>`의 `<style>`에, 클래스 이름에 페이지 접두사를 붙여 넣습니다.
+`public/assets/search-index.js`(생성물, 검색창이나 저장 목록을 열 때 불러옴). 주제 홈의 카드 수(`<em data-count="/dev/git">`)도 `build_index.py`가 HTML에 직접 써 넣습니다. 페이지 전용 CSS는 그 페이지 `<head>`의 `<style>`에, 클래스 이름에 페이지 접두사를 붙여 넣습니다.
 
 ```bash
 node tools/serve.mjs                       # http://127.0.0.1:8080/ 미리보기 (운영과 같은 주소 규칙)
-python3 tools/build_index.py               # Ctrl+K 전체 검색 색인 + sitemap.xml
+python3 tools/build_index.py               # Ctrl+K 전체 검색 색인 + 주제 홈 카드 수 + sitemap.xml
 node tools/qa.mjs /dev/git --clip "#branches" --shot /tmp/x.png   # 스크린샷 + 넘침 검사
 node tools/qa.mjs /dev/git --dark --width 390                     # 다크 · 모바일
 ```
 
-`qa.mjs`는 그림 넘침(`overflow`), 주인공 표시 없는 그림(`noSubject`), 가로 넘침(`docOverflowX`), 중복 ID(`duplicateIds`), JS 오류(`errors`)를 JSON으로 알려 줍니다.
-`overflow`는 비어 있어야 합니다.
+`qa.mjs`는 그림 넘침(`overflow`), 주인공 표시 없는 그림(`noSubject`), 키보드로 열 버튼이 없는 카드(`noOpenButton`), 가로 넘침(`docOverflowX`),
+중복 ID(`duplicateIds`), 제목·설명·canonical 문제(`meta`), JS 오류(`errors`)를 JSON으로 알려 줍니다. 목록은 모두 비어 있어야 합니다.
+`sitemap.xml`의 `lastmod`는 페이지 파일의 마지막 커밋 날짜(커밋하지 않은 변경이 있으면 오늘)라서, 페이지를 고치지 않고 다시 빌드하면 바뀌지 않습니다.
 
 ## 페이지 뼈대
 
 ```bash
-python3 tools/new_page.py dev git "Git 그림 사전" "브랜치 그래프로 보는 merge, rebase, reset" "01 · Git"
+python3 tools/new_page.py dev git "Git 그림 사전" "merge, rebase, reset" "01 · Git" \
+  "HEAD와 스테이징, merge와 rebase, reset과 revert, stash까지 Git 용어 40여 개를 커밋 그래프로 보고 이름을 찾아요."
 ```
 
 공용 머리말·상단 바·검색창·바닥글이 들어간 빈 페이지를 만들고, `<!-- SECTIONS -->` 자리에 섹션을 채웁니다.
-제목 형식: `페이지 이름 — 한 줄 설명 · Cheatsheets`.
+UI/UX가 아닌 주제에는 직접 해보기 파일(`ui-demos.css`, `ui-demos.js`)을 넣지 않습니다.
+
+- 제목 형식: `페이지 이름 — 짧은 설명 · Cheatsheets`, 60자 이내(검색 결과에서 잘리지 않게). `og:title`은 ` · Cheatsheets`를 뺀 같은 문장.
+- `meta description`/`og:description`: 80~150자. 제목을 되풀이하지 말고 페이지가 다루는 대표 용어와 카드 수를 적습니다.
+- 페이지 위의 한 줄 설명(`.page-hero p`)은 제목과 달라도 됩니다.
 
 ```html
 <section class="sec" id="branches">
@@ -66,6 +72,7 @@ python3 tools/new_page.py dev git "Git 그림 사전" "브랜치 그래프로 �
 - `p`는 한 줄(약 45자 이내). 숫자·기준이 있으면 여기에.
 - `data-k`에는 사람들이 이 그림을 찾을 때 칠 법한 말(한글 묘사, 동의어)을 넣습니다. 화면에는 안 보이고 검색에만 쓰입니다.
 - `id`는 섹션, 카드, SVG를 통틀어 페이지 안에서 고유한 kebab-case로 정합니다. 저장 목록과 공유 링크는 페이지 경로와 카드 ID를 사용합니다.
+- 카드에는 `h3`가 있어야 합니다. `app.js`가 `h3` 바로 뒤에 키보드·스크린 리더용 “크게 보기” 버튼(`.fig-open`, 화면에는 안 보임)과 저장 버튼을 붙이고, 그 버튼에 포커스가 가면 카드 테두리가 강조됩니다.
 - 전체 검색은 제목, 별칭, `data-k`와 `figcaption` 바로 아래의 첫 `p`를 색인합니다. 주제 홈의 비교 카드는 `vs-`로 시작하는 ID를 쓰면 홈의 비교 목록에도 나타납니다.
 
 ## 아트보드
