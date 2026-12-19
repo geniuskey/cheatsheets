@@ -31,7 +31,7 @@ async function interactions() {
       check(one('#result-0')?.hash.startsWith('#vs-'), 'comparisons');
     } else if (location.pathname.startsWith('/ui-ux/')) {
       const cards = [...document.querySelectorAll('main .fig.ux-has-live')];
-      check(cards.length, 'missing interactive cards');
+      check(cards.length || location.pathname === '/ui-ux/prompts', 'missing interactive cards');
       if (location.pathname === '/ui-ux/') {
         const name = one('.ux-location strong').textContent;
         one('.ux-photo > button:last-of-type').click();
@@ -49,40 +49,58 @@ async function interactions() {
         check(!one('.ux-post .ux-panel') && one('.ux-photo > .ux-tag') && names.filter(b => b.classList.contains('ux-found')).length === 4, 'name progress');
         check(cards.length === document.querySelectorAll('#confusing .fig').length, 'incomplete comparisons');
       }
-      // Each example works in its card, without opening anything.
+      // Each example is the card's own drawing, working in place under a strip that says what to try.
+      const press = el => el.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+      const key = (el, k) => el.dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true}));
+      const byId = id => cards.find(c => c.id === id);
+      const reset = card => card.querySelector(':scope > .ux-try .ux-reset').click();
       for (const card of cards) {
-        const id = card.id, live = card.querySelector(':scope > .ux-inline'), area = live?.querySelector('.ux-body');
-        check(live?.dataset.demo === id && area.offsetWidth && !card.querySelector(':scope > .stage').offsetWidth, 'missing example ' + id);
-        for (const tab of area.querySelectorAll('.ux-example:has(> .ux-compare) > .ux-segments button')) {
-          tab.click();
-          check(area.querySelector('.ux-compare .ux-example')?.childElementCount, 'empty comparison ' + id);
-        }
-        check(area.scrollWidth <= area.clientWidth + 1, 'example overflow ' + id);
-        if (id === 'toast') {
-          area.querySelector('.ux-main').click();
-          check(live.querySelector('.ux-toast > .ux-tag')?.textContent === 'Toast', 'missing name tag');
-          check(!one('.zoom[open]'), 'example opened zoom');
-        }
-        if (id === 'switch') check(area.querySelector('.ux-subject'), 'missing subject ring');
-        if (id === 'slider') {
-          const slider = area.querySelector('input');
-          slider.value = 30;
-          slider.dispatchEvent(new Event('input'));
-          check(area.querySelector('output').value.startsWith('30'), 'range input');
-          live.querySelector('.ux-cardbar .ux-reset').click();
-          check(area.querySelector('input').value === '20', 'reset example');
-        }
+        const stage = card.querySelector(':scope > .stage');
+        check(stage.offsetWidth && stage.querySelector('.ux-act, .ux-field') && stage.nextElementSibling?.matches('.ux-try'), 'missing example ' + card.id);
       }
-      // Clicking a card does nothing; the corner button opens the larger view, which can still show the drawing.
+      if (byId('toast')) {
+        const art = byId('toast').querySelector('.art'), row = art.querySelector('.body .col.g0 > .row'), t = art.querySelector('.cpa-inv');
+        press(row);
+        check(row.classList.contains('ux-gone') && !t.classList.contains('ux-gone') && !one('.zoom[open]'), 'toast example');
+        press(t.querySelector('b'));
+        check(!row.classList.contains('ux-gone'), 'toast undo');
+      }
+      if (byId('switch')) {
+        const row = byId('switch').querySelector('.art .row.between'), sw = row.querySelector('.sw'), on = sw.classList.contains('on');
+        press(row);
+        check(sw.classList.contains('on') !== on && row.getAttribute('aria-checked') === String(!on), 'switch example');
+      }
+      if (byId('slider')) {
+        const card = byId('slider'), label = () => card.querySelector('.art .row.between .tx.b').textContent;
+        const before = label();
+        key(card.querySelectorAll('.art .ux-knob')[1], 'ArrowRight');
+        check(label() !== before, 'slider keys');
+        reset(card);
+        check(label() === before && card.querySelector('.art .ux-knob'), 'reset example');
+      }
+      if (byId('modal')) {
+        const card = byId('modal'), panel = () => card.querySelector('.art .m.lift');
+        key(panel(), 'Escape');
+        check(panel().classList.contains('ux-gone'), 'Esc closes modal');
+        card.querySelector('.ux-again button').click();
+        check(!panel().classList.contains('ux-gone'), 'modal reopens');
+      }
+      // Every pressable part answers without errors, and reset brings the drawing back.
+      for (const card of cards) {
+        for (const el of [...card.querySelectorAll('.art .ux-act')]) if (el.isConnected) press(el);
+        reset(card);
+        check(!card.querySelector('.ux-atoast, .ux-gone.hl'), 'reset left changes ' + card.id);
+      }
+      // Clicking a card does nothing; the corner button opens the same example, larger.
       const first = cards[0];
-      first.querySelector('figcaption').click();
-      check(!one('.zoom[open]'), 'card click opened zoom');
-      first.querySelector('.fig-open').click();
-      const preview = one('.zoom[open] .ux-preview');
-      check(preview?.dataset.demo === first.id && preview.offsetWidth, 'missing zoom preview');
-      one('.ux-tools button:nth-child(2)').click();
-      check(!preview.offsetWidth && one('.zoom .stage').offsetWidth, 'drawing mode');
-      one('.zoom').close();
+      if (first) {
+        first.querySelector('figcaption').click();
+        check(!one('.zoom[open]'), 'card click opened zoom');
+        first.querySelector('.fig-open').click();
+        check(one('.zoom[open] .zoom-vis .stage .ux-act') && one('.zoom[open] .zoom-vis .ux-try'), 'missing zoom example');
+        check(!one('.zoom[open] .zoom-vis [id]'), 'zoom copied ids');
+        one('.zoom').close();
+      }
       if (one('.ux-filter')) {
         one('.ux-filter').click();
         await new Promise(resolve => setTimeout(resolve, 220));

@@ -97,151 +97,9 @@
 .ux-post .ux-panel .ux-row {grid-column:1/-1}
 .ux-post .ux-overlay {background:transparent;align-items:end}
 
-/* Dictionary and zoom window */
+/* Dictionary filter */
 .ux-filter {color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;font-size:13px}
 .ux-filter {margin-top:10px}
-.ux-enabled .zoom-vis {
-  grid-template-rows:auto auto 1fr;grid-template-columns:minmax(0,1fr);gap:12px;
-  min-height:min(470px,80dvh);align-content:center;position:relative;
-}
-.ux-enabled .zoom-vis>.stage {grid-row:3}
-.ux-tools {grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%}
-.ux-segments {display:flex;align-items:center;padding:3px;background:var(--surface-3);border-radius:10px;gap:2px}
-.ux-segments button,.ux-segments button[aria-pressed=true] {flex:1 auto;white-space:nowrap;background:transparent;color:var(--muted);border-color:transparent;padding:7px 10px;font-size:13px;min-height:32px}
-.ux-segments button[aria-pressed=true] {background:var(--surface);box-shadow:var(--shadow-1);color:var(--text)}
-.ux-segments button:hover {color:var(--text);border-color:transparent}
-.ux-tools .ux-segments button:first-child[aria-pressed=true] {color:var(--accent-ink)}
-.ux-preview {
-  grid-row:3;display:grid;place-items:center;align-self:stretch;isolation:isolate;width:100%;min-height:316px;
-  border:1px solid var(--border);border-radius:12px;padding:16px;overflow:hidden;
-}
-.ux-example {display:grid;gap:14px;width:min(100%,360px);min-width:0;grid-template-columns:minmax(0,1fr)}
-.ux-example .ux-example {width:100%}
-.ux-box {background:var(--surface);padding:18px;border:1px solid var(--border);box-shadow:var(--m-sh);border-radius:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.ux-example small {font-size:13px;color:var(--text-2)}
-.ux-help {grid-row:2;display:flex;align-items:baseline;gap:8px;font:600 14.5px/1.45 var(--font);color:var(--text)}
-.ux-help[hidden] {display:none}
-.ux-help b {flex:none;font-size:12px;font-weight:750;color:#fff;background:var(--sub);border-radius:6px;padding:2px 7px}
-.ux-demo .ux-center {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
-.ux-demo .ux-note {font-size:14px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:12px}
-.ux-demo .ux-success {color:var(--green)}
-.ux-demo .ux-error {color:var(--red)}
-.ux-demo [aria-invalid=true] {border-color:var(--red)!important}
-.ux-demo .ux-switch {border:0;padding:0;justify-content:space-between;gap:10px;text-align:left}
-.ux-switch::after {box-sizing:border-box;content:'';width:42px;height:25px;border:3px solid var(--m-fill-3);border-radius:20px;background:radial-gradient(circle at 9.5px 50%,white 9px,transparent 10px) var(--m-fill-3)}
-.ux-switch[aria-checked=true]::after {border-color:var(--green);background:radial-gradient(circle at 26.5px 50%,white 9px,transparent 10px) var(--green)}
-.ux-demo .ux-check {display:flex;gap:9px;align-items:center;min-height:32px;cursor:pointer}
-.ux-demo .ux-tabs {display:flex;gap:12px;border-bottom:1px solid var(--border)}
-.ux-demo .ux-tabs button {flex:auto;background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding-inline:2px}
-.ux-demo .ux-tabs button[aria-pressed=true] {border-color:var(--accent)}
-.ux-demo .ux-chip {border-radius:50px;min-height:34px;padding:7px 11px}
-.ux-demo .ux-badge {display:inline-block;padding:4px 8px;border-radius:6px;font-size:13px;color:var(--accent-ink);background:var(--accent-soft)}
-.ux-demo .ux-menu {display:grid;gap:4px;padding:5px;border-radius:12px;box-shadow:var(--shadow-3);background:var(--surface);border:1px solid var(--border)}
-.ux-menu button {justify-content:flex-start;border-color:transparent}
-.ux-menu button:hover {background:var(--surface-2)}
-.ux-demo .ux-chart {display:flex;align-items:end;gap:6px;height:80px}
-.ux-chart i {background:var(--accent);flex:1;border-radius:5px 5px 0 0;transition:height .25s}
-.ux-demo .ux-sample {display:grid;gap:6px;overflow:hidden;overflow-wrap:anywhere;width:100%}
-.ux-demo .ux-sample svg {width:100%;height:78px;border-radius:6px}
-@media(max-width:980px){
-  .ux-enabled .zoom-vis {padding:9px 14px 12px;min-height:0;max-height:62dvh;gap:8px;align-content:start}
-  .ux-enabled .zoom-vis.ux-live {display:block}
-  .ux-tools {padding-right:34px;margin-bottom:8px}
-  .ux-help {margin:0 2px 8px;font-size:13.5px}
-  .ux-preview {min-height:275px;padding:14px}
-  .ux-box {padding:13px;gap:9px}
-  .ux-segments button,.ux-segments button[aria-pressed=true] {padding:6px;font-size:12px;white-space:normal}
-  .ux-enabled .ux-reset {font-size:12px;flex-shrink:0}
-  .ux-enabled~.zoom-nav {top:28%}
-}
-@media(max-width:360px){
-  .ux-tools .ico {display:none}
-  .ux-preview {padding:10px}
-}
-@media print{.ux-demo,.ux-filter{display:none!important}}
-.ux-notice {background:var(--blue-soft);color:var(--blue);padding:8px 10px;font-size:14px;border-radius:9px}
-.ux-notice button {padding:6px;min-width:34px}
-.ux-banner {position:absolute;top:0;left:0;right:0;border-radius:0}
-.ux-list {max-height:160px;overflow-y:auto;overscroll-behavior:contain}
-.ux-list>div {padding:8px 4px;border-bottom:1px solid var(--border)}
-.ux-enabled .zoom-vis:not(.ux-live) {grid-template-rows:auto 1fr;min-height:0}
-.ux-enabled .zoom-vis:not(.ux-live)>.stage {margin:0;grid-row:2}
-.ux-enabled .zoom-vis:not(.ux-live) .ux-tools {margin-bottom:0}
-.ux-spacing {grid-template-columns:repeat(3,1fr);background:var(--accent-soft);border:1px dashed var(--accent);font-size:13px}
-.ux-spacing span,.ux-grid span {display:grid;place-items:center;height:44px;background:var(--surface);color:var(--text);border-radius:6px}
-.ux-groups {padding:24px 0}
-.ux-groups>div {width:56px}
-.ux-groups i {width:23px;height:23px;border-radius:50%;background:var(--accent)}
-.ux-aim {height:120px;display:flex;align-items:center;justify-content:space-between}
-.ux-aim button:last-child {background:var(--accent);border:0;padding:0;min-height:0;border-radius:50%}
-.ux-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin:auto}
-.ux-grid span {height:32px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
-.ux-grid span:first-child {background:var(--text);color:var(--bg);border-color:transparent}
-.ux-container {display:block;container-type:inline-size}
-.ux-container>div {display:grid;align-items:center;gap:10px}
-.ux-container svg {width:100%;height:85px;border-radius:8px}
-@container (min-width:240px) { .ux-container>div {grid-template-columns:1fr 1fr} }
-.ux-track {background:var(--surface-2);border-radius:30px;padding:5px;margin:10px 15px}
-.ux-track i {display:block;position:relative;width:28px;height:28px;background:var(--accent);border-radius:50%}
-@keyframes ux-move {from{left:0}to{left:calc(100% - 28px)}}
-
-/* Cards run their example where the drawing was. The drawing stays for print and the zoom window. */
-.fig.ux-has-live>.stage {display:none}
-.ux-inline {
-  display:flex;flex-direction:column;aspect-ratio:var(--ar,1.3333);position:relative;contain:paint;isolation:isolate;container-type:inline-size;
-  border-bottom:1px solid var(--border);cursor:default;
-}
-.ux-cardbar {display:flex;align-items:flex-start;gap:6px;padding:9px 44px 0 10px;font:600 12px/1.4 var(--font);color:var(--text-2)}
-.ux-cardbar b {flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;color:var(--accent-ink);background:var(--accent-soft);padding:2px 7px 2px 5px;border-radius:99px;margin-top:-1px}
-.ux-cardbar b .ico {width:12px;height:12px}
-.ux-cardbar span {flex:1;min-width:0}
-.ux-demo .ux-cardbar .ux-reset {flex:none;min-height:0;padding:3px;margin:-3px 0 0;border-radius:6px}
-.ux-cardbar .ux-reset .ico {width:14px;height:14px}
-.ux-inline>.ux-body {flex:1;display:grid;place-items:center;padding:10px 12px 12px;min-height:150px}
-.ux-inline .ux-example {width:min(100%,320px)}
-.ux-inline .ux-box {padding:12px;gap:8px}
-.ux-inline .ux-note {padding:7px 9px;font-size:13px}
-.ux-inline button {padding:6px 10px;font-size:13px;min-height:34px}
-.ux-inline .ux-chart {height:50px}
-.ux-inline .ux-switch {padding:0;min-height:34px}
-.ux-inline .ux-row,.ux-inline .ux-center {gap:5px}
-.ux-inline[data-demo=rating] button {padding:6px}
-.ux-inline label {font-size:13px}
-.ux-inline :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea) {padding:7px 9px}
-.ux-inline .ux-strip {height:130px}
-.ux-inline .ux-panel {padding:10px 12px;gap:6px}
-/* While a panel is open in the card it owns the corner, so the zoom button steps aside. */
-.fig:has(.ux-inline .ux-overlay) .fig-open {display:none}
-.ux-inline .ux-drawer .ux-panel>.ux-tag {top:auto;bottom:10px;right:auto;left:12px;margin:0}
-.ux-inline .ux-check {min-height:26px}
-.ux-inline .ux-panel>.ux-row:first-child button {min-width:30px;min-height:30px;padding:4px}
-.ux-inline .ux-fab {right:12px;bottom:12px}
-body.names-only .ux-cardbar span {display:none}
-/* Narrow tiles: the hint goes under the label, and the example gets the full width. */
-@container (max-width:250px){
-  .ux-cardbar {flex-wrap:wrap;padding:8px 42px 0 8px;row-gap:4px}
-  .ux-cardbar span {order:3;flex-basis:100%;font-size:11.5px}
-  .ux-inline>.ux-body {padding:8px}
-  .ux-inline .ux-box {padding:9px}
-  .ux-inline button {padding:5px 7px;font-size:12px}
-}
-@media print{.fig.ux-has-live>.stage{display:grid}}
-.ux-browse {display:flex;align-items:center;gap:4px;color:var(--accent-ink);font-size:14px;font-weight:700;margin-left:auto}
-.ux-sheet .ux-panel>.ux-row:first-child {cursor:grab;touch-action:none;user-select:none}
-.ux-sheet .ux-panel::before {content:"";position:absolute;left:calc(50% - 16px);width:32px;height:4px;border-radius:5px;background:var(--border-2);top:6px;pointer-events:none}
-.ux-sheet .ux-panel {position:relative}
-.ux-panes {display:grid;height:135px;font-size:13px;user-select:none}
-.ux-panes span {display:grid;place-items:center;border-radius:6px;background:var(--surface-2)}
-.ux-panes span:first-child {background:var(--accent-soft);color:var(--accent-ink)}
-.ux-panes button {cursor:col-resize;touch-action:none;padding:0;border:0}
-.ux-grip {display:grid;place-items:center;cursor:grab;touch-action:none;min-width:34px;height:38px}
-.ux-demo[data-demo=sortable-list] .ux-row {user-select:none;background:var(--surface);border-radius:8px;flex-wrap:nowrap;gap:3px}
-.ux-demo[data-demo=sortable-list] .ux-row button {padding:7px}
-.ux-demo[data-demo=sortable-list] strong {margin-right:auto}
-.ux-dragging {z-index:1;box-shadow:var(--shadow-3);outline:2px solid var(--accent)}
-.ux-fab {position:absolute;right:16px;bottom:16px;display:grid;gap:8px;justify-items:end}
-.ux-fab>div {display:grid;gap:6px;box-shadow:var(--shadow-2)}
-.ux-fab>button {background:var(--text);color:var(--bg);width:50px;height:50px;border-radius:50%;box-shadow:var(--shadow-3)}
 
 /* The named part: the drawings' orange ring, plus a name tag on things that appear. */
 :where(.ux-subject) {position:relative}
@@ -275,3 +133,76 @@ body.names-only .ux-cardbar span {display:none}
 .ux-pitch b {color:var(--text);background:var(--sub-soft);border-radius:7px;padding:3px 9px;font-weight:650}
 .ux-pitch b em {font-style:normal;font-weight:800;color:var(--accent-ink)}
 .ux-pitch .ico {width:16px;color:var(--muted)}
+/* ---------- Card examples: each card's own drawing, made to work ----------
+   The example lives in the drawing's artboard, in the drawing kit's sizes, so trying it looks like the picture. */
+.stage.ux-live .ux-act{cursor:pointer}
+.stage.ux-live .ux-act:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage.ux-live :is(.btn,.chip,.li,.tab,.cpa-pill,.cpa-pg,.hm-pg,.pt-k,.cpa-as,.cpa-share,.ly-si,.badge,.cpa-tag).ux-act:hover{filter:brightness(.94)}
+[data-theme=dark] .stage.ux-live :is(.btn,.chip,.li,.tab,.cpa-pill,.cpa-pg,.hm-pg,.pt-k,.cpa-as,.cpa-share,.ly-si,.badge,.cpa-tag).ux-act:hover{filter:brightness(1.25)}
+.stage.ux-live :is(.btn,.chip,.pt-k,.cpa-pg,.hm-pg).ux-act:active{scale:.95}
+.stage .ux-gone{display:none!important}
+.ux-field{all:unset;flex:1;min-width:0;width:100%;box-sizing:border-box;font:inherit;color:var(--text);cursor:text;white-space:nowrap}
+.ux-field::placeholder{color:var(--muted);opacity:1}
+textarea.ux-ta{white-space:pre-wrap;height:100%;font-size:9px;line-height:1.45;color:var(--text-2);overflow:hidden}
+.stage .ux-box{cursor:text}
+.stage .ux-box:focus-within:not(.e){border-color:var(--blue);box-shadow:0 0 0 2.5px var(--blue-soft)}
+.stage .ux-edit{outline:none;cursor:text}
+.stage .ux-edit:focus{box-shadow:inset 0 0 0 1.5px var(--blue-soft)}
+.stage .ux-scrim{cursor:pointer}
+.stage .ux-drag{cursor:grab;touch-action:none}
+.stage .ux-knob{cursor:grab;touch-action:none}
+.stage .ux-knob:active{cursor:grabbing}
+.stage .ux-col{cursor:col-resize}
+.stage .ux-col::before,.stage .ux-wide::before{content:"";position:absolute;inset:-4px -7px}
+.stage .ux-stretch.ux-y{cursor:ns-resize}
+.stage .ux-stretch.ux-x{cursor:ew-resize}
+.stage .ux-stretch.ux-xy{cursor:nwse-resize}
+.stage .ux-stretch:hover{outline:1.5px dashed var(--sub);outline-offset:1px}
+.stage .ux-grip{cursor:grab;touch-action:none;border-radius:3px}
+.stage .ux-lifted{box-shadow:var(--m-sh-lg);rotate:-2deg;z-index:5;position:relative;cursor:grabbing}
+.stage .ux-now{box-shadow:0 0 0 2px var(--blue-soft),0 0 0 3px var(--blue)}
+.stage .ux-active{background:var(--blue-soft)!important;color:var(--blue)!important}
+.stage .ux-listview{grid-template-columns:1fr!important;gap:3px!important}
+.stage .ux-listview>.col{flex-direction:row;align-items:center;gap:6px}
+.stage .ux-listview>.col>:first-child{width:22px;height:15px!important;flex:none}
+.stage .ux-listview>.col>.ln{flex:none}
+.stage .ux-states:hover{background:color-mix(in srgb,var(--m-ink) 78%,var(--surface))}
+.stage .ux-states:focus-visible{outline:0;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--blue)}
+.stage .ux-states:active{transform:scale(.94) translateY(1px);box-shadow:inset 0 3px 5px rgba(0,0,0,.45)}
+.stage.ux-live svg path{transition:d .3s ease}
+.stage .ux-handle{fill:var(--surface);stroke:var(--dim);stroke-width:2;cursor:grab;touch-action:none}
+.stage .ux-handle:focus-visible{outline:none;stroke:var(--blue);stroke-width:3}
+.stage .ux-runner{position:absolute;top:3px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--m-ink);box-shadow:0 0 0 2px var(--surface)}
+/* Messages, tooltips and small menus drawn in the kit's own sizes */
+.stage .ux-atoast{
+  position:absolute;left:0;right:0;bottom:10px;margin-inline:auto;width:max-content;max-width:94%;z-index:8;
+  display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:var(--m-ink);color:var(--bg);
+  font-size:9.5px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:var(--m-sh-lg);
+}
+.stage .ux-atoast>span{overflow:hidden;text-overflow:ellipsis}
+.stage .ux-atoast .ico{color:#4ade80;flex:none}
+.stage .ux-atoast b{color:var(--sub);text-decoration:underline;text-underline-offset:2px;margin-left:4px;flex:none}
+.stage .ux-tip{
+  position:absolute;z-index:9;translate:-50% calc(-100% - 6px);pointer-events:none;white-space:nowrap;
+  background:var(--m-ink);color:var(--bg);font-size:9px;font-weight:650;line-height:1.2;padding:3px 7px;border-radius:5px;
+}
+.stage .ux-tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--m-ink)}
+.stage .ux-mini-menu{position:absolute;right:4px;top:24px;z-index:5;width:62px;padding:2px}
+.stage .ux-mini-menu .li{font-size:8px;padding:3px 5px}
+.stage .ux-mini-drawer{left:0;right:auto;top:0;bottom:0;width:62%;border-radius:0 6px 6px 0;padding-top:8px}
+
+/* The strip under a card: what to try, what to bring back, and a reset. */
+.ux-try{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:9px 10px 0;font:600 12px/1.4 var(--font);color:var(--text-2)}
+.ux-try>b{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;color:var(--accent-ink);background:var(--accent-soft);padding:2px 7px 2px 5px;border-radius:99px;margin-top:-1px}
+.ux-try>b .ico{width:12px;height:12px}
+.ux-try>span:first-of-type{flex:1;min-width:0}
+.ux-try .ux-again:empty{display:none}
+.ux-try .ux-again{order:5;flex-basis:100%;padding:4px 0 0 52px}
+.ux-demo.ux-try .ux-again button{font-size:11.5px;min-height:0;padding:3px 9px;border-radius:99px;color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;white-space:nowrap}
+.ux-demo.ux-try .ux-again .ico{width:12px;height:12px}
+.ux-demo.ux-try .ux-reset{flex:none;min-height:0;padding:3px;margin:-3px -3px 0 0;border-radius:6px}
+.ux-try .ux-reset .ico{width:14px;height:14px}
+body.names-only .ux-try>span:first-of-type{display:none}
+.ux-enabled .zoom-vis{grid-template-rows:auto auto;align-content:center;gap:12px}
+.zoom-vis .ux-try{padding:0;width:100%;max-width:560px;font-size:13px}
+@media print{.ux-try{display:none!important}}
