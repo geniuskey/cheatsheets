@@ -137,7 +137,7 @@
   <header class="sec-h"><h2 data-short="CSS 레시피">CSS 레시피</h2><p>결과 그림을 보고 고르세요. 아래 코드가 그 결과를 만듭니다.</p></header>
   <div class="grid g2 cd-cards">
 
-    <div class="card" id="rc-center" data-k="가운데 정렬 center 중앙 place-items margin auto 가로 세로 한가운데 두기 정중앙 상하좌우 가운데로 박스 맞음">
+    <div class="card" id="rc-center" data-k="가운데 정렬 center 중앙 place-items margin auto 가로 세로 화면 한가운데 두기 정중앙 상하좌우 가운데로 박스">
       <h3>Center<small>가운데 정렬</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14">
@@ -164,7 +164,7 @@
 .abs { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; }</code></pre>
     </div>
 
-    <div class="card" id="rc-flex" data-k="flexbox flex 가로 배치 오른쪽 끝 밀기 margin-left auto space-between no-shrink grow 줄로 나란히 보내기 양끝 옆으로 늘어놓기 가로로 붙이기">
+    <div class="card" id="rc-flex" data-k="flexbox flex 가로 배치 오른쪽 끝 밀기 margin-left auto space-between no-shrink grow 한 줄로 나란히 버튼 끝으로 보내기 양끝 정렬 옆으로 늘어놓기 가로로 붙이기">
       <h3>Flex row<small>가로 배치 · 오른쪽으로 밀기</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="col g10" style="width:352px">
@@ -189,7 +189,7 @@
 .push-right { margin-left: auto; } <span class="c-c">/* 오른쪽 끝으로 밀기 */</span></code></pre>
     </div>
 
-    <div class="card" id="rc-auto-grid" data-k="자동 반응형 그리드 auto-fit auto-fill minmax 미디어쿼리 없이 카드 그리드 폰에서 컴퓨터에서 바둑판 개수 알아서">
+    <div class="card" id="rc-auto-grid" data-k="자동 반응형 그리드 auto-fit auto-fill minmax 미디어쿼리 없이 카드 그리드 칸 수 폰에서 한 줄 컴퓨터에서 여러 줄 바둑판 개수 알아서">
       <h3>Auto-fit grid<small>미디어쿼리 없는 반응형 카드 그리드</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14 start">
@@ -207,7 +207,7 @@
 .full   { grid-column: 1 / -1; }</code></pre>
     </div>
 
-    <div class="card" id="rc-sidebar-layout" data-k="사이드바 레이아웃 sidebar layout grid 260px minmax 0 1fr 대시보드 메뉴 관리자 좌측 넓이">
+    <div class="card" id="rc-sidebar-layout" data-k="사이드바 레이아웃 sidebar layout grid 260px minmax 0 1fr 대시보드 왼쪽 고정 메뉴 관리자 화면 틀 좌측 메뉴 넓이 고정">
       <h3>Sidebar layout<small>사이드바 + 본문</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="scr" style="width:344px;height:122px">
@@ -231,7 +231,7 @@
 @media (max-width: 767px) { .sidebar-layout { grid-template-columns: 1fr; } }  <span class="c-c">/* 모바일: 사이드바는 drawer로 */</span></code></pre>
     </div>
 
-    <div class="card" id="rc-sticky-footer" data-k="푸터 하단 고정 sticky footer grid-template-rows auto 1fr auto 100dvh 짧은 페이지 떠요 위로 올라옴 적을 아래 붙이기">
+    <div class="card" id="rc-sticky-footer" data-k="푸터 하단 고정 sticky footer grid-template-rows auto 1fr auto 100dvh 짧은 페이지 푸터가 중간에 떠요 위로 올라옴 적을 때 아래 붙이기">
       <h3>Sticky footer<small>내용이 짧아도 푸터는 바닥에</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14 start">
@@ -253,7 +253,7 @@
 body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }</code></pre>
     </div>
 
-    <div class="card" id="rc-truncate" data-k="말줄임 한 줄 truncate ellipsis text-overflow 점점점 긴 파일명 긴 URL 넘침 잘라 점으로 줄로 자르기 말줄임표 싫음">
+    <div class="card" id="rc-truncate" data-k="말줄임 한 줄 truncate ellipsis text-overflow 점점점 긴 파일명 긴 URL 넘침 글자 잘라 점으로 제목 줄로 자르기 말줄임표 이름 줄바꿈 싫음">
       <h3>Truncate<small>한 줄 말줄임 · 긴 URL 넘침 방지</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="m col g0" style="width:300px;padding:4px">
@@ -268,7 +268,7 @@ body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }</
 .break { overflow-wrap: anywhere; }</code></pre>
     </div>
 
-    <div class="card" id="rc-line-clamp" data-k="여러 줄 말줄임 line clamp 2줄 -webkit-line-clamp 카드 설명 줄까지만 더보기 제한 잘라내기">
+    <div class="card" id="rc-line-clamp" data-k="여러 줄 말줄임 line clamp 2줄 -webkit-line-clamp 카드 설명 세 줄까지만 보이게 더보기 글 길이 맞추기 글 잘라내기">
       <h3>Line clamp<small>여러 줄 말줄임</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="m row g10 start" style="width:344px;padding:9px">
@@ -284,7 +284,7 @@ body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }</
 .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }</code></pre>
     </div>
 
-    <div class="card" id="rc-text-wrap" data-k="text-wrap balance pretty 제목 줄바꿈 균형 고아 단어 한 단어만 남는 줄 keep-all 이상함 어색한 끊김 끊기">
+    <div class="card" id="rc-text-wrap" data-k="text-wrap balance pretty 제목 줄바꿈 균형 고아 단어 한 단어만 남는 줄 keep-all 마지막 글자 어색한 중간 끊김 한글 안 끊기">
       <h3>text-wrap: balance<small>제목 줄 길이 맞추기 · 외톨이 단어 방지</small></h3>
       <div class="stage split" aria-hidden="true">
         <div class="half"><span class="vlabel">기본</span><span class="cd-h" style="font-size:13px;line-height:1.35">30분 만에 끝내는 디자인 시스템<br>입문</span></div>
@@ -297,7 +297,7 @@ p { text-wrap: pretty; }
 body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
     </div>
 
-    <div class="card" id="rc-sticky-header" data-k="sticky header 고정 헤더 블러 반투명 backdrop-filter blur 스크롤해도 위에 붙는 상단 따라다니는 내려도 메뉴 보임 흐릿한">
+    <div class="card" id="rc-sticky-header" data-k="sticky header 고정 헤더 블러 반투명 backdrop-filter blur 스크롤해도 위에 붙는 상단 바 따라다니는 내려도 메뉴 보임 흐릿한 유리">
       <h3>Sticky header<small>스크롤해도 붙어 있는 반투명 헤더</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="scr" style="width:344px;height:124px">
@@ -317,7 +317,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 <pre data-lang="css"><code>.header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgb(255 255 255 / .8); }</code></pre>
     </div>
 
-    <div class="card" id="rc-scroll-snap" data-k="캐러셀 가로 스크롤 scroll snap 스냅 슬라이더 넘기기 peek 옆으로 넘기면 멈춤 사진 슬라이드 갤러리 장씩 인스타 스토리 느낌">
+    <div class="card" id="rc-scroll-snap" data-k="캐러셀 가로 스크롤 scroll snap 스냅 슬라이더 넘기기 peek 옆으로 넘기면 착 멈춤 사진 슬라이드 스와이프 갤러리 한 장씩 인스타 스토리 느낌">
       <h3>Scroll snap<small>딱딱 멈추는 가로 스크롤</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="cd-box solid" style="width:350px;height:112px;overflow:hidden">
@@ -335,7 +335,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 .carousel > * { flex: 0 0 80%; scroll-snap-align: start; }  <span class="c-c">/* 다음 카드가 살짝 보이게(peek) */</span></code></pre>
     </div>
 
-    <div class="card" id="rc-scroll-lock" data-k="스크롤 잠금 모달 열렸을 때 배경 스크롤 overscroll-behavior scrollbar-gutter stable 레이아웃 흔들림 팝업 배경이 같이 움직임 열면 뒤가 스크롤됨 사라지며">
+    <div class="card" id="rc-scroll-lock" data-k="스크롤 잠금 모달 열렸을 때 배경 스크롤 overscroll-behavior scrollbar-gutter stable 레이아웃 흔들림 팝업 배경이 같이 움직임 열면 뒤가 스크롤됨 스크롤바 사라지며 화면 고정">
       <h3>Scroll lock<small>모달 뒤 스크롤 잠금 · 스크롤 전파 막기</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="scr" style="width:344px;height:124px">
@@ -359,7 +359,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 .stable { scrollbar-gutter: stable; }      <span class="c-c">/* 스크롤바로 인한 레이아웃 흔들림 방지 */</span></code></pre>
     </div>
 
-    <div class="card" id="rc-glass" data-k="글래스모피즘 glassmorphism 유리 반투명 블러 backdrop-filter frosted glass 뿌연 같은 흐릿한 카드 애플 느낌 투명한 박스 뒤가 비침 아이폰">
+    <div class="card" id="rc-glass" data-k="글래스모피즘 glassmorphism 유리 반투명 블러 backdrop-filter frosted glass 뿌연 흐릿한 카드 애플 느낌 투명한 박스 뒤가 비침 아이폰 스타일">
       <h3>Glassmorphism<small>반투명 + 블러 유리 효과</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="cd-glass-bg" style="width:350px;height:122px;display:grid;place-items:center">
@@ -376,7 +376,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 .glass { background: rgb(255 255 255 / .6); backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgb(255 255 255 / .3); }</code></pre>
     </div>
 
-    <div class="card" id="rc-gradient-text" data-k="그라디언트 텍스트 gradient text background-clip text 글자 그라데이션 무지개 색이 변하는 알록달록 글씨">
+    <div class="card" id="rc-gradient-text" data-k="그라디언트 텍스트 gradient text background-clip text 글자 그라데이션 무지개 색이 변하는 제목 알록달록 글씨 로고">
       <h3>Gradient text<small>그라디언트 글자</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="col g4 start hl-t" style="width:344px">
@@ -388,7 +388,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 <pre data-lang="css"><code>.grad-text { background: linear-gradient(90deg, #f97316, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }</code></pre>
     </div>
 
-    <div class="card" id="rc-mesh" data-k="메시 그라디언트 mesh gradient 배경 radial-gradient 부드러운 배경 헤어라인 hairline 1px 테두리 은은한 번짐 오로라 가는 얇은 히어로 뭉게뭉게">
+    <div class="card" id="rc-mesh" data-k="메시 그라디언트 mesh gradient 배경 radial-gradient 부드러운 배경 헤어라인 hairline 1px 테두리 은은한 색 번짐 오로라 가는 선 아주 얇은 선 히어로 뭉게뭉게">
       <h3>Mesh gradient<small>부드러운 그라디언트 배경 · 헤어라인</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="cd-mesh col g6 start hl" style="width:350px;height:118px;padding:16px 18px;justify-content:center">
@@ -403,7 +403,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 .hairline { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }</code></pre>
     </div>
 
-    <div class="card" id="rc-has" data-k=":has 부모 선택자 :is :where 모던 CSS 선택자 nesting 중첩 구분선 invalid 있으면 체크되면 바꾸기 없애기">
+    <div class="card" id="rc-has" data-k=":has 부모 선택자 :is :where 모던 CSS 선택자 nesting 중첩 구분선 invalid 체크되면 색 바꾸기 마지막 줄 없애기">
       <h3>:has() · modern selectors<small>자식 상태로 부모 꾸미기 · :is · :where · 중첩</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14 start">
@@ -422,7 +422,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }</code></pre>
 .card { &amp;:hover { box-shadow: var(--shadow-lg); } .title { font-weight: 600; } }</code></pre>
     </div>
 
-    <div class="card" id="rc-form-reset" data-k="폼 리셋 accent-color 체크박스 색 라디오 슬라이더 font inherit placeholder disabled cursor field-sizing 자동 높이 바꾸기 입력창 글씨 폰트 다름 늘어나기 스타일 초기화 파란색">
+    <div class="card" id="rc-form-reset" data-k="폼 리셋 accent-color 체크박스 색 라디오 슬라이더 font inherit placeholder disabled cursor field-sizing 자동 높이 입력창 글씨 폰트 다름 textarea 늘어나기 입력창 스타일 초기화 기본 파란색 바꾸기">
       <h3>Form reset<small>폼 요소 리셋 · accent-color</small></h3>
       <div class="stage" aria-hidden="true" inert>
         <div class="col g10" style="width:340px">
@@ -447,7 +447,7 @@ input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
 textarea { field-sizing: content; min-height: 3lh; } <span class="c-c">/* 자동 높이 (지원 브라우저) */</span></code></pre>
     </div>
 
-    <div class="card" id="rc-object-fit" data-k="이미지 비율 aspect-ratio object-fit cover contain 썸네일 찌그러짐 잘림 사진 늘어남 납작해짐 모서리 통일 정사각형 찌그러져요">
+    <div class="card" id="rc-object-fit" data-k="이미지 비율 aspect-ratio object-fit cover contain 썸네일 찌그러짐 잘림 사진 늘어남 사진 납작해짐 크기 통일 정사각형 찌그러져요">
       <h3>aspect-ratio + object-fit<small>비율 고정 썸네일 · 찌그러짐 방지</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14 start">
@@ -463,7 +463,7 @@ textarea { field-sizing: content; min-height: 3lh; } <span class="c-c">/* 자동
 .hero::after { background: linear-gradient(to top, rgb(0 0 0 / .65), transparent 60%); }</code></pre>
     </div>
 
-    <div class="card" id="rc-fluid-type" data-k="유동 타이포 clamp fluid typography 반응형 글자 크기 vw 미디어쿼리 없이 섹션 여백 맞춰 자동 조절 글씨 커짐 글자가 너무 폰트">
+    <div class="card" id="rc-fluid-type" data-k="유동 타이포 clamp fluid typography 반응형 글자 크기 vw 미디어쿼리 없이 섹션 여백 폰 크기에 맞춰 자동 조절 제목 큰 글씨 글자가 너무 큼">
       <h3>Fluid type · clamp()<small>화면 폭 따라 부드럽게 커지는 글자</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14">
@@ -493,7 +493,7 @@ p  { max-width: 65ch; line-height: 1.7; text-wrap: pretty; }
 section { padding-block: clamp(48px, 8vw, 112px); }</code></pre>
     </div>
 
-    <div class="card" id="rc-container-query" data-k="컨테이너 쿼리 container query @container 부모 크기에 반응 카드 레이아웃 cqi 카드가 좁으면 세로로 모양 바뀜 영역 폭에 따라 달라지게 기준 재사용 컴포넌트">
+    <div class="card" id="rc-container-query" data-k="컨테이너 쿼리 container query @container 부모 크기에 반응 카드 레이아웃 cqi 카드가 좁으면 세로로 모양 바뀜 영역 폭에 따라 달라지게 폭 기준 재사용 컴포넌트">
       <h3>Container query<small>화면이 아니라 부모 크기에 반응</small></h3>
       <div class="stage" aria-hidden="true">
         <div class="row g14 start">
@@ -509,7 +509,7 @@ section { padding-block: clamp(48px, 8vw, 112px); }</code></pre>
 }</code></pre>
     </div>
 
-    <div class="card" id="rc-focus-visible" data-k="포커스 링 focus-visible outline 키보드 탭 포커스 표시 마우스 클릭 시 링 없음 누르면 파란 테두리 클릭하면 생김 눌렀을 외곽선 접근 지저분">
+    <div class="card" id="rc-focus-visible" data-k="포커스 링 focus-visible outline 키보드 탭 포커스 표시 마우스 클릭 시 링 없음 파란 테두리 클릭하면 테두리 생김 외곽선 테두리 지저분">
       <h3>:focus-visible<small>키보드일 때만 보이는 포커스 링</small></h3>
       <div class="stage split" aria-hidden="true">
         <div class="half"><span class="vlabel">마우스 클릭</span>
@@ -529,7 +529,7 @@ section { padding-block: clamp(48px, 8vw, 112px); }</code></pre>
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }</code></pre>
     </div>
 
-    <div class="card" id="rc-scroll-padding" data-k="앵커 이동 고정 헤더에 가림 scroll-padding-top scroll-behavior smooth 목차 링크 제목이 가려짐 눌렀더니 가려져요 이동하면 위가 잘림 부드럽게 스크롤 띄우기 점프">
+    <div class="card" id="rc-scroll-padding" data-k="앵커 이동 고정 헤더에 가림 scroll-padding-top scroll-behavior smooth 목차 링크 제목이 가려짐 눌렀더니 가려져요 이동하면 위가 잘림 부드럽게 스크롤 높이만큼 띄우기 점프">
       <h3>scroll-padding-top<small>앵커로 이동해도 제목이 헤더에 안 가리게</small></h3>
       <div class="stage split" aria-hidden="true">
         <div class="half"><span class="vlabel no">보정 없음</span>
@@ -559,7 +559,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
   <header class="sec-h"><h2 data-short="레이아웃 버그">흔한 레이아웃 버그</h2><p>왼쪽이 증상, 오른쪽이 처방. AI에게 고쳐 달라고 할 때 처방 한 줄을 그대로 말하세요.</p></header>
   <div class="figs l">
 
-    <figure class="fig" id="bug-flex-min-width" data-k="flex 말줄임 안 됨 텍스트가 넘침 min-width 0 ellipsis truncate 안됨 카드 밖으로 박스 삐져나옴 점점점 생김 글자 줄어듦 레이아웃 깨짐 줄여지지 않는">
+    <figure class="fig" id="bug-flex-min-width" data-k="flex 말줄임 안 됨 텍스트가 넘침 min-width 0 ellipsis truncate 안됨 카드 밖으로 박스 삐져나옴 점점점 긴 글자 레이아웃 깨짐 줄여지지 않는">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8 start" style="width:100%">
@@ -581,7 +581,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-grid-blowout" data-k="그리드 열 넘침 grid blowout 1fr 넘침 minmax 0 1fr 긴 URL 코드 블록이 레이아웃을 밀어냄 때문에 늘어남 맞음 한쪽 칸만 커짐 모바일 가로">
+    <figure class="fig" id="bug-grid-blowout" data-k="그리드 열 넘침 grid blowout 1fr 넘침 minmax 0 1fr 긴 URL 코드 블록이 레이아웃을 밀어냄 표 때문에 늘어남 칸 폭 안 맞음 한쪽 칸만 커짐 모바일 가로">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8 start" style="width:100%">
@@ -612,7 +612,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-image-gap" data-k="이미지 아래 틈 빈 공간 inline 이미지 gap under image display block 몇 픽셀 밑에 공백 사진 사진과 다음 요소 사이 끝에 여백 이상한 간격 붙여도">
+    <figure class="fig" id="bug-image-gap" data-k="이미지 아래 틈 빈 공간 inline 이미지 gap under image display block 몇 픽셀 밑에 공백 사진과 다음 요소 사이 여백 이상한 간격">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -633,7 +633,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-100vw" data-k="가로 스크롤 생김 100vw 모바일 가로 스크롤 horizontal scroll 넘치는 요소 찾기 outline red 폰에서 옆으로 밀려요 옆으로 밀림 모바일에서 화면이 옆으로 움직여요 흔들림 화면보다 넓음 우측에 공간 좌우 삐져나옴">
+    <figure class="fig" id="bug-100vw" data-k="가로 스크롤 생김 100vw 모바일 가로 스크롤 horizontal scroll 넘치는 요소 찾기 outline red 폰에서 옆으로 밀려요 옆으로 밀림 모바일에서 화면이 옆으로 움직여요 흔들림 화면보다 넓음 우측에 빈 공간 좌우 삐져나옴">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -663,7 +663,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-sticky-overflow" data-k="sticky 안 됨 sticky가 안 먹어요 overflow hidden 조상 스크롤 헤더 고정 안 됨 고정이 돼요 스크롤하면 올라감 사이드바 따라옴 position 무반응">
+    <figure class="fig" id="bug-sticky-overflow" data-k="sticky 안 됨 sticky가 안 먹어요 overflow hidden 조상 스크롤 헤더 고정 안 됨 스크롤하면 같이 올라감 position 무반응">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -693,7 +693,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-stacking-context" data-k="z-index 안 먹음 모달이 헤더 뒤로 숨음 stacking context 쌓임 맥락 transform opacity portal 가려져요 팝업이 뒤에 있음 숫자 크게 줘도 올라옴 레이어 순서 꼬임 해도 메뉴가 깔림">
+    <figure class="fig" id="bug-stacking-context" data-k="z-index 안 먹음 모달이 헤더 뒤로 숨음 stacking context 쌓임 맥락 transform opacity portal 가려져요 팝업이 뒤에 있음 숫자 크게 줘도 레이어 순서 꼬임 9999 메뉴가 뒤에 깔림">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -724,7 +724,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-dropdown-clip" data-k="드롭다운이 잘림 메뉴 잘림 overflow hidden 카드 안 드롭다운 portal clipped menu 반쯤 일부만 보임 박스 안에서 짤림 선택 목록 가려짐 팝업 숨음">
+    <figure class="fig" id="bug-dropdown-clip" data-k="드롭다운이 잘림 메뉴 잘림 overflow hidden 카드 안 드롭다운 portal clipped menu 메뉴가 반쯤 잘려요 일부만 보임 박스 안에서 짤림 선택 목록 가려짐 팝업 숨음">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -755,7 +755,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bug-margin-collapse" data-k="마진 겹침 margin collapse 마진 상쇄 간격이 예상과 다름 gap 사용 여백이 합쳐져요 여백 하나만 적용 마진이 더해짐 이상하게 좁음 부모 자식 새어나옴">
+    <figure class="fig" id="bug-margin-collapse" data-k="마진 겹침 margin collapse 마진 상쇄 간격이 예상과 다름 gap 사용 여백이 합쳐져요 두 배 안 됨 위아래 여백 하나만 적용 마진이 안 더해짐 이상하게 좁음 부모 자식 여백 새어나옴">
       <div class="stage split">
         <div class="half"><span class="vlabel no">증상</span>
           <div class="col g8" style="align-items:center">
@@ -795,7 +795,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
   <header class="sec-h"><h2 data-short="z-index">Z-index 체계</h2><p>층을 정해 두고 토큰으로만 쓰세요. <code>z-index: 99999</code> 경쟁이 사라집니다.</p></header>
   <div class="figs l">
 
-    <figure class="fig" id="z-layers" data-k="z-index 계층 레이어 순서 드롭다운 스티키 오버레이 모달 토스트 툴팁 쌓임 순서 누가 위에 뜨는지 순서표 겹침 우선순위 팝업 숫자 정하기 번호 규칙 겹치는 요소">
+    <figure class="fig" id="z-layers" data-k="z-index 계층 레이어 순서 드롭다운 스티키 오버레이 모달 토스트 툴팁 쌓임 순서 누가 위에 뜨는지 순서표 겹침 우선순위 팝업 위 숫자 정하기 번호 규칙 겹치는 요소">
       <div class="stage">
         <svg class="cd-iso" viewBox="0 0 292 212" width="292" height="212">
           <defs><g id="cd-plane"><rect width="120" height="80" rx="6" fill="none" stroke="var(--m-line-2)" stroke-dasharray="4 3"/></g></defs>
@@ -823,7 +823,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="z-context" data-k="쌓임 맥락 stacking context z-index가 안 먹어요 transform opacity filter isolation portal position static 올려도 소용없음 숫자 높여도 깔림 부모에 겹침 순서 바뀜 팝업이 뒤로 가요">
+    <figure class="fig" id="z-context" data-k="쌓임 맥락 stacking context z-index가 안 먹어요 transform opacity filter isolation portal position static 올려도 소용없음 숫자 높여도 아래 깔림 부모에 갇힘 겹침 순서 바뀜 팝업이 뒤로 가요">
       <div class="stage">
         <div class="row g14" style="align-items:center">
           <div class="cd-box solid col g6" style="width:150px;padding:8px">
@@ -851,7 +851,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card" id="z-tokens" data-k="z-index 토큰 변수 z-dropdown z-modal 변수로 관리 겹침 숫자 한곳에 모으기 매직 넘버 제거 9999 남발 붙이기">
+    <div class="card" id="z-tokens" data-k="z-index 토큰 변수 z-dropdown z-modal 변수로 관리 겹침 숫자 한곳에 모으기 매직 넘버 제거 숫자 9999 남발 레이어 이름 붙이기">
       <h3>z-index tokens<small>토큰으로 고정</small></h3>
 <pre data-lang="css"><code>:root {
   --z-dropdown: 50;  --z-sticky: 100;  --z-overlay: 200;
@@ -860,7 +860,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
 .header  { position: sticky; top: 0; z-index: var(--z-sticky); }
 .dialog  { z-index: var(--z-modal); }</code></pre>
     </div>
-    <div class="card" id="z-table" data-k="z-index 계층 표 겹침 순서 한눈에 숫자 정리 목록">
+    <div class="card" id="z-table" data-k="z-index 계층 표 겹침 순서 한눈에 숫자 정리 모달 토스트 순서 목록">
       <h3>z-index layers<small>레이어 표</small></h3>
       <div class="tbl-wrap"><table><thead><tr><th>레이어</th><th>값</th></tr></thead><tbody>
         <tr><td>기본 콘텐츠</td><td>0~1</td></tr><tr><td>드롭다운·팝오버</td><td>50</td></tr><tr><td>스티키 헤더</td><td>100</td></tr><tr><td>오버레이(스크림)</td><td>200</td></tr><tr><td>모달·드로어</td><td>300</td></tr><tr><td>토스트</td><td>400</td></tr><tr><td>툴팁</td><td>500</td></tr>
@@ -874,7 +874,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
   <header class="sec-h"><h2 data-short="디자인 토큰">디자인 토큰 · 리셋</h2><p>AI에게 “이 토큰만 써”라고 붙여넣는 시작점. shadcn/ui 변수 이름과 호환됩니다.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="tok-color" data-k="색 토큰 color token 역할 이름 background foreground primary muted border ring destructive 붙이기 번에 바꾸기 파란색 직접 쓰지 않기 테마 변수 브랜드 관리 색깔 통일">
+    <figure class="fig" id="tok-color" data-k="색 토큰 color token 역할 이름 background foreground primary muted border ring destructive 한 번에 바꾸기 파란색 직접 쓰지 않기 테마 변수 브랜드 관리 색깔 통일">
       <div class="stage">
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px;width:224px">
           <span class="cd-swatch"><i style="background:#ffffff"></i>background</span>
@@ -897,7 +897,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="tok-type" data-k="타입 스케일 토큰 text-xs text-sm text-base 글자 크기 단계 font size scale 제목 본문 정하기 폰트 사이즈 규칙 들쭉날쭉 글씨 통일">
+    <figure class="fig" id="tok-type" data-k="타입 스케일 토큰 text-xs text-sm text-base 글자 크기 단계 font size scale 제목 본문 정하기 폰트 사이즈 규칙 들쭉날쭉 글씨 통일 rem">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <div class="row g6" style="align-items:baseline">
@@ -914,7 +914,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="tok-space" data-k="간격 토큰 spacing 4px base space-1 space-4 8pt 그리드 여백 규칙 통일 여백이 제각각 패딩 마진 기준 숫자 일관된">
+    <figure class="fig" id="tok-space" data-k="간격 토큰 spacing 4px base space-1 space-4 8pt 그리드 여백 규칙 통일 여백이 제각각 패딩 마진 기준 숫자 일관된 여백">
       <div class="stage">
         <div class="col g3 start" style="width:200px">
           <span class="cd-tw-row"><span class="cd-tag">1</span><i style="width:4px"></i><span class="tx s mute">4</span></span>
@@ -934,7 +934,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="tok-shape" data-k="radius shadow duration easing 토큰 모서리 그림자 지속 시간 이징 둥근 크기 세기 애니메이션 규칙 부드러운 전환 속도 둥글기 통일 카드">
+    <figure class="fig" id="tok-shape" data-k="radius shadow duration easing 토큰 모서리 그림자 지속 시간 이징 둥근 크기 애니메이션 규칙 부드러운 전환 속도 둥글기 통일">
       <div class="stage">
         <div class="col g10" style="width:220px">
           <div class="row between">
@@ -964,7 +964,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card" id="tok-template" data-k="디자인 토큰 템플릿 CSS 변수 shadcn globals.css 복붙용 모음 시스템 시작 번에 정의 AI에게 규칙">
+    <div class="card" id="tok-template" data-k="디자인 토큰 템플릿 CSS 변수 shadcn globals.css 복붙용 모음 시스템 시작 색 간격 한 번에 정의 AI에게 줄 규칙 root">
       <h3>Design tokens template<small>토큰 템플릿 · 붙여넣기용</small></h3>
 <pre data-lang="css"><code>:root {
   <span class="c-c">/* Color — 역할 기반 */</span>
@@ -995,7 +995,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }</code></pre>
   --z-dropdown: 50; --z-sticky: 100; --z-overlay: 200; --z-modal: 300; --z-toast: 400; --z-tooltip: 500;
 }</code></pre>
     </div>
-    <div class="card" id="tok-reset" data-k="모던 CSS 리셋 reset normalize 기본 스타일 box-sizing 시작 브라우저 지우기 여백 없애기 이미지 넘침 방지 폰트 상속 초기화">
+    <div class="card" id="tok-reset" data-k="모던 CSS 리셋 reset normalize 기본 스타일 box-sizing 브라우저 지우기 여백 없애기 이미지 넘침 방지 폰트 상속 초기화">
       <h3>Modern CSS reset<small>새 프로젝트 첫 줄에 넣는 기본값</small></h3>
 <pre data-lang="css"><code>*, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -1017,7 +1017,7 @@ a { color: inherit; text-underline-offset: .2em; }
   <header class="sec-h"><h2 data-short="Tailwind">Tailwind 클래스</h2><p>AI가 만든 Tailwind 코드를 읽고 직접 고치기 위한 최소 지식. 숫자 1 = 4px.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="tw-spacing" data-k="tailwind 간격 스케일 p-4 p-6 gap 숫자 1 = 4px spacing scale 얼마 곱하기 패딩 의미 여백 클래스 대괄호 mt mb">
+    <figure class="fig" id="tw-spacing" data-k="tailwind 간격 스케일 p-4 p-6 gap 숫자 1 = 4px spacing scale 얼마 곱하기 패딩 여백 클래스 대괄호 mt mb">
       <div class="stage">
         <div class="col g3 start" style="width:206px">
           <span class="cd-tw-row" style="grid-template-columns:42px 1fr 34px"><span class="cd-tag">p-1</span><i style="width:4px"></i><span class="tx s mute">4px</span></span>
@@ -1037,7 +1037,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="tw-variants" data-k="tailwind 상태 변형 hover focus-visible active disabled dark md group-hover peer-checked variant prefix 마우스 올리면 바뀜 모드 클래스 폰에서만 적용 코론 눌렀을 스타일">
+    <figure class="fig" id="tw-variants" data-k="tailwind 상태 변형 hover focus-visible active disabled dark md group-hover peer-checked variant prefix 마우스 올리면 색 바뀜 폰에서만 적용 코론 눌렀을 때 스타일">
       <div class="stage">
         <div style="display:grid;grid-template-columns:auto auto;gap:7px 10px;align-items:center">
           <span class="cd-tag">hover:</span><span class="btn" style="opacity:.82">저장</span>
@@ -1054,7 +1054,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="tw-opacity" data-k="tailwind 투명도 bg-primary/10 색 투명도 opacity 슬래시 연하게 반투명 연한 파란색 뱃지 숫자 투명하게 선택된">
+    <figure class="fig" id="tw-opacity" data-k="tailwind 투명도 bg-primary/10 색 투명도 opacity 슬래시 연하게 반투명 배경 연한 파란색 뱃지 투명하게 선택된 칸 연한 톤">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <div class="row g6">
@@ -1074,7 +1074,7 @@ a { color: inherit; text-underline-offset: .2em; }
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card" id="tw-space-size" data-k="너비 높이 space-x 지정"><h3>Spacing · sizing<small>간격 · 크기</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
+    <div class="card" id="tw-space-size" data-k="w-full h-screen padding margin gap space-x 너비 높이 가로 세로 지정"><h3>Spacing · sizing<small>간격 · 크기</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
       <tr><td><code>p-4</code> / <code>px-4</code> / <code>py-2</code></td><td>padding 16 / 좌우 16 / 상하 8</td></tr>
       <tr><td><code>m-auto</code> / <code>mx-auto</code></td><td>margin auto / 가로 가운데</td></tr>
       <tr><td><code>gap-6</code> / <code>space-y-4</code></td><td>gap 24 / 자식 세로 간격 16</td></tr>
@@ -1082,7 +1082,7 @@ a { color: inherit; text-underline-offset: .2em; }
       <tr><td><code>h-screen</code> / <code>min-h-dvh</code></td><td>100vh / 100dvh</td></tr>
       <tr><td><code>size-10</code></td><td>width·height 40px</td></tr>
       <tr><td><code>p-[18px]</code></td><td>임의 값 (가급적 피하기)</td></tr></tbody></table></div></div>
-    <div class="card" id="tw-layout" data-k="정렬 숨기기"><h3>Layout<small>레이아웃</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
+    <div class="card" id="tw-layout" data-k="flex grid 정렬 클래스 items-center justify-between 가운데 정렬 가로 배치 hidden 숨기기"><h3>Layout<small>레이아웃</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>CSS</th></tr></thead><tbody>
       <tr><td><code>flex items-center justify-between</code></td><td>가로 배치, 세로 가운데, 양끝</td></tr>
       <tr><td><code>flex-col</code> / <code>flex-1</code> / <code>shrink-0</code></td><td>세로 / 남은 공간 / 줄지 않음</td></tr>
       <tr><td><code>grid grid-cols-3</code> / <code>col-span-2</code></td><td>3열 그리드 / 2칸 차지</td></tr>
@@ -1090,7 +1090,7 @@ a { color: inherit; text-underline-offset: .2em; }
       <tr><td><code>absolute right-2 top-2</code></td><td>절대 위치</td></tr>
       <tr><td><code>hidden md:block</code></td><td>모바일 숨김, 768+ 보임</td></tr>
       <tr><td><code>overflow-hidden</code> / <code>truncate</code></td><td>넘침 숨김 / 한 줄 말줄임</td></tr></tbody></table></div></div>
-    <div class="card" id="tw-type" data-k="글자 크기 굵게 font-bold 자간 truncate 글씨 스타일"><h3>Typography<small>타이포</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
+    <div class="card" id="tw-type" data-k="글자 크기 text-lg 굵게 font-bold 줄 간격 leading 자간 tracking 말줄임 truncate 글씨 스타일"><h3>Typography<small>타이포</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
       <tr><td><code>text-sm</code> / <code>text-base</code> / <code>text-4xl</code></td><td>14 / 16 / 36px</td></tr>
       <tr><td><code>font-medium</code> / <code>font-semibold</code></td><td>500 / 600</td></tr>
       <tr><td><code>leading-tight</code> / <code>leading-relaxed</code></td><td>1.25 / 1.625</td></tr>
@@ -1098,7 +1098,7 @@ a { color: inherit; text-underline-offset: .2em; }
       <tr><td><code>text-muted-foreground</code></td><td>보조 텍스트 색 (shadcn)</td></tr>
       <tr><td><code>line-clamp-2</code> / <code>text-balance</code></td><td>2줄 말줄임 / 균형 줄바꿈</td></tr>
       <tr><td><code>tabular-nums</code></td><td>고정폭 숫자</td></tr></tbody></table></div></div>
-    <div class="card" id="tw-effects" data-k="둥글게 테두리 호버 흐리게 ring"><h3>Effects · states<small>시각 효과 · 상태</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
+    <div class="card" id="tw-effects" data-k="둥글게 rounded 그림자 shadow 테두리 border 전환 transition 호버 disabled 흐리게 ring"><h3>Effects · states<small>시각 효과 · 상태</small></h3><div class="tbl-wrap"><table><thead><tr><th>클래스</th><th>의미</th></tr></thead><tbody>
       <tr><td><code>rounded-lg</code> / <code>rounded-full</code></td><td>8px / 원형</td></tr>
       <tr><td><code>border border-border</code></td><td>1px 보더</td></tr>
       <tr><td><code>shadow-sm</code> / <code>shadow-xl</code></td><td>그림자</td></tr>
@@ -1108,7 +1108,7 @@ a { color: inherit; text-underline-offset: .2em; }
       <tr><td><code>group-hover:</code> / <code>peer-checked:</code></td><td>부모 hover / 형제 상태</td></tr>
       <tr><td><code>transition-colors duration-150</code></td><td>색 전환 150ms</td></tr>
       <tr><td><code>motion-reduce:transition-none</code></td><td>모션 줄이기 대응</td></tr></tbody></table></div></div>
-    <div class="card wide" id="tw-good-card" data-k="tailwind 카드 예시 잘 만든 카드 article rounded-xl border p-6 shadow-sm group hover 예제 복붙 디자인 샘플 예쁜 만들기 호버 그림자 상품">
+    <div class="card wide" id="tw-good-card" data-k="tailwind 카드 예시 잘 만든 카드 article rounded-xl border p-6 shadow-sm group hover 예제 복붙 디자인 샘플 예쁜 제목 설명 버튼 호버 그림자 상품 템플릿">
       <h3>A well-built card<small>잘 만든 카드 한 개 — 간격·위계·상태가 모두 들어간 예</small></h3>
       <div class="cd-split">
         <div class="stage" aria-hidden="true">
@@ -1145,7 +1145,7 @@ a { color: inherit; text-underline-offset: .2em; }
   <header class="sec-h"><h2 data-short="접근성">접근성 (a11y)</h2><p>햇빛 아래 폰을 보는 사람, 팔에 깁스한 사람, 노안이 온 부모님 모두를 위한 것. 검색엔진과 AI 에이전트도 시맨틱 HTML을 읽습니다.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="a11y-pour" data-k="POUR WCAG 4원칙 인식 조작 이해 견고 perceivable operable understandable robust 접근성 기준 장애인 가지 인지 운용 요약 체크 시작">
+    <figure class="fig" id="a11y-pour" data-k="POUR WCAG 4원칙 인식 조작 이해 견고 perceivable operable understandable robust 웹 접근성 기준 장애인 사용 가능 네 가지 인지 운용 요약 접근성 체크">
       <div class="stage">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:226px">
           <div class="m col g2" style="padding:7px 8px"><span class="row g4"><b class="hl-t" style="font-size:18px;font-weight:850">P</b><i class="ico eye"></i></span><span class="tx b">인식</span><span class="tx s mute">대체 텍스트 · 자막 · 대비</span></div>
@@ -1161,7 +1161,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-semantic" data-k="시맨틱 HTML div onClick button 버튼 대신 div 금지 a href 링크 네이티브 HTML ARIA 제1규칙 div로 만들면 이유 클릭은 되는데 키보드 엔터 먹힘 링크와 차이">
+    <figure class="fig" id="a11y-semantic" data-k="시맨틱 HTML div onClick button 버튼 대신 div 금지 a href 링크 네이티브 HTML ARIA 제1규칙 div로 만들면 안 되는 이유 클릭은 되는데 키보드 안 됨 엔터 안 먹힘 링크와 차이 탭 안 됨">
       <div class="stage split">
         <div class="half"><span class="vlabel no">div</span>
           <div class="col g6" style="align-items:center">
@@ -1185,7 +1185,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-landmarks" data-k="랜드마크 landmark header nav main aside footer 시맨틱 영역 스크린 리더 이동 나누기 남발 시각장애인 본문 바로가기 구획">
+    <figure class="fig" id="a11y-landmarks" data-k="랜드마크 landmark header nav main aside footer 시맨틱 영역 스크린 리더 이동 div 남발 시각장애인 본문 바로가기 구획 나누기">
       <div class="stage">
         <div class="wf" style="width:220px;height:150px;grid-template-columns:52px 1fr 48px;grid-template-rows:22px 1fr 18px">
           <i style="grid-column:1/-1">&lt;header&gt;</i>
@@ -1201,7 +1201,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-headings" data-k="제목 구조 heading h1 h2 h3 순서 건너뛰기 금지 h1 하나 문서 개요 크기만 키우기 태그 글자 크게만 여러 SEO">
+    <figure class="fig" id="a11y-headings" data-k="제목 구조 heading h1 h2 h3 순서 건너뛰기 금지 h1 하나 문서 개요 크기만 키우기 태그 건너뜀 글자 크게만 SEO">
       <div class="stage split">
         <div class="half"><span class="vlabel no">건너뜀</span>
           <div class="col g4 start" style="width:100%">
@@ -1226,7 +1226,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-focus-order" data-k="포커스 순서 탭 순서 tab order 키보드 이동 순서 시각적 순서 tabindex 누르면 엉뚱한 뒤죽박죽 이상 포커스가 눌렀을">
+    <figure class="fig" id="a11y-focus-order" data-k="포커스 순서 탭 순서 tab order 키보드 이동 순서 시각적 순서 tabindex 누르면 엉뚱한 곳 뒤죽박죽 포커스가 튐">
       <div class="stage">
         <div style="position:relative;padding-left:20px">
           <div class="m col g6" style="width:176px;padding:10px">
@@ -1248,7 +1248,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-focus-ring" data-k="포커스 링 지우지 말 것 outline none 금지 focus visible 포커스 표시 키보드 사용자 누르면 현재 위치 파란 테두리 없애면 안됨 보임 아웃라인 지우기 선택됐는지 모름">
+    <figure class="fig" id="a11y-focus-ring" data-k="포커스 링 지우지 말 것 outline none 금지 focus visible 포커스 표시 키보드 사용자 탭 누르면 현재 위치 파란 테두리 없애면 안됨 위치 안 보임 아웃라인 지우기 어디 선택됐는지 모름">
       <div class="stage split">
         <div class="half"><span class="vlabel no">outline: none</span>
           <div class="col g8" style="align-items:center"><span class="row g4"><span class="btn o sm">이전</span><span class="btn o sm">다음</span><span class="btn sm">완료</span></span><span class="tx b r" style="font-size:16px">?</span><span class="tx s mute">지금 어디?</span></div>
@@ -1263,7 +1263,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-modal-focus" data-k="모달 포커스 가두기 focus trap Esc 닫기 포커스 복귀 dialog 키보드 inert 팝업 열려도 뒤에서 이동 사라짐 esc로 조작">
+    <figure class="fig" id="a11y-modal-focus" data-k="모달 포커스 가두기 focus trap Esc 닫기 포커스 복귀 dialog 키보드 inert 팝업 열려도 뒤에서 탭 이동 안에서만 탭 팝업 사라짐">
       <div class="stage">
         <div class="cd-box solid" style="width:220px;height:150px;overflow:hidden">
           <span class="btn sm abs" style="left:10px;top:10px">삭제</span>
@@ -1283,7 +1283,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-alt" data-k="대체 텍스트 alt text 이미지 설명 장식 이미지 alt 빈 값 링크 이미지 스크린 리더 사진이 보일 문구 비워도 되나 시각장애인 처리 깨졌을 글자">
+    <figure class="fig" id="a11y-alt" data-k="대체 텍스트 alt text 이미지 설명 장식 이미지 alt 빈 값 링크 이미지 스크린 리더 사진이 안 보일 때 문구 비워도 되나 시각장애인 깨졌을 때 글자">
       <div class="stage">
         <div class="row g8 start">
           <div class="col g4" style="width:76px;align-items:center">
@@ -1307,7 +1307,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-icon-label" data-k="아이콘 버튼 aria-label 스크린 리더 이름 없는 버튼 닫기 버튼 접근성 이름 눌러도 읽어주지 않음 엑스 아이콘만 있는 스크린리더 버튼이라고만 읽음">
+    <figure class="fig" id="a11y-icon-label" data-k="아이콘 버튼 aria-label 스크린 리더 이름 없는 버튼 닫기 버튼 접근성 이름 읽어주지 않음 엑스 아이콘만 있는 스크린리더 버튼이라고만 읽음">
       <div class="stage split">
         <div class="half"><span class="vlabel no">이름 없음</span>
           <div class="col g10" style="align-items:center"><span class="cd-sr">“버튼”</span><span class="btn o ic"><i class="ico x"></i></span></div>
@@ -1322,7 +1322,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-skip-link" data-k="본문으로 건너뛰기 skip link 키보드 첫 탭 메뉴 건너뛰기 누르면 위에 나타나는 건너뛰고 키보드로 이동 반복 숨은">
+    <figure class="fig" id="a11y-skip-link" data-k="본문으로 건너뛰기 skip link 키보드 첫 탭 메뉴 건너뛰기 맨 위에 나타나는 키보드로 이동 반복 숨은">
       <div class="stage">
         <div class="scr" style="width:220px;height:150px"><div class="body">
           <div class="row g6" style="height:24px;padding:0 8px;border-bottom:1px solid var(--m-line)"><span class="tx b">Acme</span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span><span class="ln s" style="--w:20px"></span></div>
@@ -1338,7 +1338,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-link-text" data-k="링크 텍스트 여기를 클릭 금지 링크만 읽어도 의미 링크 목록 스크린 리더 더보기 여러 구체적으로 자세히 어떻게 쓰나 읽기 좋은">
+    <figure class="fig" id="a11y-link-text" data-k="링크 텍스트 여기를 클릭 금지 링크만 읽어도 의미 링크 목록 스크린 리더 더보기 여러 개 구체적으로 자세히 보기 어떻게 쓰나">
       <div class="stage split">
         <div class="half"><span class="vlabel no">모호함</span>
           <div class="col g6 start" style="width:100%"><span class="tx wrap">요금은 <span class="tx bl" style="text-decoration:underline">여기</span>를 클릭하세요.</span><span class="cd-sr up" style="margin-top:4px">링크: “여기”</span></div>
@@ -1353,7 +1353,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a11y-tools" data-k="접근성 테스트 도구 lighthouse axe wave voiceover nvda talkback 키보드 테스트 점수 확인 검사기 자동 프로그램 리더로 직접 들어보기 점검">
+    <figure class="fig" id="a11y-tools" data-k="접근성 테스트 도구 lighthouse axe wave voiceover nvda talkback 키보드 테스트 점수 검사기 자동 검사 확장 프로그램 스크린 리더로 직접 들어보기 점검 방법">
       <div class="stage">
         <div class="row g14">
           <div class="col g4" style="align-items:center"><span class="cd-gauge hl" style="border-radius:50%"><b>96</b></span><span class="tx s b">Lighthouse</span></div>
@@ -1374,11 +1374,11 @@ a { color: inherit; text-underline-offset: .2em; }
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card" id="a11y-perception" data-k="시각 인지 접근성 대비 색만으로 200% 확대 자동 재생 시간 제한 색맹 낮음 글씨 흐릿해 읽기 어려움 확대하면 깨짐 깜빡이는 끄기 저시력">
+    <div class="card" id="a11y-perception" data-k="시각 인지 접근성 대비 색만으로 200% 확대 자동 재생 시간 제한 색맹 글씨 흐릿해 읽기 어려움 확대하면 깨짐 깜빡이는 화면 영상 끄기 저시력">
       <h3>Vision &amp; cognition<small>시각 · 인지 체크</small></h3>
       <ul><li>텍스트 대비 4.5:1, UI 요소 3:1</li><li>색만으로 정보 전달 금지 — 아이콘·글자 함께</li><li>200% 확대해도 깨지지 않게 (rem 사용)</li><li>애니메이션 줄이기 설정 존중 (<code>prefers-reduced-motion</code>)</li><li>자동 재생 영상·소리 금지</li><li>시간 제한이 있으면 연장 가능하게</li><li>링크 텍스트만 읽어도 의미 있게 (“여기” 금지)</li></ul>
     </div>
-    <div class="card" id="a11y-alt-code" data-k="alt 코드 aria-hidden 장식 아이콘 aria-label 아이콘 버튼 예시 skip link 코드 속성 이미지 태그 쓰는 숨기기 접근성 복붙">
+    <div class="card" id="a11y-alt-code" data-k="alt 코드 aria-hidden 장식 아이콘 aria-label 아이콘 버튼 예시 skip link 코드 속성 이미지 태그 쓰는 법 숨기기 접근성 복붙">
       <h3>Name it in code<small>대체 텍스트 · 이름 붙이기</small></h3>
 <pre data-lang="html"><code>&lt;img src="q3.png" alt="3분기 매출 20% 증가 막대 그래프"&gt;
 &lt;img src="divider.svg" alt=""&gt;              <span class="c-c">&lt;!-- 장식: 빈 값 --&gt;</span>
@@ -1411,7 +1411,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="aria-current" data-k="aria-current page 현재 페이지 내비 활성 항목 지금 보는 메뉴 선택된 읽어주기 위치 다름 알림">
+    <figure class="fig" id="aria-current" data-k="aria-current page 현재 페이지 내비 활성 항목 지금 보는 메뉴 선택된 탭 읽어주기 색만 다름">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <span class="cd-sr">“가격, 링크, 현재 페이지”</span>
@@ -1425,7 +1425,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="aria-live" data-k="aria-live polite role status role alert 토스트 읽어주기 검색 결과 수 변경 알림 바뀌어도 읽어줌 자동으로 읽기 개수 바뀜 장애 저장됨 메시지">
+    <figure class="fig" id="aria-live" data-k="aria-live polite role status role alert 토스트 읽어주기 검색 결과 수 변경 알림 화면 바뀌어도 안 읽어줌 자동으로 읽기 개수 바뀜 저장됨 메시지">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <span class="cd-sr">“저장했어요”</span>
@@ -1439,7 +1439,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="aria-invalid" data-k="aria-invalid aria-describedby 에러 메시지 연결 입력창 도움말 스크린 리더 role alert 오류 읽어주기 빨간 글씨 알림 접근성 필수 누락 안내">
+    <figure class="fig" id="aria-invalid" data-k="aria-invalid aria-describedby 에러 메시지 연결 입력창 도움말 스크린 리더 role alert 오류 읽어주기 빨간 글씨 오류 알림 폼 접근성 필수 누락 안내">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <span class="cd-sr" style="white-space:normal;max-width:196px">“이메일, 잘못된 입력, 이메일에 @가 빠졌어요”</span>
@@ -1455,7 +1455,7 @@ a { color: inherit; text-underline-offset: .2em; }
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card wide" id="aria-table" data-k="ARIA 속성 표 aria-label labelledby describedby expanded controls current selected pressed invalid hidden live role alert dialog status inert 모음 있나 목록 종류 접근성 한눈에 치트시트">
+    <div class="card wide" id="aria-table" data-k="ARIA 속성 표 aria-label labelledby describedby expanded controls current selected pressed invalid hidden live role alert dialog status inert 모음 뭐 있나 종류 목록 접근성 한눈에 치트시트">
       <h3>ARIA attributes<small>자주 쓰는 ARIA 속성</small></h3>
       <div class="tbl-wrap"><table><thead><tr><th>속성</th><th>용도</th><th>예시</th></tr></thead><tbody>
         <tr><td><code>aria-label</code></td><td>보이는 텍스트가 없는 요소의 이름</td><td><code>&lt;button aria-label="검색"&gt;</code> + 아이콘</td></tr>
@@ -1475,7 +1475,7 @@ a { color: inherit; text-underline-offset: .2em; }
         <tr><td><code>inert</code></td><td>영역 전체 비활성 (포커스·클릭 차단)</td><td>모달 뒤 배경</td></tr>
       </tbody></table></div>
     </div>
-    <div class="card" id="aria-dialog-code" data-k="네이티브 dialog showModal 모달 코드 포커스 가두기 Esc 태그 쉽게 만들기 팝업 배경 어둡게 자동 라이브러리 없이">
+    <div class="card" id="aria-dialog-code" data-k="네이티브 dialog showModal 모달 코드 포커스 가두기 Esc 태그 쉽게 만들기 팝업 배경 어둡게 라이브러리 없이">
       <h3>Native dialog<small>포커스 가두기·Esc 닫기 기본 제공</small></h3>
 <pre data-lang="html"><code>&lt;dialog id="confirm" aria-labelledby="confirm-title"&gt;
   &lt;h2 id="confirm-title"&gt;삭제할까요?&lt;/h2&gt;
@@ -1483,7 +1483,7 @@ a { color: inherit; text-underline-offset: .2em; }
 &lt;/dialog&gt;
 &lt;script&gt;document.getElementById('confirm').showModal();&lt;/script&gt;</code></pre>
     </div>
-    <div class="card" id="aria-sronly-code" data-k="sr-only 스크린 리더 전용 텍스트 visually hidden focus-visible 링 코드 읽어주는 숨김 시각적으로 숨기기 아이콘 설명 숨겨 넣기 display none 쓰면 읽힘 클래스">
+    <div class="card" id="aria-sronly-code" data-k="sr-only 스크린 리더 전용 텍스트 visually hidden focus-visible 링 코드 화면엔 안 보이고 읽어주는 글자 숨김 시각적으로 숨기기 아이콘 설명 숨겨 넣기 display none 쓰면 안 읽힘">
       <h3>sr-only · focus ring<small>스크린 리더 전용 텍스트 · 포커스 링</small></h3>
 <pre data-lang="html"><code><span class="c-c">&lt;!-- 화면엔 안 보이고 스크린 리더만 읽음 --&gt;</span>
 &lt;span class="sr-only"&gt;새 알림 3개&lt;/span&gt;</code></pre>
@@ -1498,7 +1498,7 @@ a { color: inherit; text-underline-offset: .2em; }
   <header class="sec-h"><h2 data-short="CSS 단위">CSS 단위 고르기</h2><p>폰트·간격은 rem, 보더는 px, 글 폭은 ch, 모바일 전체 높이는 dvh.</p></header>
   <div class="figs">
 
-    <figure class="fig" id="unit-rem" data-k="rem px 차이 글꼴 크기 설정 사용자 글꼴 확대 접근성 rem 쓰는 이유 키우면 같이 커지게 대신 글씨 단위 써야 루트">
+    <figure class="fig" id="unit-rem" data-k="rem px 차이 글꼴 크기 설정 사용자 글꼴 확대 접근성 rem 쓰는 이유 글자 키우면 같이 커지게 브라우저 글씨 폰트 단위 루트 폰트">
       <div class="stage">
         <div class="col g8" style="width:200px">
           <span class="row g4 tx s mute"><i class="ico settings sm"></i>브라우저 글꼴: 보통 → <b class="tx b">크게</b></span>
@@ -1512,7 +1512,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="unit-ch" data-k="ch 단위 한 줄 길이 65ch max-width 본문 폭 measure 줄에 제한 너무 넓음 편한 너비 글이 한없이 길어짐 수로 정하기">
+    <figure class="fig" id="unit-ch" data-k="ch 단위 한 줄 길이 65ch max-width 본문 폭 measure 줄에 수 제한 너무 넓음 읽기 편한 너비 글이 한없이 길어짐">
       <div class="stage">
         <div class="col g4" style="width:200px;position:relative;padding-top:16px">
           <span class="ln" style="--w:100%"></span><span class="ln" style="--w:96%"></span><span class="ln" style="--w:100%"></span><span class="ln" style="--w:88%"></span><span class="ln" style="--w:100%"></span><span class="ln sub" style="--w:60%"></span>
@@ -1525,7 +1525,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="unit-dvh" data-k="100vh 문제 dvh svh 모바일 주소창 전체 높이 하단 버튼 가려짐 dynamic viewport 아이폰 사파리 아래 잘림 때문에 하단이 쓰면 스크롤 생김 풀스크린 섹션">
+    <figure class="fig" id="unit-dvh" data-k="100vh 문제 dvh svh 모바일 주소창 전체 높이 하단 버튼 가려짐 dynamic viewport 아이폰 사파리 아래 잘림 스크롤 생김 꽉 찬 화면 풀스크린 섹션">
       <div class="stage split">
         <div class="half"><span class="vlabel no">100vh</span>
           <div class="phone sm"><div class="body">
@@ -1547,7 +1547,7 @@ a { color: inherit; text-underline-offset: .2em; }
       </figcaption>
     </figure>
 
-    <figure class="fig" id="unit-fr" data-k="fr 단위 그리드 남은 공간 분배 퍼센트 % 부모 대비 gap 포함 균등 분할 남는 채우기 비율 퍼센트로 했더니">
+    <figure class="fig" id="unit-fr" data-k="fr 단위 그리드 남은 공간 분배 퍼센트 % 부모 대비 gap 포함 칸 균등 분할 1fr 2fr 비율 퍼센트로 했더니 넘침 열 폭 비율">
       <div class="stage">
         <div class="col g10" style="width:200px">
           <div class="col g3"><span class="cd-tag" style="align-self:flex-start">60px 1fr 2fr</span>
@@ -1566,7 +1566,7 @@ a { color: inherit; text-underline-offset: .2em; }
 
   </div>
   <div class="grid g2 cd-codes">
-    <div class="card wide" id="units-table" data-k="CSS 단위 표 rem em px % ch vw vh dvh svh fr cqi 차이 한눈에 써야 의미 정리 종류 고르기">
+    <div class="card wide" id="units-table" data-k="CSS 단위 표 rem em px % ch vw vh dvh svh fr cqi 차이 한눈에 뭐 써야 정리 종류 크기 고르기">
       <h3>CSS units<small>단위별 쓰임</small></h3>
       <div class="tbl-wrap"><table><thead><tr><th>단위</th><th>사용</th></tr></thead><tbody>
         <tr><td><code>rem</code></td><td>폰트, 간격 (사용자 글꼴 설정 존중)</td></tr>

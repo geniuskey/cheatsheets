@@ -135,7 +135,7 @@
 <section class="sec" id="linear">
   <header class="sec-h"><h2 data-short="줄 세우기">줄 세우는 구조</h2><p>한 줄로 늘어선 데이터. 넣고 빼는 방향이 이름을 가른다.</p></header>
   <div class="figs m">
-<figure class="fig" id="array" data-k="배열 array 리스트 list 인덱스 index 0부터 번호 순서대로 칸 arr[2] 꺼내기 목록 있는 여러 대괄호 번째는 0번 번째 가져오기 [a,b] 모양">
+<figure class="fig" id="array" data-k="배열 array 리스트 list 인덱스 index 0부터 번호 순서대로 칸 arr[2] 번호로 꺼내기 목록 여러 값 대괄호 첫 번째는 0번 몇 번째 가져오기 [a,b] 모양">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="pkt sub">arr[2] → "우유"</span>
@@ -148,7 +148,7 @@
     <p>번호 붙은 칸이 나란히. 번호로 바로 꺼낸다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="linked-list" data-k="연결 리스트 linked list 노드 포인터 next 다음 가리키기 체인 줄줄이 이어진 주소 가짐 기차처럼 중간에 끼워넣기 쉬움 번호로 바로 찾음 화살표로 네모">
+<figure class="fig" id="linked-list" data-k="연결 리스트 linked list 노드 포인터 next 다음 가리키기 체인 줄줄이 이어진 칸 주소 가짐 기차처럼 중간에 끼워넣기 쉬움 번호로 바로 못 찾음 화살표로 네모">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <span class="dt-lbl">head</span>
@@ -161,7 +161,7 @@
     <p>각 칸이 다음 칸의 위치를 들고 있다. 중간 삽입이 쉽다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="doubly-linked-list" data-k="이중 연결 리스트 doubly linked list prev next 앞뒤 양방향 앞으로 뒤로 이동 가능 양쪽 화살표 네모 이전 알고 있음 되감기 브라우저 뒤로가기 앞으로가기 원리">
+<figure class="fig" id="doubly-linked-list" data-k="이중 연결 리스트 doubly linked list prev next 앞뒤 양방향 앞으로 뒤로 이동 가능 양쪽 화살표 네모 이전 칸 알고 있음 되감기 브라우저 뒤로가기 앞으로가기 원리">
   <div class="stage ">
     <div class="col g4" style="align-items:center">
       <div class="row g0"><span class="dt-node"><i>∅</i><b>A</b><i>•</i></span><span class="ar lr sub" style="--len:20px"><i></i></span><span class="dt-node"><i class="sub">•</i><b>B</b><i class="sub">•</i></span><span class="ar lr sub" style="--len:20px"><i></i></span><span class="dt-node"><i>•</i><b>C</b><i>∅</i></span></div>
@@ -173,7 +173,7 @@
     <p>앞(prev)과 뒤(next)를 모두 가리킨다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="stack" data-k="스택 stack LIFO 후입선출 나중에 넣은 게 먼저 push pop 쌓기 접시 되돌리기 undo 쌓아 올린 위에서만 빼기 뒤로 가기 기록 ctrl 원리 더미 것부터 꺼냄 위에 얹기 괄호 맞추기">
+<figure class="fig" id="stack" data-k="스택 stack LIFO 후입선출 나중에 넣은 게 먼저 push pop 쌓기 접시 되돌리기 undo 쌓아 올린 것 위에서만 빼기 뒤로 가기 기록 ctrl z 더미 마지막 것부터 꺼냄 위에 얹기 괄호 짝 맞추기">
   <div class="stage ">
     <div class="row g10" style="align-items:flex-end">
       <div class="dt-stack"><span class="dt-box f">1</span><span class="dt-box f">2</span><span class="dt-box f">3</span><span class="dt-box hl-f">4</span></div>
@@ -188,7 +188,7 @@
     <p>마지막에 넣은 것이 먼저 나온다. 접시 쌓기, 되돌리기.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="queue" data-k="큐 queue FIFO 선입선출 먼저 온 순서 대기열 줄서기 enqueue dequeue 작업 큐 순서대로 처리 은행 번호 사람 목록 메시지 차례로 프린터 보장">
+<figure class="fig" id="queue" data-k="큐 queue FIFO 선입선출 먼저 온 순서 대기열 줄서기 enqueue dequeue 작업 큐 순서대로 처리 은행 번호 메시지 차례로 프린터">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="ar l sub" style="--len:18px"></span>
@@ -202,7 +202,7 @@
     <p>먼저 들어온 것이 먼저 나간다. 줄서기, 작업 대기열.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="deque" data-k="덱 deque 양방향 큐 double ended queue 양쪽 넣고 빼기 앞뒤 양쪽에서 양끝 열린 통로 스택과 합친 앞에도 뒤에도 추가 슬라이딩 윈도우 쓰임">
+<figure class="fig" id="deque" data-k="덱 deque 양방향 큐 double ended queue 양쪽 넣고 빼기 양끝 열린 통로 스택과 합친 것 앞에도 뒤에도 추가 슬라이딩 윈도우">
   <div class="stage ">
     <div class="row g4">
       <div class="col g4"><span class="ar l sub" style="--len:18px"></span><span class="ar sub" style="--len:18px"></span></div>
@@ -215,7 +215,7 @@
     <p>양쪽 끝 모두에서 넣고 뺀다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="circular-buffer" data-k="원형 버퍼 링 버퍼 circular buffer ring buffer 고정 크기 최근 n개 덮어쓰기 로그 최근 기록 순환 큐 처음 것부터 덮어씀 동그랗게 도는 100개만 보관 목록 자동 삭제 모양 배열">
+<figure class="fig" id="circular-buffer" data-k="원형 버퍼 링 버퍼 circular buffer ring buffer 고정 크기 최근 n개 덮어쓰기 로그 최근 기록 순환 큐 맨 처음 것부터 덮어씀 동그랗게 도는 칸 100개만 보관 자동 삭제 배열">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 224 156" width="224" height="156" aria-hidden="true"><g class="sub"><circle cx="100" cy="72" r="50" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="3 3"/></g><rect x="89" y="13" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="100" y="25" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">9</text><rect x="124.4" y="27.6" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="135.4" y="39.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">10</text><g class="sub"><rect x="139" y="63" width="22" height="18" rx="3" fill="var(--sub)" stroke="var(--sub)"/><text x="150" y="75" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff" class="mono">3</text></g><rect x="124.4" y="98.4" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="135.4" y="110.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><rect x="89" y="113" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="100" y="125" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><rect x="53.6" y="98.4" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="64.6" y="110.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">6</text><rect x="39" y="63" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="50" y="75" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">7</text><rect x="53.6" y="27.6" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="64.6" y="39.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">8</text><text x="100" y="70" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--text-2)">칸 8개</text><text x="100" y="81" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)">크기 고정</text><text x="151" y="27" font-size="8" font-weight="600" text-anchor="start" fill="var(--muted)">방금 씀</text><text x="165" y="70" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">다음 쓰기</text><text x="165" y="81" font-size="8" font-weight="600" text-anchor="start" fill="var(--muted)">가장 오래됨</text><text x="112" y="150" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">꽉 차면 가장 오래된 칸부터 덮어쓴다</text></svg>
   </div>
@@ -225,7 +225,7 @@
     <div class="detail"><ul><li>최근 로그 100줄, 최근 검색어 10개, 실시간 차트의 최근 1분</li><li>메모리가 일정하게 유지돼요. 오래된 값은 저절로 사라져요.</li></ul><div class="say"><b>AI에게:</b> “최근 로그는 크기 200짜리 ring buffer로 들고, 넘치면 가장 오래된 줄부터 버려줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="matrix" data-k="2차원 배열 2D array matrix 행렬 격자 grid 행 열 인덱스 [1][2] 모양 가로 세로 엑셀 같은 좌표로 접근 게임판 이미지 픽셀 [i][j] 바둑판">
+<figure class="fig" id="matrix" data-k="2차원 배열 2D array matrix 행렬 격자 grid 행 열 인덱스 [1][2] 표 모양 가로 세로 칸 엑셀 좌표로 접근 게임판 이미지 픽셀 [i][j] 바둑판">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="pkt sub">m[1][2] → 9</span>
@@ -244,7 +244,7 @@
 <section class="sec" id="hash">
   <header class="sec-h"><h2 data-short="해시">해시 · 키로 찾기</h2><p>번호 대신 이름(키)으로 바로 찾아가는 구조.</p></header>
   <div class="figs m">
-<figure class="fig" id="hash-map" data-k="해시 맵 hash map 해시 테이블 hash table 딕셔너리 dictionary 객체 object 키 값 key value 빠른 찾기 이름으로 사전처럼 단어 찾으면 이름과 키로 접근 검색 빠름 중괄호 key: 자바스크립트 파이썬">
+<figure class="fig" id="hash-map" data-k="해시 맵 hash map 해시 테이블 hash table 딕셔너리 dictionary 객체 object 키 값 key value 빠른 찾기 이름으로 사전처럼 단어 찾으면 뜻 키로 바로 접근 검색 빠름 중괄호 자바스크립트 파이썬">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 216 140" width="216" height="140" aria-hidden="true"><defs><marker id="st-a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker>
 <marker id="st-s1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><rect x="2" y="20" width="54" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.2"/><text x="29" y="33.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)">"사과"</text><rect x="2" y="60" width="54" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.2"/><text x="29" y="73.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)">"바나나"</text><rect x="2" y="100" width="54" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.2"/><text x="29" y="113.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)">"체리"</text><rect x="78" y="56" width="44" height="28" rx="6" fill="var(--m-ink)"/><text x="100" y="73.5" font-size="9" font-weight="800" text-anchor="middle" fill="var(--bg)" class="mono">hash()</text><rect x="146" y="5" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="17" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">0</text><rect x="146" y="27" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="39" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">1</text><rect x="146" y="49" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="61" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">2</text><rect x="146" y="71" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="83" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">3</text><rect x="146" y="93" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="105" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">4</text><rect x="146" y="115" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="127" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">5</text><path class="sub" d="M56 30C68 30 70 70 78 70" fill="none" stroke="var(--sub)" stroke-width="1.8"/><path class="sub" d="M122 70C134 70 132 36 146 36" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s1)"/><path d="M56 70C68 70 70 70 78 70" fill="none" stroke="var(--m-fill-3)" stroke-width="1.2"/><path d="M122 70C134 70 132 102 146 102" fill="none" stroke="var(--m-fill-3)" stroke-width="1.2" marker-end="url(#st-a1)"/><path d="M56 110C68 110 70 70 78 70" fill="none" stroke="var(--m-fill-3)" stroke-width="1.2"/><path d="M122 70C134 70 132 58 146 58" fill="none" stroke="var(--m-fill-3)" stroke-width="1.2" marker-end="url(#st-a1)"/><rect x="172" y="27" width="38" height="18" rx="4" fill="var(--sub-soft)" stroke="var(--sub)"/><text x="191" y="39" font-size="8" font-weight="700" text-anchor="middle" fill="var(--m-ink)">1,200</text><rect x="172" y="93" width="38" height="18" rx="4" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="191" y="105" font-size="8" font-weight="700" text-anchor="middle" fill="var(--m-ink)">3,000</text><rect x="172" y="49" width="38" height="18" rx="4" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="191" y="61" font-size="8" font-weight="700" text-anchor="middle" fill="var(--m-ink)">9,900</text></svg>
@@ -254,7 +254,7 @@
     <p>키를 해시 함수로 칸 번호로 바꿔 바로 찾아간다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="hash-collision" data-k="해시 충돌 hash collision 같은 칸 체이닝 chaining 버킷 겹침 키인데 자리 맵이 느려지는 이유 달기 같아짐 겹쳤을 처리">
+<figure class="fig" id="hash-collision" data-k="해시 충돌 hash collision 같은 칸 체이닝 chaining 버킷 겹침 자리 맵이 느려지는 이유 값 같아짐 겹쳤을 때">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 260 140" width="260" height="140" aria-hidden="true"><defs><marker id="st-a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker>
 <marker id="st-s2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><rect x="2" y="30" width="54" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.2"/><text x="29" y="43.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)">"사과"</text><rect x="2" y="90" width="54" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.2"/><text x="29" y="103.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)">"멜론"</text><rect x="78" y="56" width="44" height="28" rx="6" fill="var(--m-ink)"/><text x="100" y="73.5" font-size="9" font-weight="800" text-anchor="middle" fill="var(--bg)" class="mono">hash()</text><rect x="146" y="5" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="17" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">0</text><rect x="146" y="27" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="39" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">1</text><rect x="146" y="49" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="61" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">2</text><rect x="146" y="71" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="83" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">3</text><rect x="146" y="93" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="105" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">4</text><rect x="146" y="115" width="22" height="18" rx="3" fill="var(--m-fill)" stroke="var(--m-line-2)"/><text x="157" y="127" font-size="8" text-anchor="middle" fill="var(--muted)" class="mono">5</text><path class="sub" d="M56 40C68 40 70 70 78 70" fill="none" stroke="var(--sub)" stroke-width="1.8"/><path class="sub" d="M122 70C134 70 132 80 146 80" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s2)"/><path class="sub" d="M56 100C68 100 70 70 78 70" fill="none" stroke="var(--sub)" stroke-width="1.8"/><path class="sub" d="M122 70C134 70 132 80 146 80" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s2)"/><rect x="172" y="71" width="38" height="18" rx="4" fill="var(--sub-soft)" stroke="var(--sub)"/><text x="191" y="83" font-size="8" font-weight="700" text-anchor="middle" fill="var(--m-ink)">사과</text><rect x="216" y="71" width="38" height="18" rx="4" fill="var(--sub-soft)" stroke="var(--sub)"/><text x="235" y="83" font-size="8" font-weight="700" text-anchor="middle" fill="var(--m-ink)">멜론</text><path d="M210 80H215" stroke="var(--m-fill-3)"/></svg>
@@ -264,7 +264,7 @@
     <p>다른 키가 같은 칸에 떨어진 경우. 칸 안에 줄줄이 잇는다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="set" data-k="집합 set 중복 없음 유니크 unique 고유값 포함 여부 들어감 제거 자동 있는지 빠름 겹치는 찾기 교집합 합집합 new 유일한 값만">
+<figure class="fig" id="set" data-k="집합 set 중복 없음 유니크 unique 고유값 포함 여부 두 번 안 들어감 제거 자동 이미 있는지 겹치는 것 찾기 교집합 합집합 유일한 값만">
   <div class="stage ">
     <div class="row g10" style="align-items:center">
       <div style="position:relative;width:130px;height:96px;border:2px solid var(--m-fill-3);border-radius:50%;display:grid;place-items:center">
@@ -278,7 +278,7 @@
     <p>같은 값은 한 번만. “있나?”를 빠르게 확인한다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="key-value" data-k="키 값 쌍 key value pair 키밸류 엔트리 entry 속성 이름 값 이름과 env 파일 NAME=value 이름: 달린 콜론으로 연결">
+<figure class="fig" id="key-value" data-k="키 값 쌍 key value pair 키밸류 엔트리 entry 속성 이름 값 env 파일 NAME=value 설정 콜론으로 연결">
   <div class="stage ">
     <div class="col g4" style="align-items:stretch;width:180px"><div class="row g0"><span class="dt-box hl-s" style="width:70px;border-radius:5px 0 0 5px">name</span><span class="dt-box" style="flex:1;border-left:0;border-radius:0 5px 5px 0">"민지"</span></div><div class="row g0"><span class="dt-box f" style="width:70px;border-radius:5px 0 0 5px">age</span><span class="dt-box" style="flex:1;border-left:0;border-radius:0 5px 5px 0">31</span></div><div class="row g0"><span class="dt-box f" style="width:70px;border-radius:5px 0 0 5px">city</span><span class="dt-box" style="flex:1;border-left:0;border-radius:0 5px 5px 0">"서울"</span></div>
       <div class="row" style="justify-content:space-between;padding:0 18px 0 22px"><span class="dt-lbl sub">key</span><span class="dt-lbl">value</span></div>
@@ -289,7 +289,7 @@
     <p>이름표(키)와 내용(값)이 한 쌍. 해시 맵·JSON·환경 변수의 기본 단위.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="lru-cache" data-k="LRU 캐시 lru cache least recently used 가장 오래 안 쓴 것 버리기 캐시 교체 eviction 축출 용량 제한 최근 사용 최근에 것만 남기기 삭제 오래된 비우기 가득 정리 자주 쓰는 빠르게 정책">
+<figure class="fig" id="lru-cache" data-k="LRU 캐시 lru cache least recently used 가장 오래 안 쓴 것 버리기 캐시 교체 eviction 축출 용량 제한 최근 사용 최근에 것만 남기기 오래된 비우기 메모리 가득 차면 정리 자주 쓰는 데이터 정책">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="row g4" style="padding-left:48px;width:172px;justify-content:space-between"><span class="dt-lbl">최근 사용</span><span class="dt-lbl">오래됨</span></div>
@@ -310,7 +310,7 @@
 <section class="sec" id="trees">
   <header class="sec-h"><h2 data-short="트리·그래프">트리 · 그래프</h2><p>갈라지고 이어지는 구조.</p></header>
   <div class="figs m">
-<figure class="fig" id="tree" data-k="트리 tree 루트 root 부모 parent 자식 child 리프 leaf 깊이 depth 계층 구조 폴더 구조 가지 뻗은 안에 위에서 아래로 갈라짐 가계도 중첩 html 태그 곳에서 시작해 퍼지는">
+<figure class="fig" id="tree" data-k="트리 tree 루트 root 부모 parent 자식 child 리프 leaf 깊이 depth 계층 구조 폴더 구조 가지 뻗은 위에서 아래로 갈라짐 가계도 중첩 html 태그 한 곳에서 시작해 퍼지는">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 210 138" width="210" height="138" aria-hidden="true"><line x1="101.7" y1="25.3" x2="68.3" y2="54.7" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="118.3" y1="25.3" x2="151.7" y2="54.7" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="53.8" y1="71.1" x2="36.2" y2="96.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="66.2" y1="71.1" x2="83.8" y2="96.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="160.0" y1="73.0" x2="160.0" y2="95.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle class="sub" cx="110" cy="18" r="11" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="110" y="21.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">A</text><circle cx="60" cy="62" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="60" y="65.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="160" cy="62" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="160" y="65.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="30" cy="106" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="30" y="109.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle cx="90" cy="106" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="90" y="109.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">E</text><circle cx="160" cy="106" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="160" y="109.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">F</text><text x="138" y="21" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">root</text><text x="30" y="132" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">leaf</text><text x="90" y="132" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">leaf</text><text x="160" y="132" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">leaf</text><text x="36" y="65" font-size="8" font-weight="700" text-anchor="end" fill="var(--muted)">parent</text><text x="206" y="20" font-size="8" font-weight="600" text-anchor="end" fill="var(--muted)">깊이 0</text><text x="206" y="65" font-size="8" font-weight="600" text-anchor="end" fill="var(--muted)">1</text><text x="206" y="109" font-size="8" font-weight="600" text-anchor="end" fill="var(--muted)">2</text></svg>
   </div>
@@ -319,7 +319,7 @@
     <p>한 뿌리에서 갈라지는 계층. 폴더, DOM, 조직도.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="binary-search-tree" data-k="이진 탐색 트리 binary search tree BST 왼쪽 작고 오른쪽 크고 찾기 번에 버림 정렬된 빠름 넣을 위치 비교 갈래 나무">
+<figure class="fig" id="binary-search-tree" data-k="이진 탐색 트리 binary search tree BST 왼쪽 작고 오른쪽 크고 찾기 작으면 크면 정렬된 빠름 넣을 때 위치 비교 두 갈래 나무">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 148" width="220" height="148" aria-hidden="true"><line class="sub" x1="101.4" y1="22.9" x2="68.6" y2="49.1" stroke="var(--sub)" stroke-width="2"/><line x1="118.6" y1="22.9" x2="151.4" y2="49.1" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="53.6" y1="65.0" x2="36.4" y2="89.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="66.4" y1="65.0" x2="83.6" y2="89.0" stroke="var(--sub)" stroke-width="2"/><line x1="166.4" y1="65.0" x2="183.6" y2="89.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="85.5" y1="108.1" x2="78.5" y2="123.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="94.5" y1="108.1" x2="101.5" y2="123.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle class="sub" cx="110" cy="16" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="110" y="19.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">8</text><circle class="sub" cx="60" cy="56" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="60" y="59.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">3</text><circle cx="160" cy="56" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="160" y="59.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">10</text><circle cx="30" cy="98" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="30" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">1</text><circle class="sub" cx="90" cy="98" r="11" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="90" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">6</text><circle cx="190" cy="98" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="190" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">14</text><circle cx="74" cy="134" r="11" fill="var(--m-fill)" stroke="var(--m-fill-2)" stroke-width="1.5"/><text x="74" y="137.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-fill-3)" class="mono">4</text><circle cx="106" cy="134" r="11" fill="var(--m-fill)" stroke="var(--m-fill-2)" stroke-width="1.5"/><text x="106" y="137.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-fill-3)" class="mono">7</text><text x="4" y="16" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">6 찾기</text><text x="208" y="30" font-size="8" font-weight="700" text-anchor="end" fill="var(--muted)">작으면 ←</text><text x="208" y="40" font-size="8" font-weight="700" text-anchor="end" fill="var(--muted)">크면 →</text></svg>
   </div>
@@ -328,7 +328,7 @@
     <p>왼쪽은 작고 오른쪽은 크다. 반씩 버리며 찾는다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="heap" data-k="힙 heap 우선순위 큐 priority queue 최솟값 최댓값 맨 위 min heap max heap 제일 중요한 먼저 처리 높은 순서 작업 대기열 상위 k개 뽑기 피라미드 모양 트리">
+<figure class="fig" id="heap" data-k="힙 heap 우선순위 큐 priority queue 최솟값 최댓값 맨 위 min heap max heap 제일 작은 것 가장 중요한 먼저 처리 작업 대기열 상위 k개 뽑기 피라미드 모양 트리">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 200 138" width="200" height="138" aria-hidden="true"><line x1="91.7" y1="23.2" x2="64.3" y2="46.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="108.3" y1="23.2" x2="135.7" y2="46.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="50.1" y1="63.3" x2="37.9" y2="82.7" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="61.9" y1="63.3" x2="74.1" y2="82.7" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="138.5" y1="63.5" x2="127.5" y2="82.5" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle class="sub" cx="100" cy="16" r="11" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="100" y="19.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">1</text><circle cx="56" cy="54" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="56" y="57.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">3</text><circle cx="144" cy="54" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="144" y="57.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">2</text><circle cx="32" cy="92" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="32" y="95.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">7</text><circle cx="80" cy="92" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="80" y="95.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><circle cx="122" cy="92" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="122" y="95.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><rect x="18" y="116" width="26" height="18" rx="3" fill="var(--sub)" stroke="var(--sub)"/><text x="31" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">1</text><rect x="46" y="116" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="59" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">3</text><rect x="74" y="116" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="87" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">2</text><rect x="102" y="116" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="115" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">7</text><rect x="130" y="116" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="143" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><rect x="158" y="116" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="171" y="128.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><text x="122" y="20" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">항상 가장 작은 값</text></svg>
   </div>
@@ -337,7 +337,7 @@
     <p>맨 위가 늘 최솟값(또는 최댓값). 배열 하나로 저장한다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="trie" data-k="트라이 trie 접두사 트리 prefix tree 자동완성 검색어 추천 글자 단위 따라 내려가는 나무 같은 단어 묶음 검색창 원리 접두어 사전 구조">
+<figure class="fig" id="trie" data-k="트라이 trie 접두사 트리 prefix tree 자동완성 검색어 추천 글자 단위 따라 내려가는 나무 단어 묶음 검색창 원리 접두어 사전 구조 입력 중">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 200 140" width="200" height="140" aria-hidden="true"><line class="sub" x1="92.6" y1="20.7" x2="67.4" y2="43.3" stroke="var(--sub)" stroke-width="2"/><line x1="108.1" y1="19.8" x2="141.9" y2="44.2" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="54.7" y1="58.5" x2="41.3" y2="79.5" stroke="var(--sub)" stroke-width="2"/><line x1="65.3" y1="58.5" x2="78.7" y2="79.5" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="31.7" y1="97.0" x2="22.3" y2="117.0" stroke="var(--sub)" stroke-width="2"/><line class="sub" x1="40.3" y1="97.0" x2="49.7" y2="117.0" stroke="var(--sub)" stroke-width="2"/><line x1="84.0" y1="98.0" x2="84.0" y2="116.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="150.0" y1="60.0" x2="150.0" y2="78.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="150.0" y1="98.0" x2="150.0" y2="116.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="100" cy="14" r="10" fill="var(--m-ink)" stroke="var(--m-ink)" stroke-width="1.5"/><text x="100" y="17.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--bg)" class="mono">·</text><circle class="sub" cx="60" cy="50" r="10" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="60" y="53.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">c</text><circle cx="150" cy="50" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="150" y="53.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">d</text><circle class="sub" cx="36" cy="88" r="10" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="36" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">a</text><circle cx="84" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">o</text><circle class="sub" cx="18" cy="126" r="10" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="18" y="129.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">t</text><circle class="sub" cx="54" cy="126" r="10" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="54" y="129.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">r</text><circle cx="84" cy="126" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="129.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">w</text><circle cx="150" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="150" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">o</text><circle cx="150" cy="126" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="150" y="129.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">g</text><text x="196" y="18" font-size="8" font-weight="700" text-anchor="end" fill="var(--sub)">"ca" 입력</text><text x="196" y="30" font-size="8" font-weight="700" text-anchor="end" fill="var(--sub)">→ cat, car</text></svg>
   </div>
@@ -346,7 +346,7 @@
     <p>글자 하나씩 가지를 탄다. 자동완성에 쓴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="b-tree" data-k="B 트리 B-tree b+tree 비트리 데이터베이스 인덱스 DB index 노드에 키 여러 개 넓고 얕은 트리 균형 트리 balanced tree 디스크 데이터베이스가 빨리 비결 내부 칸에 읽기 줄이기 만들면 빨라지는 이유 SQL 속도 낮은 나무">
+<figure class="fig" id="b-tree" data-k="B 트리 B-tree b+tree 비트리 데이터베이스 인덱스 DB index 노드에 키 여러 개 넓고 얕은 트리 균형 트리 balanced tree 디스크 데이터베이스가 빨리 찾는 비결 읽기 줄이기 만들면 빨라지는 이유 SQL 검색 속도 낮은 나무">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 224 118" width="224" height="118" aria-hidden="true"><line x1="82" y1="30" x2="39" y2="64" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="142" y1="30" x2="185" y2="64" stroke="var(--m-fill-3)" stroke-width="1.4"/><g class="sub"><line x1="112" y1="30" x2="112" y2="64" stroke="var(--sub)" stroke-width="2"/><rect x="82" y="8" width="60" height="22" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><line x1="112" y1="8" x2="112" y2="30" stroke="var(--sub)" stroke-width="1.2"/><text x="97" y="22.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">20</text><text x="127" y="22.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">40</text><rect x="86" y="64" width="52" height="22" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><line x1="112" y1="64" x2="112" y2="86" stroke="var(--sub)" stroke-width="1.2"/><text x="99" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">25</text><rect x="114" y="66" width="22" height="18" rx="3" fill="var(--sub)"/><text x="125" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">30</text></g><rect x="6" y="64" width="66" height="22" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><line x1="28" y1="64" x2="28" y2="86" stroke="var(--m-line-2)"/><line x1="50" y1="64" x2="50" y2="86" stroke="var(--m-line-2)"/><text x="17" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><text x="39" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">10</text><text x="61" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">15</text><rect x="152" y="64" width="66" height="22" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><line x1="174" y1="64" x2="174" y2="86" stroke="var(--m-line-2)"/><line x1="196" y1="64" x2="196" y2="86" stroke="var(--m-line-2)"/><text x="163" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">45</text><text x="185" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">50</text><text x="207" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">60</text><text x="4" y="22" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">30 찾기</text><text x="117" y="50" font-size="7.5" font-weight="700" text-anchor="start" fill="var(--sub)">20과 40 사이</text><text x="112" y="110" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">칸 하나에 키 여러 개 → 층이 얕다</text></svg>
   </div>
@@ -356,7 +356,7 @@
     <div class="detail"><ul><li>데이터베이스 인덱스 대부분이 B-tree(정확히는 B+tree)예요.</li><li>수백만 행도 3~4층이면 닿아서, 디스크를 몇 번만 읽어요.</li><li>정렬돼 있어 범위 검색(<code>BETWEEN</code>, <code>ORDER BY</code>)도 빨라요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="tree-traversal" data-k="트리 순회 tree traversal 전위 순회 중위 순회 후위 순회 preorder inorder postorder 방문 순서 폴더 돌기 트리를 바퀴 도는 전부 훑기 재귀로 DOM 전체 가운데 모든 노드">
+<figure class="fig" id="tree-traversal" data-k="트리 순회 tree traversal 전위 순회 중위 순회 후위 순회 preorder inorder postorder 방문 순서 폴더 돌기 트리를 한 바퀴 도는 전부 훑기 재귀로 DOM 전체 앞 가운데 뒤 모든 노드">
   <div class="stage ">
     <div class="row g8" style="align-items:center">
       <svg class="dt-svg" viewBox="0 0 100 104" width="92" height="96" aria-hidden="true"><line x1="43" y1="23" x2="33" y2="45" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="57" y1="23" x2="67" y2="45" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="21" y1="61" x2="16" y2="79" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="31" y1="61" x2="36" y2="79" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="50" cy="16" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="50" y="19.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="26" cy="52" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="26" y="55.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="74" cy="52" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="74" y="55.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="12" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="12" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle cx="40" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="40" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">E</text><g class="sub"><circle cx="59" cy="7" r="6" fill="var(--sub)"/><text x="59" y="9.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">1</text><circle cx="35" cy="43" r="6" fill="var(--sub)"/><text x="35" y="45.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">2</text><circle cx="21" cy="79" r="6" fill="var(--sub)"/><text x="21" y="81.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">3</text><circle cx="49" cy="79" r="6" fill="var(--sub)"/><text x="49" y="81.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">4</text><circle cx="83" cy="43" r="6" fill="var(--sub)"/><text x="83" y="45.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">5</text></g></svg>
@@ -369,7 +369,7 @@
     <div class="detail"><ul><li><b>전위 preorder</b> 부모 먼저: 폴더 복사, 목차 출력</li><li><b>중위 inorder</b> 왼쪽·부모·오른쪽: BST를 정렬 순서로 읽기</li><li><b>후위 postorder</b> 자식 먼저: 폴더 삭제, 폴더 크기 합산</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="graph" data-k="그래프 graph 노드 node 정점 vertex 간선 edge 연결망 네트워크 친구 관계 지하철 노선도 소셜 사람 사이 링크로 이어진 구조 추천 둥근">
+<figure class="fig" id="graph" data-k="그래프 graph 노드 node 정점 vertex 간선 edge 연결망 네트워크 친구 관계 지하철 노선도 소셜 사람 사이 링크로 이어진 구조 추천">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 216 130" width="216" height="130" aria-hidden="true"><line x1="40.9" y1="28.4" x2="99.1" y2="19.6" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="120.6" y1="21.1" x2="175.4" y2="36.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="34.1" y1="40.2" x2="55.9" y2="93.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="71.0" y1="104.7" x2="139.0" y2="109.3" stroke="var(--sub)" stroke-width="2"/><line class="sub" x1="114.4" y1="28.1" x2="145.6" y2="99.9" stroke="var(--sub)" stroke-width="2"/><line class="sub" x1="181.0" y1="49.8" x2="155.0" y2="100.2" stroke="var(--sub)" stroke-width="2"/><line x1="104.5" y1="27.5" x2="65.5" y2="94.5" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="30" cy="30" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="30" y="33.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="110" cy="18" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="110" y="21.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="186" cy="40" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="186" y="43.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="60" cy="104" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="60" y="107.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle class="sub" cx="150" cy="110" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="150" y="113.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">E</text><text x="176" y="128" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">node</text><text x="110" y="84" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">edge</text></svg>
   </div>
@@ -378,7 +378,7 @@
     <p>점과 선의 연결망. 친구 관계, 지도, 링크.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="directed-graph" data-k="방향 그래프 directed graph DAG 비순환 화살표 의존성 그래프 한 방향 있는 연결 되돌아가지 않는 선행 후행 에러 서로 npm 패키지 관계 한쪽으로만 흐름">
+<figure class="fig" id="directed-graph" data-k="방향 그래프 directed graph DAG 비순환 화살표 의존성 그래프 한 방향 되돌아가지 않는 선행 후행 작업 순서 npm 패키지 관계 한쪽으로만 흐름">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 128" width="220" height="128" aria-hidden="true"><defs><marker id="st-a8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker>
 <marker id="st-s8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><line class="sub" x1="33.2" y1="57.9" x2="73.6" y2="30.9" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="33.2" y1="70.1" x2="73.6" y2="97.1" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="93.4" y1="29.7" x2="139.3" y2="57.5" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="93.4" y1="98.3" x2="139.3" y2="70.5" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="161.0" y1="64.0" x2="191.5" y2="64.0" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><circle cx="24" cy="64" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="24" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="84" cy="24" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="27.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="84" cy="104" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="107.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="150" cy="64" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="150" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle class="sub" cx="204" cy="64" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="204" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">E</text><text x="110" y="124" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">되돌아오는 길이 없으면 DAG</text></svg>
@@ -388,7 +388,7 @@
     <p>선에 방향이 있다. 작업 의존성, 빌드 순서.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="weighted-graph" data-k="가중 그래프 weighted graph 최단 경로 shortest path 다익스트라 dijkstra 거리 비용 길찾기 숫자 시간 네비게이션 빠른 최소 지도 원리 내비 합계">
+<figure class="fig" id="weighted-graph" data-k="가중 그래프 weighted graph 최단 경로 shortest path 다익스트라 dijkstra 거리 비용 길찾기 네비게이션 가장 빠른 지도 앱 원리 내비">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 226 128" width="226" height="128" aria-hidden="true"><line x1="29.1" y1="57.8" x2="74.9" y2="26.2" stroke="var(--m-fill-3)" stroke-width="1.4"/><rect x="45.0" y="36.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="52.0" y="45.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)" class="mono">2</text><line x1="93.2" y1="26.1" x2="140.8" y2="57.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><rect x="110.0" y="36.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="117.0" y="45.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)" class="mono">7</text><line class="sub" x1="29.1" y1="70.2" x2="74.9" y2="101.8" stroke="var(--sub)" stroke-width="2"/><rect x="45.0" y="80.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="52.0" y="89.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">3</text><line class="sub" x1="93.2" y1="101.9" x2="140.8" y2="70.1" stroke="var(--sub)" stroke-width="2"/><rect x="110.0" y="80.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="117.0" y="89.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">2</text><line class="sub" x1="161.0" y1="64.0" x2="195.0" y2="64.0" stroke="var(--sub)" stroke-width="2"/><rect x="171.0" y="58.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="178.0" y="67.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">1</text><line x1="84.0" y1="31.0" x2="84.0" y2="97.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><rect x="77.0" y="58.0" width="14" height="12" rx="3" fill="var(--stage)"/><text x="84.0" y="67.0" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)" class="mono">4</text><circle class="sub" cx="20" cy="64" r="11" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="20" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">S</text><circle cx="84" cy="20" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="23.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle class="sub" cx="84" cy="108" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="84" y="111.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">B</text><circle class="sub" cx="150" cy="64" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="150" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">C</text><circle class="sub" cx="206" cy="64" r="11" fill="var(--sub)" stroke="var(--sub)" stroke-width="1.5"/><text x="206" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">T</text><text x="113" y="124" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">최단 경로 3 + 2 + 1 = 6</text></svg>
   </div>
@@ -397,7 +397,7 @@
     <p>선마다 비용이 있다. 길찾기는 합이 가장 작은 길.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="adjacency-list-matrix" data-k="인접 리스트 인접 행렬 adjacency list adjacency matrix 그래프 저장 방법 이웃 목록 연결 표 0 1 코드로 표현 번호 0과 연결되면 어떤 점이 누구와 방식 선택">
+<figure class="fig" id="adjacency-list-matrix" data-k="인접 리스트 인접 행렬 adjacency list adjacency matrix 그래프 저장 방법 이웃 목록 연결 표 0 1 코드로 표현 어떤 점이 누구와 이어졌나 노드 정보">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">List</span>
       <div class="col g4" style="align-items:flex-start">
@@ -418,7 +418,7 @@
     <div class="detail"><ul><li><b>리스트</b> 노드마다 이웃 배열. 연결이 드문 그래프(대부분)에 알맞음</li><li><b>행렬</b> n×n 표. “A와 C가 이어졌나?”가 O(1)이지만 칸이 n²개</li><li>DB에서는 <code>follows(from_id, to_id)</code> 같은 간선 테이블로 저장해요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="topological-sort" data-k="위상 정렬 topological sort 의존성 순서 dependency order 선행 작업 빌드 순서 설치 순서 DAG 순서 정하기 작업 순서 뭐부터 하는지 선수과목 꼬임 오류 풀어서">
+<figure class="fig" id="topological-sort" data-k="위상 정렬 topological sort 의존성 순서 dependency order 선행 작업 빌드 순서 설치 순서 DAG 순서 정하기 작업 순서 뭐부터 해야 하는지 선수과목 패키지 꼬임 순환 오류">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 228 110" width="228" height="110" aria-hidden="true"><defs><marker id="st-a20" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><line x1="48" y1="24" x2="64" y2="40" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="48" y1="68" x2="64" y2="52" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="110" y1="46" x2="124" y2="46" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="170" y1="46" x2="182" y2="46" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><rect x="4" y="12" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="26" y="25.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">설치</text><rect x="4" y="60" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="26" y="73.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">설정</text><rect x="66" y="36" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="88" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">빌드</text><rect x="126" y="36" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="148" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">테스트</text><rect x="184" y="36" width="36" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="202" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">배포</text><g class="sub"><circle cx="47" cy="12" r="6.5" fill="var(--sub)"/><text x="47" y="15" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">1</text><circle cx="47" cy="60" r="6.5" fill="var(--sub)"/><text x="47" y="63" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">2</text><circle cx="109" cy="36" r="6.5" fill="var(--sub)"/><text x="109" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">3</text><circle cx="169" cy="36" r="6.5" fill="var(--sub)"/><text x="169" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">4</text><circle cx="219" cy="36" r="6.5" fill="var(--sub)"/><text x="219" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="114" y="104" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">설치 → 설정 → 빌드 → 테스트 → 배포</text></g><text x="114" y="90" font-size="8" font-weight="600" text-anchor="middle" fill="var(--muted)">화살표를 거스르지 않게 한 줄로</text></svg>
   </div>
@@ -434,7 +434,7 @@
 <section class="sec" id="algorithms">
   <header class="sec-h"><h2 data-short="알고리즘">알고리즘 · 복잡도</h2><p>찾고, 정렬하고, 얼마나 빠른지.</p></header>
   <div class="figs m">
-<figure class="fig" id="bfs-dfs" data-k="BFS DFS 너비 우선 탐색 깊이 우선 탐색 breadth first depth first 방문 순서 차이 곳부터 찾기 파고들기 미로 최단 거리 폴더 전체 그래프 훑기 갈림길">
+<figure class="fig" id="bfs-dfs" data-k="BFS DFS 너비 우선 탐색 깊이 우선 탐색 breadth first depth first 방문 순서 차이 가까운 곳부터 찾기 파고들기 미로 최단 거리 폴더 전체 그래프 훑기 갈림길">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">BFS</span><svg class="dt-svg" viewBox="0 0 126 112" width="108" height="96" aria-hidden="true"><line x1="62.7" y1="30.2" x2="43.3" y2="51.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="77.3" y1="30.2" x2="96.7" y2="51.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="31.3" y1="69.9" x2="22.7" y2="88.1" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="40.7" y1="69.9" x2="49.3" y2="88.1" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="104.0" y1="71.0" x2="104.0" y2="87.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle class="sub" cx="70" cy="22" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="70" y="25.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">A</text><circle cx="80" cy="13" r="6" fill="var(--sub)"/><text x="80" y="15.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">1</text><circle class="sub" cx="36" cy="60" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="36" y="63.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">B</text><circle cx="46" cy="51" r="6" fill="var(--sub)"/><text x="46" y="53.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">2</text><circle class="sub" cx="104" cy="60" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="104" y="63.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">C</text><circle cx="114" cy="51" r="6" fill="var(--sub)"/><text x="114" y="53.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">3</text><circle class="sub" cx="18" cy="98" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="18" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">D</text><circle cx="28" cy="89" r="6" fill="var(--sub)"/><text x="28" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">4</text><circle class="sub" cx="54" cy="98" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="54" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">E</text><circle cx="64" cy="89" r="6" fill="var(--sub)"/><text x="64" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">5</text><circle class="sub" cx="104" cy="98" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="104" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">F</text><circle cx="114" cy="89" r="6" fill="var(--sub)"/><text x="114" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">6</text></svg><span class="dt-lbl" style="margin-top:2px">층별로 · 큐</span></div>
     <div class="half"><span class="vlabel">DFS</span><svg class="dt-svg" viewBox="0 0 126 112" width="108" height="96" aria-hidden="true"><line x1="62.7" y1="30.2" x2="43.3" y2="51.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="77.3" y1="30.2" x2="96.7" y2="51.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="31.3" y1="69.9" x2="22.7" y2="88.1" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="40.7" y1="69.9" x2="49.3" y2="88.1" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="104.0" y1="71.0" x2="104.0" y2="87.0" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="70" cy="22" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="70" y="25.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="80" cy="13" r="6" fill="var(--m-ink)"/><text x="80" y="15.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">1</text><circle cx="36" cy="60" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="36" y="63.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="46" cy="51" r="6" fill="var(--m-ink)"/><text x="46" y="53.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">2</text><circle cx="104" cy="60" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="104" y="63.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="114" cy="51" r="6" fill="var(--m-ink)"/><text x="114" y="53.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">5</text><circle cx="18" cy="98" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="18" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle cx="28" cy="89" r="6" fill="var(--m-ink)"/><text x="28" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">3</text><circle cx="54" cy="98" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="54" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">E</text><circle cx="64" cy="89" r="6" fill="var(--m-ink)"/><text x="64" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">4</text><circle cx="104" cy="98" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="104" y="101.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">F</text><circle cx="114" cy="89" r="6" fill="var(--m-ink)"/><text x="114" y="91.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--bg)">6</text></svg><span class="dt-lbl" style="margin-top:2px">끝까지 먼저 · 스택</span></div>
@@ -444,7 +444,7 @@
     <p>가까운 층부터 넓게, 또는 한 갈래를 끝까지.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="binary-search" data-k="이진 탐색 binary search 반씩 줄이기 정렬된 배열 가운데 비교 업다운 게임 log n 숫자 맞히기 빨리 가운데부터 번에 제거 만에">
+<figure class="fig" id="binary-search" data-k="이진 탐색 binary search 반씩 줄이기 정렬된 배열 가운데 비교 업다운 게임 log n 숫자 맞히기 빨리 찾기 몇 번 만에">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="row g6"><span class="dt-lbl" style="width:24px">1번</span><div class="row g2"><span class="dt-box sm " style="">2</span><span class="dt-box sm " style="">5</span><span class="dt-box sm " style="">8</span><span class="dt-box sm " style="">12</span><span class="dt-box sm hl-s" style="">16</span><span class="dt-box sm " style="">23</span><span class="dt-box sm " style="">38</span><span class="dt-box sm " style="">56</span><span class="dt-box sm " style="">72</span></div></div>
@@ -458,7 +458,7 @@
     <p>정렬된 목록에서 가운데와 비교하고 절반을 버린다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="sorting" data-k="정렬 알고리즘 sorting bubble sort 버블 정렬 merge sort 병합 정렬 분할 정복 divide and conquer 순서대로 줄세우기 느린 빠른 작은 것부터 차례로 정렬하고 합침 비교 교환 원리">
+<figure class="fig" id="sorting" data-k="정렬 알고리즘 sorting bubble sort 버블 정렬 merge sort 병합 정렬 분할 정복 divide and conquer 순서대로 줄세우기 느린 빠른 작은 것부터 차례로 비교 교환 O(n²)">
   <div class="stage split">
     <div class="half"><span class="vlabel">Bubble</span>
       <div class="col g4" style="align-items:center">
@@ -479,7 +479,7 @@
     <p>이웃끼리 바꾸기 vs 나눠서 합치기.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="stable-sort" data-k="안정 정렬 stable sort 같은 값 순서 유지 여러 기준 정렬 2차 정렬 동점 순서 정렬 후 순서 바뀜 정렬하면 이름순 날짜순 기존 동점일 보존 결과 꼬임 목록 순서가 이상하게">
+<figure class="fig" id="stable-sort" data-k="안정 정렬 stable sort 같은 값 순서 유지 여러 기준 정렬 2차 정렬 동점 순서 정렬 후 순서 바뀜 이름순 날짜순 동점일 때 보존 결과 꼬임 목록 순서가 이상하게">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g8" style="align-items:center">
@@ -496,7 +496,7 @@
     <div class="detail"><ul><li>JS <code>Array.sort</code>(2019년 이후), Python <code>sorted</code>는 안정 정렬이에요.</li><li>“최신순으로 정렬한 뒤 등급순” → 같은 등급 안에서는 최신순이 유지돼요.</li></ul><div class="say"><b>AI에게:</b> “등급순으로 정렬하되 같은 등급은 최신순이 유지되게 stable sort로 해줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="shuffle" data-k="셔플 섞기 무작위 순서 랜덤 정렬 shuffle fisher yates knuth 카드 섞기 퀴즈 순서 Math.random sort 치우침 랜덤으로 섞었는데 쏠림 공평하게 편향 없이">
+<figure class="fig" id="shuffle" data-k="셔플 섞기 무작위 순서 랜덤 정렬 shuffle fisher yates knuth 카드 섞기 퀴즈 순서 Math.random sort 치우침 랜덤으로 섞었는데 쏠림 공평하게 추첨 편향 없이">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 116" width="220" height="116" aria-hidden="true"><defs><marker id="st-s21" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><rect x="12" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">1</text><rect x="80" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="93" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">6</text><rect x="114" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="127" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><rect x="182" y="48" width="26" height="24" rx="4" fill="var(--m-ink)" stroke="var(--m-ink)" stroke-width="1.4"/><text x="195" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--bg)" class="mono">3</text><g class="sub"><path d="M159 45C148 14 72 14 61 45" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-start="url(#st-s21)" marker-end="url(#st-s21)"/><rect x="46" y="48" width="26" height="24" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="59" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">2</text><rect x="148" y="48" width="26" height="24" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="161" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">5</text><text x="110" y="17" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">자리 바꿈</text><text x="59" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">무작위 j</text><text x="161" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">i</text></g><text x="195" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">확정</text><text x="110" y="108" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">뒤에서부터 한 칸씩, 앞쪽 무작위 칸과 바꾼다</text></svg>
   </div>
@@ -506,7 +506,7 @@
     <div class="detail"><ul><li><code>arr.sort(() =&gt; Math.random() - 0.5)</code>는 순서가 한쪽으로 치우쳐요.</li><li>퀴즈 문제 순서, 카드 섞기, 추첨, A/B 그룹 나누기</li></ul><div class="say"><b>AI에게:</b> “배열은 Fisher–Yates shuffle로 섞어줘. sort와 Math.random 조합은 쓰지 마.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="two-pointers" data-k="투 포인터 two pointers 양 끝 포인터 left right 좁혀 오기 정렬된 배열 두 수의 합 팰린드롬 양쪽 가운데로 인덱스 번에 훑기 피하기 비교">
+<figure class="fig" id="two-pointers" data-k="투 포인터 two pointers 양 끝 포인터 left right 좁혀 오기 정렬된 배열 두 수의 합 팰린드롬 양쪽 가운데로 인덱스 왼쪽 오른쪽 이중 반복문 피하기 회문 검사 앞뒤 비교">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="pkt">합이 10인 두 수 찾기</span>
@@ -528,7 +528,7 @@
     <div class="detail"><ul><li>이중 반복문 O(n²)을 O(n)으로 줄이는 흔한 기법</li><li>정렬된 배열의 두 수 합, 회문(앞뒤 같은 글) 검사, 중복 제거</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="sliding-window" data-k="슬라이딩 윈도우 sliding window 창 밀기 구간 합 이동 평균 moving average 최근 n개 연속 구간 rate limit 최근 1분 계산 n분 빨리 구하기 처음부터 더함 부분">
+<figure class="fig" id="sliding-window" data-k="슬라이딩 윈도우 sliding window 창 밀기 구간 합 이동 평균 moving average 최근 n개 연속 구간 rate limit 최근 1분 n분 요청 수 빨리 구하기 처음부터 안 더함 연속된 부분">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="ar sub" style="--len:40px;margin-left:20px"><b>한 칸씩</b></span>
@@ -543,7 +543,7 @@
     <div class="detail"><ul><li>최근 7일 이동 평균, 최근 1분 요청 수(레이트 리밋)</li><li>“연속된 구간 중 최대·최소”를 O(n)에 구하는 기법</li></ul><div class="say"><b>AI에게:</b> “최근 60초 요청 수를 sliding window로 세서 100회를 넘으면 막아줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="recursion" data-k="재귀 recursion 자기 자신 호출 콜 스택 call stack 팩토리얼 종료 조건 base case 스택 오버플로 자신을 부름 무한 반복 maximum 에러 폴더 탐색 빠뜨림">
+<figure class="fig" id="recursion" data-k="재귀 recursion 자기 자신 호출 콜 스택 call stack 팩토리얼 종료 조건 base case 스택 오버플로 자신을 부름 무한 반복 maximum 에러 폴더 안 탐색">
   <div class="stage ">
     <div class="row g8" style="align-items:flex-end">
       <div class="col g2" style="width:150px">
@@ -560,7 +560,7 @@
     <p>함수가 자기를 부른다. 멈출 조건이 없으면 스택이 넘친다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="big-o" data-k="빅오 표기법 big o notation 시간 복잡도 time complexity 성능 O(n) O(1) O(log n) O(n²) 느려지는 정도 코드가 많으면 느려짐 느린 이유 분석 n이 커지면 효율 비교 알고리즘 빠른지 느린지 속도 대문자">
+<figure class="fig" id="big-o" data-k="빅오 표기법 big o notation 시간 복잡도 time complexity 성능 O(n) O(1) O(log n) O(n²) 느려지는 정도 데이터 많으면 느려짐 반복문 두 겹 느린 이유 n이 커지면 효율 알고리즘 빠른지 느린지">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 130" width="220" height="130" aria-hidden="true"><path d="M24 8V112H184" stroke="var(--m-fill-3)" fill="none" stroke-width="1.2"/><text x="182" y="124" font-size="8" font-weight="600" text-anchor="end" fill="var(--muted)">데이터 크기 n</text><text x="10" y="60" font-size="8" font-weight="600" fill="var(--muted)" transform="rotate(-90 10 60)" text-anchor="middle">시간</text><path class="sub" d="M31.5,111.5 L39.0,109.8 L46.5,107.0 L54.0,103.2 L61.5,98.2 L69.0,92.2 L76.5,85.1 L84.0,76.8 L91.5,67.4 L99.0,57.0 L106.5,45.4 L114.0,32.8 L121.5,19.0 L129.0,7.0" fill="none" stroke="var(--sub)" stroke-width="2.4"/><text x="178" y="12" font-size="8.5" font-weight="700" fill="var(--sub)" class="mono">O(n²)</text><path d="M31.5,109.6 L39.0,106.4 L46.5,102.4 L54.0,98.0 L61.5,93.0 L69.0,87.6 L76.5,81.9 L84.0,75.8 L91.5,69.5 L99.0,62.9 L106.5,56.0 L114.0,48.9 L121.5,41.7 L129.0,34.2 L136.5,26.5 L144.0,18.7 L151.5,10.7 L159.0,7.0" fill="none" stroke="var(--m-fill-3)" stroke-width="1.6"/><text x="178" y="34" font-size="8.5" font-weight="700" fill="var(--text-2)" class="mono">O(n log n)</text><path d="M31.5,108.9 L39.0,105.8 L46.5,102.7 L54.0,99.6 L61.5,96.5 L69.0,93.4 L76.5,90.3 L84.0,87.2 L91.5,84.1 L99.0,81.0 L106.5,77.9 L114.0,74.8 L121.5,71.7 L129.0,68.6 L136.5,65.5 L144.0,62.4 L151.5,59.3 L159.0,56.2 L166.5,53.1 L174.0,50.0" fill="none" stroke="var(--m-fill-3)" stroke-width="1.6"/><text x="178" y="56" font-size="8.5" font-weight="700" fill="var(--text-2)" class="mono">O(n)</text><path d="M31.5,107.8 L39.0,104.5 L46.5,101.8 L54.0,99.5 L61.5,97.5 L69.0,95.7 L76.5,94.0 L84.0,92.6 L91.5,91.2 L99.0,90.0 L106.5,88.9 L114.0,87.8 L121.5,86.8 L129.0,85.8 L136.5,84.9 L144.0,84.1 L151.5,83.3 L159.0,82.5 L166.5,81.8 L174.0,81.1" fill="none" stroke="var(--m-fill-3)" stroke-width="1.6"/><text x="178" y="86" font-size="8.5" font-weight="700" fill="var(--text-2)" class="mono">O(log n)</text><path d="M31.5,105.0 L39.0,105.0 L46.5,105.0 L54.0,105.0 L61.5,105.0 L69.0,105.0 L76.5,105.0 L84.0,105.0 L91.5,105.0 L99.0,105.0 L106.5,105.0 L114.0,105.0 L121.5,105.0 L129.0,105.0 L136.5,105.0 L144.0,105.0 L151.5,105.0 L159.0,105.0 L166.5,105.0 L174.0,105.0" fill="none" stroke="var(--m-fill-3)" stroke-width="1.6"/><text x="178" y="104" font-size="8.5" font-weight="700" fill="var(--text-2)" class="mono">O(1)</text></svg>
   </div>
@@ -570,7 +570,7 @@
     <div class="detail"><ul><li><b>O(1)</b> 배열 인덱스, 해시 맵 찾기</li><li><b>O(log n)</b> 이진 탐색, 균형 트리</li><li><b>O(n)</b> 한 번 훑기</li><li><b>O(n log n)</b> 좋은 정렬</li><li><b>O(n²)</b> 이중 반복문</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="complexity-table" data-k="시간 복잡도 표 자료구조별 속도 비교 찾기 넣기 배열 해시 트리 리스트 vs 해시맵 어느 빠른가 추가 삭제 비용 비교표 고르는 기준 언제 쓸지">
+<figure class="fig" id="complexity-table" data-k="시간 복잡도 표 자료구조별 속도 비교 찾기 넣기 배열 해시 트리 리스트 해시맵 어느 게 빠른가 추가 삭제 비용 비교표 고르는 기준 언제 뭘 쓸지">
   <div class="stage ">
     <table class="dt-t lg"><thead><tr><th></th><th>찾기</th><th>넣기·빼기</th></tr></thead><tbody><tr><td>배열 (인덱스)</td><td class="hl-s">O(1)</td><td>O(n)</td></tr><tr><td>배열 (값으로)</td><td>O(n)</td><td>O(n)</td></tr><tr><td>연결 리스트</td><td>O(n)</td><td>O(1)</td></tr><tr><td>해시 맵</td><td class="hl-s">O(1)</td><td>O(1)</td></tr><tr><td>균형 트리</td><td>O(log n)</td><td>O(log n)</td></tr></tbody></table>
   </div>
@@ -579,7 +579,7 @@
     <p>무엇을 자주 하느냐로 자료구조를 고른다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="memoization" data-k="메모이제이션 memoization 캐싱 중복 계산 저장 피보나치 다이나믹 프로그래밍 dynamic programming DP 하지 않기 구한 느림 캐시 useMemo 재계산 방지 호출 줄이기 재사용">
+<figure class="fig" id="memoization" data-k="메모이제이션 memoization 캐싱 중복 계산 저장 피보나치 다이나믹 프로그래밍 dynamic programming DP 또 하지 않기 이미 구한 값 캐시 useMemo 재계산 방지 호출 줄이기 재사용">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 210 134" width="210" height="134" aria-hidden="true"><line x1="100.1" y1="20.7" x2="69.9" y2="41.3" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="119.9" y1="20.7" x2="150.1" y2="41.3" stroke="var(--sub)" stroke-width="2"/><line x1="53.0" y1="57.7" x2="41.0" y2="74.3" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="67.0" y1="57.7" x2="79.0" y2="74.3" stroke="var(--sub)" stroke-width="2"/><line x1="28.4" y1="94.6" x2="21.6" y2="107.4" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="39.6" y1="94.6" x2="46.4" y2="107.4" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="110" cy="14" r="12" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="110" y="17.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">f5</text><circle cx="60" cy="48" r="12" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="60" y="51.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">f4</text><circle class="sub" cx="160" cy="48" r="12" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="160" y="51.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">f3</text><circle cx="34" cy="84" r="12" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="34" y="87.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">f3</text><circle class="sub" cx="86" cy="84" r="12" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="86" y="87.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">f2</text><circle cx="16" cy="118" r="12" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="16" y="121.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">f2</text><circle cx="52" cy="118" r="12" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="52" y="121.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">f1</text><text x="186" y="76" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">이미 계산함</text><text x="186" y="88" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">→ 메모에서 꺼냄</text></svg>
   </div>
@@ -594,7 +594,7 @@
 <section class="sec" id="collections">
   <header class="sec-h"><h2 data-short="배열 다루기">배열 다루기</h2><p>목록을 바꾸고, 거르고, 합치고, 묶는 네 가지 동작.</p></header>
   <div class="figs m">
-<figure class="fig" id="map" data-k="map 맵 함수 배열 변환 각각 바꾸기 하나씩 적용 .map() 리스트 컴프리헨션 list comprehension 매핑 바꿔 배로 목록에서 이름만 뽑기 for문 대신 리액트 렌더링 결과 길이">
+<figure class="fig" id="map" data-k="map 맵 함수 배열 변환 각각 바꾸기 하나씩 적용 .map() 리스트 컴프리헨션 list comprehension 매핑 두 배로 목록에서 이름만 뽑기 for문 대신 리액트 목록 렌더링 같은 길이">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="dt-box">1</span><span class="dt-box">2</span><span class="dt-box">3</span><span class="dt-box">4</span></div>
@@ -609,7 +609,7 @@
     <div class="detail"><ul><li>React에서 목록 그리기: <code>items.map(item =&gt; &lt;li&gt;…&lt;/li&gt;)</code></li><li>Python은 <code>[x * 2 for x in items]</code>(리스트 컴프리헨션)</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="filter" data-k="filter 필터 거르기 조건 맞는 것만 남기기 .filter() 걸러내기 검색 결과 배열 줄이기 목록에서 삭제 구현 필터링 true인 결과가 짧아짐">
+<figure class="fig" id="filter" data-k="filter 필터 거르기 조건 맞는 것만 남기기 .filter() 걸러내기 검색 결과 배열 줄이기 빼기 목록에서 삭제 구현 필터링 true인 결과가 더 짧아짐">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="dt-box f" style="opacity:.35">3</span><span class="dt-box">8</span><span class="dt-box f" style="opacity:.35">1</span><span class="dt-box">9</span><span class="dt-box">4</span></div>
@@ -624,7 +624,7 @@
     <div class="detail"><ul><li>검색어로 목록 거르기, 완료된 할 일 숨기기, 빈 값 빼기</li><li>하나만 필요하면 <code>find</code>, 있는지만 보면 <code>some</code></li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="reduce" data-k="reduce 리듀스 합계 누적 accumulator 접기 fold 하나로 모으기 총합 sum .reduce() 구하기 모든 더하기 하나의 값으로 합치기 누적해서 계산 초기값">
+<figure class="fig" id="reduce" data-k="reduce 리듀스 합계 누적 accumulator 접기 fold 하나로 모으기 총합 sum .reduce() 모든 값 더하기 장바구니 총액 배열을 객체로 바꾸기 초기값">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="dt-box">1</span><span class="dt-box">2</span><span class="dt-box">3</span><span class="dt-box">4</span></div>
@@ -639,7 +639,7 @@
     <div class="detail"><ul><li>장바구니 총액, 항목별 개수 세기, 배열을 객체로 바꾸기</li><li>누적값(accumulator)과 시작값을 꼭 함께 적어요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="group-by" data-k="groupBy 그룹 묶기 분류 카테고리별 Object.groupBy lodash 종류별로 나누기 버킷 묶음 종류끼리 모으기 카테고리별로 객체로 정리 SQL 집계 월별">
+<figure class="fig" id="group-by" data-k="groupBy 그룹 묶기 분류 카테고리별 Object.groupBy lodash 종류별로 나누기 버킷 묶음 종류끼리 모으기 날짜별로 객체로 정리 SQL 집계 월별">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="dt-box">사과</span><span class="dt-box f">당근</span><span class="dt-box">배</span><span class="dt-box f">무</span></div>
@@ -662,7 +662,7 @@
 <section class="sec" id="values">
   <header class="sec-h"><h2 data-short="값·참조">값 · 참조 · 복사</h2><p>“복사했는데 원본이 바뀌었어요”의 정체.</p></header>
   <div class="figs m">
-<figure class="fig" id="reference-vs-value" data-k="참조 값 차이 reference value 참조 복사 call by reference 객체 공유 원본이 같이 바뀜 변수 대입 포인터 복사했는데 수정하니 다른 변수도 문제 가리킴 으로 복사하면 신기한 버그 복사와 주소">
+<figure class="fig" id="reference-vs-value" data-k="참조 값 차이 reference value 참조 복사 call by reference 객체 공유 원본이 같이 바뀜 변수 대입 포인터 복사했는데 원본도 수정하니 다른 변수도 복사하면 안 됨 신기한 버그 주소">
   <div class="stage split">
     <div class="half"><span class="vlabel">값 복사</span>
       <div class="col g6" style="align-items:center">
@@ -682,7 +682,7 @@
     <div class="detail"><ul><li>숫자·문자열은 값이 복사되고, 객체·배열은 위치(참조)가 복사돼요.</li><li>함수에 객체를 넘겨 고치면 바깥의 원본도 바뀌어요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="shallow-deep-copy" data-k="얕은 복사 깊은 복사 shallow copy deep copy structuredClone 스프레드 spread 중첩 객체 복사 원본 같이 바뀜 deepcopy 스프레드로 복사했는데 안쪽이 수정 영향 완전 복제 하는 버그">
+<figure class="fig" id="shallow-deep-copy" data-k="얕은 복사 깊은 복사 shallow copy deep copy structuredClone 스프레드 spread 중첩 객체 복사 원본 같이 바뀜 deepcopy 스프레드로 복사했는데 안쪽이 수정 영향 완전 복제 하는 법 버그">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">Shallow</span>
       <div class="col g4" style="align-items:center">
@@ -701,7 +701,7 @@
     <div class="detail"><ul><li><b>얕은</b> <code>{...obj}</code>, <code>[...arr]</code>, <code>Object.assign</code>, Python <code>copy.copy</code></li><li><b>깊은</b> <code>structuredClone(obj)</code>, Python <code>copy.deepcopy</code></li><li><code>JSON.parse(JSON.stringify(x))</code>는 날짜가 문자열이 되고 함수가 사라져요.</li></ul><div class="say"><b>AI에게:</b> “설정 객체를 편집용으로 deep copy(structuredClone) 해서, 취소하면 원본이 그대로 남게 해줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="immutable-update" data-k="불변 업데이트 불변성 immutable immutability 원본 수정 금지 mutate 상태 업데이트 setState 리액트 화면 안 바뀜 spread 새 객체 immer 바꿨는데 하면 교체 건드리지 않기 리렌더">
+<figure class="fig" id="immutable-update" data-k="불변 업데이트 불변성 immutable immutability 원본 수정 금지 mutate 상태 업데이트 setState 리액트 화면 안 바뀜 spread 새 객체 immer 바꿨는데 교체 건드리지 않기 리렌더">
   <div class="stage split">
     <div class="half"><span class="vlabel no">Mutate</span>
       <div class="col g6" style="align-items:center">

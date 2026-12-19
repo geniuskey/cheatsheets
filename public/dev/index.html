@@ -341,7 +341,7 @@
 <section class="sec" id="confusing">
   <header class="sec-h"><h2 data-short="헷갈리는 것">헷갈리는 이름, 그림으로 구분하기</h2><p>가장 자주 섞어 쓰는 짝. 왼쪽과 오른쪽의 차이만 보면 돼요.</p></header>
   <div class="figs l">
-    <figure class="fig" id="vs-merge-rebase" data-k="merge rebase 차이 병합 리베이스 뭐가 다른지 합치기 방법 합치는 히스토리 지저분 정리 머지 생김 충돌 해결 방식 팀에서 써야 하나 푸시한 위험">
+    <figure class="fig" id="vs-merge-rebase" data-k="merge rebase 차이 병합 리베이스 뭐가 다른지 합치기 방법 브랜치 합치는 히스토리 지저분 커밋 정리 머지 생김 충돌 해결 팀에서 뭘 써야 하나 푸시한 위험">
       <div class="stage split"><div class="half"><span class="vlabel sub">Merge</span><svg class="dv-g" viewBox="0 0 128 92" width="128" height="92" aria-hidden="true"><line class="dv-e" x1="10" y1="70" x2="40" y2="70"/><line class="dv-e" x1="40" y1="70" x2="72" y2="70"/><line class="dv-es" x1="72" y1="70" x2="110" y2="70"/><path class="dv-e" d="M40 70 C50.0 70 50.0 30 60 30"/><line class="dv-e" x1="60" y1="30" x2="88" y2="30"/><path class="dv-es" d="M88 30 C99.0 30 99.0 70 110 70"/><circle class="dv-n" cx="10" cy="70" r="6.5"/><circle class="dv-n" cx="40" cy="70" r="6.5"/><circle class="dv-n" cx="72" cy="70" r="6.5"/><circle class="dv-ns sub" cx="110" cy="70" r="6.5"/><circle class="dv-n" cx="60" cy="30" r="6.5"/><circle class="dv-n" cx="88" cy="30" r="6.5"/></svg><span class="tx s mute dv-cap">합친 자리에 병합 커밋</span></div><div class="half"><span class="vlabel sub">Rebase</span><svg class="dv-g" viewBox="0 0 128 92" width="128" height="92" aria-hidden="true"><line class="dv-e" x1="10" y1="70" x2="36" y2="70"/><line class="dv-e" x1="36" y1="70" x2="62" y2="70"/><line class="dv-es" x1="62" y1="70" x2="88" y2="70"/><line class="dv-es" x1="88" y1="70" x2="114" y2="70"/><path class="dv-eg" d="M36 70 C47.0 70 47.0 34 58 34"/><line class="dv-eg" x1="58" y1="34" x2="84" y2="34"/><circle class="dv-n" cx="10" cy="70" r="6.5"/><circle class="dv-n" cx="36" cy="70" r="6.5"/><circle class="dv-n" cx="62" cy="70" r="6.5"/><circle class="dv-ns sub" cx="88" cy="70" r="6.5"/><circle class="dv-ns sub" cx="114" cy="70" r="6.5"/><circle class="dv-ng" cx="58" cy="34" r="6.5"/><circle class="dv-ng" cx="84" cy="34" r="6.5"/></svg><span class="tx s mute dv-cap">옮겨서 일렬로</span></div></div>
       <figcaption>
         <h3>Merge · Rebase<small>병합 · 리베이스</small></h3>
@@ -349,7 +349,7 @@
         <div class="detail"><ul><li><b>Merge</b> 두 갈래를 잇는 병합 커밋을 만들어요. 이력이 있었던 그대로 남아요.</li><li><b>Rebase</b> 내 커밋을 최신 끝으로 옮겨 다시 만들어요. 이력은 깔끔하지만 커밋 ID가 바뀌니, 이미 푸시해 공유한 브랜치엔 쓰지 않아요.</li></ul><p><a href="/dev/git#merge">합치기 그림 모두 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-reset-revert" data-k="reset revert 차이 되돌리기 취소 어떤 걸 써야 취소하고 싶음 기록 지우기 남기기 실수로 커밋함 이전 상태로 복구 hard 위험 안전하게">
+    <figure class="fig" id="vs-reset-revert" data-k="reset revert 차이 되돌리기 취소 어떤 걸 써야 커밋 취소하고 싶음 이미 푸시한 기록 지우기 남기기 실수로 커밋함 이전 상태로 복구 hard 위험 안전하게">
       <div class="stage split"><div class="half"><span class="vlabel sub">Reset</span><svg class="dv-g" viewBox="0 0 128 92" width="128" height="92" aria-hidden="true"><line class="dv-e" x1="14" y1="60" x2="44" y2="60"/><line class="dv-eg" x1="44" y1="60" x2="74" y2="60"/><line class="dv-eg" x1="74" y1="60" x2="104" y2="60"/><circle class="dv-n" cx="14" cy="60" r="6.5"/><circle class="dv-n" cx="44" cy="60" r="6.5"/><circle class="dv-ng" cx="74" cy="60" r="6.5"/><circle class="dv-ng" cx="104" cy="60" r="6.5"/><g class="dv-rs sub"><rect x="28.2" y="24.5" width="31.6" height="15" rx="4"/><text x="44" y="35">main</text></g></svg><span class="tx s mute dv-cap">커밋을 지움 · 이력 바뀜</span></div><div class="half"><span class="vlabel sub">Revert</span><svg class="dv-g" viewBox="0 0 128 92" width="128" height="92" aria-hidden="true"><line class="dv-e" x1="10" y1="60" x2="36" y2="60"/><line class="dv-e" x1="36" y1="60" x2="62" y2="60"/><line class="dv-e" x1="62" y1="60" x2="88" y2="60"/><line class="dv-es" x1="88" y1="60" x2="116" y2="60"/><circle class="dv-n" cx="10" cy="60" r="6.5"/><circle class="dv-n" cx="36" cy="60" r="6.5"/><circle class="dv-n" cx="62" cy="60" r="6.5"/><circle class="dv-n" cx="88" cy="60" r="6.5"/><circle class="dv-ns sub" cx="116" cy="60" r="6.5"/><text class="dv-gs" x="116" y="40" style="text-anchor:middle">취소</text></svg><span class="tx s mute dv-cap">취소 커밋을 더함 · 안전</span></div></div>
       <figcaption>
         <h3>Reset · Revert<small>리셋 · 리버트</small></h3>
@@ -357,7 +357,7 @@
         <div class="detail"><ul><li><b>Reset</b> 브랜치를 과거로 옮겨요. 아직 푸시 안 한 내 커밋을 정리할 때.</li><li><b>Revert</b> 되돌리는 새 커밋을 더해요. 이미 푸시한 커밋을 취소할 때.</li></ul><p><a href="/dev/git#undo">되돌리기 그림 모두 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-fetch-pull" data-k="fetch pull 차이 페치 풀 받아오기 업데이트 변경 사항 가져오기 하고 합치지 않음 풀하면 충돌 먼저 확인하고 싶음 최신 했더니 꼬임 서버 확인">
+    <figure class="fig" id="vs-fetch-pull" data-k="fetch pull 차이 페치 풀 받아오기 업데이트 원격 변경 사항 가져오기 합치지 않음 풀하면 충돌 먼저 확인하고 싶음 최신 코드 받기 했더니 꼬임">
       <div class="stage split"><div class="half"><span class="vlabel sub">Fetch</span><div class="col g4" style="align-items:center"><span class="nd sm">GitHub</span><span class="ar d sub" style="--len:14px"></span><span class="nd sm dash hl-s">origin/main</span><span class="ar d dash" style="--len:14px"></span><span class="nd sm">내 main</span></div><span class="tx s mute dv-cap">받아만 두기</span></div><div class="half"><span class="vlabel sub">Pull</span><div class="col g4" style="align-items:center"><span class="nd sm">GitHub</span><span class="ar d sub" style="--len:14px"></span><span class="nd sm dash">origin/main</span><span class="ar d sub" style="--len:14px"></span><span class="nd sm hl-s">내 main</span></div><span class="tx s mute dv-cap">받아서 합치기</span></div></div>
       <figcaption>
         <h3>Fetch · Pull<small>페치 · 풀</small></h3>
@@ -365,7 +365,7 @@
         <div class="detail"><p>두 브랜치가 갈라지면 <a href="/dev/git#pull">pull 옵션</a>에 따라 merge, rebase를 하거나 멈춰요.</p><p><a href="/dev/git#remotes">원격과 협업 그림 모두 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-git-github" data-k="git github 차이 깃 깃허브 같은 건가 gitlab 깃과 건가요 관리 원격 설치 vs 계정 가입">
+    <figure class="fig" id="vs-git-github" data-k="git github 차이 깃 깃허브 같은 건가 gitlab 코드 저장 버전 관리 bitbucket 설치 계정 가입">
       <div class="stage split"><div class="half"><span class="vlabel sub">Git</span><div class="col g4" style="align-items:center"><span class="nd col hl-s"><i class="ico folder sm"></i>내 컴퓨터<small>git 명령</small></span></div><span class="tx s mute dv-cap">버전 기록 도구</span></div><div class="half"><span class="vlabel sub">GitHub</span><div class="col g4" style="align-items:center"><span class="nd col hl-s"><i class="ico globe sm"></i>github.com<small>저장소 보관 · PR</small></span></div><span class="tx s mute dv-cap">저장소를 올려 두는 사이트</span></div></div>
       <figcaption>
         <h3>Git · GitHub<small>깃 · 깃허브</small></h3>
@@ -373,7 +373,7 @@
         <div class="detail"><p>GitLab, Bitbucket도 GitHub와 같은 자리의 서비스예요.</p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-fork-clone" data-k="fork clone 차이 포크 클론 복사 남의 저장소 계정으로 내려받기 오픈소스 기여하려면 원본 pr 보내기 위한 주소">
+    <figure class="fig" id="vs-fork-clone" data-k="fork clone 차이 포크 클론 복사 남의 저장소 내 계정으로 내려받기 오픈소스 기여하려면 원본 복제 pr 보내기 git 주소">
       <div class="stage split"><div class="half"><span class="vlabel sub">Fork</span><div class="col g4" style="align-items:center"><span class="nd sm">acme/app</span><span class="ar d sub" style="--len:18px"><b>fork</b></span><span class="nd sm hl-s">me/app</span></div><span class="tx s mute dv-cap">GitHub 안에서 복사</span></div><div class="half"><span class="vlabel sub">Clone</span><div class="col g4" style="align-items:center"><span class="nd sm">me/app</span><span class="ar d sub" style="--len:18px"><b>clone</b></span><span class="nd sm hl-s"><i class="ico folder xs"></i>~/app</span></div><span class="tx s mute dv-cap">내 컴퓨터로 복제</span></div></div>
       <figcaption>
         <h3>Fork · Clone<small>포크 · 클론</small></h3>
@@ -381,7 +381,7 @@
         <div class="detail"><p><a href="/dev/git#fork">포크·클론 그림 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-terminal-shell" data-k="터미널 셸 차이 terminal shell console 콘솔 cmd 명령 프롬프트 검은 터미널이 뭐야 bash 입력하는 명령어 파워셸 윈도우 명령줄 창과">
+    <figure class="fig" id="vs-terminal-shell" data-k="터미널 셸 차이 terminal shell console 콘솔 cmd 명령 프롬프트 검은 창 bash zsh 입력하는 곳 명령어 해석기 파워셸 맥 윈도우 명령줄">
       <div class="stage split"><div class="half"><span class="vlabel sub">Terminal</span><div class="grp sub" style="width:112px;padding-top:15px"><span class="gl">Terminal</span><div class="grp" style="padding:14px 4px 4px"><span class="gl">Shell</span><span class="pkt">git status</span></div></div><span class="tx s mute dv-cap">창 · 앱</span></div><div class="half"><span class="vlabel sub">Shell</span><div class="grp" style="width:112px;padding-top:15px"><span class="gl">Terminal</span><div class="grp sub" style="padding:14px 4px 4px"><span class="gl">Shell</span><span class="pkt">git status</span></div></div><span class="tx s mute dv-cap">명령 해석기 · zsh</span></div></div>
       <figcaption>
         <h3>Terminal · Shell<small>터미널 · 셸</small></h3>
@@ -389,7 +389,7 @@
         <div class="detail"><p>콘솔(console)은 터미널과 거의 같은 말로 써요. 브라우저 개발자 도구의 Console 패널은 다른 것이에요.</p><p><a href="/dev/terminal#shell">셸 그림 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-npm-npx" data-k="npm npx 차이 설치 실행 install react app 번만 쓰는 명령 vs 만들고">
+    <figure class="fig" id="vs-npm-npx" data-k="npm npx 차이 설치 실행 install create react app 한 번만 쓰는 명령 패키지 node_modules 안 만들고">
       <div class="stage split"><div class="half"><span class="vlabel sub">npm</span><div class="col g4" style="align-items:center"><span class="pkt sub">npm i vite</span><span class="ar d" style="--len:14px"></span><span class="nd sm"><i class="ico folder xs"></i>node_modules</span></div><span class="tx s mute dv-cap">설치해 두고 계속</span></div><div class="half"><span class="vlabel sub">npx</span><div class="col g4" style="align-items:center"><span class="pkt sub">npx create-vite</span><span class="ar d" style="--len:14px"></span><span class="nd sm dash">한 번 실행</span></div><span class="tx s mute dv-cap">설치 없이 바로</span></div></div>
       <figcaption>
         <h3>npm · npx<small>설치 · 바로 실행</small></h3>
@@ -397,7 +397,7 @@
         <div class="detail"><p><a href="/dev/terminal#packages">패키지 그림 모두 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-deps-devdeps" data-k="dependencies devDependencies 차이 의존성 개발 의존성 -D npm install --save-dev 언제 쓰나 빌드할 패키지 배포에 들어감 테스트 도구 어디에 넣나 항목 production 설치 제외 타입스크립트">
+    <figure class="fig" id="vs-deps-devdeps" data-k="dependencies devDependencies 차이 의존성 개발 의존성 -D npm install --save-dev 언제 쓰나 빌드할 때만 패키지 배포에 안 들어감 테스트 도구 어디에 넣나 package.json production 설치 제외 타입스크립트">
       <div class="stage split"><div class="half"><span class="vlabel sub">dependencies</span><div class="col g4" style="align-items:center"><span class="pkt sub">react</span><span class="pkt">zod</span></div><span class="tx s mute dv-cap">앱이 돌 때 필요</span></div><div class="half"><span class="vlabel sub">devDependencies</span><div class="col g4" style="align-items:center"><span class="pkt sub">vite</span><span class="pkt">eslint</span></div><span class="tx s mute dv-cap">만들 때만 · -D</span></div></div>
       <figcaption>
         <h3>dependencies · devDependencies<small>의존성 · 개발 의존성</small></h3>
@@ -405,7 +405,7 @@
         <div class="detail"><p><a href="/dev/terminal#dev-dependencies">package.json 그림 보기 →</a></p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="vs-console-network" data-k="console network 차이 에러 어디서 봐 콘솔 네트워크 탭 API 오류 찾나 어느 빨간 글씨 보면 되나 500 빨간색 호출 f12 눌러서 봐야 하나 자바스크립트 vs">
+    <figure class="fig" id="vs-console-network" data-k="console network 차이 에러 어디서 봐 콘솔 네트워크 탭 API 오류 개발자 도구 빨간 글씨 404 500 빨간색 호출 안 됨 f12 눌러서 봐야 하나 자바스크립트">
       <div class="stage split"><div class="half"><span class="vlabel sub">Console</span><div class="dv-mini-con hl"><span class="e">⊗ TypeError: … 'map'</span><span class="w">⚠ key prop</span><span>로그인 시작</span></div><span class="tx s mute dv-cap">JS 오류 · 로그</span></div><div class="half"><span class="vlabel sub">Network</span><div class="dv-mini-con"><span>index.html <b>200</b></span><span class="e hl-s">api/cart <b>404</b></span><span>main.js <b>200</b></span></div><span class="tx s mute dv-cap">요청 · 응답 실패</span></div></div>
       <figcaption>
         <h3>Console · Network<small>콘솔 · 네트워크</small></h3>

@@ -365,7 +365,7 @@
   // Trailing particles and verb endings, so 아래에서 finds 아래 and 올라오는 finds 올라와.
   var SEARCH_JOSA=/(에서는|에서|에게|으로|부터|까지|처럼|이랑|에는|로|랑|은|는|이|가|을|를|의|에|도|만|와|과|요)$/;
   var SEARCH_END='는은고게서요죠지기음함됨짐임어아여해돼져워와니다면며하되한된던있';
-  var SEARCH_HIT=1000;
+  var SEARCH_HIT=1000, SEARCH_NEAR=4, SEARCH_GAP=6;
   // Everyday words and the words cards use for the same thing; a query word also finds the rest of its group.
   var SEARCH_SYN=(function(){var m={};['아래 밑 하단','위 상단','옆 사이드 측면','git 깃','비밀번호 비번 패스워드','db 디비 데이터베이스',
     '네모 사각형 박스','동그라미 동그란 원형 둥근','자판 키보드','양식 폼','합치 합칠 합침 합쳐 병합','사진 이미지',
@@ -532,14 +532,21 @@
       return Math.log(1+items.length/(1+n));
     });
   }
+  // True when b follows a within a few characters, as in a phrase the card uses.
+  function near(s,a,b){
+    for(var i=s.indexOf(a);i>=0;i=s.indexOf(a,i+1)){var j=s.indexOf(b,i+a.length);if(j>=0&&j-i-a.length<=SEARCH_GAP) return true;}
+    return false;
+  }
   // Each matched word counts SEARCH_HIT, so cards with more of the words rank first; among those,
   // rarer words and words in the name count more.
   function score(it,terms,query,weights){
-    var h=haystack(it), t=h.t, k=h.k, x=h.x, sc=0, hits=0;
+    var h=haystack(it), t=h.t, k=h.k, x=h.x, sc=0, hits=0, prev=null;
     terms.forEach(function(w,j){
       var f=forms(w), i=matchAt(h.all,h.compact,f), v=f[i];
-      if(i<0) return;
+      if(i<0){prev=null;return;}
       hits++;
+      if(prev&&near(h.all,prev,v)) sc+=SEARCH_NEAR;
+      prev=v;
       sc+=(weights?weights[j]:1)*(i?.6:1)*(t.startsWith(v)?6:t.includes(v)?4:k.includes(v)?3:x.includes(v)?2:1);
     });
     if(!hits) return -1;

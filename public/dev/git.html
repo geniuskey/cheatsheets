@@ -102,56 +102,56 @@
 <section class="sec" id="graph">
   <header class="sec-h"><h2 data-short="그래프 기본">커밋 그래프 기본</h2><p>점은 커밋, 선은 부모 관계, 이름표는 브랜치. 왼쪽이 과거, 오른쪽이 최신이에요.</p></header>
   <div class="figs l">
-    <figure class="fig" id="commit" data-k="커밋 저장 스냅샷 기록 저장 시점 commit 버전 저장 남기기 게임 세이브 포인트 묶어서 이력에 추가">
+    <figure class="fig" id="commit" data-k="커밋 저장 스냅샷 기록 저장 시점 commit 버전 저장 게임 세이브 포인트 변경 묶어서 이력에 추가 깃">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="72" x2="102" y2="72"/><line class="dv-e" x1="102" y1="72" x2="164" y2="72"/><line class="dv-e" x1="164" y1="72" x2="226" y2="72"/><circle class="dv-n" cx="40" cy="72" r="6.5"/><circle class="dv-n" cx="102" cy="72" r="6.5"/><circle class="dv-n" cx="164" cy="72" r="6.5"/><circle class="dv-ns sub" cx="226" cy="72" r="6.5"/><g class="dv-rs sub"><rect x="202.1" y="92.5" width="47.8" height="15" rx="4"/><text x="226" y="103">3f2a1c9</text></g><text class="dv-gt" x="18" y="140">시간 →</text><text class="dv-gt" x="40" y="52" style="text-anchor:middle">첫 커밋</text><text class="dv-gs" x="226" y="52" style="text-anchor:middle">fix: 버튼 색</text></svg></div>
       <figcaption>
         <h3>Commit<small>커밋 · 스냅샷</small></h3>
         <p>변경을 한 덩어리로 저장한 시점. 각자 고유 ID가 붙어요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="branch" data-k="브랜치 가지 갈라지기 따로 작업 branch 기능 브랜치 갈래 복사본 만들어 원본 건드리고 실험 개발 만들기 병렬 메인 안전하게">
+    <figure class="fig" id="branch" data-k="브랜치 가지 갈라지기 따로 작업 branch 기능 브랜치 갈래 복사본 만들어 원본 안 건드리고 실험 병렬 메인 안전하게">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="100" x2="80" y2="100"/><line class="dv-e" x1="80" y1="100" x2="130" y2="100"/><line class="dv-e" x1="130" y1="100" x2="180" y2="100"/><path class="dv-es" d="M80 100 C105.0 100 105.0 48 130 48"/><line class="dv-es" x1="130" y1="48" x2="180" y2="48"/><circle class="dv-n" cx="30" cy="100" r="6.5"/><circle class="dv-n" cx="80" cy="100" r="6.5"/><circle class="dv-n" cx="130" cy="100" r="6.5"/><circle class="dv-n" cx="180" cy="100" r="6.5"/><circle class="dv-ns sub" cx="130" cy="48" r="6.5"/><circle class="dv-ns sub" cx="180" cy="48" r="6.5"/><g class="dv-rb"><rect x="210.2" y="92.5" width="31.6" height="15" rx="4"/><text x="226" y="103">main</text></g><g class="dv-rs sub"><rect x="210.1" y="40.5" width="47.8" height="15" rx="4"/><text x="234" y="51">feature</text></g></svg></div>
       <figcaption>
         <h3>Branch<small>브랜치 · 가지</small></h3>
         <p>커밋을 가리키는 움직이는 이름표. 갈라져서 따로 작업해요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="head" data-k="HEAD 헤드 지금 위치 현재 브랜치 내가 있는 곳 체크아웃 커밋 깃이 가리키는 포인터 어디">
+    <figure class="fig" id="head" data-k="HEAD 헤드 지금 위치 현재 브랜치 내가 있는 곳 체크아웃 깃이 가리키는 포인터 어디">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="112" x2="110" y2="112"/><line class="dv-e" x1="110" y1="112" x2="180" y2="112"/><circle class="dv-n" cx="40" cy="112" r="6.5"/><circle class="dv-n" cx="110" cy="112" r="6.5"/><circle class="dv-n" cx="180" cy="112" r="6.5"/><g class="dv-rb"><rect x="164.2" y="76.5" width="31.6" height="15" rx="4"/><text x="180" y="87">main</text></g><g class="dv-rs sub"><rect x="164.2" y="38.5" width="31.6" height="15" rx="4"/><text x="180" y="49">HEAD</text></g><line class="dv-e" x1="180" y1="54" x2="180" y2="74"/><line class="dv-e" x1="180" y1="92" x2="180" y2="104"/><text class="dv-gt" x="204" y="49">지금 여기</text></svg></div>
       <figcaption>
         <h3>HEAD<small>헤드 · 현재 위치</small></h3>
         <p>지금 내가 서 있는 곳. 보통 현재 브랜치를 가리켜요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="detached-head" data-k="분리된 HEAD detached head 브랜치 없음 과거 커밋 체크아웃 길 잃은 커밋 보는 경고 메시지 커밋했는데 사라짐 디태치드 헤드 이상한">
+    <figure class="fig" id="detached-head" data-k="분리된 HEAD detached head 브랜치 없음 과거 커밋 체크아웃 길 잃은 커밋 경고 메시지 커밋했는데 사라짐 디태치드 헤드 이상한 상태">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="100" x2="102" y2="100"/><line class="dv-e" x1="102" y1="100" x2="164" y2="100"/><line class="dv-e" x1="164" y1="100" x2="226" y2="100"/><circle class="dv-n" cx="40" cy="100" r="6.5"/><circle class="dv-n" cx="102" cy="100" r="6.5"/><circle class="dv-n" cx="164" cy="100" r="6.5"/><circle class="dv-n" cx="226" cy="100" r="6.5"/><g class="dv-rb"><rect x="210.2" y="66.5" width="31.6" height="15" rx="4"/><text x="226" y="77">main</text></g><g class="dv-rs sub"><rect x="86.2" y="52.5" width="31.6" height="15" rx="4"/><text x="102" y="63">HEAD</text></g><line class="dv-es" x1="102" y1="68" x2="102" y2="92"/><text class="dv-gs" x="102" y="132" style="text-anchor:middle">브랜치 없이 커밋을 직접</text></svg></div>
       <figcaption>
         <h3>Detached HEAD<small>분리된 HEAD</small></h3>
         <p>브랜치가 아니라 커밋을 직접 가리킨 상태. 새 커밋이 길을 잃어요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="tag" data-k="태그 릴리스 버전 v1.0 버전 표시 고정 이름표 tag 번호 붙이기 배포 v1.0.0 붙여 기억 시점">
+    <figure class="fig" id="tag" data-k="태그 릴리스 버전 v1.0 버전 표시 고정 이름표 tag 번호 붙이기 배포 v1.0.0 특정 시점">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="96" x2="86" y2="96"/><line class="dv-e" x1="86" y1="96" x2="142" y2="96"/><line class="dv-e" x1="142" y1="96" x2="198" y2="96"/><line class="dv-e" x1="198" y1="96" x2="254" y2="96"/><circle class="dv-n" cx="30" cy="96" r="6.5"/><circle class="dv-n" cx="86" cy="96" r="6.5"/><circle class="dv-n" cx="142" cy="96" r="6.5"/><circle class="dv-n" cx="198" cy="96" r="6.5"/><circle class="dv-n" cx="254" cy="96" r="6.5"/><g class="dv-rs sub"><rect x="70.2" y="60.5" width="31.6" height="15" rx="2"/><text x="86" y="71">v1.0</text></g><g class="dv-rs sub"><rect x="182.2" y="60.5" width="31.6" height="15" rx="2"/><text x="198" y="71">v1.1</text></g><g class="dv-rb"><rect x="238.2" y="116.5" width="31.6" height="15" rx="4"/><text x="254" y="127">main</text></g><line class="dv-es" x1="86" y1="76" x2="86" y2="89"/><line class="dv-es" x1="198" y1="76" x2="198" y2="89"/></svg></div>
       <figcaption>
         <h3>Tag<small>태그 · 버전 표시</small></h3>
         <p>특정 커밋에 붙인 고정 이름표. 움직이지 않아요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="commit-hash" data-k="커밋 해시 SHA 커밋 아이디 ID 커밋 번호 7자리 고유 영문 숫자 문자열 구별 이력 글자">
+    <figure class="fig" id="commit-hash" data-k="커밋 해시 SHA 커밋 아이디 ID 커밋 번호 7자리 영문 숫자 긴 문자열 고유 구별 깃 로그">
       <div class="stage w"><div class="term" style="width:250px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> log <span class="tk-f">--oneline</span></span><span class="l"><span class="hl-f">3f2a1c9</span> fix: 버튼 색 수정</span><span class="l"><span class="tk-v">8b41d07</span> feat: 로그인 페이지</span><span class="l"><span class="tk-v">c09e5aa</span> chore: 의존성 업데이트</span><span class="l"><span class="tk-v">0d8e6f1</span> 첫 커밋</span></div></div></div>
       <figcaption>
         <h3>Commit hash (SHA)<small>커밋 해시 · 커밋 ID</small></h3>
         <p>커밋마다 붙는 40자리 ID. 앞 7자리만 써도 돼요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="relative-refs" data-k="HEAD~1 HEAD^ 상대 참조 한 커밋 전 두 커밋 전 틸드 캐럿 바로 물결표 이전 버전 가리키기 번호 대신 위치 단계">
+    <figure class="fig" id="relative-refs" data-k="HEAD~1 HEAD^ 상대 참조 한 커밋 전 두 커밋 전 틸드 캐럿 물결표 이전 버전 가리키기 번호 대신">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="70" x2="106" y2="70"/><line class="dv-e" x1="106" y1="70" x2="172" y2="70"/><line class="dv-e" x1="172" y1="70" x2="238" y2="70"/><circle class="dv-n" cx="40" cy="70" r="6.5"/><circle class="dv-n" cx="106" cy="70" r="6.5"/><circle class="dv-n" cx="172" cy="70" r="6.5"/><circle class="dv-n" cx="238" cy="70" r="6.5"/><g class="dv-rb"><rect x="18.8" y="92.5" width="42.4" height="15" rx="4"/><text x="40" y="103">HEAD~3</text></g><g class="dv-rb"><rect x="84.8" y="92.5" width="42.4" height="15" rx="4"/><text x="106" y="103">HEAD~2</text></g><g class="dv-rs sub"><rect x="150.8" y="92.5" width="42.4" height="15" rx="4"/><text x="172" y="103">HEAD~1</text></g><g class="dv-rh"><rect x="222.2" y="92.5" width="31.6" height="15" rx="4"/><text x="238" y="103">HEAD</text></g></svg></div>
       <figcaption>
         <h3>HEAD~1 · HEAD^<small>상대 참조</small></h3>
         <p>HEAD에서 몇 칸 전. HEAD~2는 두 커밋 전이에요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="log-graph" data-k="git log --graph 그래프 출력 터미널 갈래 그림 커밋 그래프 보기 이력 그림으로 별표 터미널에서 갈라지는 브랜치 한눈에">
+    <figure class="fig" id="log-graph" data-k="git log --graph 그래프 출력 터미널 갈래 그림 커밋 그래프 보기 이력 그림으로 별표 갈라지는 선 브랜치 로그 한눈에 oneline">
       <div class="stage w"><div class="term" style="width:250px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> log <span class="tk-f">--graph --oneline</span></span><span class="l"><span class="hl-t">*  </span> <span class="tk-v">e4f1a2b</span> Merge branch 'login'</span><span class="l"><span class="hl-t">|\ </span></span><span class="l"><span class="hl-t">| *</span> <span class="tk-v">9c3d0e1</span> 로그인 폼</span><span class="l"><span class="hl-t">* |</span> <span class="tk-v">2b7f9d4</span> 헤더 수정</span><span class="l"><span class="hl-t">|/ </span></span><span class="l"><span class="hl-t">*  </span> <span class="tk-v">0d8e6f1</span> 첫 커밋</span></div></div></div>
       <figcaption>
         <h3>git log --graph<small>커밋 그래프 출력</small></h3>
@@ -164,35 +164,35 @@
 <section class="sec" id="areas">
   <header class="sec-h"><h2 data-short="세 영역">세 영역과 기본 명령</h2><p>파일은 작업 폴더 → 스테이징 → 저장소 순서로 이동해요.</p></header>
   <div class="figs l">
-    <figure class="fig" id="staging-area" data-k="스테이징 영역 인덱스 staging area index 커밋 대기 올려두기 세 영역 대기실 올릴 것만 고르기 일부만 담아두는 파일 임시 장바구니 비유">
+    <figure class="fig" id="staging-area" data-k="스테이징 영역 인덱스 staging area index 커밋 대기 올려두기 세 영역 대기실 올릴 것만 고르기 일부만 담아두는 곳 장바구니 비유">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col hl-s" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div></div></div>
       <figcaption>
         <h3>Staging area<small>스테이징 영역 · 인덱스</small></h3>
         <p>다음 커밋에 넣을 변경을 올려 두는 대기석.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="working-tree" data-k="작업 폴더 워킹 트리 working directory working tree 내 파일 고친 파일 내가 고치는 중인 아직 수정한 상태 컴퓨터 커밋 변경">
+    <figure class="fig" id="working-tree" data-k="작업 폴더 워킹 트리 working directory working tree 내 파일 고친 파일 내가 고치는 중인 저장 전 커밋 안 한 변경 수정한 상태">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col hl-s" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div></div></div>
       <figcaption>
         <h3>Working tree<small>작업 폴더 · 워킹 디렉터리</small></h3>
         <p>지금 눈앞에서 고치고 있는 실제 파일들.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-add" data-k="git add 스테이징 올리기 담기 add 점 전체 추가 커밋할 고르기 모든 변경 선택 장바구니에 넣기">
+    <figure class="fig" id="git-add" data-k="git add 스테이징 올리기 담기 add 점 전체 추가 커밋할 파일 고르기 모든 변경 변경 파일 선택 장바구니에 넣기">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar sub" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div><div style="margin-top:10px"><div class="term" style="width:250px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> <span class="hl">add</span> app.js</span></div></div></div></div></div>
       <figcaption>
         <h3>git add<small>스테이징에 올리기</small></h3>
         <p>고친 파일을 다음 커밋 대기석에 올려요. 전부는 git add .</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-commit" data-k="git commit 커밋하기 저장 메시지 -m 변경 남기기 입력 vim 만들기 저장하기">
+    <figure class="fig" id="git-commit" data-k="git commit 커밋하기 저장 메시지 -m 변경 남기기 vim 창 뜸 시점 만들기 깃 저장하기">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar sub" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div><div style="margin-top:10px"><div class="term" style="width:250px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> <span class="hl">commit</span> <span class="tk-f">-m</span> <span class="tk-s">"fix: 버튼 색"</span></span></div></div></div></div></div>
       <figcaption>
         <h3>git commit<small>커밋하기</small></h3>
         <p>스테이징에 올린 것을 저장소에 한 시점으로 저장.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-restore" data-k="git restore 변경 취소 되돌리기 수정 버리기 checkout 파일 원래대로 수정한 고친 날리기 처음 상태로 명령">
+    <figure class="fig" id="git-restore" data-k="git restore 변경 취소 되돌리기 수정 버리기 checkout 파일 원래대로 수정한 거 고친 거 날리기 처음 상태로">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div><div class="row g4" style="justify-content:flex-start;padding-left:22px"><span class="ar u sub" style="--len:22px"></span><span class="tx s hl-t b">스테이징하지 않은 수정은 사라져요</span></div></div></div>
       <figcaption>
         <h3>git restore<small>변경 버리기 · 파일 되돌리기</small></h3>
@@ -200,21 +200,21 @@
         <div class="detail"><p><code>git add app.js</code> 후에 한 번 더 수정했다면 <code>git restore app.js</code>는 그 두 번째 수정만 버려요. 먼저 <code>git diff -- app.js</code>로 사라질 부분을 확인하세요.</p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-status" data-k="git status 상태 확인 변경된 파일 목록 untracked staged 뭐가 바뀌었나 지금 빨간 커밋할 현재 상황">
+    <figure class="fig" id="git-status" data-k="git status 상태 확인 변경된 파일 목록 untracked staged 뭐가 바뀌었나 현재 상황 보기">
       <div class="stage w"><div class="term" style="width:230px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> <span class="hl">status</span></span><span class="l">On branch main</span><span class="l">Changes to be committed:</span><span class="l">  <span class="tk-g">modified:   index.html</span></span><span class="l">Changes not staged for commit:</span><span class="l">  <span class="tk-e">modified:   app.js</span></span><span class="l">Untracked files:</span><span class="l">  <span class="tk-e">notes.md</span></span></div></div></div>
       <figcaption>
         <h3>git status<small>상태 확인</small></h3>
         <p>초록은 스테이징됨, 빨강은 아직. 가장 자주 치는 명령.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-diff" data-k="git diff 변경 내용 차이 비교 플러스 마이너스 줄 diff 뭐가 추가 삭제 수정 전후">
+    <figure class="fig" id="git-diff" data-k="git diff 변경 내용 차이 비교 플러스 마이너스 줄 diff 뭐가 바뀌었는지 추가 삭제 표시 수정 전후 보기">
       <div class="stage w"><div class="cw" style="width:250px"><div class="tb">git diff — Button.jsx</div><div class="bd"><span class="cl"><i>11</i><span class="hl-t">@@ -12,3 +12,3 @@</span></span><span class="cl"><i>12</i>  <span class="tk-k">return</span> (</span><span class="cl del"><i>13</i><span class="hl-t">-</span>   &lt;Button color=<span class="tk-s">"blue"</span>&gt;</span><span class="cl add"><i>14</i><span class="hl-t">+</span>   &lt;Button color=<span class="tk-s">"orange"</span>&gt;</span><span class="cl"><i>15</i>      저장</span><span class="cl"><i>16</i>    &lt;/Button&gt;</span></div></div></div>
       <figcaption>
         <h3>Diff<small>차이 · git diff</small></h3>
         <p>빼면 빨강 -, 더하면 초록 +. 무엇이 바뀌었는지.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="gitignore" data-k=".gitignore 깃이그노어 무시 파일 올리지 않기 env node_modules 제외 올리면 되는 커밋 방지 올라감 숨기기 깃에서 빼기 추적">
+    <figure class="fig" id="gitignore" data-k=".gitignore 깃이그노어 무시 파일 올리지 않기 env node_modules 제외 올리면 안 되는 비밀 커밋 방지 숨기기 깃에서 빼기 추적">
       <div class="stage w"><div class="row g14"><div class="cw hl" style="width:118px"><div class="tb">.gitignore</div><div class="bd"><span class="cl"><i>1</i><span class="tk-m"># 의존성</span></span><span class="cl"><i>2</i>node_modules/</span><span class="cl"><i>3</i><span class="tk-m"># 비밀</span></span><span class="cl"><i>4</i>.env</span><span class="cl"><i>5</i>dist/</span><span class="cl"><i>6</i>*.log</span></div></div><div class="col g2 dv-tree">
 <span class="row g4"><i class="ico folder sm"></i>app/</span>
 <span class="row g4 dv-ign"><i class="ico folder sm"></i>node_modules/</span>
@@ -234,28 +234,28 @@
 <section class="sec" id="merge">
   <header class="sec-h"><h2 data-short="합치기">합치기 — merge · rebase</h2><p>갈라진 브랜치를 다시 하나로. 병합 커밋을 남기느냐, 일렬로 옮기느냐의 차이예요.</p></header>
   <div class="figs l">
-    <figure class="fig" id="fast-forward" data-k="빨리 감기 병합 fast-forward ff 병합 커밋 없이 이름표만 앞으로 합쳤는데 생김 일직선 이동 충돌 없는 깔끔한 이력">
+    <figure class="fig" id="fast-forward" data-k="빨리 감기 병합 fast-forward ff 병합 커밋 없이 이름표만 앞으로 합쳤는데 안 생김 일직선 이동 충돌 없는 깔끔한 이력">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="96" x2="102" y2="96"/><line class="dv-es" x1="102" y1="96" x2="164" y2="96"/><line class="dv-es" x1="164" y1="96" x2="226" y2="96"/><circle class="dv-n" cx="40" cy="96" r="6.5"/><circle class="dv-n" cx="102" cy="96" r="6.5"/><circle class="dv-ns sub" cx="164" cy="96" r="6.5"/><circle class="dv-ns sub" cx="226" cy="96" r="6.5"/><g class="dv-rg"><rect x="86.2" y="58.5" width="31.6" height="15" rx="4"/><text x="102" y="69">main</text></g><g class="dv-rs sub"><rect x="210.2" y="58.5" width="31.6" height="15" rx="4"/><text x="226" y="69">main</text></g><g class="dv-rb"><rect x="202.1" y="118.5" width="47.8" height="15" rx="4"/><text x="226" y="129">feature</text></g><defs><marker id="dvah-fast-forward" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M124 60 Q164 40 200 60" marker-end="url(#dvah-fast-forward)"/></svg></div>
       <figcaption>
         <h3>Fast-forward merge<small>빨리 감기 병합</small></h3>
         <p>갈라진 적이 없으면 이름표만 앞으로. 병합 커밋이 없어요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="merge-commit" data-k="병합 커밋 merge commit 3-way merge 합치기 부모 둘 머지 기록 남김 생김 이력이 갈라졌다 합쳐짐 메시지 branch">
+    <figure class="fig" id="merge-commit" data-k="병합 커밋 merge commit 3-way merge 합치기 부모 둘 머지 기록 남김 이력이 갈라졌다 합쳐짐">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="100" x2="80" y2="100"/><line class="dv-e" x1="80" y1="100" x2="140" y2="100"/><line class="dv-es" x1="140" y1="100" x2="210" y2="100"/><path class="dv-e" d="M80 100 C100.0 100 100.0 46 120 46"/><line class="dv-e" x1="120" y1="46" x2="165" y2="46"/><path class="dv-es" d="M165 46 C187.5 46 187.5 100 210 100"/><circle class="dv-n" cx="30" cy="100" r="6.5"/><circle class="dv-n" cx="80" cy="100" r="6.5"/><circle class="dv-n" cx="140" cy="100" r="6.5"/><circle class="dv-ns sub" cx="210" cy="100" r="6.5"/><circle class="dv-n" cx="120" cy="46" r="6.5"/><circle class="dv-n" cx="165" cy="46" r="6.5"/><g class="dv-rb"><rect x="238.2" y="92.5" width="31.6" height="15" rx="4"/><text x="254" y="103">main</text></g><g class="dv-rb"><rect x="141.1" y="14.5" width="47.8" height="15" rx="4"/><text x="165" y="25">feature</text></g><text class="dv-gs" x="210" y="130" style="text-anchor:middle">병합 커밋</text></svg></div>
       <figcaption>
         <h3>Merge commit<small>병합 커밋 · 3-way merge</small></h3>
         <p>두 갈래를 잇는, 부모가 둘인 커밋.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="rebase" data-k="리베이스 rebase 커밋 옮기기 최신 main 위로 일자 이력 재배치 줄로 정리 작업을 위에 깔끔한 만들기 머지 없이 합치기 변경">
+    <figure class="fig" id="rebase" data-k="리베이스 rebase 커밋 옮기기 최신 main 위로 일자 이력 재배치 한 줄로 정리 내 작업을 위에 깔끔한 머지 없이 합치기">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="25" y1="112" x2="70" y2="112"/><line class="dv-e" x1="70" y1="112" x2="115" y2="112"/><path class="dv-eg" d="M70 112 C92.5 112 92.5 70 115 70"/><line class="dv-eg" x1="115" y1="70" x2="160" y2="70"/><path class="dv-es" d="M115 112 C137.5 112 137.5 28 160 28"/><line class="dv-es" x1="160" y1="28" x2="205" y2="28"/><circle class="dv-n" cx="25" cy="112" r="6.5"/><circle class="dv-n" cx="70" cy="112" r="6.5"/><circle class="dv-n" cx="115" cy="112" r="6.5"/><circle class="dv-ng" cx="115" cy="70" r="6.5"/><circle class="dv-ng" cx="160" cy="70" r="6.5"/><circle class="dv-ns sub" cx="160" cy="28" r="6.5"/><circle class="dv-ns sub" cx="205" cy="28" r="6.5"/><g class="dv-rb"><rect x="99.2" y="130.5" width="31.6" height="15" rx="4"/><text x="115" y="141">main</text></g><g class="dv-rs sub"><rect x="230.1" y="20.5" width="47.8" height="15" rx="4"/><text x="254" y="31">feature</text></g><g class="dv-rg"><rect x="186.1" y="62.5" width="47.8" height="15" rx="4"/><text x="210" y="73">feature</text></g><text class="dv-gs" x="14" y="30" style="text-anchor:start">최신 main 위로 옮겨 쌓음</text></svg></div>
       <figcaption>
         <h3>Rebase<small>리베이스</small></h3>
         <p>내 커밋을 최신 main 끝으로 옮겨 다시 쌓기. 이력이 일자로.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="squash" data-k="스쿼시 squash 커밋 합치기 여러 커밋 하나로 정리 지저분한 하나의 커밋으로 압축 PR 줄이기">
+    <figure class="fig" id="squash" data-k="스쿼시 squash 커밋 합치기 여러 커밋 하나로 정리 지저분한 wip 하나의 커밋으로 압축 PR 줄이기">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-eg" x1="30" y1="40" x2="85" y2="40"/><line class="dv-eg" x1="85" y1="40" x2="140" y2="40"/><line class="dv-eg" x1="140" y1="40" x2="195" y2="40"/><line class="dv-es" x1="30" y1="112" x2="112" y2="112"/><circle class="dv-n" cx="30" cy="40" r="6.5"/><circle class="dv-ng" cx="85" cy="40" r="6.5"/><circle class="dv-ng" cx="140" cy="40" r="6.5"/><circle class="dv-ng" cx="195" cy="40" r="6.5"/><circle class="dv-n" cx="30" cy="112" r="6.5"/><circle class="dv-ns sub" cx="112" cy="112" r="6.5"/><text class="dv-gt" x="85" y="64" style="text-anchor:middle">wip</text><text class="dv-gt" x="140" y="64" style="text-anchor:middle">오타</text><text class="dv-gt" x="195" y="64" style="text-anchor:middle">진짜 수정</text><text class="dv-gs" x="126" y="116" style="text-anchor:start">feat: 로그인 (하나로)</text><line class="dv-eg" x1="10" y1="82" x2="270" y2="82"/></svg></div>
       <figcaption>
         <h3>Squash<small>스쿼시 · 커밋 합치기</small></h3>
@@ -269,21 +269,21 @@
         <p>다른 브랜치의 커밋 하나만 복사해 오기.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="merge-conflict" data-k="병합 충돌 merge conflict 충돌 표시 꺾쇠 &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; 충돌 해결 합치다 에러 사람이 수정 파일 안에 생김 어느 선택 났어요 보임">
+    <figure class="fig" id="merge-conflict" data-k="병합 충돌 merge conflict 충돌 표시 꺾쇠 &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; 충돌 해결 합치다 에러 두 사람이 수정 파일 안에 생김 어느 쪽 코드 선택 HEAD 보임">
       <div class="stage w"><div class="cw" style="width:230px"><div class="tb">Header.jsx — 충돌</div><div class="bd"><span class="cl"><i>7</i><span class="tk-k">const</span> title = (</span><span class="cl"><i>8</i><span class="hl-t">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span></span><span class="cl add"><i>9</i>  <span class="tk-s">"장바구니"</span></span><span class="cl"><i>10</i><span class="hl-t">=======</span></span><span class="cl dv-inc"><i>11</i>  <span class="tk-s">"카트"</span></span><span class="cl"><i>12</i><span class="hl-t">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</span></span><span class="cl"><i>13</i>);</span></div></div></div>
       <figcaption>
         <h3>Merge conflict<small>병합 충돌</small></h3>
         <p>같은 줄을 둘이 고치면 생겨요. 위는 내 것, 아래는 들어올 것.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="interactive-rebase" data-k="대화형 리베이스 rebase -i interactive pick squash reword drop 커밋 편집 정리 순서 바꾸기 여러 에디터 열림 과거 삭제">
+    <figure class="fig" id="interactive-rebase" data-k="대화형 리베이스 rebase -i interactive pick squash reword drop 커밋 편집 정리 순서 바꾸기 에디터 열림 과거 삭제">
       <div class="stage w"><div class="cw" style="width:244px"><div class="tb">git-rebase-todo</div><div class="bd"><span class="cl"><i>1</i><span class="tk-k">pick</span>   <span class="tk-v">3f2a1c9</span> 로그인 폼</span><span class="cl on"><i>2</i><span class="hl-t">squash</span> <span class="tk-v">8b41d07</span> 오타 수정</span><span class="cl"><i>3</i><span class="tk-k">reword</span> <span class="tk-v">c09e5aa</span> 로그인 API</span><span class="cl"><i>4</i><span class="tk-k">drop</span>   <span class="tk-v">1a2b3c4</span> 디버그 로그</span><span class="cl"><i>5</i><span class="tk-m"># s = 합치기, r = 메시지 고치기</span></span></div></div></div>
       <figcaption>
         <h3>Interactive rebase<small>대화형 리베이스 · rebase -i</small></h3>
         <p>커밋을 고르고, 합치고, 메시지를 고치고, 지우는 편집 목록.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="squash-and-merge" data-k="Squash and merge 스쿼시 병합 PR 병합 방식 merge 버튼 rebase and merge create a merge commit 깃허브 머지 화살표 고르기 옵션 합칠 선택">
+    <figure class="fig" id="squash-and-merge" data-k="Squash and merge 스쿼시 병합 PR 병합 방식 merge 버튼 rebase and merge create a merge commit 깃허브 머지 옆 화살표 고르기 옵션 합칠 때 선택">
       <div class="stage w"><div class="col g4" style="width:230px">
 <div class="row g0"><span class="btn dv-ghb" style="border-radius:6px 0 0 6px">Squash and merge</span><span class="btn dv-ghb" style="border-radius:0 6px 6px 0;border-left:1px solid rgba(255,255,255,.35);padding:0 6px"><i class="ico chev-down sm"></i></span></div>
 <div class="menu" style="width:230px">
@@ -302,21 +302,21 @@
 <section class="sec" id="undo">
   <header class="sec-h"><h2 data-short="되돌리기">되돌리기</h2><p>되돌리는 방법마다 남는 것이 달라요. 이미 푸시했다면 revert가 안전해요.</p></header>
   <div class="figs l">
-    <figure class="fig" id="revert" data-k="리버트 revert 되돌리기 취소 커밋 이력 남기고 되돌리기 안전한 취소 커밋 되돌리기 이미 올린 만들기 공유된 안전하게 배포한">
+    <figure class="fig" id="revert" data-k="리버트 revert 되돌리기 취소 커밋 이력 남기고 되돌리기 안전한 취소 커밋 되돌리기 이미 올린 거 공유된 배포한 거">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="84" x2="86" y2="84"/><line class="dv-e" x1="86" y1="84" x2="142" y2="84"/><line class="dv-e" x1="142" y1="84" x2="198" y2="84"/><line class="dv-es" x1="198" y1="84" x2="254" y2="84"/><circle class="dv-n" cx="30" cy="84" r="6.5"/><circle class="dv-n" cx="86" cy="84" r="6.5"/><circle class="dv-n" cx="142" cy="84" r="6.5"/><circle class="dv-n" cx="198" cy="84" r="6.5"/><circle class="dv-ns sub" cx="254" cy="84" r="6.5"/><g class="dv-rb"><rect x="238.2" y="104.5" width="31.6" height="15" rx="4"/><text x="254" y="115">main</text></g><text class="dv-gt" x="86" y="64" style="text-anchor:middle">B</text><text class="dv-gs" x="254" y="64" style="text-anchor:middle">B 취소</text><defs><marker id="dvah-revert" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M86 96 Q170 140 248 96" style="stroke-dasharray:3 3" marker-end="url(#dvah-revert)"/></svg></div>
       <figcaption>
         <h3>Revert<small>리버트 · 취소 커밋</small></h3>
         <p>지난 커밋을 반대로 하는 새 커밋. 이력은 그대로라 안전해요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="reset" data-k="리셋 reset 되감기 과거로 돌리기 커밋 지우기 되돌리기 HEAD~ 취소 되돌아가기 이전 상태로 복구 방금 로컬 날리기">
+    <figure class="fig" id="reset" data-k="리셋 reset 되감기 과거로 돌리기 커밋 지우기 되돌리기 HEAD~ 취소 되돌아가기 이전 상태로 복구 방금 취소 로컬 날리기">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="84" x2="106" y2="84"/><line class="dv-eg" x1="106" y1="84" x2="172" y2="84"/><line class="dv-eg" x1="172" y1="84" x2="238" y2="84"/><circle class="dv-n" cx="40" cy="84" r="6.5"/><circle class="dv-n" cx="106" cy="84" r="6.5"/><circle class="dv-ng" cx="172" cy="84" r="6.5"/><circle class="dv-ng" cx="238" cy="84" r="6.5"/><g class="dv-rg"><rect x="222.2" y="48.5" width="31.6" height="15" rx="4"/><text x="238" y="59">main</text></g><g class="dv-rs sub"><rect x="90.2" y="48.5" width="31.6" height="15" rx="4"/><text x="106" y="59">main</text></g><defs><marker id="dvah-reset" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><path class="dv-es" d="M216 46 Q172 22 130 46" marker-end="url(#dvah-reset)"/><text class="dv-gt" x="172" y="118" style="text-anchor:middle">이력에서 빠짐</text></svg></div>
       <figcaption>
         <h3>Reset<small>리셋 · 되감기</small></h3>
         <p>브랜치를 과거 커밋으로 되돌려요. 뒤 커밋은 이력에서 빠져요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="reset-modes" data-k="reset --soft --mixed --hard 리셋 모드 차이 변경 남기기 하드 리셋 위험 파일 남기느냐 날리느냐 소프트 작업물 사라짐 했더니 날아감 스테이징만 되돌리기 강도">
+    <figure class="fig" id="reset-modes" data-k="reset --soft --mixed --hard 리셋 모드 차이 변경 남기기 하드 리셋 위험 남기느냐 날리느냐 소프트 작업물 사라짐 했더니 날아감 스테이징만 취소 되돌리기 강도">
       <div class="stage w"><div class="dv-rt3">
 <span></span><b>커밋</b><b>스테이징</b><b>작업 폴더</b>
 <code>--soft</code><i class="dv-x">취소</i><i class="dv-k">남음</i><i class="dv-k">남음</i>
@@ -328,14 +328,14 @@
         <p>변경을 어디까지 남기나. --hard는 작업 내용까지 지워요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="amend" data-k="amend 커밋 수정 마지막 커밋 고치기 commit --amend 메시지 수정 빠뜨린 파일 오타 하나 빼먹음 직전 커밋에 추가 다시 쓰기 것만 없이">
+    <figure class="fig" id="amend" data-k="amend 커밋 수정 마지막 커밋 고치기 commit --amend 메시지 수정 빠뜨린 파일 오타 빼먹음 직전 커밋에 추가 다시 쓰기">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="40" y1="84" x2="106" y2="84"/><path class="dv-eg" d="M106 84 C139.0 84 139.0 50 172 50"/><path class="dv-es" d="M106 84 C139.0 84 139.0 112 172 112"/><circle class="dv-n" cx="40" cy="84" r="6.5"/><circle class="dv-n" cx="106" cy="84" r="6.5"/><circle class="dv-ng" cx="172" cy="50" r="6.5"/><circle class="dv-ns sub" cx="172" cy="112" r="6.5"/><g class="dv-rs sub"><rect x="206.2" y="104.5" width="31.6" height="15" rx="4"/><text x="222" y="115">main</text></g><text class="dv-gt" x="186" y="54">이전 커밋 (사라짐)</text><text class="dv-gs" x="186" y="136">고친 커밋</text></svg></div>
       <figcaption>
         <h3>Amend<small>마지막 커밋 고치기</small></h3>
         <p>방금 한 커밋을 새것으로 바꿔치기. 푸시 전에만.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="stash" data-k="스태시 stash 임시 저장 잠깐 치워두기 서랍 pop 작업 보관 중인데 브랜치 바꿔야 아직 싫음 변경 넣기 나중에 다시 꺼내기">
+    <figure class="fig" id="stash" data-k="스태시 stash 임시 저장 잠깐 치워두기 서랍 pop 작업 보관 브랜치 바꿔야 할 때 커밋 하기 싫음 나중에 다시 꺼내기">
       <div class="stage w"><div class="row g8">
 <span class="nd col" style="width:70px"><i class="ico file"></i>작업 중<small>고친 파일 3개</small></span>
 <div class="col g8"><span class="ar sub" style="--len:46px"><b>stash</b></span><span class="ar l" style="--len:46px"><b>pop</b></span></div>
@@ -346,7 +346,7 @@
         <p>커밋하기 애매한 작업을 서랍에 잠깐 넣어 두기.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="reflog" data-k="reflog 리플로그 복구 지운 커밋 되살리기 HEAD 기록 실수 복구 실수로 hard 되돌리기 삭제 사라진 찾기 헤드 이력">
+    <figure class="fig" id="reflog" data-k="reflog 리플로그 복구 지운 커밋 되살리기 HEAD 기록 실수 복구 reset hard 되돌리기 브랜치 삭제 사라진 작업 찾기 헤드 이동 이력">
       <div class="stage w"><div class="term" style="width:260px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> reflog</span><span class="l"><span class="tk-v">0d8e6f1</span> HEAD@{0}: reset: moving to HEAD~2</span><span class="l"><span class="hl-t">a7d9e01</span> HEAD@{1}: commit: 결제 화면</span><span class="l"><span class="tk-v">5e2c4b8</span> HEAD@{2}: commit: 장바구니</span><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> branch rescue <span class="hl">a7d9e01</span></span></div></div></div>
       <figcaption>
         <h3>Reflog<small>참조 기록 · 복구 생명줄</small></h3>
@@ -360,7 +360,7 @@
 <section class="sec" id="remotes">
   <header class="sec-h"><h2 data-short="원격·협업">원격과 협업</h2><p>내 컴퓨터의 저장소와 GitHub의 저장소 사이를 오가는 말들.</p></header>
   <div class="figs l">
-    <figure class="fig" id="remote" data-k="원격 저장소 remote origin 깃허브 GitHub 원격 서버 저장소 주소 연결 뭐야 add 확인">
+    <figure class="fig" id="remote" data-k="원격 저장소 remote origin 깃허브 GitHub 원격 서버 저장소 주소 연결 확인 이름 뭐야">
       <div class="stage w"><div class="row g8" style="justify-content:center">
 <div class="grp" style="width:110px"><span class="gl">내 컴퓨터</span><div class="col g4" style="align-items:center"><span class="nd col" style="width:84px"><i class="ico folder sm"></i>로컬 저장소<small>~/app/.git</small></span></div></div>
 <div class="col g8"><span class="ar" style="--len:44px"><b>push</b></span><span class="ar l" style="--len:44px"><b>fetch</b></span></div>
@@ -371,14 +371,14 @@
         <p>인터넷에 있는 저장소. 기본 이름이 origin이에요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="tracking-branch" data-k="원격 추적 브랜치 origin/main 업스트림 upstream ahead behind 앞서 있음 로컬과 차이 뒤처짐 메시지 your is 연결된 동기화 상태">
+    <figure class="fig" id="tracking-branch" data-k="원격 추적 브랜치 origin/main 업스트림 upstream ahead behind 앞서 있음 로컬과 차이 뒤처짐 메시지 연결된 동기화 상태">
       <div class="stage w"><svg class="dv-g" viewBox="0 0 284 150" width="284" height="150" aria-hidden="true"><line class="dv-e" x1="30" y1="96" x2="85" y2="96"/><line class="dv-e" x1="85" y1="96" x2="140" y2="96"/><line class="dv-e" x1="140" y1="96" x2="195" y2="96"/><circle class="dv-n" cx="30" cy="96" r="6.5"/><circle class="dv-n" cx="85" cy="96" r="6.5"/><circle class="dv-n" cx="140" cy="96" r="6.5"/><circle class="dv-n" cx="195" cy="96" r="6.5"/><g class="dv-rs sub"><rect x="50.3" y="54.5" width="69.4" height="15" rx="4"/><text x="85" y="65">origin/main</text></g><g class="dv-rb"><rect x="179.2" y="54.5" width="31.6" height="15" rx="4"/><text x="195" y="65">main</text></g><text class="dv-gt" x="140" y="128" style="text-anchor:middle">ahead 2 · 아직 안 올린 커밋 2개</text><line class="dv-es" x1="85" y1="70" x2="85" y2="88"/></svg></div>
       <figcaption>
         <h3>Remote-tracking branch<small>원격 추적 브랜치 · upstream</small></h3>
         <p>마지막으로 받아 온 원격의 위치. ahead·behind의 기준.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="fetch" data-k="git fetch 페치 받아오기만 확인만 원격 변경 가져오기 병합 안 함 상태 합치지 않고 파일은 있는지 안전하게 내려받기 미리보기">
+    <figure class="fig" id="fetch" data-k="git fetch 페치 받아오기만 확인만 원격 변경 가져오기 병합 안 함 합치지 않고 내 파일은 그대로 새 커밋 있는지 보기 안전하게 내려받기 미리보기">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center">
 <span class="nd col db" style="width:62px">GitHub<small>origin</small></span>
 <span class="ar sub" style="--len:40px"><b>fetch</b></span>
@@ -391,7 +391,7 @@
         <p>원격의 새 커밋을 받아만 둬요. 내 작업은 그대로.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="pull" data-k="git pull 풀 받아서 합치기 최신으로 업데이트 fetch merge rebase fast-forward 받기 동료 가져오기 깃허브에서 내려받아 합침 했더니 충돌">
+    <figure class="fig" id="pull" data-k="git pull 풀 받아서 합치기 최신으로 업데이트 fetch merge rebase fast-forward 코드 받기 동료 작업 가져오기 깃허브에서 내려받아 합침 충돌">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center">
 <span class="nd col db" style="width:62px">GitHub<small>origin</small></span>
 <span class="ar sub" style="--len:40px"><b>fetch</b></span>
@@ -405,7 +405,7 @@
         <div class="detail"><p><code>fetch</code>로 가져온 뒤, 두 브랜치가 갈라졌다면 설정이나 옵션에 따라 <a href="#merge-commit">merge</a>하거나 <a href="#rebase">rebase</a>해요. <code>--ff-only</code>는 갈라진 경우 멈춰요.</p></div>
       </figcaption>
     </figure>
-    <figure class="fig" id="push" data-k="git push 푸시 올리기 업로드 원격에 보내기 깃허브에 반영 rejected 에러 non-fast-forward 공유하기 upstream">
+    <figure class="fig" id="push" data-k="git push 푸시 올리기 업로드 원격에 보내기 깃허브에 반영 rejected 에러 non-fast-forward 코드 공유하기 upstream 설정">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center">
 <span class="nd col db" style="width:62px">GitHub<small>origin</small></span>
 <span style="width:40px"></span>
@@ -418,14 +418,14 @@
         <p>내 커밋을 원격 저장소로 보내요.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="force-push" data-k="강제 푸시 force push --force 덮어쓰기 위험 동료 커밋 사라짐 force-with-lease 이력으로 rejected 해결 리베이스 팀원 작업 날아감 강제로 올리기 쓰면 덮어씌우기">
+    <figure class="fig" id="force-push" data-k="강제 푸시 force push --force 덮어쓰기 위험 동료 커밋 사라짐 force-with-lease rejected 해결 팀원 작업 날아감 강제로 올리기 쓰면 안 됨 덮어씌우기 리베이스">
       <div class="stage w"><div class="col g8"><div class="term" style="width:262px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> push <span class="hl-f">--force</span></span><span class="l"> + 9c3d0e1...3f2a1c9 <span class="tk-e">(forced update)</span></span></div></div><div class="row g8" style="justify-content:center"><span class="pkt">동료 커밋 2개</span><span class="tx s b" style="color:var(--red)">원격에서 사라짐</span><span class="tx s mute">→ --force-with-lease</span></div></div></div>
       <figcaption>
         <h3>Force push<small>강제 푸시</small></h3>
         <p>원격 이력을 내 것으로 덮어써요. 공유 브랜치에선 금지.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="fork" data-k="포크 fork 남의 저장소 복사 내 계정으로 기여 오픈소스 것으로 건드리지 않고 복제 깃허브로 가져오기">
+    <figure class="fig" id="fork" data-k="포크 fork 남의 저장소 복사 내 계정으로 기여 오픈소스 원본 건드리지 않고 복제 깃허브로 가져오기">
       <div class="stage w"><div class="col g4" style="align-items:center">
 <div class="row g0">
 <span class="nd col" style="width:84px">원본 저장소<small>acme/app</small></span>
@@ -440,7 +440,7 @@
         <p>GitHub에서 남의 저장소를 내 계정으로 복사. 오픈소스 기여의 시작.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="clone" data-k="클론 clone 내려받기 저장소 복제 다운로드 git clone 깃허브 프로젝트 통째로 복사 처음 주소로 로컬로 가져오기">
+    <figure class="fig" id="clone" data-k="클론 clone 내려받기 저장소 복제 다운로드 git clone 깃허브 프로젝트 통째로 복사 처음 코드 주소로 로컬로 가져오기">
       <div class="stage w"><div class="col g4" style="align-items:center">
 <div class="row g0">
 <span class="nd col" style="width:84px">원본 저장소<small>acme/app</small></span>
@@ -455,7 +455,7 @@
         <p>원격 저장소를 이력째 내 컴퓨터로 복제.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="pull-request" data-k="풀 리퀘스트 PR pull request 머지 리퀘스트 MR 코드 리뷰 병합 요청 달라고 받기 깃허브 올리기 검토 만들기">
+    <figure class="fig" id="pull-request" data-k="풀 리퀘스트 PR pull request 머지 리퀘스트 MR 코드 리뷰 병합 요청 합쳐 달라고 팀 검토 깃허브">
       <div class="stage w"><div class="m p col g4" style="width:262px;padding:9px 10px">
 <div class="row g4"><span class="badge g"><i class="ico zap xs"></i>Open</span><b class="tx b">로그인 페이지 추가</b><span class="tx mute">#42</span></div>
 <div class="row g4 hl" style="padding:2px 4px;border-radius:5px"><span class="pkt">main</span><span class="ar l" style="--len:20px"></span><span class="pkt k">feature/login</span><span class="tx s mute">커밋 3개</span></div>
@@ -468,7 +468,7 @@
         <p>내 브랜치를 main에 합쳐 달라는 요청. 리뷰·검사 뒤 병합.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="worktree" data-k="워크트리 worktree 작업 트리 여러 브랜치 동시에 폴더 따로 병렬 에이전트 바꾸지 않고 체크아웃 같은 다른 전환 없이">
+    <figure class="fig" id="worktree" data-k="워크트리 worktree 작업 트리 여러 브랜치 동시에 폴더 따로 병렬 에이전트 바꾸지 않고 두 개 체크아웃 AI 전환 없이">
       <div class="stage w"><div class="col g4" style="align-items:center">
 <span class="nd db col" style="width:96px">.git<small>저장소 하나</small></span>
 <div class="row g14" style="align-items:flex-start">
@@ -499,14 +499,14 @@
         <p>종류/짧은-설명. 소문자와 하이픈으로.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="conventional-commits" data-k="커밋 메시지 규칙 conventional commits feat fix chore docs refactor 커밋 컨벤션 어떻게 쓰는지 문구 자동 버전 올리기 생성 앞머리">
+    <figure class="fig" id="conventional-commits" data-k="커밋 메시지 규칙 conventional commits feat fix chore docs refactor 커밋 컨벤션 어떻게 쓰는지 문구 자동 버전 올리기 변경 로그 자동 생성 앞머리">
       <div class="stage w"><div class="term" style="width:262px"><div class="tb">git log --oneline</div><div class="bd"><span class="l"><span class="tk-v">3f2a1c9</span> <span class="hl-t">feat:</span> 로그인 페이지 추가</span><span class="l"><span class="tk-v">8b41d07</span> <span class="hl-t">fix:</span> 헤더 겹침 수정</span><span class="l"><span class="tk-v">c09e5aa</span> <span class="hl-t">docs:</span> 설치 방법 추가</span><span class="l"><span class="tk-v">5e2c4b8</span> <span class="hl-t">refactor(auth):</span> 토큰 로직 분리</span><span class="l"><span class="tk-v">0d8e6f1</span> <span class="hl-t">feat!:</span> API v2로 변경</span></div></div></div>
       <figcaption>
         <h3>Conventional Commits<small>커밋 메시지 규칙</small></h3>
         <p>feat: · fix:처럼 종류를 앞에. !는 호환성이 깨지는 변경.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="git-blame" data-k="git blame 블레임 누가 고쳤는지 줄별 작성자 annotate 변경 이력 썼나 책임자 찾기 확인 바뀌었나 사람 범인">
+    <figure class="fig" id="git-blame" data-k="git blame 블레임 누가 고쳤는지 줄별 작성자 annotate 변경 이력 썼나 책임자 찾기 언제 바뀌었나 사람 이름 범인 찾기">
       <div class="stage w"><div class="cw dv-blm" style="width:262px"><div class="tb">git blame — cart.js</div><div class="bd">
 <span class="cl"><span class="dv-bl hl-t">민지 · 3일 전</span><i>21</i><span class="tk-k">const</span> total = sum(items);</span>
 <span class="cl"><span class="dv-bl">준호 · 2주 전</span><i>22</i><span class="tk-k">if</span> (total &gt; <span class="tk-n">50000</span>)</span>
