@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cheatsheets.euiyun.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ai/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ai/agents</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ai/llm</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ai/workflow</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/data/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/data/formats</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/data/regex</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/data/regex</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/data/sql</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/data/structures</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/dev/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/dev/devtools</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/dev/editor</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/dev/git</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/dev/terminal</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/dev/git</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/dev/terminal</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ui-ux/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/code</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/code</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/ui-ux/components</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/foundations</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/layouts</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/patterns</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/principles</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/prompts</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/ui-ux/styles</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/foundations</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/layouts</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/patterns</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/principles</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/prompts</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/ui-ux/styles</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/web/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/web/architecture</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/web/deploy</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cheatsheets.euiyun.com/web/http</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://cheatsheets.euiyun.com/web/http</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cheatsheets.euiyun.com/web/rendering</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
