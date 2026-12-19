@@ -59,7 +59,7 @@
 <header class="page-hero">
   <span class="eyebrow">01 · 컴포넌트 사전</span>
   <h1>UI 컴포넌트</h1>
-  <p>주황색으로 표시된 부분이 카드의 이름이에요. 그림은 그 자리에서 눌러 볼 수 있어요.</p>
+  <p>그림 속 버튼을 직접 눌러 보세요. 카드 제목을 누르면 이름이 복사돼요.</p>
   <div class="stats" id="pageStats"></div>
 </header>
 
@@ -171,6 +171,7 @@
       <figcaption>
         <h3>Floating Action Button<small>FAB · 플로팅 액션 버튼</small></h3>
         <p>화면 위에 떠 있는 원형 주요 버튼. 모바일 “새 글 쓰기”.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “모바일 목록 오른쪽 아래에 새 글 작성용 FAB를 두고 마지막 글을 가리지 않도록 여백을 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -203,6 +204,7 @@
       <figcaption>
         <h3>Loading button<small>로딩 버튼 · Disabled button</small></h3>
         <p>처리 중엔 스피너 + 비활성으로 중복 클릭 방지.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “저장 중에는 Loading button의 너비를 유지하고, 진행 표시와 함께 중복 제출을 막아 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -242,6 +244,7 @@
       <figcaption>
         <h3>Inline error<small>인라인 에러 · Validation message</small></h3>
         <p>필드 바로 아래 빨간 테두리 + 무엇을 고칠지.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “이메일 형식이 틀리면 입력칸 아래에 Input error로 올바른 예시를 보여 줘. 입력한 값은 유지해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -305,6 +308,7 @@
       <figcaption>
         <h3>Combobox<small>콤보박스 · Autocomplete</small></h3>
         <p>타이핑하면 후보가 좁혀지는 선택창. 옵션이 많을 때.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “도시 검색에 Combobox를 써 줘. 입력에 따라 후보를 좁히고 방향키와 Enter로 선택하게 해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -367,6 +371,7 @@
       <figcaption>
         <h3>Switch<small>스위치 · Toggle</small></h3>
         <p>누르는 즉시 적용되는 켜기/끄기. 설정 화면.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “알림 설정에 Switch를 넣어 줘. 변경 즉시 저장하고 실패하면 이전 값으로 돌려줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -459,6 +464,7 @@
       <figcaption>
         <h3>Date range picker<small>기간 선택</small></h3>
         <p>시작일과 종료일을 한 달력에서. 숙박·리포트 기간.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “숙박 날짜는 Date range picker 하나에서 선택하게 해 줘. 체크인과 체크아웃 사이를 색으로 연결해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -839,7 +845,7 @@
       <figcaption>
         <h3>Tabs<small>탭 · Underline tabs · Pill tabs</small></h3>
         <p>같은 맥락의 다른 패널 전환. 2~7개, 페이지 이동용 남용 금지.</p>
-        <div class="detail"><ul><li>같은 객체의 하위 보기(개요 · 활동 · 설정)</li><li>모바일에선 가로 스크롤 탭 또는 select로</li><li>키보드 ←→ 이동, <code>role="tablist"</code> · <code>aria-selected</code></li><li>보기 방식 2~5개 중 하나 고르기는 Segmented control</li></ul></div>
+        <div class="detail"><ul><li>같은 객체의 하위 보기(개요 · 활동 · 설정)</li><li>모바일에선 가로 스크롤 탭 또는 select로</li><li>키보드 ←→ 이동, <code>role="tablist"</code> · <code>aria-selected</code></li><li>보기 방식 2~5개 중 하나 고르기는 Segmented control</li></ul><div class="say"><b>AI에게:</b> “상품 상세에 설명, 리뷰, 문의 Tabs를 만들고 활성 탭에 밑줄을 표시해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -861,7 +867,7 @@
       <figcaption>
         <h3>Breadcrumb<small>브레드크럼 · 이동 경로</small></h3>
         <p>계층 속 현재 위치. 마지막(현재) 항목은 링크가 아니에요.</p>
-        <div class="detail"><ul><li>3단계 이상 깊은 구조: 쇼핑몰 카테고리, 문서, 파일</li><li>주 내비게이션의 대체가 아니라 보조</li><li><code>&lt;nav aria-label="breadcrumb"&gt;</code>, 현재 항목 <code>aria-current="page"</code></li></ul></div>
+        <div class="detail"><ul><li>3단계 이상 깊은 구조: 쇼핑몰 카테고리, 문서, 파일</li><li>주 내비게이션의 대체가 아니라 보조</li><li><code>&lt;nav aria-label="breadcrumb"&gt;</code>, 현재 항목 <code>aria-current="page"</code></li></ul><div class="say"><b>AI에게:</b> “페이지 제목 위에 상위 폴더로 이동할 수 있는 Breadcrumb을 추가하고 현재 폴더는 링크 없이 표시해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -884,7 +890,7 @@
       <figcaption>
         <h3>Pagination<small>페이지네이션</small></h3>
         <p>번호로 페이지 이동. 위치를 기억해야 하는 목록·검색 결과.</p>
-        <div class="detail"><ul><li>검색 결과, 관리자 테이블처럼 “3페이지에 있던 그거”를 다시 찾는 목록</li><li>현재 페이지 · 전체 개수 표시, 번호는 URL에(<code>?page=2</code>)</li><li>모바일은 이전/다음 + “2 / 12”로 단순하게</li></ul></div>
+        <div class="detail"><ul><li>검색 결과, 관리자 테이블처럼 “3페이지에 있던 그거”를 다시 찾는 목록</li><li>현재 페이지 · 전체 개수 표시, 번호는 URL에(<code>?page=2</code>)</li><li>모바일은 이전/다음 + “2 / 12”로 단순하게</li></ul><div class="say"><b>AI에게:</b> “검색 결과를 20개씩 나누고 하단에 Pagination을 넣어 줘. 페이지 번호와 필터를 URL에 유지해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -939,7 +945,7 @@
       <figcaption>
         <h3>Stepper<small>스테퍼 · Wizard · 단계 표시</small></h3>
         <p>여러 단계 흐름에서 지금 위치. 단계는 3~5개.</p>
-        <div class="detail"><ul><li>가입 · 결제 · 설정 마법사</li><li>“2 / 3 단계”처럼 남은 양이 보이면 이탈이 줄어요(목표 기울기 효과)</li><li>완료 단계는 체크, 뒤로 가도 입력값 유지</li><li>마지막엔 확인(Review) 단계</li></ul></div>
+        <div class="detail"><ul><li>가입 · 결제 · 설정 마법사</li><li>“2 / 3 단계”처럼 남은 양이 보이면 이탈이 줄어요(목표 기울기 효과)</li><li>완료 단계는 체크, 뒤로 가도 입력값 유지</li><li>마지막엔 확인(Review) 단계</li></ul><div class="say"><b>AI에게:</b> “결제 화면 상단에 배송, 결제, 확인 순서의 Stepper를 두고 완료한 단계로 돌아가도 입력값을 유지해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -994,7 +1000,7 @@
       <figcaption>
         <h3>Command palette<small>커맨드 팔레트 · ⌘K</small></h3>
         <p><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd>로 여는 검색 + 명령 창. 파워유저 도구.</p>
-        <div class="detail"><ul><li>Linear, Vercel, Raycast, GitHub 스타일. React 라이브러리 <code>cmdk</code></li><li>그룹(이동 · 작업) + 단축키 표시 + 최근 항목</li><li>보조 수단 — 발견성이 낮으니 주 메뉴를 대신하지 않기</li><li>이 사이트에도 있어요: <kbd>Ctrl</kbd>+<kbd>K</kbd></li></ul></div>
+        <div class="detail"><ul><li>Linear, Vercel, Raycast, GitHub 스타일. React 라이브러리 <code>cmdk</code></li><li>그룹(이동 · 작업) + 단축키 표시 + 최근 항목</li><li>보조 수단 — 발견성이 낮으니 주 메뉴를 대신하지 않기</li><li>이 사이트에도 있어요: <kbd>Ctrl</kbd>+<kbd>K</kbd></li></ul><div class="say"><b>AI에게:</b> “⌘K나 Ctrl+K로 Command palette를 열고, 방향키로 명령을 골라 Enter로 실행할 수 있게 해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1086,7 +1092,7 @@
       <figcaption>
         <h3>Alert dialog<small>확인 대화상자 · Confirm dialog</small></h3>
         <p>되돌릴 수 없는 행동 직전의 확인. 버튼은 [확인] 대신 동사로.</p>
-        <div class="detail"><ul><li>버튼만 읽어도 결과를 알 수 있게: [프로젝트 삭제] [유지하기]</li><li>“정말 삭제할까요?”는 습관적으로 누르게 돼요 — 되돌릴 수 있으면 Undo 토스트가 더 빠르고 안전</li><li>계정 삭제처럼 영구적이면 이름을 직접 입력하게 해서 마찰 추가</li><li><code>role="alertdialog"</code>, 기본 포커스는 안전한 버튼</li></ul></div>
+        <div class="detail"><ul><li>버튼만 읽어도 결과를 알 수 있게: [프로젝트 삭제] [유지하기]</li><li>“정말 삭제할까요?”는 습관적으로 누르게 돼요 — 되돌릴 수 있으면 Undo 토스트가 더 빠르고 안전</li><li>계정 삭제처럼 영구적이면 이름을 직접 입력하게 해서 마찰 추가</li><li><code>role="alertdialog"</code>, 기본 포커스는 안전한 버튼</li></ul><div class="say"><b>AI에게:</b> “프로젝트 삭제 전에 이름과 삭제 범위를 Alert dialog로 확인해 줘. 처음에는 취소 버튼에 포커스를 둬.”</div></div>
       </figcaption>
     </figure>
 
@@ -1137,11 +1143,11 @@
       <figcaption>
         <h3>Side sheet<small>사이드 시트 · Drawer · Slide-over</small></h3>
         <p>화면 옆에서 미끄러져 나오는 패널. 상세 보기·필터·편집.</p>
-        <div class="detail"><ul><li>원래 화면의 맥락을 유지한 채 작업할 때</li><li>폭 320~480px, 모바일에선 전체 폭 또는 바텀 시트</li><li>오른쪽에서 열렸으면 오른쪽으로 닫히기(방향 일관성)</li></ul></div>
+        <div class="detail"><ul><li>원래 화면의 맥락을 유지한 채 작업할 때</li><li>폭 320~480px, 모바일에선 전체 폭 또는 바텀 시트</li><li>오른쪽에서 열렸으면 오른쪽으로 닫히기(방향 일관성)</li></ul><div class="say"><b>AI에게:</b> “목록 오른쪽에 필터용 Side sheet를 열어 줘. 적용하면 목록을 갱신하고 필터 버튼으로 포커스를 돌려줘.”</div></div>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="bottom-sheet" data-k="바텀 시트 bottom sheet 아래서 올라오는 창 하단 시트 모바일 팝업 공유 시트 share sheet 손잡이 grabber 하단 패널">
+    <figure class="fig" id="bottom-sheet" data-k="바텀 시트 bottom sheet 아래서 올라오는 창 하단 시트 모바일 팝업 공유 시트 share sheet 손잡이 grabber 하단 패널 밑에서 올라오는 창 아래에서 올라오는 창 아래에서 뜨는 창 밑에서 나오는 메뉴 밑에서 올라오는 팝업">
       <div class="stage">
         <div class="cpa-ph b">
           <div class="col g4" style="padding:10px 12px"><span class="img" style="height:40px"></span><span class="ln t" style="--w:70%"></span><span class="ln s" style="--w:90%"></span><span class="ln s" style="--w:56%"></span></div>
@@ -1164,7 +1170,7 @@
       <figcaption>
         <h3>Bottom sheet<small>바텀 시트 · Share sheet</small></h3>
         <p>화면 아래에서 올라오는 패널. 모바일의 공유·옵션·필터.</p>
-        <div class="detail"><ul><li>위쪽 손잡이(grabber)로 끌어 높이를 바꾸거나 내려서 닫기</li><li>엄지가 닿는 곳이라 모바일에서 모달보다 편해요</li><li>뒤에 스크림, 바깥 탭으로 닫기</li></ul></div>
+        <div class="detail"><ul><li>위쪽 손잡이(grabber)로 끌어 높이를 바꾸거나 내려서 닫기</li><li>엄지가 닿는 곳이라 모바일에서 모달보다 편해요</li><li>뒤에 스크림, 바깥 탭으로 닫기</li></ul><div class="say"><b>AI에게:</b> “공유 버튼을 누르면 Bottom sheet를 열고, 링크 복사와 메시지 전송을 보여 줘. 아래로 쓸어내리면 닫히게 해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1206,7 +1212,7 @@
       <figcaption>
         <h3>Popover<small>팝오버</small></h3>
         <p>버튼을 누르면 옆에 열리는 작은 패널. 버튼·폼도 담아요.</p>
-        <div class="detail"><ul><li>Tooltip은 글자만(hover), Popover는 클릭 + 조작 가능</li><li>바깥 클릭·Esc로 닫기, 트리거에 <code>aria-expanded</code></li><li>화면 끝에서 자동으로 위치 뒤집기(Floating UI)</li></ul></div>
+        <div class="detail"><ul><li>Tooltip은 글자만(hover), Popover는 클릭 + 조작 가능</li><li>바깥 클릭·Esc로 닫기, 트리거에 <code>aria-expanded</code></li><li>화면 끝에서 자동으로 위치 뒤집기(Floating UI)</li></ul><div class="say"><b>AI에게:</b> “공유 버튼 바로 아래에 링크 복사와 공개 범위를 담은 Popover를 띄워 줘. 바깥을 누르거나 Esc를 누르면 닫아 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1225,7 +1231,7 @@
       <figcaption>
         <h3>Tooltip<small>툴팁</small></h3>
         <p>마우스를 올리면 뜨는 짧은 설명. 글자만, 모바일에선 없어요.</p>
-        <div class="detail"><ul><li>아이콘 버튼의 이름 · 단축키 설명에 딱</li><li>안에 링크·버튼 넣지 않기(그건 Popover)</li><li>300~500ms 지연 후 표시, 키보드 포커스에도 표시</li><li>중요한 정보를 툴팁에만 숨기지 않기</li></ul></div>
+        <div class="detail"><ul><li>아이콘 버튼의 이름 · 단축키 설명에 딱</li><li>안에 링크·버튼 넣지 않기(그건 Popover)</li><li>300~500ms 지연 후 표시, 키보드 포커스에도 표시</li><li>중요한 정보를 툴팁에만 숨기지 않기</li></ul><div class="say"><b>AI에게:</b> “아이콘에 마우스를 올리거나 키보드 포커스를 주면 기능 이름과 단축키를 Tooltip으로 보여 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1264,7 +1270,7 @@
       <figcaption>
         <h3>Dropdown menu<small>드롭다운 메뉴 · Kebab ⋮ · Meatball ⋯</small></h3>
         <p>버튼을 누르면 나오는 행동 목록. 위험한 항목은 맨 아래 빨강.</p>
-        <div class="detail"><ul><li>세로 점 ⋮ = Kebab, 가로 점 ⋯ = Meatball 아이콘</li><li>관련 항목끼리 구분선, 단축키는 오른쪽에</li><li>값을 고르는 건 Select, 행동을 고르는 건 Dropdown menu</li><li>키보드 ↑↓ 이동, Esc 닫기</li></ul></div>
+        <div class="detail"><ul><li>세로 점 ⋮ = Kebab, 가로 점 ⋯ = Meatball 아이콘</li><li>관련 항목끼리 구분선, 단축키는 오른쪽에</li><li>값을 고르는 건 Select, 행동을 고르는 건 Dropdown menu</li><li>키보드 ↑↓ 이동, Esc 닫기</li></ul><div class="say"><b>AI에게:</b> “항목 옆 더보기 버튼에 이름 변경, 복제, 삭제를 담은 Dropdown menu를 붙여 줘. 삭제는 구분선 아래에 둬.”</div></div>
       </figcaption>
     </figure>
 
@@ -1295,7 +1301,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="toast" data-k="토스트 toast snackbar 스낵바 알림 메시지 잠깐 뜨는 알림 실행 취소 undo 저장됨 notification 하단 알림 팝업 메시지">
+    <figure class="fig" id="toast" data-k="토스트 toast snackbar 스낵바 알림 메시지 잠깐 뜨는 알림 실행 취소 undo 저장됨 notification 하단 알림 팝업 메시지 저장하면 잠깐 뜨는 알림">
       <div class="stage">
         <div class="scr" style="height:150px">
           <div class="body">
@@ -1505,7 +1511,7 @@
       <figcaption>
         <h3>Progress bar<small>진행 막대 · Determinate · Indeterminate</small></h3>
         <p>진행률을 알면 % 막대, 모르면 왔다 갔다 하는 막대.</p>
-        <div class="detail"><ul><li>업로드 · 설치처럼 양을 아는 작업은 Determinate(62%)</li><li>얼마나 걸릴지 모르면 Indeterminate</li><li>10초 이상이면 진행률 + 남은 시간 + 백그라운드 처리 + 취소</li></ul></div>
+        <div class="detail"><ul><li>업로드 · 설치처럼 양을 아는 작업은 Determinate(62%)</li><li>얼마나 걸릴지 모르면 Indeterminate</li><li>10초 이상이면 진행률 + 남은 시간 + 백그라운드 처리 + 취소</li></ul><div class="say"><b>AI에게:</b> “업로드 진행률을 Progress bar와 퍼센트로 함께 보여 줘. 완료되면 파일 이름 옆에 체크 표시를 붙여 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1530,7 +1536,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="skeleton" data-k="스켈레톤 skeleton 스켈레톤 로딩 shimmer 쉬머 회색 자리표시자 placeholder loading 로딩 화면 뼈대 skeleton screen">
+    <figure class="fig" id="skeleton" data-k="스켈레톤 skeleton 스켈레톤 로딩 shimmer 쉬머 회색 자리표시자 placeholder loading 로딩 화면 뼈대 skeleton screen 로딩 중 회색 박스">
       <div class="stage">
         <div class="m col g8 hl" style="width:172px;padding:10px;border-radius:8px">
           <div class="row g8"><span class="skel" style="width:28px;height:28px;border-radius:50%;flex:none"></span><span class="col g4 grow"><span class="skel" style="height:7px;width:70%"></span><span class="skel" style="height:6px;width:45%"></span></span></div>
@@ -1557,7 +1563,7 @@
       <figcaption>
         <h3>Empty state<small>빈 상태 · Zero state</small></h3>
         <p>데이터가 없을 때: 무슨 상황인지 + 다음 행동 버튼.</p>
-        <div class="detail"><ul><li>“데이터 없음” 한 줄은 최악 — 이유와 첫 행동을 안내</li><li>검색 0건이면 철자 확인 · 필터 해제 · 추천 제안</li><li>첫 사용 빈 화면은 온보딩 기회(예시 데이터, 가이드 링크)</li></ul></div>
+        <div class="detail"><ul><li>“데이터 없음” 한 줄은 최악 — 이유와 첫 행동을 안내</li><li>검색 0건이면 철자 확인 · 필터 해제 · 추천 제안</li><li>첫 사용 빈 화면은 온보딩 기회(예시 데이터, 가이드 링크)</li></ul><div class="say"><b>AI에게:</b> “검색 결과가 없을 때 Empty state에 검색어와 필터 초기화 버튼을 보여 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1913,7 +1919,7 @@
       <figcaption>
         <h3>Accordion<small>아코디언 · Collapsible</small></h3>
         <p>제목을 눌러 펼치고 접기. FAQ, 설정 그룹, 모바일 필터.</p>
-        <div class="detail"><ul><li>HTML <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>로 JS 없이 구현 가능</li><li>여러 개 동시에 열기 vs 하나만 열기(single) 정하기</li><li>펼침 표시: 화살표 회전 또는 + / −</li></ul></div>
+        <div class="detail"><ul><li>HTML <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>로 JS 없이 구현 가능</li><li>여러 개 동시에 열기 vs 하나만 열기(single) 정하기</li><li>펼침 표시: 화살표 회전 또는 + / −</li></ul><div class="say"><b>AI에게:</b> “FAQ를 Accordion으로 만들어 줘. 질문을 누르면 답변이 펼쳐지고 여러 답변을 동시에 볼 수 있게 해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -1983,7 +1989,7 @@
       <figcaption>
         <h3>Carousel<small>캐러셀 · Slider · Peek</small></h3>
         <p>옆으로 넘기는 콘텐츠. 다음 장이 살짝 보이게(peek).</p>
-        <div class="detail"><ul><li>메인 히어로 자동 캐러셀은 비추 — 2번째 슬라이드부터 거의 안 봄</li><li>쓴다면 자동재생 끄기, 다음 카드 일부 보이기(peek), <code>scroll-snap</code></li><li>점(dots)은 위치 표시, 화살표는 데스크톱용</li></ul></div>
+        <div class="detail"><ul><li>메인 히어로 자동 캐러셀은 비추 — 2번째 슬라이드부터 거의 안 봄</li><li>쓴다면 자동재생 끄기, 다음 카드 일부 보이기(peek), <code>scroll-snap</code></li><li>점(dots)은 위치 표시, 화살표는 데스크톱용</li></ul><div class="say"><b>AI에게:</b> “상품 사진을 Carousel로 보여 줘. 좌우로 밀거나 화살표로 넘기고 현재 사진 번호도 표시해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -2274,7 +2280,7 @@
       <figcaption>
         <h3>Sticky CTA bar<small>하단 고정 구매 바 · Sticky footer bar</small></h3>
         <p>스크롤해도 바닥에 붙어 있는 주요 버튼. 모바일 상품 상세.</p>
-        <div class="detail"><ul><li>홈바 영역: <code>padding-bottom: env(safe-area-inset-bottom)</code></li><li>키보드가 올라와도 가리지 않게</li><li>엄지가 닿는 아래쪽이 주요 행동 자리</li></ul></div>
+        <div class="detail"><ul><li>홈바 영역: <code>padding-bottom: env(safe-area-inset-bottom)</code></li><li>키보드가 올라와도 가리지 않게</li><li>엄지가 닿는 아래쪽이 주요 행동 자리</li></ul><div class="say"><b>AI에게:</b> “모바일 구매 버튼을 화면 하단에 Sticky CTA로 고정하고 마지막 콘텐츠가 가리지 않게 해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -2413,7 +2419,7 @@
       <figcaption>
         <h3>Hero<small>히어로 섹션 · Above the fold</small></h3>
         <p>첫 화면의 큰 제목 · 설명 · CTA 1~2개 · 제품 이미지.</p>
-        <div class="detail"><ul><li><b>헤드라인</b>: 무엇을 + 누구에게 + 어떤 결과. 10단어 이내, “기능”보다 “결과”</li><li><b>서브헤드</b>: 어떻게 가능한지 1~2문장</li><li><b>Primary CTA</b>: 구체적 동사 “무료로 시작하기” (✗ “제출”) · <b>Secondary</b>: “데모 보기”</li><li><b>Risk reducer</b>: “카드 등록 없음 · 2분 설정”</li><li><b>비주얼</b>: 실제 제품 스크린샷 &gt; 추상 일러스트</li></ul><div class="dd"><div class="dont"><b>DON’T</b>혁신적인 AI 기반 올인원 플랫폼</div><div class="do"><b>DO</b>회의록을 5분 만에 정리된 할 일로</div></div></div>
+        <div class="detail"><ul><li><b>헤드라인</b>: 무엇을 + 누구에게 + 어떤 결과. 10단어 이내, “기능”보다 “결과”</li><li><b>서브헤드</b>: 어떻게 가능한지 1~2문장</li><li><b>Primary CTA</b>: 구체적 동사 “무료로 시작하기” (✗ “제출”) · <b>Secondary</b>: “데모 보기”</li><li><b>Risk reducer</b>: “카드 등록 없음 · 2분 설정”</li><li><b>비주얼</b>: 실제 제품 스크린샷 &gt; 추상 일러스트</li></ul><div class="dd"><div class="dont"><b>DON’T</b>혁신적인 AI 기반 올인원 플랫폼</div><div class="do"><b>DO</b>회의록을 5분 만에 정리된 할 일로</div></div><div class="say"><b>AI에게:</b> “첫 화면의 Hero에 핵심 혜택 한 줄, 짧은 설명과 무료로 시작하기 버튼을 배치해 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -2697,7 +2703,7 @@
       <figcaption>
         <h3>Streaming response<small>스트리밍 응답 · Stop button · Typing indicator</small></h3>
         <p>답이 한 글자씩 흘러나오고, 전송 버튼은 ■ 중지로.</p>
-        <div class="detail"><ul><li>생성 중엔 전송 버튼 → <b>Stop</b> 버튼</li><li>답이 오기 전엔 점 세 개(typing indicator) 또는 “생각 중…”</li><li>실패하면 입력을 보존하고 “다시 시도”</li></ul></div>
+        <div class="detail"><ul><li>생성 중엔 전송 버튼 → <b>Stop</b> 버튼</li><li>답이 오기 전엔 점 세 개(typing indicator) 또는 “생각 중…”</li><li>실패하면 입력을 보존하고 “다시 시도”</li></ul><div class="say"><b>AI에게:</b> “AI 답변은 Streaming response로 바로 보여 줘. 사용자가 위로 스크롤하면 자동 스크롤을 멈춰 줘.”</div></div>
       </figcaption>
     </figure>
 

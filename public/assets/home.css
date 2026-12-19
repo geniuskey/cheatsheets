@@ -30,15 +30,10 @@
 .section-title button{display:flex;align-items:center;gap:6px;font:600 14px var(--font);color:var(--text-2);padding:8px 0 8px 8px;background:none;border:0;cursor:pointer}
 .section-title button:hover,.section-title button[aria-expanded="true"]{color:var(--accent-ink)}
 .topics,#contents:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-[data-topic="ui-ux"]{--tint:#ffe2d6}
-[data-topic="dev"]{--tint:#e9e2ff}
-[data-topic="web"]{--tint:#dcefff}
-[data-topic="ai"]{--tint:#d9f5e8}
-[data-topic="data"]{--tint:#fff1c5}
 .topic-card,.comparisons a{color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-1);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
 .topic-card:hover,.comparisons a:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--border-2);text-decoration:none}
-.cover,.swatch{background-color:var(--tint);display:grid;place-items:center}
-[data-theme="dark"] :is(.cover,.swatch){background-color:color-mix(in srgb,var(--tint) 62%,#222)}
+.cover,.swatch{display:grid;place-items:center}
+
 .cover img{width:100%;height:clamp(106px,10.6vw,145px)}
 .topic-card h3{margin:15px 17px 0;display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:-.025em}
 .topic-card h3 i{width:19px;height:19px}

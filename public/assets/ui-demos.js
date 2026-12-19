@@ -2129,6 +2129,15 @@
       const stage = one(figure, ':scope > .stage');
       templates.set(stage, one(stage, ':scope > .art').cloneNode(true));
       stage.classList.add('ux-live');
+      stage.removeAttribute('aria-hidden');
+      stage.setAttribute('role', 'group');
+      stage.setAttribute('aria-label', one(figure, 'h3').firstChild.textContent + ' 예시');
+      const skip = document.createElement('button');
+      skip.type = 'button';
+      skip.className = 'skip';
+      skip.textContent = '예시 건너뛰기';
+      skip.onclick = () => one(figure, '.copy-name, .fig-open').focus();
+      stage.before(skip);
       stage.dataset.demo = figure.id;
       figure.classList.add('ux-has-live');
       hydrate(stage);

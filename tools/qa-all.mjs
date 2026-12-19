@@ -14,18 +14,41 @@ const pages = walk(ROOT).filter(f => f.endsWith('.html') && !/\/(404|_[^/]*)\.ht
   .filter(p => p.startsWith(only)).sort();
 const modes = [[], ['--dark'], ['--width', '390']];
 const jobs = pages.flatMap(p => modes.map(m => [p, m]));
-const testInteractions = p => ['/', '/data/sql'].includes(p) || p.startsWith('/ui-ux/');
+const testInteractions = p => p.endsWith('/') || p === '/data/sql' || p.startsWith('/ui-ux/');
 // Runs inside the same disposable Chrome profiles as the visual checks.
 async function interactions() {
   const one = sel => document.querySelector(sel);
   const check = (ok, message) => { if (!ok) throw Error(message); };
   try {
+    const expected = {
+      '/': ['bottom-sheet', 'revert', 'token'],
+      '/ui-ux/': ['bottom-sheet', 'toast', 'skeleton', 'style-glassmorphism'],
+      '/dev/': ['revert', 'port-in-use', 'problems', 'network-panel'],
+      '/ai/': ['context-window', 'hallucination', 'permission-prompt', 'doom-loop'],
+      '/data/': ['anti-join', 'mojibake', 'phone-pattern', 'stack'],
+      '/web/': ['query-string', 's401', 'custom-domain', 'cls']
+    }[location.pathname];
+    if (expected) {
+      await new Promise(UXCS.ensureIndex);
+      const buttons = document.querySelectorAll('[data-open-palette]:not([data-open-palette=""])');
+      check(buttons.length === expected.length, 'example count');
+      buttons.forEach((btn, i) => {
+        btn.click();
+        check(one('#result-0')?.hash === '#' + expected[i], 'example ' + btn.textContent);
+        const input = one('#paletteInput');
+        input.value = btn.textContent.trim();
+        input.dispatchEvent(new Event('input'));
+        check(one('#result-0')?.hash === '#' + expected[i], 'typed example ' + input.value);
+        one('#palette').close();
+      });
+    }
     if (location.pathname === '/') {
       one('#contentsBtn').click();
       check(document.querySelectorAll('#contents a').length === UXCS.pages.length - UXCS.site.length - 1, 'incomplete contents');
-      await new Promise(UXCS.ensureIndex);
       one('.examples button').click();
       check(one('#result-0')?.hash === '#bottom-sheet', 'descriptive search');
+      for (let i = 0; i < 30 && !one('#result-0 .preview')?.shadowRoot; i++) await new Promise(r => setTimeout(r, 100));
+      check(one('#result-0 .preview')?.shadowRoot?.querySelector('.art')?.offsetWidth, 'cross-page preview');
       one('#palette').close();
       one('#comparisons').click();
       check(one('#result-0')?.hash.startsWith('#vs-'), 'comparisons');
@@ -56,6 +79,27 @@ async function interactions() {
       // A touched card goes back to its drawing once it leaves the screen.
       // Headless Chrome reports visibility changes up to ~150 ms late.
       const frames = (ms = 150) => new Promise(r => setTimeout(r, ms));
+      if (location.pathname === '/ui-ux/components') {
+        const f = one('#bottom-sheet');
+        check(f.querySelector('.copy-name') && f.querySelector('.copy-say'), 'missing inline copy actions');
+        check(cards.every(card => !card.querySelector('.stage.ux-live[aria-hidden=true]')), 'hidden interactive example');
+        f.scrollIntoView({behavior: 'instant'});
+        const start = f.getBoundingClientRect().top;
+        for (const view of ['full', 'names']) {
+          one('[data-view=' + view + ']').click();
+          await frames();
+          check(Math.abs(f.getBoundingClientRect().top - start) < 2, 'view toggle moved the current card');
+        }
+        one('#paletteBtn').click();
+        one('[data-scope=page]').click();
+        const input = one('#q');
+        input.value = '바텀 시트';
+        input.dispatchEvent(new Event('input'));
+        check(one('#result-0')?.hash === '#bottom-sheet', 'exact alias first');
+        key(input, 'Enter');
+        check(!one('#palette[open]') && f.classList.contains('flash'), 'page search selection');
+        one('#clearSearch').click();
+      }
       // Scrolls to both ends of the page, so every card has left the screen once.
       const away = async () => {
         document.activeElement?.blur();
@@ -131,7 +175,7 @@ async function interactions() {
       one('#clearSearch').click();
       check(!one('#subnav .is-hidden') && !location.search.includes('q='), 'clear search');
       const open = one('#table .fig-open');
-      check(one('#table').tabIndex === -1 && open.getAttribute('aria-label') === 'Table 크게 보기', 'card open button');
+      check(one('#table').tabIndex === -1 && open.getAttribute('aria-label') === 'Table 상세 보기', 'card open button');
       open.focus(); open.click();
       check(one('.zoom[open]') && location.hash === '#table', 'open button opens zoom');
       one('.zoom').close();
