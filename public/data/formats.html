@@ -143,7 +143,7 @@
 <section class="sec" id="json">
   <header class="sec-h"><h2 data-short="JSON">JSON</h2><p>웹 API와 설정의 공용어. 괄호와 따옴표가 구조다.</p></header>
   <div class="figs m">
-<figure class="fig" id="json-object" data-k="JSON 객체 object 중괄호 { } 키 값 묶음 딕셔너리 json 구조">
+<figure class="fig" id="json-object" data-k="JSON 객체 object 중괄호 { } 키 값 묶음 딕셔너리 json 구조 제이슨 기본 모양 속성 여러 덩어리 사용자 형태 표기">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">user.json</div><div class="bd"><span class="cl"><span class="dt-hl hl-t">{</span></span><span class="cl">  <span class="tk-fn">"name"</span>: <span class="tk-s">"민지"</span>,</span><span class="cl">  <span class="tk-fn">"age"</span>: <span class="tk-n">31</span></span><span class="cl"><span class="dt-hl hl-t">}</span></span></div></div>
@@ -155,7 +155,7 @@
     <p>중괄호 안에 "키": 값 쌍을 쉼표로.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="json-array" data-k="JSON 배열 array 대괄호 [ ] 목록 리스트 여러 개">
+<figure class="fig" id="json-array" data-k="JSON 배열 array 대괄호 [ ] 목록 리스트 여러 개 나열 형태 객체 사용자">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="bd"><span class="cl">{ <span class="tk-fn">"tags"</span>: <span class="dt-hl hl-t">[</span></span><span class="cl">    <span class="tk-s">"커피"</span>, <span class="tk-s">"디저트"</span>, <span class="tk-s">"카페"</span></span><span class="cl">  <span class="dt-hl hl-t">]</span> }</span></div></div>
@@ -167,7 +167,7 @@
     <p>대괄호 안에 값을 순서대로.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="json-key-value" data-k="JSON 키 값 key value 속성 이름 필드 따옴표 콜론">
+<figure class="fig" id="json-key-value" data-k="JSON 키 값 key value 속성 이름 필드 따옴표 콜론 이름과 콜론으로 연결 필수 속성명 키에 항목 name colon">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="cw dt-cw " style="font-size:12px"><div class="bd"><span class="cl"><span class="dt-hl hl-t"><span class="tk-fn">"city"</span></span>: <span class="tk-s">"서울"</span></span></div></div>
@@ -179,7 +179,7 @@
     <p>키는 항상 큰따옴표 문자열. 콜론 뒤가 값.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="json-types" data-k="JSON 데이터 타입 종류 string number boolean null array object 문자열 숫자 참 거짓">
+<figure class="fig" id="json-types" data-k="JSON 데이터 타입 종류 string number boolean null array object 문자열 숫자 참 거짓 JSON에서 어떻게 불리언 false 따옴표 여부 undefined">
   <div class="stage ">
     <div class="cw dt-cw col g2" style="align-items:stretch;width:200px;padding:8px 10px"><div class="row between"><span class="mono tx"><span class="tk-s">"민지"</span></span><span class="pkt sub">string</span></div><div class="row between"><span class="mono tx"><span class="tk-n">31.5</span></span><span class="pkt">number</span></div><div class="row between"><span class="mono tx"><span class="tk-k">true</span></span><span class="pkt">boolean</span></div><div class="row between"><span class="mono tx"><span class="tk-k">null</span></span><span class="pkt">null</span></div><div class="row between"><span class="mono tx">[1, 2]</span><span class="pkt">array</span></div><div class="row between"><span class="mono tx">{ … }</span><span class="pkt">object</span></div>
     </div>
@@ -189,7 +189,7 @@
     <p>문자열·숫자·참거짓·null·배열·객체. 날짜 타입은 없다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="json-path" data-k="중첩 객체 nested object 경로 path 점 표기법 dot notation user.address.city 깊이">
+<figure class="fig" id="json-path" data-k="중첩 객체 nested object 경로 path 점 표기법 dot notation user.address.city 깊이 들어가기 안쪽 꺼내기 data.user.name 깊은 접근 구조 읽기 undefined 에러">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="bd"><span class="cl">{</span><span class="cl">  <span class="tk-fn">"user"</span>: {</span><span class="cl">    <span class="tk-fn">"address"</span>: {</span><span class="cl">      <span class="dt-hl hl-t"><span class="tk-fn">"city"</span></span>: <span class="tk-s">"부산"</span></span><span class="cl">    }</span><span class="cl">  }</span><span class="cl">}</span></div></div>
@@ -201,7 +201,7 @@
     <p>객체 안의 객체. 점으로 이어 찾아 들어간다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="json-pitfalls" data-k="JSON 오류 문법 에러 trailing comma 마지막 쉼표 작은따옴표 주석 안 됨 parse error">
+<figure class="fig" id="json-pitfalls" data-k="JSON 오류 문법 에러 trailing comma 마지막 쉼표 작은따옴표 주석 안 됨 parse error Unexpected token 때문에 열림 읽힘 쓰면 SyntaxError 검사 항목">
   <div class="stage split">
     <div class="half"><span class="vlabel no">Invalid</span>
       <div class="cw dt-cw "><div class="bd"><span class="cl">{</span><span class="cl">  <span class='dt-hl hl-t'>'name'</span>: <span class='dt-hl hl-t'>'민지'</span>,</span><span class="cl">  <span class="tk-fn">"age"</span>: <span class="tk-n">31</span><span class="dt-hl hl-t">,</span></span><span class="cl">  <span class="dt-hl hl-t">// 주석</span></span><span class="cl">}</span></div></div></div>
@@ -213,7 +213,7 @@
     <p>작은따옴표, 마지막 쉼표, 주석은 JSON에서 오류.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="jsonl" data-k="JSONL NDJSON JSON Lines 한 줄에 하나 로그 스트리밍 대용량">
+<figure class="fig" id="jsonl" data-k="JSONL NDJSON JSON Lines 한 줄에 하나 로그 스트리밍 대용량 파일 형식 AI 학습 객체 줄씩 읽기 파인튜닝">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">log.jsonl</div><div class="bd"><span class="cl"><span class="dt-hl hl-t">{<span class="tk-fn">"id"</span>:<span class="tk-n">1</span>,<span class="tk-fn">"msg"</span>:<span class="tk-s">"시작"</span>}</span></span><span class="cl">{<span class="tk-fn">"id"</span>:<span class="tk-n">2</span>,<span class="tk-fn">"msg"</span>:<span class="tk-s">"처리"</span>}</span><span class="cl">{<span class="tk-fn">"id"</span>:<span class="tk-n">3</span>,<span class="tk-fn">"msg"</span>:<span class="tk-s">"완료"</span>}</span></div></div>
@@ -225,7 +225,7 @@
     <p>줄마다 독립된 JSON. 로그, 대용량 데이터.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="pretty-minified" data-k="pretty print 예쁘게 출력 들여쓰기 정렬 minify minified 한 줄 JSON 압축 JSON.stringify null 2 포맷팅 보기 좋게">
+<figure class="fig" id="pretty-minified" data-k="pretty print 예쁘게 출력 들여쓰기 정렬 minify minified 한 줄 JSON 압축 JSON.stringify null 2 포맷팅 보기 좋게 제이슨 나옴 정리 포맷터 제거 용량 줄이기 읽기 펼치기 줄바꿈">
   <div class="stage ">
     <div class="col g4" style="align-items:center">
       <span class="dt-ann hl-t">pretty · 들여쓰기 2칸</span>
@@ -240,7 +240,7 @@
     <div class="detail"><ul><li>JS <code>JSON.stringify(obj, null, 2)</code> → 2칸 들여쓰기, <code>JSON.stringify(obj)</code> → 한 줄</li><li>터미널에서 <code>jq .</code>로 펼쳐 보기, Python <code>json.dumps(obj, indent=2, ensure_ascii=False)</code></li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="jsonc" data-k="JSONC JSON5 주석 되는 json comments tsconfig settings.json vscode 설정 json with comments 작은따옴표 허용">
+<figure class="fig" id="jsonc" data-k="JSONC JSON5 주석 되는 json comments tsconfig settings.json vscode 설정 json with comments 작은따옴표 허용 JSON에 쓰기 파일에 설명 달기 슬래시 확장 적기">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">tsconfig.json</div><div class="bd"><span class="cl">{</span><span class="cl">  <span class="dt-hl hl-t">// 엄격한 타입 검사</span></span><span class="cl">  <span class="tk-fn">"strict"</span>: <span class="tk-k">true</span>,</span><span class="cl">  <span class="tk-fn">"target"</span>: <span class="tk-s">"ES2022"</span></span><span class="cl">}</span></div></div>
@@ -253,7 +253,7 @@
     <div class="detail"><ul><li><b>JSONC</b> JSON + <code>//</code> 주석. <code>tsconfig.json</code>, VS Code <code>settings.json</code></li><li><b>JSON5</b> 작은따옴표, 따옴표 없는 키, 마지막 쉼표까지 허용</li><li>일반 <code>JSON.parse</code>와 <code>package.json</code>은 주석이 있으면 오류예요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="json-schema" data-k="JSON Schema 제이슨 스키마 데이터 규칙 검증 validation 필수 필드 required 타입 정의 structured output 응답 형식 openapi">
+<figure class="fig" id="json-schema" data-k="JSON Schema 제이슨 스키마 데이터 규칙 검증 validation 필수 필드 required 타입 정의 structured output 응답 형식 openapi 항목 강제 입력 비슷 파일 검사">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">user.schema.json</div><div class="bd"><span class="cl">{</span><span class="cl">  <span class="tk-fn">"type"</span>: <span class="tk-s">"object"</span>,</span><span class="cl">  <span class="dt-hl hl-t"><span class="tk-fn">"required"</span>: [<span class="tk-s">"name"</span>]</span>,</span><span class="cl">  <span class="tk-fn">"properties"</span>: {</span><span class="cl">    <span class="tk-fn">"age"</span>: { <span class="dt-hl hl-t"><span class="tk-fn">"type"</span>: <span class="tk-s">"integer"</span></span> }</span><span class="cl">  }</span><span class="cl">}</span></div></div>
@@ -266,7 +266,7 @@
     <div class="detail"><ul><li>API 요청 검증, 폼 검증, OpenAPI 문서, AI 구조화 출력(structured output)</li><li>TypeScript에서는 Zod 같은 도구로 스키마와 타입을 함께 만들어요.</li></ul><div class="say"><b>AI에게:</b> “응답은 이 JSON Schema를 지키게 해줘: name은 필수 문자열, age는 0 이상의 정수.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="serialization" data-k="직렬화 역직렬화 serialization deserialization serialize JSON.stringify JSON.parse 객체를 문자열로 저장 전송 마샬링 marshal 파싱">
+<figure class="fig" id="serialization" data-k="직렬화 역직렬화 serialization deserialization serialize JSON.stringify JSON.parse 객체를 문자열로 저장 전송 마샬링 marshal 파싱 저장하려면 [object Object] 나옴 문자열을 되돌리기 네트워크로 보내기 위한">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="dt-ann m">메모리 속 객체</span>
@@ -291,7 +291,7 @@
 <section class="sec" id="text-formats">
   <header class="sec-h"><h2 data-short="파일 형식">텍스트 파일 형식</h2><p>확장자만 보고 모양을 떠올리는 법.</p></header>
   <div class="figs m">
-<figure class="fig" id="csv" data-k="CSV 쉼표 구분 comma separated values 엑셀 헤더 header 따옴표 필드 구분자 delimiter">
+<figure class="fig" id="csv" data-k="CSV 쉼표 구분 comma separated values 엑셀 헤더 header 따옴표 필드 구분자 delimiter 엑셀로 열리는 파일 내보내기 스프레드시트 저장 다운로드 형식 텍스트 업로드용">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="cw dt-cw "><div class="tb">people.csv</div><div class="bd"><span class="cl"><span class="dt-hl hl-t">name,city,age</span></span><span class="cl">민지<span class="tk-e">,</span>서울<span class="tk-e">,</span>31</span><span class="cl">준호<span class="tk-e">,</span><span class="tk-s">"부산, 해운대"</span><span class="tk-e">,</span>24</span></div></div>
@@ -303,7 +303,7 @@
     <p>첫 줄은 헤더, 칸은 쉼표로. 엑셀이 바로 연다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="tsv" data-k="TSV 탭 구분 tab separated values 탭 문자 복사 붙여넣기 엑셀">
+<figure class="fig" id="tsv" data-k="TSV 탭 구분 tab separated values 탭 문자 복사 붙여넣기 엑셀 파일 구글 시트 들어간 스프레드시트 텍스트">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="cw dt-cw "><div class="tb">people.tsv</div><div class="bd"><span class="cl">name<span class="dt-tab hl-t">→</span>city<span class="dt-tab hl-t">→</span>age</span><span class="cl">민지<span class="dt-tab hl-t">→</span>서울<span class="dt-tab hl-t">→</span>31</span><span class="cl">준호<span class="dt-tab hl-t">→</span>부산<span class="dt-tab hl-t">→</span>24</span></div></div>
@@ -315,7 +315,7 @@
     <p>엑셀에서 복사하면 이 형식. 쉼표가 든 값도 안전.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="excel-auto-format" data-k="엑셀 자동 변환 앞자리 0 사라짐 leading zeros 전화번호 0 없어짐 우편번호 지수 표기 1.23E+15 카드번호 날짜로 바뀜 CSV 엑셀 열기">
+<figure class="fig" id="excel-auto-format" data-k="엑셀 자동 변환 앞자리 0 사라짐 leading zeros 전화번호 0 없어짐 우편번호 지수 표기 1.23E+15 카드번호 날짜로 바뀜 CSV 엑셀 열기 0이 숫자가 변함 엑셀이 바꿈 깨짐">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <table class="dt-t lg"><thead><tr><th>CSV 원본</th><th></th><th>엑셀에서 열면</th></tr></thead><tbody><tr><td class="k">01234</td><td class="dt-dim">→</td><td class="k hl-s">1234</td></tr><tr><td class="k">01012345678</td><td class="dt-dim">→</td><td class="k hl-s">1012345678</td></tr><tr><td class="k">1234567890123456</td><td class="dt-dim">→</td><td class="k hl-s">1.23457E+15</td></tr><tr><td class="k">1-2</td><td class="dt-dim">→</td><td class="k hl-s">01월 02일</td></tr></tbody></table>
@@ -328,7 +328,7 @@
     <div class="detail"><ul><li>15자리를 넘는 숫자는 뒷자리가 0으로 바뀌어 되돌릴 수 없어요.</li><li>CSV를 더블클릭하지 말고 [데이터 → 텍스트/CSV 가져오기]에서 열 형식을 텍스트로</li><li>내보낼 때 xlsx로 만들고 셀 서식을 텍스트로 지정하면 안전해요.</li></ul><div class="say"><b>AI에게:</b> “엑셀 다운로드는 xlsx로 만들고 전화번호·우편번호 열은 텍스트 서식으로 해줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="yaml" data-k="YAML yml 들여쓰기 indentation 설정 파일 docker compose github actions 하이픈 목록">
+<figure class="fig" id="yaml" data-k="YAML yml 들여쓰기 indentation 설정 파일 docker compose github actions 하이픈 목록 콜론 공백 에러 docker-compose workflow 쓰면 오류">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">config.yaml</div><div class="bd"><span class="cl"><span class="tk-k">name</span>: 민지</span><span class="cl"><span class="tk-k">address</span>:</span><span class="cl"><span class="dt-ind">  </span><span class="tk-k">city</span>: 서울</span><span class="cl"><span class="tk-k">tags</span>:</span><span class="cl"><span class="dt-ind">  </span><span class="dt-hl hl-t">-</span> 커피</span><span class="cl"><span class="dt-ind">  </span><span class="dt-hl hl-t">-</span> 카페</span></div></div>
@@ -340,7 +340,7 @@
     <p>괄호 대신 들여쓰기(스페이스). 설정 파일에 흔하다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="yaml-implicit-typing" data-k="YAML 함정 자동 형 변환 implicit typing norway problem 노르웨이 문제 NO false yes true 1.10 1.1 버전 숫자 따옴표 탭 들여쓰기 오류">
+<figure class="fig" id="yaml-implicit-typing" data-k="YAML 함정 자동 형 변환 implicit typing norway problem 노르웨이 문제 NO false yes true 1.10 1.1 버전 숫자 따옴표 탭 들여쓰기 오류 no가 바뀜 깨짐 1.10이 문자열이 불리언으로 off 숫자로 인식 설정이 이상하게 읽힘">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">config.yaml</div><div class="bd"><span class="cl"><span class="tk-k">version</span>: <span class="dt-hl hl-t">1.10</span>    <span class="tk-m"># → 1.1</span></span><span class="cl"><span class="tk-k">country</span>: <span class="dt-hl hl-t">NO</span>      <span class="tk-m"># → false</span></span><span class="cl"><span class="tk-k">version</span>: <span class="tk-s">"1.10"</span>  <span class="tk-m"># 문자열</span></span><span class="cl"><span class="tk-k">country</span>: <span class="tk-s">"NO"</span>    <span class="tk-m"># 문자열</span></span></div></div>
@@ -353,7 +353,7 @@
     <div class="detail"><ul><li><code>NO</code>·<code>yes</code>·<code>on</code> → 참거짓은 YAML 1.1 방식 파서(PyYAML 등)에서 일어나요.</li><li>들여쓰기에 탭을 쓰면 오류예요. 스페이스만 쓰세요.</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="toml" data-k="TOML 설정 파일 대괄호 섹션 table pyproject cargo 키 값">
+<figure class="fig" id="toml" data-k="TOML 설정 파일 대괄호 섹션 table pyproject cargo 키 값 파이썬 Cargo.toml 등호 형식 간단">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">pyproject.toml</div><div class="bd"><span class="cl"><span class="dt-hl hl-t">[server]</span></span><span class="cl">host = <span class="tk-s">"0.0.0.0"</span></span><span class="cl">port = <span class="tk-n">8080</span></span><span class="cl"></span><span class="cl"><span class="dt-hl hl-t">[database]</span></span><span class="cl">url = <span class="tk-s">"postgres://…"</span></span></div></div>
@@ -365,7 +365,7 @@
     <p>[섹션] 아래 key = value. pyproject, Cargo.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="xml" data-k="XML 태그 tag 여는 태그 닫는 태그 속성 attribute 꺾쇠 sitemap rss">
+<figure class="fig" id="xml" data-k="XML 태그 tag 여는 태그 닫는 태그 속성 attribute 꺾쇠 sitemap rss 괄호 파일 피드 옛날 형식 열고 svg sitemap.xml">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">user.xml</div><div class="bd"><span class="cl">&lt;<span class="tk-k">user</span> <span class="dt-hl hl-t"><span class="tk-fn">id</span>=<span class="tk-s">"1"</span></span>&gt;</span><span class="cl">  &lt;<span class="tk-k">name</span>&gt;민지&lt;/<span class="tk-k">name</span>&gt;</span><span class="cl">  &lt;<span class="tk-k">city</span>&gt;서울&lt;/<span class="tk-k">city</span>&gt;</span><span class="cl">&lt;/<span class="tk-k">user</span>&gt;</span></div></div>
@@ -377,7 +377,7 @@
     <p>여는 태그와 닫는 태그. 사이트맵, RSS, 오래된 API.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="markdown" data-k="마크다운 markdown md 샵 제목 굵게 별표 목록 README 문서 렌더링">
+<figure class="fig" id="markdown" data-k="마크다운 markdown md 샵 제목 굵게 별표 목록 README 문서 렌더링 붙인 README.md 형식 작성 문법 백틱 블록 깃허브">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">Markdown</span>
       <div class="cw dt-cw "><div class="bd"><span class="cl"><span class="dt-hl hl-t">#</span> 회의록</span><span class="cl"><span class="dt-hl hl-t">**</span>결정<span class="dt-hl hl-t">**</span>: 출시</span><span class="cl"><span class="dt-hl hl-t">-</span> 디자인</span><span class="cl"><span class="dt-hl hl-t">-</span> 배포</span></div></div></div>
@@ -389,7 +389,7 @@
     <p>기호로 서식을 적는 글. README, AI 답변.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="frontmatter" data-k="프런트매터 프론트매터 front matter frontmatter 마크다운 머리말 --- 메타데이터 제목 날짜 태그 블로그 글 정보 astro hugo jekyll">
+<figure class="fig" id="frontmatter" data-k="프런트매터 프론트매터 front matter frontmatter 마크다운 머리말 --- 메타데이터 제목 날짜 태그 블로그 글 정보 astro hugo jekyll 대시 파일 영역 내용">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">post.md</div><div class="bd"><span class="cl on"><span class="hl-t" style="font-weight:800">---</span></span><span class="cl on"><span class="tk-k">title</span>: 첫 글</span><span class="cl on"><span class="tk-k">date</span>: 2026-12-18</span><span class="cl on"><span class="tk-k">tags</span>: [일기, 개발]</span><span class="cl on"><span class="hl-t" style="font-weight:800">---</span></span><span class="cl"># 본문 시작</span><span class="cl tk-m">오늘은 …</span></div></div>
@@ -402,7 +402,7 @@
     <div class="detail"><ul><li>블로그(Astro, Next.js, Hugo, Jekyll)가 목록·정렬·태그 페이지를 여기서 만들어요.</li><li>보통 YAML, 가끔 TOML(<code>+++</code>)을 써요.</li></ul><div class="say"><b>AI에게:</b> “글마다 frontmatter에 title, date, tags, draft를 두고 draft: true는 목록에서 빼줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="env-file" data-k=".env 환경 변수 파일 environment variables API 키 비밀 secret gitignore dotenv">
+<figure class="fig" id="env-file" data-k=".env 환경 변수 파일 environment variables API 키 비밀 secret gitignore dotenv 숨기기 깃에 올리면 만들기 process.env 읽기 노출 방지 .env.local">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="cw dt-cw "><div class="tb">.env</div><div class="bd"><span class="cl"><span class="dt-hl hl-t">DATABASE_URL</span>=postgres://…</span><span class="cl"><span class="dt-hl hl-t">API_KEY</span>=sk-•••••••</span><span class="cl">DEBUG=true</span></div></div>
@@ -414,7 +414,7 @@
     <p>KEY=값 한 줄씩. 비밀 키는 여기, 저장소에는 올리지 않는다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="row-vs-columnar" data-k="CSV parquet 파케이 행 기반 열 기반 columnar 컬럼 저장 분석 빠름 압축 데이터 웨어하우스">
+<figure class="fig" id="row-vs-columnar" data-k="CSV parquet 파케이 행 기반 열 기반 columnar 컬럼 저장 분석 빠름 압축 데이터 웨어하우스 대용량 빠르게 너무 느림 빅데이터 파일 포맷 분석용">
   <div class="stage split">
     <div class="half"><span class="vlabel">CSV · 행 단위</span><div class="col g4" style="align-items:center"><table class="dt-t "><thead><tr><th>name</th><th>city</th><th>age</th></tr></thead><tbody><tr class="hl-s"><td>민지</td><td>서울</td><td>31</td></tr><tr><td>준호</td><td>부산</td><td>24</td></tr><tr><td>서연</td><td>서울</td><td>28</td></tr></tbody></table><span class="dt-lbl" style="font:650 8px var(--font);color:var(--muted)">한 줄씩 저장</span></div></div>
     <div class="half"><span class="vlabel sub">Parquet · 열 단위</span><div class="col g4" style="align-items:center"><table class="dt-t "><thead><tr><th>name</th><th>city</th><th class="hl-s">age</th></tr></thead><tbody><tr><td>민지</td><td>서울</td><td class="hl-s">31</td></tr><tr><td>준호</td><td>부산</td><td class="hl-s">24</td></tr><tr><td>서연</td><td>서울</td><td class="hl-s">28</td></tr></tbody></table><span class="dt-ann">age만 읽기 빠름 · 압축</span></div></div>
@@ -430,7 +430,7 @@
 <section class="sec" id="types">
   <header class="sec-h"><h2 data-short="타입">데이터 타입</h2><p>같아 보여도 다르게 동작하는 값들.</p></header>
   <div class="figs m">
-<figure class="fig" id="string-vs-number" data-k="문자열 숫자 차이 string number "10" 10 정렬 이상함 따옴표 숫자 사전순">
+<figure class="fig" id="string-vs-number" data-k="문자열 숫자 차이 string number  숫자인데 이상 10이 2보다 작게 하면 이어붙음 123 문자로 1+1=11 구분"10" 10 정렬 이상함 따옴표 숫자 사전순">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">문자열 "10"</span><div class="col g4" style="align-items:center"><div class="row g2"><span class="dt-box">"10"</span><span class="dt-box">"2"</span><span class="dt-box">"9"</span></div><span class="dt-ann">사전순 정렬</span><span class="mono tx s">"1"+"1" = <b class="hl-t">"11"</b></span></div></div>
     <div class="half"><span class="vlabel">숫자 10</span><div class="col g4" style="align-items:center"><div class="row g2"><span class="dt-box">2</span><span class="dt-box">9</span><span class="dt-box">10</span></div><span class="dt-lbl" style="font:650 8px var(--font);color:var(--muted)">크기순 정렬</span><span class="mono tx s">1+1 = 2</span></div></div>
@@ -440,7 +440,7 @@
     <p>따옴표 안의 숫자는 글자다. 정렬·더하기가 달라진다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="floating-point" data-k="부동소수점 floating point 0.1+0.2 소수 오차 float double 정수 integer 돈 계산">
+<figure class="fig" id="floating-point" data-k="부동소수점 floating point 0.1+0.2 소수 오차 float double 정수 integer 돈 계산 더하기 이상 0.30000000000000004 틀림 반올림 오류 센트">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="term" style="width:200px"><div class="bd"><span class="l"><span class="tk-p">&gt;</span> 0.1 + 0.2</span><span class="l">0.3<span class="hl-f">0000000000000004</span></span></div></div>
@@ -452,7 +452,7 @@
     <p>소수는 2진수로 정확히 못 담는다. 돈 계산은 정수로.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="type-conversion" data-k="형 변환 type conversion parse 파싱 캐스팅 casting parseInt Number NaN 문자열을 숫자로">
+<figure class="fig" id="type-conversion" data-k="형 변환 type conversion parse 파싱 캐스팅 casting parseInt Number NaN 문자열을 숫자로 문자를 바꾸기 나옴 타입 입력값 형변환">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="row g6"><span class="dt-box">"31"</span><span class="ar sub" style="--len:52px"><b>Number()</b></span><span class="dt-box hl-s">31</span></div>
@@ -465,7 +465,7 @@
     <p>글자를 숫자로, 숫자를 글자로. 실패하면 NaN.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="null-undefined" data-k="null undefined 빈 문자열 0 차이 값 없음 비어 있음 정의 안 됨">
+<figure class="fig" id="null-undefined" data-k="null undefined 빈 문자열 0 차이 값 없음 비어 있음 정의 안 됨 에러 없다 false 취급 비어있음 구분 cannot read property 비교 결과 이상">
   <div class="stage ">
     <div class="col g4" style="align-items:stretch;width:210px"><div class="row g8"><span class="mono tx b hl-t" style="width:64px">null</span><span class="tx s mute">일부러 비워 둠</span></div><div class="row g8"><span class="mono tx b" style="width:64px">undefined</span><span class="tx s mute">아직 정한 적 없음 (JS)</span></div><div class="row g8"><span class="mono tx b" style="width:64px">""</span><span class="tx s mute">빈 글자 · 길이 0</span></div><div class="row g8"><span class="mono tx b" style="width:64px">0</span><span class="tx s mute">숫자 0 · 값이 있음</span></div><div class="row g8"><span class="mono tx b" style="width:64px">NaN</span><span class="tx s mute">숫자가 아님</span></div>
     </div>
@@ -475,7 +475,7 @@
     <p>“없음”에도 종류가 있다. 0과 ""는 값이 있다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="escape-chars" data-k="이스케이프 문자 escape character 역슬래시 \n 줄바꿈 \t 탭 따옴표 안의 따옴표">
+<figure class="fig" id="escape-chars" data-k="이스케이프 문자 escape character 역슬래시 \n 줄바꿈 \t 탭 따옴표 안의 따옴표 안에 그대로 보임 특수문자 넣기 문자열 에러 백슬래시">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="cw dt-q lg">"첫 줄<span class="dt-hl hl-t">\n</span>둘째<span class="dt-hl hl-t">\t</span>칸 <span class="dt-hl hl-t">\"</span>인용<span class="dt-hl hl-t">\"</span>"</div>
@@ -494,7 +494,7 @@
 <section class="sec" id="date-time">
   <header class="sec-h"><h2 data-short="날짜·시간">날짜 · 시간</h2><p>시간은 저장할 때 UTC로, 보여 줄 때 현지 시간으로.</p></header>
   <div class="figs m">
-<figure class="fig" id="iso-8601" data-k="ISO 8601 날짜 형식 시간 표기 T Z 타임존 오프셋 표준 날짜 문자열">
+<figure class="fig" id="iso-8601" data-k="ISO 8601 날짜 형식 시간 표기 T Z 타임존 오프셋 표준 날짜 문자열 2026-01-01T T와 의미 API 읽기">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="dt-iso"><span>2026-12-18<i>날짜</i></span><span class="tk-m" style="padding:0 1px">T<i style="border:0">&nbsp;</i></span><span>09:30:00<i>시간</i></span><span class="sub">+09:00<i>UTC와의 차이</i></span></div>
@@ -506,7 +506,7 @@
     <p>날짜T시간+오프셋. 큰 단위부터라 글자 정렬 = 시간 정렬.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="unix-timestamp" data-k="유닉스 타임스탬프 unix timestamp epoch 1970 초 밀리초 숫자 시간 time">
+<figure class="fig" id="unix-timestamp" data-k="유닉스 타임스탬프 unix timestamp epoch 1970 초 밀리초 숫자 시간 time 1700000000 같은 날짜 숫자로 단위 헷갈림 나옴 날짜가 1970으로">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="dt-box hl-s" style="font-size:13px;height:30px;padding:0 10px">1797552000</span>
@@ -520,7 +520,7 @@
     <p>1970년 1월 1일 0시(UTC)부터 흐른 초.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="timezone" data-k="타임존 time zone 시간대 UTC KST +09:00 시차 오프셋 utc offset 한국 시간">
+<figure class="fig" id="timezone" data-k="타임존 time zone 시간대 UTC KST +09:00 시차 오프셋 utc offset 한국 시간 시간이 9시간 차이 UTC와 어긋남 서버 다름 날짜 하루 밀림 문제 변환">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><div class="dt-tz"><small>UTC</small><b>00:00</b><small>12월 18일</small></div><span class="ar" style="--len:14px"></span><div class="dt-tz hl-s"><small>서울 KST</small><b>09:00</b><small>12월 18일</small></div><span class="ar" style="--len:14px"></span><div class="dt-tz"><small>뉴욕 EST</small><b>19:00</b><small>12월 17일</small></div></div>
@@ -532,7 +532,7 @@
     <p>같은 순간도 지역마다 시각이 다르다. 저장은 UTC로.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="locale" data-k="로캘 로케일 locale ko-KR en-US 지역 형식 날짜 순서 월 일 년 소수점 쉼표 Intl toLocaleString 국가별 표기 i18n 국제화">
+<figure class="fig" id="locale" data-k="로캘 로케일 locale ko-KR en-US 지역 형식 날짜 순서 월 일 년 소수점 쉼표 Intl toLocaleString 국가별 표기 i18n 국제화 다름 1,000 포맷 원화 단위 언어별">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="tx s mute">같은 값 <span class="mono">2026-12-18</span> · <span class="mono">1234.5</span></span>
@@ -552,7 +552,7 @@
 <section class="sec" id="encoding">
   <header class="sec-h"><h2 data-short="ID·인코딩">ID · 인코딩</h2><p>글자를 바이트로, 바이트를 글자로.</p></header>
   <div class="figs m">
-<figure class="fig" id="uuid" data-k="UUID GUID 고유 아이디 랜덤 id 하이픈 8-4-4-4-12 버전 v4 식별자">
+<figure class="fig" id="uuid" data-k="UUID GUID 고유 아이디 랜덤 id 하이픈 8-4-4-4-12 버전 v4 식별자 고유값 생성 중복 되는 crypto.randomUUID 않는">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="dt-iso" style="font-size:10.5px"><span>3f2a1c9e<i>8</i></span><span>-</span><span>7b4d<i>4</i></span><span>-</span><span class="sub"><span><b>4</b>e1a</span><i>버전 4</i></span><span>-</span><span>9c0f<i>4</i></span><span>-</span><span>2d8e6a1b5c37<i>12</i></span></div>
@@ -564,7 +564,7 @@
     <p>중앙 번호표 없이 어디서든 만드는 고유 ID.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="slug" data-k="슬러그 slug url 슬러그 주소용 이름 permalink 퍼머링크 하이픈 소문자 글 주소 블로그 url slugify 케밥 케이스">
+<figure class="fig" id="slug" data-k="슬러그 slug url 슬러그 주소용 이름 permalink 퍼머링크 하이픈 소문자 글 주소 블로그 url slugify 케밥 케이스 쓰는 말고 영어 이쁘게 예쁘게 만들기 SEO">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="dt-box" style="font-family:var(--font);font-size:11px;height:28px;padding:0 10px">My First Post: Hello!</span>
@@ -579,7 +579,7 @@
     <div class="detail"><ul><li>글 주소, 상품 주소, 파일 이름에 써요. 한 번 정하면 바꾸지 않는 게 좋아요.</li><li>한글 제목은 그대로 두면 주소가 %ED%95%9C…로 길어져요. 영문 슬러그나 <code>/posts/42</code>처럼 번호를 함께.</li></ul><div class="say"><b>AI에게:</b> “글 주소는 제목에서 slug를 만들고, 겹치면 끝에 -2를 붙여줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="utf-8" data-k="UTF-8 유니코드 unicode 인코딩 바이트 한글 3바이트 영문 1바이트 문자 코드">
+<figure class="fig" id="utf-8" data-k="UTF-8 유니코드 unicode 인코딩 바이트 한글 3바이트 영문 1바이트 문자 코드 깨짐 방지 파일 저장 형식 charset 메타 태그 이모지">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-start">
       <div class="row g6"><span class="dt-box" style="width:30px">A</span><span class="ar" style="--len:16px"></span><span class="dt-hex">41</span><span class="dt-ann m">1바이트</span></div>
@@ -592,7 +592,7 @@
     <p>글자를 바이트로 바꾸는 규칙. 한글 한 글자 = 3바이트.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="base64" data-k="Base64 베이스64 인코딩 이미지 문자열 data url 바이너리를 글자로 6비트">
+<figure class="fig" id="base64" data-k="Base64 베이스64 인코딩 이미지 문자열 data url 바이너리를 글자로 6비트 이미지를 영어 숫자 data:image 시작 == 끝나는 텍스트로 변환">
   <div class="stage ">
     <div class="col g4" style="align-items:center">
       <div class="row g8"><span class="dt-box">M</span><span class="dt-box">a</span><span class="dt-box">n</span></div>
@@ -607,7 +607,7 @@
     <p>바이너리를 글자 64종으로. 이미지 data URL, 토큰.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="url-encoding" data-k="URL 인코딩 퍼센트 인코딩 percent encoding %20 한글 주소 깨짐 encodeURIComponent 쿼리">
+<figure class="fig" id="url-encoding" data-k="URL 인코딩 퍼센트 인코딩 percent encoding %20 한글 주소 깨짐 encodeURIComponent 쿼리 링크에 %로 변환 값에 넣기 디코딩 앰퍼샌드 특수문자">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <span class="mono tx">?q=<b class="hl-t">한글 검색</b></span>
@@ -621,7 +621,7 @@
     <p>주소에 못 쓰는 글자를 %+16진수 바이트로.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="mojibake" data-k="글자 깨짐 mojibake 인코딩 깨짐 한글 깨짐 EUC-KR CP949 UTF-8 엑셀 CSV 물음표 한글이 깨져요">
+<figure class="fig" id="mojibake" data-k="글자 깨짐 mojibake 인코딩 깨짐 한글 깨짐 EUC-KR CP949 UTF-8 엑셀 CSV 물음표 한글이 깨져요 보임 네모로 나옴 이상한 파일 외계어 맞음 문자">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="dt-ann m">UTF-8로 저장</span><span class="dt-box">한글</span></div>
@@ -637,7 +637,7 @@
     <p>엑셀에서 CSV 한글이 깨질 때. 같은 인코딩으로 열어야 한다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="encode-encrypt-hash" data-k="인코딩 암호화 해시 차이 encoding encryption hashing 되돌리기 키 단방향 비밀번호 sha256">
+<figure class="fig" id="encode-encrypt-hash" data-k="인코딩 암호화 해시 차이 encoding encryption hashing 되돌리기 키 단방향 비밀번호 sha256 해시와 복호화 가능한지 있나 base64는 아님 bcrypt 비번 안전 보관 해시값">
   <div class="stage ">
     <div class="col g6" style="align-items:stretch;width:224px">
       <div class="row g4"><span class="pkt" style="width:60px">인코딩</span><span class="dt-box sm">abc</span><span class="ar lr" style="--len:18px"><i></i></span><span class="dt-box sm">YWJj</span><span class="dt-ann m">누구나 되돌림</span></div>
@@ -656,7 +656,7 @@
 <section class="sec" id="hidden-chars">
   <header class="sec-h"><h2 data-short="숨은 글자">보이지 않는 글자</h2><p>눈에 안 보이는 바이트가 글자 수, 비교, 엑셀을 바꾼다.</p></header>
   <div class="figs m">
-<figure class="fig" id="bom" data-k="BOM byte order mark 바이트 순서 표시 UTF-8 BOM EF BB BF utf-8-sig 엑셀 CSV 한글 깨짐 해결 ufeff 첫 열 이름 이상함">
+<figure class="fig" id="bom" data-k="BOM byte order mark 바이트 순서 표시 UTF-8 BOM EF BB BF utf-8-sig 엑셀 CSV 한글 깨짐 해결 ufeff 첫 열 이름 이상함 이상한 글자 있음 없음 눈에 보이는 JSON 파싱 에러 ï»¿ 제거">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g2"><span class="dt-hex sub">EF</span><span class="dt-hex sub">BB</span><span class="dt-hex sub">BF</span><span class="dt-hex">6E</span><span class="dt-hex">61</span><span class="dt-hex">6D</span><span class="dt-hex">65</span><span class="dt-hex">2C</span></div>
@@ -671,7 +671,7 @@
     <div class="detail"><ul><li>엑셀은 BOM이 없으면 CSV를 CP949로 읽어 한글이 깨져요.</li><li>Python은 <code>encoding="utf-8-sig"</code>로 쓰면 BOM이 붙어요.</li><li>코드로 읽을 때 첫 열 이름이 <code>"\ufeffname"</code>이 되어 못 찾는 버그가 생겨요.</li></ul><div class="say"><b>AI에게:</b> “CSV 다운로드는 엑셀에서 한글이 안 깨지게 UTF-8 BOM을 붙여서 만들어줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="line-endings" data-k="줄바꿈 문자 line endings CRLF LF \r\n \n 윈도우 맥 리눅스 개행 git diff 전체 변경 gitattributes eol 캐리지 리턴">
+<figure class="fig" id="line-endings" data-k="줄바꿈 문자 line endings CRLF LF \r\n \n 윈도우 맥 리눅스 개행 git diff 전체 변경 gitattributes eol 캐리지 리턴 다름 깃에서 바뀜 ^M 경고 실행 bad interpreter 차이">
   <div class="stage ">
     <div class="col g6" style="align-items:stretch;width:208px">
       <div class="row g6"><span class="pkt" style="width:42px">CRLF</span><span class="mono tx" style="flex:1">첫 줄<span class="dt-hl hl-t">\r\n</span></span><span class="dt-ann m">Windows</span></div>
@@ -686,7 +686,7 @@
     <div class="detail"><ul><li>에디터 오른쪽 아래 상태 표시줄에 CRLF/LF가 보여요.</li><li>저장소에 <code>.gitattributes</code>로 <code>* text=auto eol=lf</code>를 두면 한쪽으로 맞춰져요.</li><li>셸 스크립트가 CRLF면 <code>\r: command not found</code> 오류가 나요.</li></ul><div class="say"><b>AI에게:</b> “저장소 줄바꿈을 LF로 통일하는 .gitattributes를 추가해줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="unicode-normalization" data-k="유니코드 정규화 unicode normalization NFC NFD 한글 자모 분리 맥 파일 이름 ㅎㅏㄴㄱㅡㄹ 풀어짐 조합형 분해형 normalize 같은 글자 비교 실패">
+<figure class="fig" id="unicode-normalization" data-k="유니코드 정규화 unicode normalization NFC NFD 한글 자모 분리 맥 파일 이름 ㅎㅏㄴㄱㅡㄹ 풀어짐 조합형 분해형 normalize 같은 글자 비교 실패 파일명 깨짐 글자인데 비교가 다름 검색이 ㄱㅏㅇ 자음 모음 문자열">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row" style="gap:14px;align-items:flex-start">
@@ -702,7 +702,7 @@
     <div class="detail"><ul><li>맥에서 올린 파일 이름이 “ㅎㅏㄴㄱㅡㄹ”로 보이거나 검색에 안 걸릴 때</li><li>JS <code>str.normalize('NFC')</code>, Python <code>unicodedata.normalize('NFC', s)</code></li></ul><div class="say"><b>AI에게:</b> “업로드한 파일 이름은 저장 전에 NFC로 normalize 해줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="grapheme-cluster" data-k="그래핌 클러스터 grapheme cluster 글자 수 세기 문자열 길이 length 이모지 길이 emoji 글자 수 제한 코드 포인트 code point Intl.Segmenter 서로게이트">
+<figure class="fig" id="grapheme-cluster" data-k="그래핌 클러스터 grapheme cluster 글자 수 세기 문자열 길이 length 이모지 길이 emoji 글자 수 제한 코드 포인트 code point Intl.Segmenter 서로게이트 2로 나옴 틀림 잘림 이상 글자인데 길이가 오류 깨짐">
   <div class="stage ">
     <div class="row g10" style="align-items:center">
       <span class="dt-box hl-s" style="font-family:var(--font);font-size:24px;height:46px;width:56px">👨‍👩‍👧</span>

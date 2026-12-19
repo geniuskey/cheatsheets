@@ -58,7 +58,14 @@ async function interactions() {
         ['배포했는데 안 바뀜', '/web/deploy#cache-purge'],
         ['상단 고정', '/ui-ux/components#sticky-header'],
         ['결제가 두 번 됐어요', '/web/architecture#idempotency-key'],
-        ['폰에서 옆으로 밀려요', '/ui-ux/code#bug-100vw']
+        ['폰에서 옆으로 밀려요', '/ui-ux/code#bug-100vw'],
+        // Everyday descriptions: particles, filler words and synonyms (깃 → git, 동그라미 → 원형).
+        ['아래에서 올라오는 창 이름이 뭐야', '/ui-ux/components#bottom-sheet'],
+        ['글자가 깨져요', '/data/formats#mojibake'],
+        ['깃 커밋 취소하고 싶어', '/dev/git#revert'],
+        ['켜고 끄는 스위치', '/ui-ux/components#switch'],
+        ['숫자 빨간 동그라미', '/ui-ux/components#notification-badge'],
+        ['마우스 올리면 나오는 설명', '/ui-ux/components#tooltip']
       ]) {
         input.value = query;
         input.dispatchEvent(new Event('input'));

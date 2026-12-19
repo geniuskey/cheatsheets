@@ -190,7 +190,7 @@
 <section class="sec" id="confusing">
   <header class="sec-h"><h2 data-short="헷갈리는 것">헷갈리는 것, 그림으로 구분하기</h2><p>자주 섞어 쓰는 쌍. 차이가 그림 한 장에 보입니다.</p></header>
   <div class="figs l">
-<figure class="fig" id="vs-inner-left" data-k="inner join left join 차이 비교 내부 조인 왼쪽 조인 null 행 빠짐">
+<figure class="fig" id="vs-inner-left" data-k="inner join left join 차이 비교 내부 조인 왼쪽 조인 null 행 빠짐 조인했더니 행이 사라짐 누락 포함 테이블 전부 보이기 결과 개수 다름 나오는 이유">
   <div class="stage split">
     <div class="half"><span class="vlabel">INNER</span><div class="col g4" style="align-items:center"><svg class="dt-svg" viewBox="10 4 88 54" width="84" height="52" aria-hidden="true">
 <circle cx="40" cy="30" r="24" fill="var(--m-fill)"/><circle cx="68" cy="30" r="24" fill="var(--m-fill)" fill-opacity=".7"/><path class="sub" d="M54 10.5A24 24 0 0 1 54 49.5A24 24 0 0 1 54 10.5Z" fill="var(--sub)" fill-opacity=".85"/>
@@ -207,7 +207,7 @@
     <div class="detail"><p><a href="/data/sql#joins">조인 모두 보기 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-where-having" data-k="where having 차이 비교 그룹 전 후 필터">
+<figure class="fig" id="vs-where-having" data-k="where having 차이 비교 그룹 전 후 필터 합계로 거르기 조건 걸기 에러 함수 그룹별 합계가 이상">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="row g4"><span class="nd sm">행</span><span class="ar" style="--len:46px"><b>WHERE</b></span><span class="nd sm k">GROUP BY</span><span class="ar sub" style="--len:50px"><b>HAVING</b></span><span class="nd sm hl-s">결과</span></div>
@@ -220,7 +220,7 @@
     <div class="detail"><p><a href="/data/sql#where-vs-having">자세히 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-union" data-k="union union all 차이 비교 중복">
+<figure class="fig" id="vs-union" data-k="union union all 차이 비교 중복 쿼리 결과 사라짐 합쳤더니 개수 줄어듦 이어붙이기 합집합 세로로 붙이기">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">UNION</span><div class="col g4" style="align-items:center"><table class="dt-t "><thead><tr><th class="hl-s">city</th></tr></thead><tbody><tr><td class="hl-s">서울</td></tr><tr><td class="hl-s">부산</td></tr><tr><td class="hl-s">대구</td></tr></tbody></table><span class="dt-cap sub">중복 제거</span></div></div>
     <div class="half"><span class="vlabel">UNION ALL</span><div class="col g4" style="align-items:center"><table class="dt-t "><thead><tr><th>city</th></tr></thead><tbody><tr><td>서울</td></tr><tr><td>부산</td></tr><tr><td>서울</td></tr><tr><td>대구</td></tr></tbody></table><span class="dt-cap">그대로 · 더 빠름</span></div></div>
@@ -230,7 +230,7 @@
     <p>중복이 없거나 상관없으면 ALL이 빠르다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-stack-queue" data-k="stack queue 차이 비교 스택 큐 LIFO FIFO 후입선출 선입선출">
+<figure class="fig" id="vs-stack-queue" data-k="stack queue 차이 비교 스택 큐 LIFO FIFO 후입선출 선입선출 나중에 나옴 서기 접시 쌓기 되돌리기 undo 대기열 자료구조 선택">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">Stack</span><div class="col g6" style="align-items:center"><div class="row g6" style="align-items:flex-end"><div class="col g2" style="width:48px;padding:3px;border:2px solid var(--m-fill-3);border-top:0;border-radius:0 0 7px 7px"><span class="dt-box sm hl-f" style="width:100%">3</span><span class="dt-box sm f" style="width:100%">2</span><span class="dt-box sm f" style="width:100%">1</span></div><span class="ar u sub" style="--len:30px;margin-bottom:34px"></span></div><span class="dt-cap sub">나중 것이 먼저 · LIFO</span></div></div>
     <div class="half"><span class="vlabel">Queue</span><div class="col g6" style="align-items:center"><div class="row g4"><span class="ar l" style="--len:14px"></span><div class="row g2" style="padding:3px 4px;border-top:2px solid var(--m-fill-3);border-bottom:2px solid var(--m-fill-3)"><span class="dt-box sm hl-s">1</span><span class="dt-box sm f">2</span><span class="dt-box sm f">3</span></div><span class="ar l" style="--len:14px"></span></div><span class="dt-cap">먼저 온 것이 먼저 · FIFO</span></div></div>
@@ -241,7 +241,7 @@
     <div class="detail"><p><a href="/data/structures#linear">줄 세우는 구조 모두 보기 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-array-linked-list" data-k="array linked list 차이 비교 배열 연결 리스트 인덱스 접근 삽입">
+<figure class="fig" id="vs-array-linked-list" data-k="array linked list 차이 비교 배열 연결 리스트 인덱스 접근 삽입 끼워넣기 자료구조 선택 목록 추가 느림 노드 인덱스로 찾기 순서 있는">
   <div class="stage split">
     <div class="half"><span class="vlabel sub">Array</span><div class="col g4" style="align-items:center"><div class="row g0"><span class="dt-box sm">A</span><span class="dt-box sm">B</span><span class="dt-box sm hl-f">C</span><span class="dt-box sm">D</span></div><span class="dt-cap sub">[2]로 바로 · 붙어 있음</span><span class="dt-cap">중간 삽입은 밀어야 함</span></div></div>
     <div class="half"><span class="vlabel">Linked list</span><div class="col g4" style="align-items:center"><div class="row g0"><span class="dt-box sm">A</span><span class="ar" style="--len:12px"></span><span class="dt-box sm">B</span><span class="ar" style="--len:12px"></span><span class="dt-box sm">C</span></div><span class="dt-cap">앞에서부터 따라가야</span><span class="dt-cap">중간 삽입은 연결만 바꿈</span></div></div>
@@ -251,7 +251,7 @@
     <p>번호로 꺼내기는 배열, 중간에 넣고 빼기는 연결 리스트.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-json-yaml" data-k="json yaml 차이 비교 같은 데이터 괄호 들여쓰기 설정 파일">
+<figure class="fig" id="vs-json-yaml" data-k="json yaml 차이 비교 같은 데이터 괄호 들여쓰기 설정 파일 중괄호 있는 yml 쉼표 에러 고르기 도커 컴포즈">
   <div class="stage split">
     <div class="half"><span class="vlabel">JSON</span><div class="cw dt-cw"><div class="bd" style="padding:5px 0"><span class="cl" style="padding:0 8px">{</span><span class="cl" style="padding:0 8px">  <span class="tk-fn">"name"</span>: <span class="tk-s">"민지"</span>,</span><span class="cl" style="padding:0 8px">  <span class="tk-fn">"tags"</span>: [<span class="tk-s">"커피"</span>]</span><span class="cl" style="padding:0 8px">}</span></div></div></div>
     <div class="half"><span class="vlabel sub">YAML</span><div class="cw dt-cw hl"><div class="bd" style="padding:5px 0"><span class="cl" style="padding:0 8px"><span class="tk-k">name</span>: 민지</span><span class="cl" style="padding:0 8px"><span class="tk-k">tags</span>:</span><span class="cl" style="padding:0 8px">  - 커피</span></div></div></div>
@@ -262,7 +262,7 @@
     <div class="detail"><p><a href="/data/formats#text-formats">파일 형식 모두 보기 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-greedy-lazy" data-k=".* .*? 차이 비교 greedy lazy 욕심 게으른 정규식 최소 일치">
+<figure class="fig" id="vs-greedy-lazy" data-k=".* .*? 차이 비교 greedy lazy 욕심 게으른 정규식 최소 일치 정규식이 너무 많이 잡힘 매칭 처음 것만 찾고 싶음 정규표현식 물음표 붙이기 끝까지 잡아먹음 최단">
   <div class="stage split">
     <div class="half"><span class="vlabel">.*</span><div class="col g4" style="align-items:center"><div class="dt-sample"><span class="l"><span class="dt-m">&lt;b&gt;굵게&lt;/b&gt;</span></span></div><span class="dt-cap">최대한 길게</span></div></div>
     <div class="half"><span class="vlabel sub">.*?</span><div class="col g4" style="align-items:center"><div class="dt-sample"><span class="l"><span class="dt-m">&lt;b&gt;</span>굵게<span class="dt-m alt">&lt;/b&gt;</span></span></div><span class="dt-cap sub">최대한 짧게</span></div></div>
@@ -273,7 +273,7 @@
     <div class="detail"><p><a href="/data/regex#greedy-lazy">정규식 반복 보기 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-null-empty-zero" data-k="null 빈 문자열 0 차이 비교 값 없음 empty undefined 비어 있음">
+<figure class="fig" id="vs-null-empty-zero" data-k="null 빈 문자열 0 차이 비교 값 없음 empty undefined 비어 있음 확인 if 조건에서 false 값이 없는데 있다고 나옴 비었는지 체크 falsy">
   <div class="stage ">
     <div class="row g14" style="align-items:flex-end">
       <div class="col g4" style="align-items:center"><span class="dt-empty hl" style="border-radius:8px">?</span><span class="mono tx b hl-t">null</span><span class="dt-cap">컵이 있는지도 모름</span></div>
@@ -287,7 +287,7 @@
     <div class="detail"><p><a href="/data/formats#null-undefined">데이터 타입 보기 →</a></p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="vs-utc-local" data-k="UTC 현지 시간 차이 비교 KST 타임존 저장 표시 시간대">
+<figure class="fig" id="vs-utc-local" data-k="UTC 현지 시간 차이 비교 KST 타임존 저장 표시 시간대 시간이 9시간 날짜가 하루 어긋남 서버 다름 표준 한국 변환 오류 오후 틀림 버그">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="row g6"><span class="nd col hl-s">DB에 저장<small class="mono">2026-12-18T00:00Z</small></span><span class="ar sub" style="--len:30px"><b>표시할 때</b></span><span class="nd col">화면<small>12월 18일 오전 9:00</small></span></div>

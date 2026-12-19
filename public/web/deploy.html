@@ -102,7 +102,7 @@
   <header class="sec-h"><h2 data-short="환경">환경</h2><p>같은 코드가 도는 서로 다른 장소. 주소와 데이터가 따로예요.</p></header>
   <div class="figs">
 
-    <figure class="fig" id="local-env" data-k="로컬 환경 개발 환경 local development dev 내 컴퓨터 localhost npm run dev">
+    <figure class="fig" id="local-env" data-k="로컬 환경 개발 환경 local development dev 내 컴퓨터 localhost npm run dev 실행 3000 켜기 개발하면서 확인 start 인터넷에 올라간 상태 나만">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="row g4"><span class="nd sm hl-f">로컬</span><span class="ar" style="--len:12px"></span><span class="nd sm f">스테이징</span><span class="ar" style="--len:12px"></span><span class="nd sm f">프로덕션</span></div>
@@ -116,7 +116,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="staging" data-k="스테이징 staging 테스트 서버 운영과 똑같은 리허설 QA 환경 검증">
+    <figure class="fig" id="staging" data-k="스테이징 staging 테스트 서버 운영과 똑같은 리허설 QA 환경 검증 배포 사이트 전에 확인 진짜 사용자 영향 없이 시험 베타">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="row g4"><span class="nd sm f">로컬</span><span class="ar" style="--len:12px"></span><span class="nd sm hl-f">스테이징</span><span class="ar" style="--len:12px"></span><span class="nd sm f">프로덕션</span></div>
@@ -130,7 +130,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="production" data-k="프로덕션 production prod 운영 서버 실서버 라이브 실제 사용자">
+    <figure class="fig" id="production" data-k="프로덕션 production prod 운영 서버 실서버 라이브 실제 사용자 서비스 고객이 사이트 배포된 건드리면 위험 DB 환경">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="row g4"><span class="nd sm f">로컬</span><span class="ar" style="--len:12px"></span><span class="nd sm f">스테이징</span><span class="ar" style="--len:12px"></span><span class="nd sm hl-f">프로덕션</span></div>
@@ -144,7 +144,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="preview-deployment" data-k="프리뷰 배포 preview deployment PR마다 미리보기 주소 Vercel Netlify Cloudflare 임시 배포 링크">
+    <figure class="fig" id="preview-deployment" data-k="프리뷰 배포 preview deployment PR마다 미리보기 주소 Vercel Netlify Cloudflare 임시 배포 링크 올리면 생김 올렸더니 달림 테스트 팀원에게 보여주기 댓글 확인">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="m" style="width:196px;padding:7px;display:flex;flex-direction:column;gap:5px">
@@ -167,7 +167,7 @@
   <header class="sec-h"><h2 data-short="배포 과정">push에서 배포까지</h2><p>코드를 올리면 자동으로 검사하고, 만들고, 내보내요.</p></header>
   <div class="figs l">
 
-    <figure class="fig" id="ci-cd" data-k="CI/CD 파이프라인 pipeline 자동 배포 GitHub Actions 빌드 테스트 배포 단계 지속적 통합 지속적 배포">
+    <figure class="fig" id="ci-cd" data-k="CI/CD 파이프라인 pipeline 자동 배포 GitHub Actions 빌드 테스트 배포 단계 지속적 통합 지속적 배포 푸시하면 올리면 알아서 자동화 yml 파일 workflow 수동 해도 돌리기">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <div class="row g0" style="align-items:center">
@@ -183,7 +183,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="build-step" data-k="빌드 build npm run build dist 결과물 배포용 파일 만들기 build output 빌드 실패">
+    <figure class="fig" id="build-step" data-k="빌드 build npm run build dist 결과물 배포용 파일 만들기 build output 빌드 실패 에러 배포용으로 때는 되는데 빌드가 번들 압축 최적화 폴더 생김 타입 에러로">
       <div class="stage">
         <div class="row g6" style="align-items:center">
           <div class="col g2"><span class="pkt">src/App.tsx</span><span class="pkt">src/pages/*.tsx</span><span class="pkt">styles.css</span></div>
@@ -197,7 +197,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="pr-checks" data-k="PR 체크 status checks 빨간 X 초록 체크 CI 실패 테스트 실패 머지 막힘 required checks">
+    <figure class="fig" id="pr-checks" data-k="PR 체크 status checks 빨간 X 초록 체크 CI 실패 테스트 실패 머지 막힘 required checks 엑스 비활성 병합 통과 확인 이유 노란 진행">
       <div class="stage">
         <div class="m" style="width:240px;padding:8px;display:flex;flex-direction:column;gap:5px">
           <span class="tx b" style="font-size:9.5px">Some checks were not successful</span>
@@ -213,7 +213,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="rollback" data-k="롤백 rollback 되돌리기 이전 배포로 복구 배포 취소 revert 장애 복구 이전 버전으로 돌아가기 배포 되돌리기">
+    <figure class="fig" id="rollback" data-k="롤백 rollback 되돌리기 이전 배포로 복구 배포 취소 revert 장애 복구 이전 버전으로 돌아가기 배포 되돌리기 배포했더니 사이트 망가짐 급하게 원복 올린 되돌려 장애났어 예전 다시 활성화">
       <div class="stage">
         <div class="col g6" style="width:240px">
           <div class="row g6"><span class="badge r"><i class="d"></i>오류</span><span class="tx s"><b>v15</b> · 방금 배포</span><span class="tx s mute" style="margin-left:auto">5xx 급증</span></div>
@@ -227,7 +227,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="feature-flag" data-k="피처 플래그 feature flag 기능 스위치 기능 켜고 끄기 일부 사용자만 점진적 출시 토글">
+    <figure class="fig" id="feature-flag" data-k="피처 플래그 feature flag 기능 스위치 기능 켜고 끄기 일부 사용자만 점진적 출시 토글 코드는 올렸지만 숨김 사용자에게만 켜기 베타 on off 없이 환경변수로">
       <div class="stage">
         <div class="m" style="width:220px;padding:8px;display:flex;flex-direction:column;gap:7px">
           <div class="row between"><span class="tx b" style="font-size:9.5px">새 결제 화면</span><span class="sw on hl"></span></div>
@@ -241,7 +241,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="build-log" data-k="빌드 로그 배포 로그 build failed 빌드 실패 에러 로그 어디서 봐요 module not found 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에서는 되는데 배포 실패">
+    <figure class="fig" id="build-log" data-k="빌드 로그 배포 로그 build failed 빌드 실패 에러 로그 어디서 봐요 module not found 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에서는 되는데 배포 실패 원인 빨간 글씨 붙여넣어 AI에게 물어보기 Vercel 복사 가리기">
       <div class="stage">
         <div class="term" style="width:260px"><div class="tb">Deploy log · main@3f9a1c</div><div class="bd">
           <span class="l tk-m">04:11  Installing dependencies…</span>
@@ -263,7 +263,7 @@
   <header class="sec-h"><h2 data-short="릴리스">안전하게 내보내기</h2><p>새 버전을 사용자에게 넘기는 방법과, 내보낸 뒤 챙길 것들.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="blue-green" data-k="블루 그린 배포 blue-green deployment 무중단 배포 zero downtime 두 벌 환경 트래픽 전환 한 번에 넘기기 즉시 되돌리기">
+    <figure class="fig" id="blue-green" data-k="블루 그린 배포 blue-green deployment 무중단 배포 zero downtime 두 벌 환경 트래픽 전환 한 번에 넘기기 즉시 되돌리기 서비스 끊김 미리 띄워두고 교체 이전으로 번갈아 쓰기 파랑 초록">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <span class="pkt">example.com</span>
@@ -281,7 +281,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="canary" data-k="카나리 배포 canary release canary deployment 일부 사용자에게만 먼저 점진적 배포 progressive rollout 트래픽 5% 비율 늘리기">
+    <figure class="fig" id="canary" data-k="카나리 배포 canary release canary deployment 일부 사용자에게만 먼저 점진적 배포 progressive rollout 트래픽 5% 비율 늘리기 조금씩 늘려가며 생기면 중단 위험 줄이기 테스트 삼아 광부의 단계적 출시">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <div class="row g0" style="align-items:center">
@@ -301,7 +301,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="promote" data-k="프로모트 promote to production 프로덕션으로 승격 환경 승격 environment promotion 프리뷰를 운영으로 스테이징에서 운영으로 다시 빌드 안 함">
+    <figure class="fig" id="promote" data-k="프로모트 promote to production 프로덕션으로 승격 환경 승격 environment promotion 프리뷰를 운영으로 스테이징에서 운영으로 다시 빌드 안 함 확인했으니 올리기 테스트 실서비스로 격상 보내기 하고 교체">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="m" style="width:232px;padding:8px;display:flex;flex-direction:column;gap:6px">
@@ -319,7 +319,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="release-notes" data-k="체인지로그 changelog release notes 릴리스 노트 변경 기록 업데이트 내역 버전별 변경사항 CHANGELOG.md GitHub Releases">
+    <figure class="fig" id="release-notes" data-k="체인지로그 changelog release notes 릴리스 노트 변경 기록 업데이트 내역 버전별 변경사항 CHANGELOG.md GitHub Releases 바뀌었는지 신규 이력 사용자에게 알리는 내용 whats new 패치">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="m hl" style="width:200px;padding:8px;display:flex;flex-direction:column;gap:4px">
@@ -338,7 +338,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="cache-purge" data-k="캐시 퍼지 cache purge CDN 캐시 비우기 캐시 무효화 invalidation 배포했는데 옛날 화면 Cloudflare purge everything 캐시 삭제 배포했는데 안 바뀜 배포했는데 그대로 수정했는데 이전 화면이 보여요">
+    <figure class="fig" id="cache-purge" data-k="캐시 퍼지 cache purge CDN 캐시 비우기 캐시 무효화 invalidation 배포했는데 옛날 화면 Cloudflare purge everything 캐시 삭제 배포했는데 안 바뀜 배포했는데 그대로 수정했는데 이전 화면이 보여요 예전 수정해도 바뀌어 지우기 강력 새로고침해도 반영이">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="m" style="width:212px;padding:8px;display:flex;flex-direction:column;gap:6px">
@@ -363,7 +363,7 @@
   <header class="sec-h"><h2 data-short="환경 변수">설정과 비밀</h2><p>코드에 적지 않고 밖에서 넣어 주는 값들.</p></header>
   <div class="figs">
 
-    <figure class="fig" id="env-vars" data-k="환경 변수 environment variables env process.env 설정값 환경마다 다른 값 DATABASE_URL 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에선 되는데 배포 후 오류">
+    <figure class="fig" id="env-vars" data-k="환경 변수 environment variables env process.env 설정값 환경마다 다른 값 DATABASE_URL 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에선 되는데 배포 후 오류 api 코드에 직접 쓰지 않기 비밀 파일 undefined 나와 비어있음 로컬엔 서버에서 관리">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="cw flat" style="width:200px"><div class="tb">.env</div><div class="bd" style="padding:3px 0"><span class="cl on"> <span class="tk-v">DATABASE_URL</span>=postgres://…</span><span class="cl"> <span class="tk-v">STRIPE_SECRET_KEY</span>=sk_test_…</span></div></div>
@@ -378,7 +378,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="dotenv-gitignore" data-k=".env 커밋 금지 gitignore 비밀 키 유출 GitHub에 올라감 secret leak 키 노출">
+    <figure class="fig" id="dotenv-gitignore" data-k=".env 커밋 금지 gitignore 비밀 키 유출 GitHub에 올라감 secret leak 키 노출 깃허브에 비밀번호 실수로 올리지 않기 api 깃에 올라가면 되는 해킹 위험">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="cw flat" style="width:170px"><div class="tb">.gitignore</div><div class="bd" style="padding:3px 0"><span class="cl"> node_modules/</span><span class="cl on sub"> .env</span><span class="cl"> .env.local</span></div></div>
@@ -391,7 +391,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="public-env" data-k="공개 환경 변수 NEXT_PUBLIC VITE_ 접두사 브라우저에 노출 빌드할 때 박힘 프론트 환경 변수">
+    <figure class="fig" id="public-env" data-k="공개 환경 변수 NEXT_PUBLIC VITE_ 접두사 브라우저에 노출 빌드할 때 박힘 프론트 환경 변수 브라우저에서 보이는 개발자도구에서 프론트에서 읽기 붙이면 undefined">
       <div class="stage">
         <div class="col g6" style="width:200px">
           <div class="row g6"><span class="pkt sub">VITE_API_URL</span><span class="tx s">브라우저 JS에 박힘 · 공개</span></div>
@@ -406,7 +406,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="secrets-dashboard" data-k="시크릿 secrets 배포 설정 대시보드 환경 변수 등록 GitHub secrets Vercel env Cloudflare secret">
+    <figure class="fig" id="secrets-dashboard" data-k="시크릿 secrets 배포 설정 대시보드 환경 변수 등록 GitHub secrets Vercel env Cloudflare secret 사이트에 서버에 넣기 대시보드에서 추가 저장하면 보임 깃허브 액션 비밀 로컬 .env">
       <div class="stage">
         <div class="m" style="width:210px;padding:8px;display:flex;flex-direction:column;gap:5px">
           <span class="tx b" style="font-size:9.5px">Settings › Environment variables</span>
@@ -428,7 +428,7 @@
   <header class="sec-h"><h2 data-short="도메인·DNS">도메인과 DNS 레코드</h2><p>도메인 관리 화면에서 보는 칸들. 표에서 주황 줄이 그 이름이에요.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="registrar" data-k="도메인 등록 기관 registrar 가비아 네임서버 nameserver 도메인 구입 NS 변경 DNS 관리 위임">
+    <figure class="fig" id="registrar" data-k="도메인 등록 기관 registrar 가비아 네임서버 nameserver 도메인 구입 NS 변경 DNS 관리 위임 어디서 샀는지 후이즈 godaddy 바꾸기 구매처 어디">
       <div class="stage">
         <div class="row g0" style="align-items:center">
           <span class="nd col">등록 기관<small>도메인 구입 · 갱신</small></span>
@@ -444,7 +444,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="a-record" data-k="A 레코드 A record 도메인을 IP로 연결 IPv4 주소 DNS 설정 루트 도메인">
+    <figure class="fig" id="a-record" data-k="A 레코드 A record 도메인을 IP로 연결 IPv4 주소 DNS 설정 루트 도메인 서버 숫자 호스트 값에 입력">
       <div class="stage">
         <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
           <tr><td class="hl-f"><b>A</b></td><td>@</td><td class="mono">203.0.113.7</td></tr>
@@ -456,7 +456,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="aaaa-record" data-k="AAAA 레코드 AAAA record IPv6 주소 연결 쿼드 A DNS">
+    <figure class="fig" id="aaaa-record" data-k="AAAA 레코드 AAAA record IPv6 주소 연결 쿼드 A DNS 콜론 포함 도메인 지원 말고">
       <div class="stage">
         <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
           <tr><td>A</td><td>@</td><td class="mono">203.0.113.7</td></tr>
@@ -468,7 +468,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="cname-record" data-k="CNAME 레코드 별칭 alias 다른 도메인 가리키기 www 연결 호스팅 연결 vercel.app">
+    <figure class="fig" id="cname-record" data-k="CNAME 레코드 별칭 alias 다른 도메인 가리키기 www 연결 호스팅 연결 vercel.app 주소로 넣기 서브도메인 뒤에 target 안내 입력 이름으로">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
@@ -482,7 +482,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="txt-record" data-k="TXT 레코드 도메인 소유 확인 인증 verification SPF 구글 서치 콘솔 확인 코드">
+    <figure class="fig" id="txt-record" data-k="TXT 레코드 도메인 소유 확인 인증 verification SPF 구글 서치 콘솔 확인 코드 입력 소유권 증명 구글에서 문자 넣기 스팸 방지 DNS 붙여넣기 verify">
       <div class="stage">
         <table style="font-size:8.5px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
           <tr><td class="hl-f"><b>TXT</b></td><td>@</td><td class="mono">google-site-verif…=3Fq</td></tr>
@@ -494,7 +494,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="mx-record" data-k="MX 레코드 메일 서버 이메일 받기 도메인 메일 mail exchange 우선순위">
+    <figure class="fig" id="mx-record" data-k="MX 레코드 메일 서버 이메일 받기 도메인 메일 mail exchange 우선순위 도메인으로 주소 만들기 회사 구글 워크스페이스 연결 메일이 숫자">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
@@ -508,7 +508,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="ssl-certificate" data-k="SSL 인증서 TLS 인증서 HTTPS 인증서 Let's Encrypt 만료 자물쇠 인증서 발급 갱신">
+    <figure class="fig" id="ssl-certificate" data-k="SSL 인증서 TLS 인증서 HTTPS 인증서 Let's Encrypt 만료 자물쇠 인증서 발급 갱신 주소창 안전하지 않음 경고 연결이 비공개로 설정되어 있지 않습니다 오류 만료됨 NET::ERR_CERT 무료">
       <div class="stage">
         <div class="m hl" style="width:180px;padding:9px;display:flex;flex-direction:column;gap:4px">
           <div class="row g6"><i class="ico shield sm" style="color:var(--sub)"></i><span class="tx b" style="font-size:9.5px">인증서</span></div>
@@ -521,7 +521,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="https-redirect" data-k="HTTPS 리다이렉트 http를 https로 강제 www 리다이렉트 HSTS 주소 하나로 통일">
+    <figure class="fig" id="https-redirect" data-k="HTTPS 리다이렉트 http를 https로 강제 www 리다이렉트 HSTS 주소 하나로 통일 들어와도 있는 없는 합치기 리다이렉션 반복 너무 많이 리디렉션 무한 루프">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <span class="wb-url" style="height:20px"><span class="wb-strike">http://example.com</span></span>
@@ -536,7 +536,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="hsts" data-k="HSTS Strict-Transport-Security 응답 헤더 https만 쓰기 브라우저가 기억 HSTS preload includeSubDomains max-age 307 Internal Redirect">
+    <figure class="fig" id="hsts" data-k="HSTS Strict-Transport-Security 응답 헤더 https만 쓰기 브라우저가 기억 HSTS preload includeSubDomains max-age 307 Internal Redirect 접속하면 계속 강제 접속 불가 보안 고정 단위 되돌리기 어려움">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <div class="cw flat" style="width:226px"><div class="tb">응답 헤더</div><div class="bd" style="padding:3px 0"><span class="cl on sub">Strict-Transport-Security:</span><span class="cl">  max-age=31536000; includeSubDomains</span></div></div>
@@ -551,7 +551,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="custom-domain" data-k="커스텀 도메인 custom domain 내 도메인 연결 호스팅에 도메인 추가 Add domain Vercel Netlify Cloudflare Pages 도메인 연결 안 됨 Invalid configuration">
+    <figure class="fig" id="custom-domain" data-k="커스텀 도메인 custom domain 내 도메인 연결 호스팅에 도메인 추가 Add domain Vercel Netlify Cloudflare Pages 도메인 연결 안 됨 Invalid configuration 도메인으로 접속 vercel.app 사이트에 붙이기 했는데 열려 기다리기 전파">
       <div class="stage">
         <div class="m" style="width:226px;padding:8px;display:flex;flex-direction:column;gap:5px">
           <div class="row between"><span class="tx b" style="font-size:9.5px">Domains</span><span class="btn sm o"><i class="ico plus xs"></i>Add domain</span></div>
@@ -567,7 +567,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="alias-record" data-k="ALIAS 레코드 ANAME CNAME flattening CNAME 평탄화 루트 도메인 CNAME 불가 apex domain 네이키드 도메인 @에 CNAME">
+    <figure class="fig" id="alias-record" data-k="ALIAS 레코드 ANAME CNAME flattening CNAME 평탄화 루트 도메인 CNAME 불가 apex domain 네이키드 도메인 @에 CNAME 없이 루트에 넣으면 에러 도메인만 입력해서 접속">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
@@ -583,7 +583,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="wildcard-dns" data-k="와일드카드 DNS wildcard record 별표 레코드 *.example.com 모든 서브도메인 사용자별 서브도메인 멀티테넌트 와일드카드 인증서">
+    <figure class="fig" id="wildcard-dns" data-k="와일드카드 DNS wildcard record 별표 레코드 *.example.com 모든 서브도메인 사용자별 서브도메인 멀티테넌트 와일드카드 인증서 서브도메인이든 연결 사용자마다 만들기 abc.내서비스.com 회원별 번에 모두 아무거나 붙여도 접속">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <table style="font-size:9px"><tr><th>Type</th><th>Name</th><th>Value</th></tr>
@@ -605,7 +605,7 @@
   <header class="sec-h"><h2 data-short="운영">운영과 관찰</h2><p>배포 뒤에 살아 있는지, 무엇이 깨졌는지, 누가 오는지.</p></header>
   <div class="figs">
 
-    <figure class="fig" id="logs" data-k="로그 logs 서버 로그 console.log 실시간 로그 기록 tail 로그 보기">
+    <figure class="fig" id="logs" data-k="로그 logs 서버 로그 console.log 실시간 로그 기록 tail 로그 보기 서버에서 무슨 일이 일어났는지 에러 원인 찾기 터미널 출력 화면에 보이는 확인 어디서 배포 디버깅">
       <div class="stage">
         <div class="term" style="width:210px"><div class="tb">Logs · production</div><div class="bd">
           <span class="l"><span class="tk-m">12:01</span> <span class="tk-g">INFO</span> GET /api/me 200 42ms</span>
@@ -620,7 +620,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="uptime-monitoring" data-k="업타임 모니터링 uptime 가동률 서버 살아있나 헬스 체크 health check 다운 감지 99.9%">
+    <figure class="fig" id="uptime-monitoring" data-k="업타임 모니터링 uptime 가동률 서버 살아있나 헬스 체크 health check 다운 감지 99.9% 사이트 죽었는지 다운되면 알려줘 보내기 접속 되는지 새벽에 터져도 모르는 문제 5분마다">
       <div class="stage">
         <div class="col g6" style="width:200px">
           <div class="row between"><span class="tx b" style="font-size:9.5px">example.com</span><span class="tx s" style="color:var(--green);font-weight:700">99.93%</span></div>
@@ -636,7 +636,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="error-tracking" data-k="에러 트래킹 error tracking Sentry 오류 수집 사용자 화면 에러 스택 트레이스 몇 명 영향">
+    <figure class="fig" id="error-tracking" data-k="에러 트래킹 error tracking Sentry 오류 수집 사용자 화면 에러 스택 트레이스 몇 명 영향 사용자가 겪은 몰래 화면에서는 나는데 고객은 크래시 리포트 어디서 터졌는지 자동 알림 모아보기 브라우저 콘솔">
       <div class="stage">
         <div class="m" style="width:206px;padding:8px;display:flex;flex-direction:column;gap:4px">
           <div class="row g6 hl" style="padding:2px 4px;border-radius:4px"><i class="ico alert xs wb-bad"></i><span class="tx b" style="font-size:9px">TypeError: price is undefined</span></div>
@@ -650,7 +650,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="alerting" data-k="알림 알럿 alert 장애 알림 슬랙 알림 on-call 임계값 에러율 경보">
+    <figure class="fig" id="alerting" data-k="알림 알럿 alert 장애 알림 슬랙 알림 on-call 임계값 에러율 경보 문제 생기면 슬랙으로 오는 새벽 호출 늘어나면 받기 서버 이상 감지 이메일 경고">
       <div class="stage">
         <div class="m hl" style="width:206px;padding:8px;display:flex;flex-direction:column;gap:4px">
           <div class="row g6"><span class="av sm sq" style="background:var(--red)"></span><span class="tx b" style="font-size:9px">monitor</span><span class="tx s mute">12:02</span></div>
@@ -664,7 +664,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="error-pages" data-k="에러 페이지 404 페이지 500 페이지 커스텀 에러 페이지 not found 페이지 디자인">
+    <figure class="fig" id="error-pages" data-k="에러 페이지 404 페이지 500 페이지 커스텀 에러 페이지 not found 페이지 디자인 없는 주소 들어가면 뜨는 페이지를 없습니다 서버 오류 잃음 돌아가기 안내">
       <div class="stage">
         <div class="row g8">
           <div class="wb-pg hl" style="width:88px;align-items:center;gap:3px;padding:8px 6px"><b class="wb-code" style="font-size:16px">404</b><span class="tx s" style="font-size:7.5px">찾을 수 없어요</span><span class="btn sm" style="height:13px;font-size:7px;padding:0 5px">홈으로</span></div>
@@ -677,7 +677,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="robots-txt" data-k="robots.txt 로봇 텍스트 검색엔진 크롤러 허용 차단 Disallow 크롤링 규칙">
+    <figure class="fig" id="robots-txt" data-k="robots.txt 로봇 텍스트 검색엔진 크롤러 허용 차단 Disallow 크롤링 규칙 구글이 사이트 긁어가지 않게 검색에 나오게 막기 AI 특정 폴더 숨기기 노출 제어">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="cw flat hl" style="width:226px"><div class="tb">/robots.txt</div><div class="bd" style="padding:3px 0"><span class="cl"> User-agent: *</span><span class="cl"> Disallow: /admin</span><span class="cl"> Sitemap: https://ex.com/sitemap.xml</span></div></div>
@@ -690,7 +690,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="sitemap-xml" data-k="sitemap.xml 사이트맵 검색엔진 제출 서치 콘솔 네이버 서치어드바이저 페이지 목록 색인">
+    <figure class="fig" id="sitemap-xml" data-k="sitemap.xml 사이트맵 검색엔진 제출 서치 콘솔 네이버 서치어드바이저 페이지 목록 색인 구글에 알려주기 검색에 나와 등록 모든 파일 서치콘솔 발견">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="cw flat hl" style="width:200px"><div class="tb">/sitemap.xml</div><div class="bd" style="padding:3px 0"><span class="cl"> &lt;url&gt;&lt;loc&gt;…/&lt;/loc&gt;&lt;/url&gt;</span><span class="cl"> &lt;url&gt;&lt;loc&gt;…/pricing&lt;/loc&gt;&lt;/url&gt;</span><span class="cl"> &lt;url&gt;&lt;loc&gt;…/blog/1&lt;/loc&gt;&lt;/url&gt;</span></div></div>
@@ -703,7 +703,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="analytics" data-k="애널리틱스 analytics 방문자 분석 GA 구글 애널리틱스 페이지뷰 유입 경로 전환율">
+    <figure class="fig" id="analytics" data-k="애널리틱스 analytics 방문자 분석 GA 구글 애널리틱스 페이지뷰 유입 경로 전환율 왔는지 들어왔는지 사이트 통계 GA4 어떤 많이 사용자 확인 트래픽">
       <div class="stage">
         <div class="m" style="width:206px;padding:8px;display:flex;flex-direction:column;gap:5px">
           <div class="row g10"><div class="col g0"><span class="tx s mute">방문자</span><b style="font-size:13px">1,284</b></div><div class="col g0"><span class="tx s mute">페이지뷰</span><b style="font-size:13px">4,920</b></div><div class="col g0"><span class="tx s mute">전환율</span><b style="font-size:13px;color:var(--sub)">3.1%</b></div></div>
@@ -723,7 +723,7 @@
   <header class="sec-h"><h2 data-short="약속·비용">얼마나 잘 돌고, 얼마가 드나</h2><p>가동률 약속, 느린 요청, 장애 공지, 청구서. 운영이 길어지면 꼭 만나는 이름들.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="slo" data-k="SLA SLO SLI 가용성 목표 가동률 약속 99.9% 나인 nines three nines 한 달 다운타임 허용 에러 예산 error budget">
+    <figure class="fig" id="slo" data-k="SLA SLO SLI 가용성 목표 가동률 약속 99.9% 나인 nines three nines 한 달 다운타임 허용 에러 예산 error budget 얼마나 죽어야 품질 보장 허용량 안정적">
       <div class="stage">
         <div class="col g8" style="align-items:center">
           <table style="font-size:9px"><tr><th>가동률 목표</th><th>한 달 허용 다운</th></tr>
@@ -740,7 +740,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="percentile-latency" data-k="p95 p99 p50 백분위 응답 시간 퍼센타일 percentile latency 꼬리 지연 tail latency 평균의 함정 느린 요청 중앙값">
+    <figure class="fig" id="percentile-latency" data-k="p95 p99 p50 백분위 응답 시간 퍼센타일 percentile latency 꼬리 지연 tail latency 평균의 함정 느린 요청 중앙값 빠른데 사람 있음 상위 5퍼센트 일부 사용자만 속도 지표 숫자 대신">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <svg width="214" height="96" viewBox="0 0 214 96" aria-hidden="true">
@@ -759,7 +759,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="status-page" data-k="상태 페이지 status page 서비스 상태 장애 공지 status.example.com 시스템 정상 부분 장애 점검 안내 인시던트">
+    <figure class="fig" id="status-page" data-k="상태 페이지 status page 서비스 상태 장애 공지 status.example.com 시스템 정상 부분 장애 점검 안내 인시던트 지금 장애인지 확인 열릴 확인하는 현황 이력 운영 초록">
       <div class="stage">
         <div class="wb-pg" style="width:212px;gap:5px;padding:8px">
           <span class="tx b" style="font-size:9.5px">status.example.com</span>
@@ -776,7 +776,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="spend-limit" data-k="비용 알림 예산 알림 budget alert spend limit 사용 한도 요금 폭탄 청구서 billing 사용량 과금 결제 한도 클라우드 비용">
+    <figure class="fig" id="spend-limit" data-k="비용 알림 예산 알림 budget alert spend limit 사용 한도 요금 폭탄 청구서 billing 사용량 과금 결제 한도 클라우드 비용 갑자기 많이 나옴 무료 넘음 상한 호출비 걸기">
       <div class="stage">
         <div class="m" style="width:212px;padding:8px;display:flex;flex-direction:column;gap:6px">
           <div class="row between"><span class="tx b" style="font-size:9.5px">이번 달 사용량</span><span class="tx s"><b>$38</b> / $50</span></div>

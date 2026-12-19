@@ -360,6 +360,37 @@
   var q=$('#q'), info=$('#searchInfo'), infoText=$('#searchText');
   function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ')}
   function queryOf(s){return norm(s.trim()).replace(/[?？!！.。]+$/,'').trim()||norm(s.trim())}
+  // Words wrapped around a description (“…뭐라고 해”, “…하는 거 이름”), dropped while other words remain.
+  var SEARCH_STOP=new Set('이름 이름이 이름은 뭐 뭐야 뭐지 뭐임 뭐라고 뭐라 뭔가 뭔지 뭘 해 해요 하는 거 거야 건 것 그거 이거 저거 같은 같이 처럼 어떻게 좀 할때 때 부르는 불러 부르지 말 용어 있잖아 알려줘 찾아줘 싶어 싶은'.split(' '));
+  // Trailing particles and verb endings, so 아래에서 finds 아래 and 올라오는 finds 올라와.
+  var SEARCH_JOSA=/(에서는|에서|에게|으로|부터|까지|처럼|이랑|에는|로|랑|은|는|이|가|을|를|의|에|도|만|와|과|요)$/;
+  var SEARCH_END='는은고게서요죠지기음함됨짐임어아여해돼져워와니다면며하되한된던있';
+  var SEARCH_HIT=1000;
+  // Everyday words and the words cards use for the same thing; a query word also finds the rest of its group.
+  var SEARCH_SYN=(function(){var m={};['아래 밑 하단','위 상단','옆 사이드 측면','git 깃','비밀번호 비번 패스워드','db 디비 데이터베이스',
+    '네모 사각형 박스','동그라미 동그란 원형 둥근','자판 키보드','양식 폼','합치 합칠 합침 합쳐 병합','사진 이미지',
+    '흐릿 흐린 흐리게 블러','그래프 차트','팝업 모달','오류 에러 버그','폰 휴대폰 핸드폰 스마트폰 모바일',
+    '컴퓨터 pc 데스크톱 노트북','되돌리 되돌려 원래대로 롤백','지우 지워 지운 삭제','복붙 복사 붙여넣기',
+    '누르 눌러 누른 클릭','표 테이블','목록 리스트','칸 입력칸 필드','별점 평점','깨져 깨짐 깨진',
+    '먹통 멈춤 멈춰 버벅','느려 느림 느린 렉','켜고 켜기 켜짐 끄기 끄는 꺼짐 토글','새로고침 리로드',
+    '영상 동영상 비디오','홈페이지 웹사이트 사이트','가운데 중앙 한가운데','글자 글씨 텍스트','색깔 색상',
+    '단축키 핫키','주소창 url','앱 어플','끌어 끌어서 드래그',
+    '나오 나옴 나와 뜨는 뜸','사라지 사라짐 없어지 없어짐','바뀌 바뀜 바꿔 변경'].forEach(function(g){var ws=g.split(' ');ws.forEach(function(w){m[w]=ws})});return m})();
+  function searchTerms(query){
+    var terms=query.split(' ').filter(Boolean), kept=terms.filter(function(w){return !SEARCH_STOP.has(w)});
+    return kept.length?kept:terms;
+  }
+  // A word, then shorter forms of a Korean word: without its particle, then without up to two ending syllables.
+  function forms(w){
+    var out=[w];
+    if(!/[가-힣]$/.test(w)) return out.concat((SEARCH_SYN[w]||[]).filter(function(y){return y!==w}));
+    var s=w.replace(SEARCH_JOSA,'');
+    if(s.length>=2&&s!==w) out.push(s); else s=w;
+    for(var i=0;i<2&&s.length>2&&SEARCH_END.includes(s.slice(-1));i++){s=s.slice(0,-1);out.push(s);}
+    out.slice().forEach(function(v){(SEARCH_SYN[v]||[]).forEach(function(y){if(!out.includes(y)) out.push(y)})});
+    return out;
+  }
+  function matchAt(t,compact,f){for(var i=0;i<f.length;i++) if(t.includes(f[i])||compact.includes(f[i])) return i; return -1}
   // Live examples change their own text, so it is left out of search.
   function plain(el){
     var ignore='.ux-demo,.ux-live,.copy-say,.skip';
@@ -371,7 +402,7 @@
   function textOf(el){return norm(plain(el)+' '+(el.getAttribute('data-k')||''))}
   function hasAll(t,terms){
     var compact=t.replace(/\s+/g,'');
-    return terms.every(function(w){return t.includes(w)||compact.includes(w)});
+    return terms.every(function(w){return matchAt(t,compact,forms(w))>=0});
   }
   function clearMarks(){ $$('mark.hl-m',main).forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}); }
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
@@ -406,7 +437,7 @@
       }
       info&&info.classList.remove('show'); cur=null; spy(); return;
     }
-    var terms=queryOf(raw).split(' ').filter(Boolean), total=0;
+    var terms=searchTerms(queryOf(raw)), total=0;
     if(hero) hero.classList.add('is-hidden');
     secs.forEach(function(s,index){
       var h=$('.sec-h',s)||$('h2',s), secHit=hasAll(textOf(h),terms), n=0;
@@ -422,7 +453,7 @@
       total+=n;
     });
     if(sectionPicker) sectionPicker.disabled=!Array.from(sectionPicker.options).some(function(o){return !o.hidden});
-    highlight(terms);
+    highlight([].concat.apply([],terms.map(function(w){return forms(w).filter(function(v){return v===w||v.length>1})})));
     infoText.textContent='‘'+(raw.length>26?raw.slice(0,25)+'…':raw)+'’ · '+(total?total+'개':'결과 없음');
     var globalButton=document.createElement('button');
     globalButton.type='button'; globalButton.textContent='전체 검색';
@@ -488,20 +519,48 @@
       $('button',plist).onclick=renderPal;
     });
   }
-  function score(it,terms,query){
+  function haystack(it){
+    if(it.h) return it.h;
     var t=norm(it.t), k=norm(it.k), x=norm(it.x), all=t+' '+k+' '+x+' '+norm(it.s)+' '+norm(pageLabel(it.p))+' '+norm(it.d);
-    if(!hasAll(all,terms)) return -1;
-    var sc=0;
-    var compact=query.replace(/\s/g,'');
-    if([t].concat(k.split(' · ')).some(function(alias){return alias.replace(/\s/g,'')===compact})) sc+=it.id.startsWith('vs-')?10:20;
-    if(x.includes(query)) sc+=4;
-    if(it.id.startsWith('vs-')&&!/차이|비교|\bvs\b/.test(query)) sc-=1;
-    terms.forEach(function(w){
-      sc+=t.startsWith(w)?6:t.includes(w)?4:k.includes(w)?3:x.includes(w)?2:1;
+    return it.h={t:t,k:k,x:x,all:all,compact:all.replace(/\s+/g,'')};
+  }
+  // A word found on few cards says more than one found on many: weight each word by its rarity.
+  function termWeights(items,terms){
+    var hs=items.map(haystack);
+    return terms.map(function(w){
+      var f=forms(w), n=hs.filter(function(h){return matchAt(h.all,h.compact,f)>=0}).length;
+      return Math.log(1+items.length/(1+n));
     });
-    if(it.p===here) sc+=.5;
-    else if(TOPIC&&it.p.startsWith('/'+TOPIC.d+'/')) sc+=.3;
+  }
+  // Each matched word counts SEARCH_HIT, so cards with more of the words rank first; among those,
+  // rarer words and words in the name count more.
+  function score(it,terms,query,weights){
+    var h=haystack(it), t=h.t, k=h.k, x=h.x, sc=0, hits=0;
+    terms.forEach(function(w,j){
+      var f=forms(w), i=matchAt(h.all,h.compact,f), v=f[i];
+      if(i<0) return;
+      hits++;
+      sc+=(weights?weights[j]:1)*(i?.6:1)*(t.startsWith(v)?6:t.includes(v)?4:k.includes(v)?3:x.includes(v)?2:1);
+    });
+    if(!hits) return -1;
+    sc+=hits*SEARCH_HIT;
+    var compact=query.replace(/\s/g,'');
+    if([t].concat(k.split(' · ')).some(function(alias){return alias.replace(/\s/g,'')===compact})) sc+=it.id.startsWith('vs-')?100:200;
+    if(x.includes(query)) sc+=10;
+    if(it.id.startsWith('vs-')&&!/차이|비교|\bvs\b/.test(query)) sc*=.9;
+    if(it.p===here) sc*=1.05;
+    else if(TOPIC&&it.p.startsWith('/'+TOPIC.d+'/')) sc*=1.03;
     return sc;
+  }
+  // Show the cards with the most words found; a description of three or more words may miss one more,
+  // so one unmatched word does not hide the card, and a stray common word does not list the whole site.
+  function rankItems(items,terms,query){
+    var weights=termWeights(window.UXCS_INDEX||items,terms);
+    var ranked=items.map(function(it){return [score(it,terms,query,weights),it]}).filter(function(p){return p[0]>=0});
+    var best=ranked.reduce(function(m,p){return Math.max(m,Math.floor(p[0]/SEARCH_HIT))},0);
+    var need=Math.max(1,best-(terms.length>2?1:0));
+    return ranked.filter(function(p){return p[0]>=need*SEARCH_HIT})
+      .sort(function(a,b){return b[0]-a[0]}).map(function(p){return p[1]});
   }
   // Search the current page's full text, including details absent from the global index.
   function pageResults(terms,query){
@@ -596,7 +655,7 @@
       if(loading) return;
       ensureIndex(renderPal); return;
     }
-    var query=queryOf(pin.value), terms=query.split(' ').filter(Boolean);
+    var query=queryOf(pin.value), terms=searchTerms(query);
     var items=window.UXCS_INDEX;
     if(mode==='saved'){
       var saved=readSaved();
@@ -608,9 +667,7 @@
     }
     if(mode==='page') items=pageResults(terms,query);
     else if(query){
-      items=items.map(function(it){return [score(it,terms,query),it]})
-        .filter(function(pair){return pair[0]>=0})
-        .sort(function(a,b){return b[0]-a[0]}).map(function(pair){return pair[1]});
+      items=rankItems(items,terms,query);
     }else if(mode==='all'){
       var picks=['bottom-sheet','toast','skeleton','style-glassmorphism','revert','token','anti-join','query-string','context-window','stack','port-in-use','custom-domain'];
       items=items.filter(function(it){return it.l===2&&picks.includes(it.id)});
@@ -687,7 +744,7 @@
     if(e.key==='Enter'&&e.target===q){
       e.preventDefault();
       var query=queryOf(q.value);
-      var selected=pal.open&&pin===q?shown[sel]:pageResults(query.split(' '),query)[0];
+      var selected=pal.open&&pin===q?shown[sel]:pageResults(searchTerms(query),query)[0];
       applyPage(selected?.id);return;
     }
     if(!shown.length) return;

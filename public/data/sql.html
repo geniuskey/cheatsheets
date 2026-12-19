@@ -122,7 +122,7 @@
 <section class="sec" id="anatomy">
   <header class="sec-h"><h2 data-short="구조">테이블 구조</h2><p>표 한 장의 부위 이름. 행, 열, 키, NULL.</p></header>
   <div class="figs m">
-<figure class="fig" id="table" data-k="테이블 table 표 엑셀 시트 같은 것 relation 릴레이션">
+<figure class="fig" id="table" data-k="테이블 table 표 엑셀 시트 같은 것 relation 릴레이션 엑셀처럼 담는 세로 가로 스프레드시트 DB 기본 단위">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start"><div class="dt-tn sub">users</div><table class="dt-t lg hl"><thead><tr><th>id</th><th>name</th><th>email</th></tr></thead><tbody><tr><td>1</td><td>민지</td><td>minji@ex.kr</td></tr><tr><td>2</td><td>준호</td><td>junho@ex.kr</td></tr><tr><td>3</td><td>서연</td><td>seo@ex.kr</td></tr></tbody></table></div>
   </div>
@@ -131,7 +131,7 @@
     <p>같은 종류의 데이터를 행과 열로. 엑셀 시트 하나.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="row" data-k="행 row record 레코드 가로줄 한 줄 데이터 하나 튜플 tuple">
+<figure class="fig" id="row" data-k="행 row record 레코드 가로줄 한 줄 데이터 하나 튜플 tuple 사람 가로로 주문 insert 하면 늘어나는">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start"><div class="dt-tn">users</div><table class="dt-t lg"><thead><tr><th>id</th><th>name</th><th>email</th></tr></thead><tbody><tr><td>1</td><td>민지</td><td>minji@ex.kr</td></tr><tr class="hl-s"><td>2</td><td>준호</td><td>junho@ex.kr</td></tr><tr><td>3</td><td>서연</td><td>seo@ex.kr</td></tr></tbody></table></div>
   </div>
@@ -140,7 +140,7 @@
     <p>가로 한 줄 = 데이터 한 건.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="column" data-k="열 column field 필드 세로줄 컬럼 속성 attribute">
+<figure class="fig" id="column" data-k="열 column field 필드 세로줄 컬럼 속성 attribute 항목 이메일 나이 추가 모음">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start"><div class="dt-tn">users</div><table class="dt-t lg"><thead><tr><th>id</th><th class="hl-s">name</th><th>email</th></tr></thead><tbody><tr><td>1</td><td class="hl-s">민지</td><td>minji@ex.kr</td></tr><tr><td>2</td><td class="hl-s">준호</td><td>junho@ex.kr</td></tr><tr><td>3</td><td class="hl-s">서연</td><td>seo@ex.kr</td></tr></tbody></table></div>
   </div>
@@ -149,7 +149,7 @@
     <p>세로 한 줄 = 같은 종류의 값. 이름과 타입이 있다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="primary-key" data-k="기본키 primary key PK 고유 번호 아이디 id 중복 안 됨 식별자">
+<figure class="fig" id="primary-key" data-k="기본키 primary key PK 고유 번호 아이디 id 중복 안 됨 식별자 중복되면 되는 자동 증가 행을 구분하는 사용자 겹치지 않는 auto increment">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start"><div class="dt-tn">users</div><table class="dt-t lg"><thead><tr><th class="hl-s">id <i class="ico lock xs"></i></th><th>name</th><th>email</th></tr></thead><tbody><tr><td class="hl-s">1</td><td>민지</td><td>minji@ex.kr</td></tr><tr><td class="hl-s">2</td><td>준호</td><td>junho@ex.kr</td></tr><tr><td class="hl-s">3</td><td>서연</td><td>seo@ex.kr</td></tr></tbody></table></div>
   </div>
@@ -158,7 +158,7 @@
     <p>행마다 하나뿐인 값. 비어 있을 수 없다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="foreign-key" data-k="외래키 foreign key FK 다른 테이블 가리키는 열 참조 user_id 연결">
+<figure class="fig" id="foreign-key" data-k="외래키 foreign key FK 다른 테이블 가리키는 열 참조 user_id 연결 연결하는 번호 같은 주문에 사용자 오류 constraint 테이블끼리 이어주기">
   <div class="stage ">
     <div class="row g10" style="align-items:flex-start">
       <div><div class="dt-tn ">users</div><table class="dt-t "><thead><tr><th>id</th><th>name</th></tr></thead><tbody><tr><td class="hl-s">1</td><td>민지</td></tr><tr><td class="hl-s">2</td><td>준호</td></tr><tr><td>3</td><td>서연</td></tr></tbody></table></div>
@@ -171,7 +171,7 @@
     <p>다른 테이블의 기본 키를 가리키는 열.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="null" data-k="NULL 널 값 없음 비어 있음 모름 빈칸 null 빈 문자열 차이">
+<figure class="fig" id="null" data-k="NULL 널 값 없음 비어 있음 모름 빈칸 null 빈 문자열 차이 값이 아무것도 모르는 아님 where 에서 잡혀 에러 undefined 비슷">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start"><div class="dt-tn">users</div><table class="dt-t lg"><thead><tr><th>id</th><th>name</th><th>phone</th></tr></thead><tbody><tr><td>1</td><td>민지</td><td>010-1234-5678</td></tr><tr><td>2</td><td>준호</td><td class="hl-s dt-null">NULL</td></tr><tr><td>3</td><td>서연</td><td>''</td></tr></tbody></table>
       <span class="dt-cap" style="margin-top:4px">NULL = 값을 모름 · <span class="mono">''</span> = 빈 글자</span></div>
@@ -181,7 +181,7 @@
     <p>“모름”. 0이나 빈 문자열과 다르고, = 대신 IS NULL로 찾는다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="schema" data-k="스키마 schema 테이블 정의 열 이름 타입 구조 설계도 DDL CREATE TABLE">
+<figure class="fig" id="schema" data-k="스키마 schema 테이블 정의 열 이름 타입 구조 설계도 DDL CREATE TABLE 칼럼 칸이 있는지 만들기 구조도 DB 짜기">
   <div class="stage ">
     <div class="cw dt-q lg hl"><span class="tk-k">CREATE TABLE</span> users (
   id    INTEGER PRIMARY KEY,
@@ -195,7 +195,7 @@
     <p>어떤 열이 어떤 타입인지 정한 설계도.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="constraint" data-k="제약 조건 constraint unique not null 중복 거부 규칙 check 에러">
+<figure class="fig" id="constraint" data-k="제약 조건 constraint unique not null 중복 거부 규칙 check 에러 똑같은 넣게 이메일 가입 막기 duplicate key violates 입력 거부됨">
   <div class="stage ">
     <div class="col g8" style="align-items:flex-start">
       <table class="dt-t lg"><thead><tr><th>id</th><th>email <span class="pkt" style="height:12px;font-size:7px">UNIQUE</span></th></tr></thead><tbody><tr><td>1</td><td>minji@ex.kr</td></tr><tr><td>2</td><td>junho@ex.kr</td></tr></tbody></table>
@@ -214,7 +214,7 @@
 <section class="sec" id="relationships">
   <header class="sec-h"><h2 data-short="관계">테이블 관계</h2><p>테이블끼리 몇 대 몇으로 이어지는지.</p></header>
   <div class="figs m">
-<figure class="fig" id="one-to-one" data-k="일대일 관계 1:1 one to one 하나에 하나 사용자 프로필">
+<figure class="fig" id="one-to-one" data-k="일대일 관계 1:1 one to one 하나에 하나 사용자 프로필 사람마다 명에 하나만 유저와 각각 하나씩 서로 대응">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 210 120" width="210" height="120">
       <text x="40" y="14" font-size="9" font-weight="800" text-anchor="middle">users</text><text x="170" y="14" font-size="9" font-weight="800" text-anchor="middle">profiles</text>
@@ -234,7 +234,7 @@
     <p>한 행이 다른 테이블의 딱 한 행과 짝.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="one-to-many" data-k="일대다 관계 1:N one to many 하나가 여러 개 사용자 주문 부모 자식">
+<figure class="fig" id="one-to-many" data-k="일대다 관계 1:N one to many 하나가 여러 개 사용자 주문 부모 자식 명이 게시글 댓글 작성자 목록 개를 가짐 외래키 쪽이">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 210 120" width="210" height="120">
       <text x="40" y="14" font-size="9" font-weight="800" text-anchor="middle">users</text><text x="170" y="14" font-size="9" font-weight="800" text-anchor="middle">orders</text>
@@ -255,7 +255,7 @@
     <p>가장 흔한 관계. 사용자 한 명에 주문 여러 개.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="many-to-many" data-k="다대다 관계 N:M many to many 연결 테이블 join table 중간 테이블 수강 학생 과목 junction">
+<figure class="fig" id="many-to-many" data-k="다대다 관계 N:M many to many 연결 테이블 join table 중간 테이블 수강 학생 과목 junction 여러 태그 좋아요 서로 중간에 하나 팔로우">
   <div class="stage ">
     <div class="row g4" style="align-items:center">
       <span class="nd col" style="min-width:52px">students<small>학생</small></span>
@@ -270,7 +270,7 @@
     <p>양쪽 키를 담은 연결 테이블을 가운데 둔다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="erd" data-k="ERD 개체 관계도 엔티티 다이어그램 까마귀발 crow foot 테이블 관계 그림 DB 설계도">
+<figure class="fig" id="erd" data-k="ERD 개체 관계도 엔티티 다이어그램 까마귀발 crow foot 테이블 관계 그림 DB 설계도 구조 사각형 선으로 연결 그리기 데이터베이스 상자와 dbdiagram">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 130" width="220" height="130">
       <g font-size="8.5">
@@ -296,7 +296,7 @@
 <section class="sec" id="joins">
   <header class="sec-h"><h2 data-short="조인">조인 (JOIN)</h2><p>users와 orders를 붙이는 방법. 흐린 행은 결과에서 빠진 행.</p></header>
   <div class="figs l">
-<figure class="fig" id="inner-join" data-k="inner join 내부 조인 교집합 양쪽 다 있는 것만 join 기본 조인">
+<figure class="fig" id="inner-join" data-k="inner join 내부 조인 교집합 양쪽 다 있는 것만 join 기본 조인 테이블 합치기 주문한 사람만 행이 줄어듦 겹치는 부분">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">users <span class="tk-k">INNER</span> <span class="tk-k">JOIN</span> orders <span class="tk-k">ON</span> users.id = orders.user_id</div>
@@ -315,7 +315,7 @@
     <p>양쪽에 짝이 있는 행만. 그냥 JOIN이라 쓰면 이것.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="left-join" data-k="left join 왼쪽 조인 left outer join 왼쪽 다 남기기 없으면 null">
+<figure class="fig" id="left-join" data-k="left join 왼쪽 조인 left outer join 왼쪽 다 남기기 없으면 null 테이블 전부 주문 없는 사람도 포함 조인했더니 행이 사라짐 값으로 나옴 없어도 보이게 null로 채워짐">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">users <span class="tk-k">LEFT</span> <span class="tk-k">JOIN</span> orders <span class="tk-k">ON</span> users.id = orders.user_id</div>
@@ -334,7 +334,7 @@
     <p>왼쪽(A)은 모두 남기고, 짝이 없으면 NULL.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="right-join" data-k="right join 오른쪽 조인 right outer join 오른쪽 다 남기기">
+<figure class="fig" id="right-join" data-k="right join 오른쪽 조인 right outer join 오른쪽 다 남기기 테이블 기준으로 가져오기 반대 전부 거꾸로">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">users <span class="tk-k">RIGHT</span> <span class="tk-k">JOIN</span> orders <span class="tk-k">ON</span> users.id = orders.user_id</div>
@@ -353,7 +353,7 @@
     <p>오른쪽(B)을 모두 남긴다. 보통 순서를 바꿔 LEFT로 쓴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="full-outer-join" data-k="full outer join 완전 외부 조인 합집합 양쪽 다 남기기 full join">
+<figure class="fig" id="full-outer-join" data-k="full outer join 완전 외부 조인 합집합 양쪽 다 남기기 full join 가져오기 한쪽에만 있어도 전부 전체 합치기 어느 쪽에 없어도 포함 에서 에러">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">users <span class="tk-k">FULL</span> <span class="tk-k">OUTER</span> <span class="tk-k">JOIN</span> orders <span class="tk-k">ON</span> users.id = orders.user_id</div>
@@ -372,7 +372,7 @@
     <p>양쪽 모두 남기고, 빈 쪽은 NULL. MySQL에는 없다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="anti-join" data-k="anti join 안티 조인 차집합 짝 없는 것만 주문 안 한 사용자 left join is null not exists">
+<figure class="fig" id="anti-join" data-k="anti join 안티 조인 차집합 짝 없는 것만 주문 안 한 사용자 left join is null not exists 회원 사람 번도 대신 빠진 누락된 항목">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">users <span class="tk-k">LEFT</span> <span class="tk-k">JOIN</span> orders <span class="tk-k">ON</span> …
@@ -393,7 +393,7 @@
     <div class="detail"><p><code>… LEFT JOIN orders ON … WHERE orders.user_id IS NULL</code> 또는 <code>WHERE NOT EXISTS (…)</code>.</p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="cross-join" data-k="cross join 교차 조인 모든 조합 곱하기 카테시안 곱 cartesian product 경우의 수">
+<figure class="fig" id="cross-join" data-k="cross join 교차 조인 모든 조합 곱하기 카테시안 곱 cartesian product 경우의 수 전부 곱해서 행이 폭증 결과가 엄청 많아 옵션 색상 사이즈 전체 조건 없이 쿼리가 끝나">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">colors <span class="tk-k">CROSS</span> <span class="tk-k">JOIN</span> sizes</div>
@@ -409,7 +409,7 @@
     <p>모든 조합. 행 수가 곱해지니 실수로 쓰면 폭발한다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="self-join" data-k="self join 셀프 조인 자기 자신과 조인 같은 테이블 두 번 상사 직원 manager 계층">
+<figure class="fig" id="self-join" data-k="self join 셀프 조인 자기 자신과 조인 같은 테이블 두 번 상사 직원 manager 계층 같이 댓글 자식 참조 구조 as">
   <div class="stage " style="--ar:1.25">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">employees e <span class="tk-k">JOIN</span> employees m
@@ -432,7 +432,7 @@
 <section class="sec" id="clauses">
   <header class="sec-h"><h2 data-short="조회 문법">조회 문법</h2><p>SELECT 한 문장의 각 부분이 표에 하는 일.</p></header>
   <div class="figs l">
-<figure class="fig" id="select" data-k="select 셀렉트 열 고르기 조회 가져오기 projection 필요한 열만">
+<figure class="fig" id="select" data-k="select 셀렉트 열 고르기 조회 가져오기 projection 필요한 열만 컬럼 골라서 읽기 칸만 쿼리 시작 조회하는 문장 느려">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> name, age <span class="tk-k">FROM</span> people</div>
@@ -444,7 +444,7 @@
     <p>가져올 열을 고른다. *는 전부.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="where" data-k="where 조건 필터 행 거르기 서울 사람만 조건절">
+<figure class="fig" id="where" data-k="where 조건 필터 행 거르기 서울 사람만 조건절 걸기 특정 찾기 필터링 값만 가져오기 것만 검색 and or">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> people <span class="tk-k">WHERE</span> city = <span class="tk-s">'서울'</span></div>
@@ -456,7 +456,7 @@
     <p>조건에 맞는 행만 남긴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="order-by" data-k="order by 정렬 오름차순 내림차순 asc desc 순서 나이순">
+<figure class="fig" id="order-by" data-k="order by 정렬 오름차순 내림차순 asc desc 순서 나이순 순서대로 나열 최신순 가나다순 가격 낮은 높은 정렬해서 가져오기 뒤죽박죽 sort">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> people <span class="tk-k">ORDER BY</span> age <span class="tk-k">DESC</span></div>
@@ -468,7 +468,7 @@
     <p>기준 열로 줄 세운다. 안 쓰면 순서는 보장 안 됨.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="limit-offset" data-k="limit offset 개수 제한 페이지네이션 건너뛰기 상위 n개 페이징 top 2페이지">
+<figure class="fig" id="limit-offset" data-k="limit offset 개수 제한 페이지네이션 건너뛰기 상위 n개 페이징 top 2페이지 10개씩 끊어서 다음 처음 5개만 게시판 넘기기 더보기 앞에서 개만 skip take">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> posts <span class="tk-k">ORDER BY</span> id
@@ -485,7 +485,7 @@
     <p>OFFSET만큼 건너뛰고 LIMIT만큼 가져온다. 페이지 나누기.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="distinct" data-k="distinct 중복 제거 고유값 겹치는 값 하나만 유니크">
+<figure class="fig" id="distinct" data-k="distinct 중복 제거 고유값 겹치는 값 하나만 유니크 똑같은 여러 나옴 하나로 종류만 유일한 목록 도시 종류 줄이기 unique">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> <span class="tk-k">DISTINCT</span> city <span class="tk-k">FROM</span> people</div>
@@ -497,7 +497,7 @@
     <p>같은 값은 한 번만.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="group-by" data-k="group by 그룹 묶기 집계 도시별 개수 count sum avg 합계 평균 aggregate">
+<figure class="fig" id="group-by" data-k="group by 그룹 묶기 집계 도시별 개수 count sum avg 합계 평균 aggregate 사람 그룹별 카테고리별 통계 월별 매출 종류별로 세기 구하기 묶어서 계산 쿼리">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> city, <span class="tk-k">COUNT</span>(*) <span class="tk-k">FROM</span> people <span class="tk-k">GROUP BY</span> city</div>
@@ -509,7 +509,7 @@
     <p>같은 값끼리 묶어 COUNT·SUM·AVG로 한 줄씩.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="where-vs-having" data-k="where having 차이 그룹 전 그룹 후 필터 집계 조건">
+<figure class="fig" id="where-vs-having" data-k="where having 차이 그룹 전 그룹 후 필터 집계 조건 결과로 거르기 걸기 쓰면 에러 평균이 이상 이상인 그룹만">
   <div class="stage ">
     <div class="col g6" style="align-items:stretch;width:240px">
       <div class="row g4" style="justify-content:center"><span class="nd sm">전체 행</span><span class="ar" style="--len:30px"><b>WHERE</b></span><span class="nd sm">GROUP BY</span><span class="ar sub" style="--len:34px"><b>HAVING</b></span><span class="nd sm hl-s">결과</span></div>
@@ -525,7 +525,7 @@
     <p>WHERE는 묶기 전 행을, HAVING은 묶은 뒤 그룹을 거른다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="subquery" data-k="서브쿼리 subquery 하위 질의 쿼리 안의 쿼리 중첩 괄호 안 select">
+<figure class="fig" id="subquery" data-k="서브쿼리 subquery 하위 질의 쿼리 안의 쿼리 중첩 괄호 안 select 안에 평균보다 높은 사람 조건으로 쓰기 in">
   <div class="stage ">
     <div class="col g6" style="align-items:flex-end">
       <div class="cw dt-q lg" style="padding:7px 9px"><span class="tk-k">SELECT</span> name <span class="tk-k">FROM</span> people
@@ -539,7 +539,7 @@
     <p>괄호 안의 쿼리. 그 결과를 바깥 쿼리가 쓴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="cte" data-k="cte with 공통 테이블 식 이름 붙인 임시 결과 with 절 읽기 쉬운 쿼리">
+<figure class="fig" id="cte" data-k="cte with 공통 테이블 식 이름 붙인 임시 결과 with 절 읽기 쉬운 쿼리 복잡한 나눠서 붙이기 길어서 힘들어 단계별로 계산 시작 재귀">
   <div class="stage ">
     <div class="cw dt-q lg" style="line-height:1.6;padding:8px 10px"><span class="hl" style="display:inline-block;border-radius:4px;padding:0 4px;margin-bottom:6px"><span class="tk-k">WITH</span> seoul <span class="tk-k">AS</span> (
   <span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> people
@@ -552,7 +552,7 @@
     <p>중간 결과에 이름을 붙여 아래에서 테이블처럼 쓴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="window-function" data-k="window function 윈도 함수 over partition by row_number 순번 누적 합계 running total 순위 rank">
+<figure class="fig" id="window-function" data-k="window function 윈도 함수 over partition by row_number 순번 누적 합계 running total 순위 rank 매기기 누적합 이전 비교 그룹별 1등 행은 그대로 두고 계산 전월 대비 이동 평균 달기">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> day, sales,
@@ -566,7 +566,7 @@
     <p>행을 줄이지 않고 옆에 순번·누적·순위를 붙인다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="union" data-k="union union all 합치기 위아래로 붙이기 중복 제거 차이 세로 결합">
+<figure class="fig" id="union" data-k="union union all 합치기 위아래로 붙이기 중복 제거 차이 세로 결합 쿼리 합침 테이블 목록 포함 개수 맞아야">
   <div class="stage ">
     <div class="row g10" style="align-items:flex-start">
       <div class="col g4" style="align-items:center"><span class="dt-vlbl sub">UNION</span><table class="dt-t "><thead><tr><th class="hl-s">city</th></tr></thead><tbody><tr><td class="hl-s">서울</td></tr><tr><td class="hl-s">부산</td></tr><tr><td class="hl-s">대구</td></tr></tbody></table><span class="dt-cap">중복 제거</span></div>
@@ -579,7 +579,7 @@
     <p>두 결과를 위아래로. UNION은 중복을 지우고, ALL은 남긴다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="like" data-k="like ilike 패턴 검색 포함 검색 와일드카드 퍼센트 % 밑줄 _ 글자 포함 찾기 대소문자 무시 부분 일치 contains">
+<figure class="fig" id="like" data-k="like ilike 패턴 검색 포함 검색 와일드카드 퍼센트 % 밑줄 _ 글자 포함 찾기 대소문자 무시 부분 일치 contains 이름에 김이 들어간 사람 포함하는 앞글자로 시작하는 문자열 검색창 만들기 %검색어% 일부">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> products <span class="tk-k">WHERE</span> name <span class="hl-t"><b>LIKE</b> '%케이스%'</span></div>
@@ -595,7 +595,7 @@
     <div class="detail"><ul><li><code>ILIKE</code>는 PostgreSQL에만 있어요. MySQL의 LIKE는 보통 처음부터 대소문자를 무시해요</li><li>앞에 %가 붙은 <code>'%…'</code>는 일반 인덱스를 못 타서 데이터가 많으면 느려요. 그때는 전문 검색(full-text search)이나 검색 엔진</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="case-when" data-k="case when then else end 조건 분기 sql if 문 조건에 따라 다른 값 라벨 붙이기 구간 나누기 등급">
+<figure class="fig" id="case-when" data-k="case when then else end 조건 분기 sql if 문 조건에 따라 다른 값 라벨 붙이기 구간 나누기 등급 바꾸기 숫자를 글자로 점수 매기기 비슷 조건별 다르게 sql에서">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> name, age,
@@ -610,7 +610,7 @@
     <p>조건마다 다른 값을 내는 식. 등급·상태 라벨 붙이기.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="coalesce" data-k="coalesce 코얼레스 null 대신 기본값 빈값 채우기 ifnull nvl null이면 0 null 처리 대체 값">
+<figure class="fig" id="coalesce" data-k="coalesce 코얼레스 null 대신 기본값 빈값 채우기 ifnull nvl null이면 0 null 처리 대체 값 출력 이라서 계산 넣기 비어 있으면 다른 없으면 익명 때문에 이상">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">SELECT</span> <span class="hl-t"><b>COALESCE</b>(nickname, name)</span> <span class="tk-k">AS</span> 표시_이름
@@ -630,7 +630,7 @@
 <section class="sec" id="writes">
   <header class="sec-h"><h2 data-short="쓰기·삭제">넣고 고치고 지우기</h2><p>데이터를 바꾸는 문장과, 지울 때 미리 정해 두는 규칙.</p></header>
   <div class="figs l">
-<figure class="fig" id="crud" data-k="CRUD 크루드 생성 조회 수정 삭제 create read update delete insert into update set delete from 데이터 넣기 고치기 지우기 기본 기능 게시판">
+<figure class="fig" id="crud" data-k="CRUD 크루드 생성 조회 수정 삭제 create read update delete insert into update set delete from 데이터 넣기 고치기 지우기 기본 기능 게시판 글쓰기 동작 넣고 읽고 고치고 지우고 추가 가지 백엔드">
   <div class="stage ">
     <div class="dt-grid" style="grid-template-columns:auto auto auto auto;gap:7px 12px">
       <span></span><span></span><span class="dt-h">SQL</span><span class="dt-h">HTTP</span>
@@ -646,7 +646,7 @@
     <div class="detail"><ul><li><code>INSERT INTO posts (title) VALUES ('안녕')</code></li><li><code>UPDATE posts SET title = '수정' WHERE id = 3</code></li><li><code>DELETE FROM posts WHERE id = 3</code></li><li>UPDATE·DELETE에서 WHERE를 빼면 모든 행이 바뀌어요. 먼저 같은 WHERE로 SELECT 해 보기</li></ul><div class="say"><b>AI에게:</b> “posts 테이블 CRUD를 만들어 줘. 목록·상세·작성·수정·삭제 API와 화면, 수정·삭제는 작성자 본인만.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="upsert" data-k="upsert 업서트 insert or update 있으면 수정 없으면 추가 on conflict do update on duplicate key update merge 중복이면 갱신">
+<figure class="fig" id="upsert" data-k="upsert 업서트 insert or update 있으면 수정 없으면 추가 on conflict do update on duplicate key update merge 중복이면 갱신 업데이트 에러 피하기 있는 덮어쓰기 실패 저장">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-k">INSERT INTO</span> users (email, name)
@@ -665,7 +665,7 @@
     <div class="detail"><ul><li>PostgreSQL·SQLite: <code>ON CONFLICT (열) DO UPDATE</code> · MySQL: <code>ON DUPLICATE KEY UPDATE</code></li><li>기준 열에 UNIQUE 제약이 있어야 해요. “조회 후 없으면 INSERT”를 두 번에 나눠 하면 동시 요청에서 중복이 생겨요</li></ul></div>
   </figcaption>
 </figure>
-<figure class="fig" id="soft-delete" data-k="소프트 삭제 soft delete 논리 삭제 deleted_at 휴지통 복구 가능 삭제 표시 is_deleted 진짜 안 지우기 hard delete">
+<figure class="fig" id="soft-delete" data-k="소프트 삭제 soft delete 논리 삭제 deleted_at 휴지통 복구 가능 삭제 표시 is_deleted 진짜 안 지우기 hard delete 삭제했는데 데이터는 남기기 가능하게 날짜 영구 아님 것처럼 숨기기">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="tk-m">-- 삭제 버튼</span>
@@ -680,7 +680,7 @@
     <div class="detail"><ul><li>반대는 행을 실제로 없애는 hard delete(<code>DELETE FROM</code>)</li><li>모든 조회에 <code>deleted_at IS NULL</code>을 붙여야 해서 빠뜨리기 쉬워요. 뷰나 ORM 기본 조건으로 묶어 두기</li><li>개인정보 삭제 요청처럼 정말 지워야 할 때는 따로 처리</li></ul><div class="say"><b>AI에게:</b> “게시글 삭제는 soft delete로 해 줘. deleted_at 열을 두고, 목록·검색에서는 빼고, 휴지통 화면에서 복구할 수 있게.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="on-delete-cascade" data-k="on delete cascade 연쇄 삭제 캐스케이드 부모 지우면 자식도 삭제 외래키 옵션 restrict set null 같이 지워짐 고아 데이터">
+<figure class="fig" id="on-delete-cascade" data-k="on delete cascade 연쇄 삭제 캐스케이드 부모 지우면 자식도 삭제 외래키 옵션 restrict set null 같이 지워짐 고아 데이터 사용자 글도 지웠더니 사라짐 삭제가 foreign key 때문에 지움 연결된">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q ">user_id <span class="tk-k">REFERENCES</span> users <span class="hl-t"><b>ON DELETE CASCADE</b></span></div>
@@ -703,7 +703,7 @@
 <section class="sec" id="performance">
   <header class="sec-h"><h2 data-short="성능·안전">성능 · 안전 · 설계</h2><p>느린 쿼리, 깨지는 데이터, 해킹을 막는 이름들.</p></header>
   <div class="figs l">
-<figure class="fig" id="index" data-k="인덱스 index 색인 빠른 검색 B-tree full table scan 전체 스캔 느린 쿼리 책 찾아보기">
+<figure class="fig" id="index" data-k="인덱스 index 색인 빠른 검색 B-tree full table scan 전체 스캔 느린 쿼리 책 찾아보기 빨리 하기 조회가 많아지면 느려짐 속도 개선 느림 컬럼에 만들기 create 목차">
   <div class="stage split">
     <div class="half"><span class="vlabel">Full scan</span>
       <div class="col g2" style="margin-top:6px"><span class="dt-box sm f" style="width:90px">1</span><span class="dt-box sm f" style="width:90px">2</span><span class="dt-box sm f" style="width:90px">3</span><span class="dt-box sm f" style="width:90px">4</span><span class="dt-box sm f" style="width:90px">5</span><span class="dt-box sm f" style="width:90px">6</span><span class="dt-box sm hl-s" style="width:90px">7</span><span class="dt-box sm f" style="width:90px">8</span></div>
@@ -726,7 +726,7 @@
     <div class="detail"><p>자주 WHERE·JOIN·ORDER BY 하는 열에 만든다. 대신 쓰기(INSERT·UPDATE)는 조금 느려지고 공간을 쓴다.</p></div>
   </figcaption>
 </figure>
-<figure class="fig" id="explain" data-k="explain analyze 실행 계획 query plan 쿼리 플랜 느린 쿼리 원인 seq scan index scan 풀 스캔 쿼리 분석 튜닝">
+<figure class="fig" id="explain" data-k="explain analyze 실행 계획 query plan 쿼리 플랜 느린 쿼리 원인 seq scan index scan 풀 스캔 쿼리 분석 튜닝 느린지 실행되는지 확인 타는지 옵티마이저 비용 이유 찾기">
   <div class="stage ">
     <div class="col g6" style="align-items:stretch;width:260px">
       <div class="cw dt-q "><span class="hl-f" style="border-radius:3px;padding:1px 3px"><b>EXPLAIN ANALYZE</b></span>
@@ -740,7 +740,7 @@
     <div class="detail"><ul><li><b>Seq Scan</b>(전체 훑기)이 큰 테이블에 보이면 인덱스가 필요하다는 신호</li><li><code>EXPLAIN</code>은 계획만, <code>EXPLAIN ANALYZE</code>는 실제로 실행해서 시간까지 재요. 그래서 UPDATE·DELETE에는 조심</li></ul><div class="say"><b>AI에게:</b> “이 쿼리가 느려. EXPLAIN ANALYZE 결과를 붙일 테니 어디서 시간이 드는지 보고 필요한 인덱스를 제안해 줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="transaction" data-k="트랜잭션 transaction begin commit rollback 송금 이체 전부 아니면 전무 되돌리기 묶음">
+<figure class="fig" id="transaction" data-k="트랜잭션 transaction begin commit rollback 송금 이체 전부 아니면 전무 되돌리기 묶음 보내기 중간에 실패 일부만 저장됨 성공하거나 오류나면 쿼리 번에 부터 반쪽">
   <div class="stage " style="--ref:250px">
     <div class="col g6" style="align-items:center">
       <div class="row g4"><span class="pkt k">BEGIN</span><span class="nd sm">민지 −10,000</span><span class="ar" style="--len:14px"></span><span class="nd sm">준호 +10,000</span></div>
@@ -755,7 +755,7 @@
     <p>여러 작업을 한 묶음으로. 전부 되거나, 전부 안 되거나.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="acid" data-k="ACID 원자성 일관성 격리성 지속성 atomicity consistency isolation durability 트랜잭션 성질">
+<figure class="fig" id="acid" data-k="ACID 원자성 일관성 격리성 지속성 atomicity consistency isolation durability 트랜잭션 성질 보장 DB 이유 깨짐 전원 저장 동시에 해도 안전 기본 면접 질문">
   <div class="stage " style="--ref:260px">
     <div class="col g4" style="width:220px"><div class="row g8"><span class="dt-box hl-f" style="width:24px">A</span><span class="tx b">Atomicity</span><span class="tx s mute">전부 아니면 전무</span></div><div class="row g8"><span class="dt-box " style="width:24px">C</span><span class="tx b">Consistency</span><span class="tx s mute">규칙은 늘 지켜짐</span></div><div class="row g8"><span class="dt-box " style="width:24px">I</span><span class="tx b">Isolation</span><span class="tx s mute">동시 작업끼리 간섭 없음</span></div><div class="row g8"><span class="dt-box " style="width:24px">D</span><span class="tx b">Durability</span><span class="tx s mute">커밋하면 꺼져도 남음</span></div></div>
   </div>
@@ -764,7 +764,7 @@
     <p>믿을 수 있는 트랜잭션의 네 가지 성질.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="race-condition" data-k="race condition 경쟁 상태 레이스 컨디션 lost update 갱신 손실 동시 수정 동시성 재고 마이너스 초과 판매 중복 차감 select for update 행 잠금 lock 락 동시에 두 명">
+<figure class="fig" id="race-condition" data-k="race condition 경쟁 상태 레이스 컨디션 lost update 갱신 손실 동시 수정 동시성 재고 마이너스 초과 판매 중복 차감 select for update 행 잠금 lock 락 동시에 두 명 눌러서 이상해짐 숫자가 맞아 결제 저장 가끔 틀림 접속 오류 간헐적 버그">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="dt-grid" style="grid-template-columns:auto auto auto;gap:5px 12px;justify-items:center">
@@ -785,7 +785,7 @@
     <div class="detail"><ul><li>재고·좌석·포인트·조회수처럼 “읽고 → 계산하고 → 쓰기”를 하는 곳에서 생겨요</li><li>막는 법: 조건 붙은 한 문장 UPDATE, 트랜잭션 안에서 <code>SELECT … FOR UPDATE</code>(행 잠금), 또는 version 열로 낙관적 잠금</li></ul><div class="say"><b>AI에게:</b> “동시에 주문이 들어와도 재고가 음수가 되거나 초과 판매되지 않게 해 줘. 재고 차감은 조건부 UPDATE나 SELECT FOR UPDATE로.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="normalization" data-k="정규화 normalization 중복 제거 테이블 나누기 반복 데이터 분리 비정규화 denormalization">
+<figure class="fig" id="normalization" data-k="정규화 normalization 중복 제거 테이블 나누기 반복 데이터 분리 비정규화 denormalization 같은 여러 군데 복사 저장 수정하려면 고쳐야 쪼개기 이름이 여기저기 정리">
   <div class="stage ">
     <div class="row g8" style="align-items:center">
       <table class="dt-t "><thead><tr><th>item</th><th>user</th><th>email</th></tr></thead><tbody><tr><td>커피</td><td class="hl-s">민지</td><td class="hl-s">minji@…</td></tr><tr><td>빵</td><td class="hl-s">민지</td><td class="hl-s">minji@…</td></tr><tr><td>우유</td><td>준호</td><td>junho@…</td></tr></tbody></table>
@@ -798,7 +798,7 @@
     <p>반복되는 데이터를 별도 테이블로 떼어 한 곳에만 둔다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="n-plus-one" data-k="N+1 문제 n plus one 쿼리 너무 많음 반복문 안에서 쿼리 느림 ORM eager loading">
+<figure class="fig" id="n-plus-one" data-k="N+1 문제 n plus one 쿼리 너무 많음 반복문 안에서 쿼리 느림 ORM eager loading 불러오는데 수백 DB 호출 로딩 느려 로그 도배 같은 계속 으로 번에">
   <div class="stage split">
     <div class="half"><span class="vlabel no">N+1</span>
       <div class="col g2" style="margin-top:8px;align-items:flex-start"><span class="pkt k">SELECT posts</span><span class="pkt sub">SELECT user 1</span><span class="pkt sub">SELECT user 2</span><span class="pkt sub">SELECT user 3</span><span class="pkt sub">SELECT user 4</span><span class="pkt sub">SELECT user 5</span><span class="dt-cap sub">글 100개 → 101번</span></div></div>
@@ -810,7 +810,7 @@
     <p>목록 1번 + 항목마다 1번씩. 반복문 안의 쿼리가 원인.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="sql-injection" data-k="SQL 인젝션 sql injection 해킹 입력값 그대로 붙이기 parameterized query prepared statement 바인딩 placeholder">
+<figure class="fig" id="sql-injection" data-k="SQL 인젝션 sql injection 해킹 입력값 그대로 붙이기 parameterized query prepared statement 바인딩 placeholder 입력창에 이상한 로그인 우회 작은따옴표 1=1 합쳐서 보안 취약점 사용자 안전하게">
   <div class="stage split">
     <div class="half"><span class="vlabel no">Injection</span>
       <div class="col g4" style="margin-top:10px;align-items:flex-start">
@@ -826,7 +826,7 @@
     <p>입력을 문자열로 이어 붙이면 명령이 된다. 항상 ? 자리표시자.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="row-level-security" data-k="row level security RLS 행 수준 보안 정책 policy 내 데이터만 보이게 supabase rls auth.uid 권한 다른 사람 데이터 노출 anon key 다른 사람의 데이터가 보여요 남의 글이 보여요 다른 계정 데이터 노출">
+<figure class="fig" id="row-level-security" data-k="row level security RLS 행 수준 보안 정책 policy 내 데이터만 보이게 supabase rls auth.uid 권한 다른 사람 데이터 노출 anon key 다른 사람의 데이터가 보여요 남의 글이 보여요 다른 계정 데이터 노출 것만 로그인한 사용자만 유출 막기 위험 없음">
   <div class="stage ">
     <div class="col g8" style="align-items:center">
       <div class="cw dt-q "><span class="hl-t"><b>CREATE POLICY</b> "내 글만" <b>ON</b> posts
@@ -844,7 +844,7 @@
     <div class="detail"><ul><li>Supabase처럼 브라우저가 DB에 바로 접근하는 구조에서는 필수. 켜지 않으면 공개 키(anon key)로 모든 행을 읽을 수 있어요</li><li>테이블마다 RLS를 켜고 SELECT·INSERT·UPDATE·DELETE 정책을 따로 정해요. 예시의 <code>auth.uid()</code>는 Supabase의 로그인 사용자 함수</li></ul><div class="say"><b>AI에게:</b> “모든 테이블에 RLS를 켜고, 사용자는 owner_id가 자기 id인 행만 조회·수정·삭제할 수 있게 정책을 만들어 줘.”</div></div>
   </figcaption>
 </figure>
-<figure class="fig" id="migration" data-k="마이그레이션 migration 스키마 변경 열 추가 alter table 버전 관리 DB 변경 이력">
+<figure class="fig" id="migration" data-k="마이그레이션 migration 스키마 변경 열 추가 alter table 버전 관리 DB 변경 이력 테이블에 컬럼 바꾸기 배포하면 DB도 같이 바꿔야 기록 push prisma migrate">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
       <div class="row g8" style="align-items:center">
@@ -860,7 +860,7 @@
     <p>테이블 구조 변경을 번호 붙은 파일로 남겨 순서대로 적용.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="orm" data-k="ORM 객체 관계 매핑 prisma drizzle sqlalchemy 코드로 쿼리 raw sql 직접 쿼리 차이">
+<figure class="fig" id="orm" data-k="ORM 객체 관계 매핑 prisma drizzle sqlalchemy 코드로 쿼리 raw sql 직접 쿼리 차이 쓰고 접근 짜도 뭐야 모델 만들면 테이블 자바스크립트로 객체로 다루기">
   <div class="stage ">
     <div class="col g6" style="align-items:stretch;width:230px">
       <div class="dt-file">ORM</div>
@@ -876,7 +876,7 @@
     <p>코드의 객체·메서드로 쿼리를 쓰면 SQL로 바꿔 준다.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="sql-vs-nosql" data-k="SQL NoSQL 차이 관계형 문서형 document database mongodb 몽고db 테이블 vs json">
+<figure class="fig" id="sql-vs-nosql" data-k="SQL NoSQL 차이 관계형 문서형 document database mongodb 몽고db 테이블 vs json mysql 뭐가 달라 어떤 써야 postgres 파이어베이스 저장 형태인지 고르기 종류">
   <div class="stage split">
     <div class="half"><span class="vlabel">SQL</span>
       <div class="col g4" style="margin-top:12px"><table class="dt-t "><thead><tr><th>id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>민지</td></tr></tbody></table><table class="dt-t "><thead><tr><th>user_id</th><th>item</th></tr></thead><tbody><tr><td>1</td><td>커피</td></tr><tr><td>1</td><td>빵</td></tr></tbody></table></div></div>
