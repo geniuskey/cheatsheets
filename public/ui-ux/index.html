@@ -68,7 +68,7 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 .hm-range b{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--surface);border:2px solid var(--m-ink);box-shadow:var(--m-sh)}
 </style>
 
-<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('uxcs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('uxcs-view-choice')!=='full')document.documentElement.classList.add('names-only');}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#content">본문으로 건너뛰기</a>
@@ -84,7 +84,7 @@ if(M[k]&&M[k].charAt(0)!=='#')location.replace(M[k]);else if(M[k])location.hash=
 </header>
 <main id="content">
 <nav class="subnav" id="subnav" aria-label="이 페이지 섹션"></nav>
-<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="full" aria-pressed="true">자세히</button><button type="button" data-view="names" aria-pressed="false">이름만</button></div></template>
+<template id="viewToggleTpl"><div class="viewtoggle" role="group" aria-label="보기 방식"><button type="button" data-view="names" aria-pressed="true">이름만</button><button type="button" data-view="full" aria-pressed="false">자세히</button></div></template>
 <div class="wrap">
 <div class="search-info" id="searchInfo" role="status"><span id="searchText"></span><button id="clearSearch" type="button">검색 지우기</button></div>
 

@@ -155,12 +155,12 @@
 
   /* ---------- View toggle: 자세히 / 이름만 ---------- */
   function setView(v){
-    document.body.classList.toggle('names-only',v==='names');
+    document.documentElement.classList.toggle('names-only',v==='names');
     $$('.viewtoggle button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});
-    store.set('uxcs-view',v);
   }
-  document.addEventListener('click',function(e){var b=e.target.closest('.viewtoggle button'); if(b) setView(b.dataset.view);});
-  setView(store.get('uxcs-view')||'full');
+  // Only a visitor's own choice is kept, so the default can change later. The page's head script applies it before first paint.
+  document.addEventListener('click',function(e){var b=e.target.closest('.viewtoggle button'); if(b){setView(b.dataset.view); store.set('uxcs-view-choice',b.dataset.view);}});
+  setView(store.get('uxcs-view-choice')==='full'?'full':'names');
 
   /* ---------- Copy buttons ---------- */
   function copyText(t,btn){

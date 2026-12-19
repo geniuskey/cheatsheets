@@ -177,10 +177,10 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:4px 14px}
 .fig .detail p{margin:5px 0}
 .fig .detail .say{margin-top:8px;font-size:12.5px;padding:7px 10px}
 .fig .detail .dd{gap:6px}
-body.names-only .fig .detail{display:none}
+.names-only .fig .detail{display:none}
 .fig .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-body.names-only .fig figcaption>p,body.names-only .fig .tags{display:none}
-body.names-only .fig figcaption{padding:10px 12px 11px}
+.names-only .fig figcaption>p,.names-only .fig .tags{display:none}
+.names-only .fig figcaption{padding:10px 12px 11px}
 
 /* Stage = illustration canvas.
    Authors draw on a fixed artboard (--ref wide, 4:3 by default). app.js wraps the stage
@@ -627,7 +627,8 @@ dialog.zoom::backdrop{background:rgba(10,11,14,.6);backdrop-filter:blur(3px)}
   .dd{grid-template-columns:1fr}
   .page-hero{padding-top:26px}
   .page-hero p{font-size:16px}
-  .viewtoggle{display:none}
+  .viewtoggle{position:sticky;right:0;margin-left:4px;box-shadow:-14px 0 10px -4px var(--bg),20px 0 0 4px var(--bg)}
+  .viewtoggle button{padding:4px 8px}
 }
 @media (max-width:420px){.figs:not(.m):not(.l):not(.xl){--min:100%}}
 @media print{.topbar,.subnav,.to-top,button.copy,.card-acts,.fig-open,.search-info{display:none!important}main{padding-top:0}.fig,.card{break-inside:avoid;box-shadow:none}}
