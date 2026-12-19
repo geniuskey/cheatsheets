@@ -30,7 +30,7 @@ async function interactions() {
       one('#comparisons').click();
       check(one('#result-0')?.hash.startsWith('#vs-'), 'comparisons');
     } else if (location.pathname.startsWith('/ui-ux/')) {
-      const cards = [...document.querySelectorAll('.ux-try')];
+      const cards = [...document.querySelectorAll('main .fig.ux-has-live')];
       check(cards.length, 'missing interactive cards');
       if (location.pathname === '/ui-ux/') {
         const name = one('.ux-location strong').textContent;
@@ -49,47 +49,53 @@ async function interactions() {
         check(!one('.ux-post .ux-panel') && one('.ux-photo > .ux-tag') && names.filter(b => b.classList.contains('ux-found')).length === 4, 'name progress');
         check(cards.length === document.querySelectorAll('#confusing .fig').length, 'incomplete comparisons');
       }
-      for (const button of cards) {
-        const id = button.closest('figure').id;
-        button.click();
-        const preview = one('.zoom[open] .ux-preview');
-        check(preview?.dataset.demo === id && preview.offsetWidth, 'missing preview ' + id);
-        for (const tab of preview.querySelectorAll('.ux-example:has(> .ux-compare) > .ux-segments button')) {
+      // Each example works in its card, without opening anything.
+      for (const card of cards) {
+        const id = card.id, live = card.querySelector(':scope > .ux-inline'), area = live?.querySelector('.ux-body');
+        check(live?.dataset.demo === id && area.offsetWidth && !card.querySelector(':scope > .stage').offsetWidth, 'missing example ' + id);
+        for (const tab of area.querySelectorAll('.ux-example:has(> .ux-compare) > .ux-segments button')) {
           tab.click();
-          check(preview.querySelector('.ux-compare .ux-example')?.childElementCount, 'empty comparison ' + id);
+          check(area.querySelector('.ux-compare .ux-example')?.childElementCount, 'empty comparison ' + id);
         }
-        check(preview.scrollWidth <= preview.clientWidth + 1, 'preview overflow ' + id);
+        check(area.scrollWidth <= area.clientWidth + 1, 'example overflow ' + id);
         if (id === 'toast') {
-          check(preview.querySelector('.ux-cue'), 'missing cue');
-          preview.querySelector('.ux-cue').click();
-          check(preview.querySelector('.ux-toast > .ux-tag')?.textContent === 'Toast', 'missing name tag');
+          area.querySelector('.ux-main').click();
+          check(live.querySelector('.ux-toast > .ux-tag')?.textContent === 'Toast', 'missing name tag');
+          check(!one('.zoom[open]'), 'example opened zoom');
         }
-        if (id === 'switch') check(preview.querySelector('.ux-subject'), 'missing subject ring');
+        if (id === 'switch') check(area.querySelector('.ux-subject'), 'missing subject ring');
         if (id === 'slider') {
-          const slider = preview.querySelector('input');
+          const slider = area.querySelector('input');
           slider.value = 30;
           slider.dispatchEvent(new Event('input'));
-          slider.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
-          check(location.hash === '#slider' && preview.querySelector('output').value.startsWith('30'), 'range input');
-          one('.ux-tools .ux-reset').click();
-          check(preview.querySelector('input').value === '20', 'reset example');
+          check(area.querySelector('output').value.startsWith('30'), 'range input');
+          live.querySelector('.ux-cardbar .ux-reset').click();
+          check(area.querySelector('input').value === '20', 'reset example');
         }
-        one('.ux-tools button:nth-child(2)').click();
-        check(!preview.offsetWidth && one('.zoom .stage').offsetWidth, 'drawing mode ' + id);
       }
+      // Clicking a card does nothing; the corner button opens the larger view, which can still show the drawing.
+      const first = cards[0];
+      first.querySelector('figcaption').click();
+      check(!one('.zoom[open]'), 'card click opened zoom');
+      first.querySelector('.fig-open').click();
+      const preview = one('.zoom[open] .ux-preview');
+      check(preview?.dataset.demo === first.id && preview.offsetWidth, 'missing zoom preview');
+      one('.ux-tools button:nth-child(2)').click();
+      check(!preview.offsetWidth && one('.zoom .stage').offsetWidth, 'drawing mode');
       one('.zoom').close();
       if (one('.ux-filter')) {
         one('.ux-filter').click();
         await new Promise(resolve => setTimeout(resolve, 220));
         const visible = [...document.querySelectorAll('main .fig')].filter(f => f.offsetWidth);
-        check(visible.length === cards.length && visible.every(f => f.querySelector('.ux-try')), 'interactive filter');
+        check(visible.length === cards.length && visible.every(f => f.classList.contains('ux-has-live')), 'interactive filter');
       }
     } else if (location.pathname === '/data/sql') {
       const q = one('#q');
       q.value = 'relation';
       q.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter'}));
-      check(one('.zoom[open]') && location.hash === '#table', 'enter before debounce');
+      check(!one('.zoom[open]') && one('#table').classList.contains('flash'), 'enter before debounce');
       check(!one('#table tr.is-hidden'), 'search filtered a diagram');
+      one('#table .fig-open').click();
       check(one('.zoom .art').clientWidth === one('#table .art').clientWidth, 'zoom lost artboard width');
       one('.zoom .save-card').click();
       one('.zoom').close();

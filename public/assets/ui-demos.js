@@ -3,6 +3,10 @@
   'use strict';
   const one = (root, selector) => root.querySelector(selector);
   const all = (root, selector) => [...root.querySelectorAll(selector)];
+  // Overlays, toasts and banners cover the example's own area, in a card or in the zoom window.
+  const canvas = root => root.closest('.ux-canvas');
+  let uid = 0;
+  const unique = name => name + '-' + (++uid);
   const icon = name => `<i class="ico ${name} lg" aria-hidden="true"></i>`;
   const button = (text, cls = '') => `<button type="button" class="${cls}">${text}</button>`;
   const iconButton = (name, label) => `<button type="button" aria-label="${label}" title="${label}">${icon(name)}</button>`;
@@ -287,10 +291,10 @@
   }
   demo('carousel', '그림을 끌어 넘기고 하트와 조절 버튼을 눌러 보세요.', root => carousel(root));
 
-  function mount(canvas, id) {
+  function mount(area, id) {
     const {hint, render} = demos.get(id);
-    canvas.innerHTML = '<div class="ux-example"></div>';
-    render(canvas.firstChild, id);
+    area.innerHTML = '<div class="ux-example"></div>';
+    render(area.firstChild, id);
     return hint;
   }
 
@@ -302,7 +306,7 @@
     toolbar.className = 'ux-demo ux-tools';
     toolbar.innerHTML = `<div class="ux-segments" role="group" aria-label="예시 보기 방식"></div>${reset}`;
     const preview = document.createElement('div');
-    preview.className = 'ux-demo ux-preview';
+    preview.className = 'ux-demo ux-preview ux-canvas';
     preview.dataset.demo = figure.id;
     const help = document.createElement('div');
     help.className = 'ux-help';
@@ -319,28 +323,25 @@
     });
   };
 
+  // Every card with an example runs it in place, where the drawing was: nothing has to be opened to try it.
+  // The drawing stays in the page for print and for the zoom window's 그림 view.
   function registerCards() {
-    const inline = new Set(['switch','slider','number-input','radio','rating','segmented-control','chip','button-group','button-sizes']);
     const cards = all(document, 'main .fig').filter(f => demos.has(f.id));
     for (const figure of cards) {
-      if (inline.has(figure.id)) {
-        const stage = one(figure,'.stage');
-        const frame = document.createElement('div'), live = document.createElement('div');
-        frame.className = 'ux-frame';
-        live.className = 'ux-demo ux-inline';
-        live.dataset.demo = figure.id;
-        stage.before(frame);
-        frame.append(stage, live);
-        mount(live,figure.id);
-      }
-      const tryIt = document.createElement('button');
-      tryIt.type = 'button';
-      tryIt.className = 'ux-try';
-      tryIt.innerHTML = icon('cursor')+'직접 해보기';
-      tryIt.setAttribute('aria-haspopup','dialog');
-      tryIt.setAttribute('aria-label', one(figure,'h3').firstChild.textContent + ' 직접 해보기');
-      tryIt.onclick = () => window.UXCS.openZoom(figure);
-      one(figure,'figcaption').append(tryIt);
+      const stage = one(figure,'.stage');
+      const live = document.createElement('div');
+      live.className = 'ux-demo ux-inline ux-canvas';
+      live.dataset.demo = figure.id;
+      live.innerHTML = `<div class="ux-cardbar"><b>${icon('cursor')}해보기</b><span></span>`+
+        `<button type="button" class="ux-reset" aria-label="예시 초기화" title="초기화">${icon('refresh')}</button></div><div class="ux-body"></div>`;
+      if (stage) live.style.setProperty('--ar', getComputedStyle(stage).getPropertyValue('--ar') || 1.3333);
+      const area = one(live,'.ux-body');
+      const init = () => { one(live,'.ux-cardbar span').textContent = mount(area, figure.id); };
+      one(live,'.ux-reset').onclick = init;
+      if (stage) stage.before(live); else one(figure,'figcaption').before(live);
+      figure.classList.add('ux-has-live');
+      figure.dataset.k = (figure.dataset.k || '') + ' 직접 해보기 체험';
+      init();
     }
     const stats = document.querySelector('#pageStats');
     if (stats && cards.length) {
@@ -422,7 +423,7 @@
     update();
   });
   demo('radio','한 옵션을 선택하면 나머지 선택이 해제돼요.', root => {
-    root.innerHTML = box('<strong>결제 주기</strong>'+list(['월간 · 9,900원','연간 · 99,000원'],'radio',root.closest('.ux-inline') ? 'ux-period-inline':'ux-period') + output);
+    root.innerHTML = box('<strong>결제 주기</strong>'+list(['월간 · 9,900원','연간 · 99,000원'],'radio',unique('ux-period')) + output);
     const update = () => one(root,'.ux-note').textContent = all(root,'input')[0].checked ? '1년 합계 118,800원' : '1년 합계 99,000원 · 19,800원 절약';
     root.onchange = update;
     all(root,'input').forEach(el => mark(el));
@@ -494,7 +495,8 @@
     update();
   });
   demo('input-error form-validate-blur text-field aria-invalid kb-email fb-inline','예시 이메일을 수정하고 확인해 보세요.', (root,id) => {
-    root.innerHTML = box('<label>이메일<input type="email" required autocomplete="off" value="hello@" aria-describedby="ux-validation"></label><small id="ux-validation" role="status"></small>'+mainButton('확인'));
+    const helpId = unique('ux-validation');
+    root.innerHTML = box('<label>이메일<input type="email" required autocomplete="off" value="hello@" aria-describedby="'+helpId+'"></label><small id="'+helpId+'" role="status"></small>'+mainButton('확인'));
     const input = one(root,'input'), help = one(root,'small');
     const field = id === 'text-field' || id === 'kb-email';
     if (field) mark(input);
@@ -564,7 +566,7 @@
     trigger.onclick = () => {
       const title = menu ? '메뉴' : confirm ? '목록을 삭제할까요?' : '여행지 필터';
       const html = menu ? ['홈','내 여행','설정'].map(x => button(x)).join('') : confirm ? row(button('취소')+mainButton('삭제')) : list(places)+mainButton('적용');
-      const {layer,dismiss} = overlay(root.closest('.ux-preview'), type, title, html, trigger, null, name);
+      const {layer,dismiss} = overlay(canvas(root), type, title, html, trigger, null, name);
       const fields = all(layer,'input');
       fields.forEach((el,i) => el.checked = active[i]);
       if (menu) {
@@ -591,7 +593,7 @@
     save.onclick = () => {
       saved = !saved;
       paint();
-      toast(root.closest('.ux-preview'),saved ? '저장했어요':'저장을 취소했어요', () => { saved = !saved; paint(); save.focus(); }, 'Toast');
+      toast(canvas(root),saved ? '저장했어요':'저장을 취소했어요', () => { saved = !saved; paint(); save.focus(); }, 'Toast');
     };
     cue(save);
     paint();
@@ -606,7 +608,7 @@
       notice.className = 'ux-row ux-notice'+(banner ? ' ux-banner':'');
       notice.innerHTML = '<strong role="status">'+(banner ? '오늘 밤 11시 서비스 점검' : '무료 체험이 3일 남았어요.')+'</strong>'+iconButton('x','공지 닫기');
       mark(notice, banner ? 'Banner':'Alert');
-      if (banner) root.closest('.ux-preview').append(notice); else trigger.before(notice);
+      if (banner) canvas(root).append(notice); else trigger.before(notice);
       trigger.disabled = true;
       const close = one(notice,'button');
       close.onclick = () => { notice.remove(); trigger.disabled = false; trigger.focus(); };
@@ -625,7 +627,7 @@
     }
     if (tip) {
       panel.setAttribute('role','tooltip');
-      panel.id = 'ux-tip';
+      panel.id = unique('ux-tip');
       b.setAttribute('aria-describedby',panel.id);
       b.onmouseenter = b.onfocus = () => show(true);
       b.onmouseleave = b.onblur = () => show(false);
@@ -652,7 +654,7 @@
       const html = actions.map(x => button(x)).join('');
       let menu, close;
       if (sheet) {
-        const {layer,dismiss} = overlay(root.closest('.ux-preview'),'sheet','작업 선택','<div class="ux-menu">'+html+'</div>',toggle,()=>toggle.setAttribute('aria-expanded',false),'Action sheet');
+        const {layer,dismiss} = overlay(canvas(root),'sheet','작업 선택','<div class="ux-menu">'+html+'</div>',toggle,()=>toggle.setAttribute('aria-expanded',false),'Action sheet');
         menu = one(layer,'.ux-menu');
         close = dismiss;
       } else {
@@ -912,8 +914,7 @@
       root.innerHTML = segments+'<div class="ux-compare"></div>';
       const labels = one(document.getElementById(id),'h3').firstChild.textContent.split(' · ');
       choices(root.firstChild,labels, i => {
-        const canvas = root.closest('.ux-preview');
-        all(canvas,':scope > .ux-toast,:scope > .ux-banner').forEach(el => el.remove());
+        all(canvas(root),':scope > .ux-toast,:scope > .ux-banner').forEach(el => el.remove());
         mount(root.lastChild,ids[i]);
       });
     });

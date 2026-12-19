@@ -84,8 +84,8 @@
   window.addEventListener('storage',function(e){if(!e.key||e.key===savedKey) updateBookmarks();});
 
   /* ---------- Figure ids & a11y ---------- */
-  // The whole card opens on click; keyboard and screen-reader users get a real button after the title.
-  // It is visually hidden and its focus ring is drawn on the card (.fig:has(.fig-open:focus-visible)).
+  // Everything a card says is shown on the card. Clicking a drawing does nothing, so a drawn button never
+  // pretends to work; the larger view opens only from its own visible button in the card's corner.
   function cardName(f){ var h=$('h3',f); return h&&h.firstChild?h.firstChild.textContent.trim():''; }
   secs.forEach(function(s){
     $$('.fig',s).forEach(function(f,i){
@@ -97,8 +97,10 @@
         open.type='button'; open.className='fig-open';
         open.setAttribute('aria-label',cardName(f)+' 크게 보기');
         open.setAttribute('aria-haspopup','dialog');
+        open.title='크게 보기';
+        open.innerHTML='<i class="ico expand" aria-hidden="true"></i>';
         open.addEventListener('click',function(){openZoom(f)});
-        h.after(open);
+        f.appendChild(open);
         caption.appendChild(bookmark(f));
       }
       var st=$('.stage',f); if(st&&!st.hasAttribute('aria-hidden')) st.setAttribute('aria-hidden','true');
@@ -240,15 +242,18 @@
     if(e.defaultPrevented||e.target.closest('[data-demo]')) return;
     if(e.key==='ArrowRight'){e.preventDefault();step(1)} else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
   });
-  var INTERACTIVE='a,button,input,select,textarea,label,summary,[data-demo],[contenteditable]';
-  figs.forEach(function(f){
-    f.addEventListener('click',function(e){ if(e.target.closest(INTERACTIVE)) return; if(window.getSelection&&String(window.getSelection())) return; openZoom(f); });
-  });
 
   /* ---------- On-page search ---------- */
   var q=$('#q'), info=$('#searchInfo'), infoText=$('#searchText');
   function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ')}
-  function textOf(el){return norm(el.textContent+' '+(el.getAttribute('data-k')||''))}
+  // Live examples change their own text, so it is left out of search.
+  function plain(el){
+    if(!el.querySelector('.ux-demo')) return el.textContent;
+    var s='',w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(w.nextNode()) if(!w.currentNode.parentNode.closest('.ux-demo')) s+=w.currentNode.nodeValue;
+    return s;
+  }
+  function textOf(el){return norm(plain(el)+' '+(el.getAttribute('data-k')||''))}
   function hasAll(t,terms){
     var compact=t.replace(/\s+/g,'');
     return terms.every(function(w){return t.includes(w)||compact.includes(w)});
@@ -260,7 +265,7 @@
     var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       var p=n.parentNode; if(!p||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       if(/^(SCRIPT|STYLE|MARK|BUTTON|TEXTAREA|SELECT|OPTION|CODE)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
-      if(p.closest('.is-hidden,.stage,.copy,pre')) return NodeFilter.FILTER_REJECT;
+      if(p.closest('.is-hidden,.stage,.copy,pre,.ux-demo')) return NodeFilter.FILTER_REJECT;
       re.lastIndex=0; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
     var nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
     nodes.slice(0,1200).forEach(function(n){
@@ -305,7 +310,7 @@
   if(q){
     var tmr; q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){var was=info.classList.contains('show');runSearch();if(!was&&q.value.trim()) window.scrollTo({top:0});},160);});
     $('#clearSearch').addEventListener('click',function(){q.value='';runSearch();q.focus();});
-    q.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.isComposing){ runSearch();var f=visibleFigs()[0]; if(f){e.preventDefault();openZoom(f);} } });
+    q.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.isComposing){ runSearch();var f=visibleFigs()[0]; if(f){e.preventDefault();f.scrollIntoView({block:'center'});f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');} } });
     try{var iq=new URLSearchParams(location.search).get('q'); if(iq){q.value=iq;runSearch();}}catch(e){}
   }
 

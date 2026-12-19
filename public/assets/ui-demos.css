@@ -1,12 +1,12 @@
 /* Shared by the topic intro and interactive cards. */
 .ux-demo {font:500 15px/1.45 var(--font);color:var(--text);min-width:0;position:relative}
 .ux-demo[hidden],.ux-demo [hidden],.zoom-vis.ux-live>.stage {display:none!important}
-.ux-demo button,.ux-try,.ux-filter {
+.ux-demo button,.ux-filter {
   font:650 14px/1.2 var(--font);color:var(--text);background:var(--surface);border:1px solid var(--border-2);
   border-radius:9px;min-height:38px;padding:8px 13px;display:inline-flex;justify-content:center;align-items:center;gap:6px;
   cursor:pointer;transition:background .15s,transform .15s,border-color .15s;
 }
-.ux-demo button:hover,.ux-try:hover,.ux-filter:hover {border-color:var(--accent)}
+.ux-demo button:hover,.ux-filter:hover {border-color:var(--accent)}
 .ux-demo button:active {transform:scale(.96)}
 .ux-demo button:disabled {opacity:.55;cursor:default}
 .ux-demo button.ux-main {background:var(--text);color:var(--bg);border-color:transparent}
@@ -98,12 +98,8 @@
 .ux-post .ux-overlay {background:transparent;align-items:end}
 
 /* Dictionary and zoom window */
-.ux-filter,.ux-try {color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;font-size:13px}
+.ux-filter {color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;font-size:13px}
 .ux-filter {margin-top:10px}
-.ux-try {align-self:flex-start;margin-top:auto;min-height:32px;padding:5px 9px}
-.fig:has(.ux-try) figcaption {flex:1}
-.fig:has(.ux-try) figcaption>p {margin-bottom:9px}
-body.names-only .ux-try {display:none}
 .ux-enabled .zoom-vis {
   grid-template-rows:auto auto 1fr;grid-template-columns:minmax(0,1fr);gap:12px;
   min-height:min(470px,80dvh);align-content:center;position:relative;
@@ -162,7 +158,7 @@ body.names-only .ux-try {display:none}
   .ux-tools .ico {display:none}
   .ux-preview {padding:10px}
 }
-@media print{.ux-demo,.ux-try,.ux-filter{display:none!important}}
+@media print{.ux-demo,.ux-filter{display:none!important}}
 .ux-notice {background:var(--blue-soft);color:var(--blue);padding:8px 10px;font-size:14px;border-radius:9px}
 .ux-notice button {padding:6px;min-width:34px}
 .ux-banner {position:absolute;top:0;left:0;right:0;border-radius:0}
@@ -189,23 +185,47 @@ body.names-only .ux-try {display:none}
 .ux-track i {display:block;position:relative;width:28px;height:28px;background:var(--accent);border-radius:50%}
 @keyframes ux-move {from{left:0}to{left:calc(100% - 28px)}}
 
-/* Keep the illustration for print, narrow tiles and the zoom window. */
-.ux-frame {position:relative;container-type:inline-size}
-.ux-inline {display:none}
-@media screen{
-  @container (min-width:246px){
-    .ux-inline {display:grid;position:absolute;inset:0;place-items:center;padding:10px;border-bottom:1px solid var(--border);cursor:default}
-    .ux-inline::before {content:"여기서 바로 눌러 보세요";position:absolute;top:8px;left:9px;font:700 10.5px/1 var(--font);color:var(--accent-ink);background:var(--accent-soft);padding:4px 7px;border-radius:99px}
-    .ux-inline .ux-box {padding:12px;gap:8px}
-    .ux-inline .ux-example {width:min(100%,250px)}
-    .ux-inline .ux-note {padding:6px;font-size:13px}
-    .ux-inline button {padding:6px 9px;font-size:13px}
-    .ux-inline .ux-chart {height:50px}
-    .ux-inline .ux-switch {padding:0;min-height:34px}
-    .ux-inline .ux-row,.ux-inline .ux-center {gap:4px}
-    .ux-inline[data-demo=rating] button {padding:6px}
-  }
+/* Cards run their example where the drawing was. The drawing stays for print and the zoom window. */
+.fig.ux-has-live>.stage {display:none}
+.ux-inline {
+  display:flex;flex-direction:column;aspect-ratio:var(--ar,1.3333);position:relative;contain:paint;isolation:isolate;container-type:inline-size;
+  border-bottom:1px solid var(--border);cursor:default;
 }
+.ux-cardbar {display:flex;align-items:flex-start;gap:6px;padding:9px 44px 0 10px;font:600 12px/1.4 var(--font);color:var(--text-2)}
+.ux-cardbar b {flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;color:var(--accent-ink);background:var(--accent-soft);padding:2px 7px 2px 5px;border-radius:99px;margin-top:-1px}
+.ux-cardbar b .ico {width:12px;height:12px}
+.ux-cardbar span {flex:1;min-width:0}
+.ux-demo .ux-cardbar .ux-reset {flex:none;min-height:0;padding:3px;margin:-3px 0 0;border-radius:6px}
+.ux-cardbar .ux-reset .ico {width:14px;height:14px}
+.ux-inline>.ux-body {flex:1;display:grid;place-items:center;padding:10px 12px 12px;min-height:150px}
+.ux-inline .ux-example {width:min(100%,320px)}
+.ux-inline .ux-box {padding:12px;gap:8px}
+.ux-inline .ux-note {padding:7px 9px;font-size:13px}
+.ux-inline button {padding:6px 10px;font-size:13px;min-height:34px}
+.ux-inline .ux-chart {height:50px}
+.ux-inline .ux-switch {padding:0;min-height:34px}
+.ux-inline .ux-row,.ux-inline .ux-center {gap:5px}
+.ux-inline[data-demo=rating] button {padding:6px}
+.ux-inline label {font-size:13px}
+.ux-inline :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea) {padding:7px 9px}
+.ux-inline .ux-strip {height:130px}
+.ux-inline .ux-panel {padding:10px 12px;gap:6px}
+/* While a panel is open in the card it owns the corner, so the zoom button steps aside. */
+.fig:has(.ux-inline .ux-overlay) .fig-open {display:none}
+.ux-inline .ux-drawer .ux-panel>.ux-tag {top:auto;bottom:10px;right:auto;left:12px;margin:0}
+.ux-inline .ux-check {min-height:26px}
+.ux-inline .ux-panel>.ux-row:first-child button {min-width:30px;min-height:30px;padding:4px}
+.ux-inline .ux-fab {right:12px;bottom:12px}
+body.names-only .ux-cardbar span {display:none}
+/* Narrow tiles: the hint goes under the label, and the example gets the full width. */
+@container (max-width:250px){
+  .ux-cardbar {flex-wrap:wrap;padding:8px 42px 0 8px;row-gap:4px}
+  .ux-cardbar span {order:3;flex-basis:100%;font-size:11.5px}
+  .ux-inline>.ux-body {padding:8px}
+  .ux-inline .ux-box {padding:9px}
+  .ux-inline button {padding:5px 7px;font-size:12px}
+}
+@media print{.fig.ux-has-live>.stage{display:grid}}
 .ux-browse {display:flex;align-items:center;gap:4px;color:var(--accent-ink);font-size:14px;font-weight:700;margin-left:auto}
 .ux-sheet .ux-panel>.ux-row:first-child {cursor:grab;touch-action:none;user-select:none}
 .ux-sheet .ux-panel::before {content:"";position:absolute;left:calc(50% - 16px);width:32px;height:4px;border-radius:5px;background:var(--border-2);top:6px;pointer-events:none}
@@ -215,9 +235,9 @@ body.names-only .ux-try {display:none}
 .ux-panes span:first-child {background:var(--accent-soft);color:var(--accent-ink)}
 .ux-panes button {cursor:col-resize;touch-action:none;padding:0;border:0}
 .ux-grip {display:grid;place-items:center;cursor:grab;touch-action:none;min-width:34px;height:38px}
-.ux-preview[data-demo=sortable-list] .ux-row {user-select:none;background:var(--surface);border-radius:8px;flex-wrap:nowrap;gap:3px}
-.ux-preview[data-demo=sortable-list] .ux-row button {padding:7px}
-.ux-preview[data-demo=sortable-list] strong {margin-right:auto}
+.ux-demo[data-demo=sortable-list] .ux-row {user-select:none;background:var(--surface);border-radius:8px;flex-wrap:nowrap;gap:3px}
+.ux-demo[data-demo=sortable-list] .ux-row button {padding:7px}
+.ux-demo[data-demo=sortable-list] strong {margin-right:auto}
 .ux-dragging {z-index:1;box-shadow:var(--shadow-3);outline:2px solid var(--accent)}
 .ux-fab {position:absolute;right:16px;bottom:16px;display:grid;gap:8px;justify-items:end}
 .ux-fab>div {display:grid;gap:6px;box-shadow:var(--shadow-2)}
