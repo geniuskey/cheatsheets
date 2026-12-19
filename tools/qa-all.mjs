@@ -49,14 +49,24 @@ async function interactions() {
         check(!one('.ux-post .ux-panel') && one('.ux-photo > .ux-tag') && names.filter(b => b.classList.contains('ux-found')).length === 4, 'name progress');
         check(cards.length === document.querySelectorAll('#confusing .fig').length, 'incomplete comparisons');
       }
-      // Each example is the card's own drawing, working in place under a strip that says what to try.
+      // Each example is the card's own drawing, working in place with no hint or reset strip.
       const press = el => el.dispatchEvent(new MouseEvent('click', {bubbles: true}));
       const key = (el, k) => el.dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true}));
       const byId = id => cards.find(c => c.id === id);
-      const reset = card => card.querySelector(':scope > .ux-try .ux-reset').click();
+      // A touched card goes back to its drawing once it leaves the screen.
+      // Headless Chrome reports visibility changes up to ~150 ms late.
+      const frames = (ms = 150) => new Promise(r => setTimeout(r, ms));
+      // Scrolls to both ends of the page, so every card has left the screen once.
+      const away = async () => {
+        document.activeElement?.blur();
+        for (const top of [0, document.documentElement.scrollHeight]) {
+          window.scrollTo({top, behavior: 'instant'});
+          await frames(400);
+        }
+      };
       for (const card of cards) {
         const stage = card.querySelector(':scope > .stage');
-        check(stage.offsetWidth && stage.querySelector('.ux-act, .ux-field') && stage.nextElementSibling?.matches('.ux-try'), 'missing example ' + card.id);
+        check(stage.offsetWidth && stage.querySelector('.ux-act, .ux-field') && !card.querySelector('.ux-try, .ux-reset'), 'missing example ' + card.id);
       }
       if (byId('toast')) {
         const art = byId('toast').querySelector('.art'), row = art.querySelector('.body .col.g0 > .row'), t = art.querySelector('.cpa-inv');
@@ -72,40 +82,40 @@ async function interactions() {
       }
       if (byId('slider')) {
         const card = byId('slider'), label = () => card.querySelector('.art .row.between .tx.b').textContent;
+        card.scrollIntoView({behavior: 'instant'});
+        await frames();
         const before = label();
         key(card.querySelectorAll('.art .ux-knob')[1], 'ArrowRight');
         check(label() !== before, 'slider keys');
-        reset(card);
-        check(label() === before && card.querySelector('.art .ux-knob'), 'reset example');
+        await away();
+        check(label() === before && card.querySelector('.art .ux-knob'), 'offscreen restore');
       }
       if (byId('modal')) {
         const card = byId('modal'), panel = () => card.querySelector('.art .m.lift');
         key(panel(), 'Escape');
         check(panel().classList.contains('ux-gone'), 'Esc closes modal');
-        card.querySelector('.ux-again button').click();
-        check(!panel().classList.contains('ux-gone'), 'modal reopens');
+        await new Promise(r => setTimeout(r, 0));
+        press(card.querySelector('.art .scr'));
+        check(!panel().classList.contains('ux-gone'), 'modal reopens on click');
       }
-      // Every pressable part answers without errors, and reset brings the drawing back.
+      // Every pressable part answers without errors, and leaving the screen brings the drawing back.
       for (const card of cards) {
-        for (const el of [...card.querySelectorAll('.art .ux-act')]) if (el.isConnected) press(el);
-        reset(card);
-        check(!card.querySelector('.ux-atoast, .ux-gone.hl'), 'reset left changes ' + card.id);
+        document.activeElement?.blur();
+        card.scrollIntoView({behavior: 'instant'});
+        await frames();
+        for (const el of [...card.querySelectorAll('.art .ux-act')]) if (el.isConnected) { el.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); press(el); }
       }
+      await away();
+      for (const card of cards) check(!card.querySelector(':scope > .stage[data-touched]') && !card.querySelector('.ux-atoast, .ux-gone.hl'), 'offscreen restore left changes ' + card.id);
       // Clicking a card does nothing; the corner button opens the same example, larger.
       const first = cards[0];
       if (first) {
         first.querySelector('figcaption').click();
         check(!one('.zoom[open]'), 'card click opened zoom');
         first.querySelector('.fig-open').click();
-        check(one('.zoom[open] .zoom-vis .stage .ux-act') && one('.zoom[open] .zoom-vis .ux-try'), 'missing zoom example');
+        check(one('.zoom[open] .zoom-vis .stage .ux-act') && !one('.zoom[open] .zoom-vis .ux-try'), 'missing zoom example');
         check(!one('.zoom[open] .zoom-vis [id]'), 'zoom copied ids');
         one('.zoom').close();
-      }
-      if (one('.ux-filter')) {
-        one('.ux-filter').click();
-        await new Promise(resolve => setTimeout(resolve, 220));
-        const visible = [...document.querySelectorAll('main .fig')].filter(f => f.offsetWidth);
-        check(visible.length === cards.length && visible.every(f => f.classList.contains('ux-has-live')), 'interactive filter');
       }
     } else if (location.pathname === '/data/sql') {
       const q = one('#q');

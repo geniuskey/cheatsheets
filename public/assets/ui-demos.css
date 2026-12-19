@@ -1,12 +1,12 @@
 /* Shared by the topic intro and interactive cards. */
 .ux-demo {font:500 15px/1.45 var(--font);color:var(--text);min-width:0;position:relative}
 .ux-demo[hidden],.ux-demo [hidden],.zoom-vis.ux-live>.stage {display:none!important}
-.ux-demo button,.ux-filter {
+.ux-demo button {
   font:650 14px/1.2 var(--font);color:var(--text);background:var(--surface);border:1px solid var(--border-2);
   border-radius:9px;min-height:38px;padding:8px 13px;display:inline-flex;justify-content:center;align-items:center;gap:6px;
   cursor:pointer;transition:background .15s,transform .15s,border-color .15s;
 }
-.ux-demo button:hover,.ux-filter:hover {border-color:var(--accent)}
+.ux-demo button:hover {border-color:var(--accent)}
 .ux-demo button:active {transform:scale(.96)}
 .ux-demo button:disabled {opacity:.55;cursor:default}
 .ux-demo button.ux-main {background:var(--text);color:var(--bg);border-color:transparent}
@@ -23,8 +23,6 @@
 .ux-demo .ux-range {display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px}
 .ux-range output {color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .ux-range input {grid-column:1/-1;width:100%;height:26px;cursor:pointer;margin:0}
-.ux-demo .ux-reset {font-size:13px;padding:6px;border-color:transparent;background:transparent;color:var(--text-2)}
-.ux-reset:hover {color:var(--accent-ink)}
 .ux-demo .ux-toast {
   position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);width:max-content;
   max-width:95%;padding:8px 13px;display:flex;align-items:center;gap:8px;border-radius:10px;z-index:2;box-shadow:var(--shadow-2);
@@ -45,9 +43,7 @@
 .ux-home,.ux-preview,.ux-inline {
   background:radial-gradient(var(--stage-dot) 1px,transparent 1.2px) 7px 7px/14px 14px,var(--stage);
 }
-.ux-home {padding:5px 22px 14px;border:1px solid var(--border);border-radius:18px;display:grid;justify-items:center;gap:8px}
-.ux-home>.ux-row {width:100%;justify-content:space-between;font-size:14px;color:var(--accent-ink)}
-.ux-home>.ux-row b {display:flex;gap:6px;align-items:center}
+.ux-home {padding:16px 22px 14px;border:1px solid var(--border);border-radius:18px;display:grid;justify-items:center;gap:8px}
 .ux-home-body {width:100%;display:grid;justify-items:center}
 .ux-home-body .ux-post {width:min(100%,390px)}
 .ux-post {position:relative;width:100%;overflow:hidden;border-radius:14px;box-shadow:var(--m-sh-lg);background:var(--surface)}
@@ -97,9 +93,6 @@
 .ux-post .ux-panel .ux-row {grid-column:1/-1}
 .ux-post .ux-overlay {background:transparent;align-items:end}
 
-/* Dictionary filter */
-.ux-filter {color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;font-size:13px}
-.ux-filter {margin-top:10px}
 
 /* The named part: the drawings' orange ring, plus a name tag on things that appear. */
 :where(.ux-subject) {position:relative}
@@ -191,18 +184,5 @@ textarea.ux-ta{white-space:pre-wrap;height:100%;font-size:9px;line-height:1.45;c
 .stage .ux-mini-menu .li{font-size:8px;padding:3px 5px}
 .stage .ux-mini-drawer{left:0;right:auto;top:0;bottom:0;width:62%;border-radius:0 6px 6px 0;padding-top:8px}
 
-/* The strip under a card: what to try, what to bring back, and a reset. */
-.ux-try{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:9px 10px 0;font:600 12px/1.4 var(--font);color:var(--text-2)}
-.ux-try>b{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;color:var(--accent-ink);background:var(--accent-soft);padding:2px 7px 2px 5px;border-radius:99px;margin-top:-1px}
-.ux-try>b .ico{width:12px;height:12px}
-.ux-try>span:first-of-type{flex:1;min-width:0}
-.ux-try .ux-again:empty{display:none}
-.ux-try .ux-again{order:5;flex-basis:100%;padding:4px 0 0 52px}
-.ux-demo.ux-try .ux-again button{font-size:11.5px;min-height:0;padding:3px 9px;border-radius:99px;color:var(--accent-ink);background:var(--accent-soft);border-color:transparent;white-space:nowrap}
-.ux-demo.ux-try .ux-again .ico{width:12px;height:12px}
-.ux-demo.ux-try .ux-reset{flex:none;min-height:0;padding:3px;margin:-3px -3px 0 0;border-radius:6px}
-.ux-try .ux-reset .ico{width:14px;height:14px}
-body.names-only .ux-try>span:first-of-type{display:none}
-.ux-enabled .zoom-vis{grid-template-rows:auto auto;align-content:center;gap:12px}
-.zoom-vis .ux-try{padding:0;width:100%;max-width:560px;font-size:13px}
-@media print{.ux-try{display:none!important}}
+/* Something closed or emptied comes back with a click on the drawing. */
+.art.ux-again{cursor:pointer}
