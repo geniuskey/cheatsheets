@@ -82,6 +82,19 @@
     return b;
   }
   window.addEventListener('storage',function(e){if(!e.key||e.key===savedKey) updateBookmarks();});
+  function linkButton(f){
+    var b=document.createElement('button');
+    b.type='button'; b.className='copy-link'; b.title='링크 복사';
+    b.setAttribute('aria-label',cardName(f)+' 링크 복사');
+    b.innerHTML='<i class="ico link" aria-hidden="true"></i>';
+    b.onclick=function(){copyText(location.origin+location.pathname+'#'+f.id,b)};
+    return b;
+  }
+  function cardActs(f){
+    var d=document.createElement('div'); d.className='card-acts';
+    d.appendChild(linkButton(f)); d.appendChild(bookmark(f));
+    return d;
+  }
 
   /* ---------- Figure ids & a11y ---------- */
   // Everything a card says is shown on the card. Clicking a drawing does nothing, so a drawn button never
@@ -101,7 +114,7 @@
         open.innerHTML='<i class="ico expand" aria-hidden="true"></i>';
         open.addEventListener('click',function(){openZoom(f)});
         f.appendChild(open);
-        caption.appendChild(bookmark(f));
+        caption.appendChild(cardActs(f));
       }
       var st=$('.stage',f); if(st&&!st.hasAttribute('aria-hidden')) st.setAttribute('aria-hidden','true');
     });
@@ -153,6 +166,16 @@
   function copyText(t,btn){
     function feedback(ok){
       if(!btn) return;
+      // An icon button keeps its icon and says what happened through its icon, title and label.
+      var ic=$('.ico',btn);
+      if(ic){
+        if(!btn.dataset.label) btn.dataset.label=btn.title;
+        clearTimeout(btn.resetTimer);
+        ic.classList.toggle('check',ok); ic.classList.toggle('link',!ok);
+        btn.title=ok?'복사됨':'복사 실패'; btn.classList.toggle('ok',ok);
+        btn.resetTimer=setTimeout(function(){ic.classList.add('link');ic.classList.remove('check');btn.title=btn.dataset.label;btn.classList.remove('ok')},1400);
+        return;
+      }
       if(!btn.dataset.label) btn.dataset.label=btn.textContent;
       clearTimeout(btn.resetTimer);
       btn.textContent=ok?'복사됨':'복사 실패'; btn.classList.toggle('ok',ok);
@@ -218,12 +241,11 @@
     // The example sentence is what gets pasted to an AI, so it copies without its label and quotes.
     var say=$('.say',ztxt), sayText='';
     if(say){var sc=say.cloneNode(true), sb=$('b',sc); if(sb) sb.remove(); sayText=sc.textContent.trim().replace(/^[“"]|[”"]$/g,'');}
-    act.innerHTML='<button type="button" data-a="name">이름 복사</button>'+(sayText?'<button type="button" data-a="say">AI 문장 복사</button>':'')+'<button type="button" data-a="link">링크 복사</button>';
+    act.innerHTML='<button type="button" data-a="name">이름 복사</button>'+(sayText?'<button type="button" data-a="say">AI 문장 복사</button>':'')+'<span class="sp"></span>';
     act.addEventListener('click',function(e){var b=e.target.closest('button[data-a]'); if(!b) return;
       if(b.dataset.a==='name') copyText(name,b);
-      else if(b.dataset.a==='say') copyText(sayText,b);
-      else copyText(location.origin+location.pathname+'#'+f.id,b);});
-    if(h) act.appendChild(bookmark(f));
+      else if(b.dataset.a==='say') copyText(sayText,b);});
+    if(h) act.appendChild(cardActs(f));
     ztxt.appendChild(act);
     updateBookmarks();
     ztxt.scrollTop=0;
