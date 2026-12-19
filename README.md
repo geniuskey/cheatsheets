@@ -69,3 +69,4 @@ Pull Request마다 GitHub Actions가 생성물이 최신인지 확인하고 `too
 MIT License · © 2026 [Euiyun Lab](https://euiyun.com)
 
 사이트에 포함된 Pretendard Variable 1.3.9 글꼴에는 [SIL Open Font License 1.1](public/assets/Pretendard-LICENSE.txt)이 적용됩니다.
+아이콘은 [Lucide](https://lucide.dev)(ISC License)에서 가져왔으며, 그중 일부는 [Feather](https://feathericons.com)(MIT License)에서 유래했습니다. 라이선스 전문은 [Lucide-LICENSE.txt](public/assets/Lucide-LICENSE.txt)에 있습니다.
