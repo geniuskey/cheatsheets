@@ -584,7 +584,7 @@
     main.style.cursor = 'grab';
     pointer(main, () => ({end: dx => { if (Math.abs(dx) > 16) show(i + (dx < 0 ? 1 : -1)); }}));
   });
-  demo('button-variants', art => choose(all(art, '.btn'), null, {cls: 'hl'}));
+  demo('button-variants', art => all(art, '.btn').forEach(b => act(b, () => pop(b))));
   demo('button-sizes', art => {
     const cols = all(art, '.col');
     choose(cols.map(c => one(c, '.btn')), i => cols.forEach((c, n) => {
@@ -595,7 +595,7 @@
   });
   demo('interaction-states', art => {
     const cells = all(art, '.cpb-cell'), b = one(cells[0], '.btn'), label = b.textContent;
-    const light = n => cells.forEach((c, i) => c.classList.toggle('hl', i === n));
+    const light = n => cells.forEach((c, i) => c.classList.toggle('hl-s', i === n));
     b.classList.add('ux-states');
     act(b, () => {
       if (b.dataset.busy) return;

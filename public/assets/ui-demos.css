@@ -153,6 +153,9 @@ textarea.ux-ta{white-space:pre-wrap;height:100%;font-size:9px;line-height:1.45;c
 .stage .ux-stretch:hover{outline:1.5px dashed var(--sub);outline-offset:1px}
 .stage .ux-grip{cursor:grab;touch-action:none;border-radius:3px}
 .stage .ux-lifted{box-shadow:var(--m-sh-lg);rotate:-2deg;z-index:5;position:relative;cursor:grabbing}
+/* In a UI drawing an orange ring reads as the UI's own focus or selection, so UI/UX pages draw no subject ring.
+   The class stays to mark the subject for QA and for the examples' selectors. */
+.stage .hl,.fig:hover .stage .hl{outline:0;box-shadow:none;animation:none}
 .stage .ux-now{box-shadow:0 0 0 2px var(--blue-soft),0 0 0 3px var(--blue)}
 .stage .ux-active{background:var(--blue-soft)!important;color:var(--blue)!important}
 .stage .ux-listview{grid-template-columns:1fr!important;gap:3px!important}
