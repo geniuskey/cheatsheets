@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이터 형식 그림 사전 — JSON, CSV, YAML · Cheatsheets</title>
-<meta name="description" content="JSON 객체와 배열, CSV·YAML·TOML·.env, null과 빈 값, 부동소수점 오차, ISO 8601과 Unix 시간, 시간대, UUID, UTF-8과 Base64, 글자 깨짐까지. 데이터 형식 30여 개를 구조 그림으로 보는 시각 사전.">
+<meta name="description" content="JSON과 JSON Schema·JSONC, CSV·YAML·프런트매터, 엑셀 자동 변환, 부동소수점 오차, ISO 8601·시간대·로캘, UUID·슬러그, UTF-8·BOM·줄바꿈·NFC까지. 데이터 형식 40여 개를 구조 그림으로 보는 시각 사전.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/data/formats">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="데이터 형식 그림 사전 — JSON, CSV, YAML">
-<meta property="og:description" content="JSON 객체와 배열, CSV·YAML·TOML·.env, null과 빈 값, 부동소수점 오차, ISO 8601과 Unix 시간, 시간대, UUID, UTF-8과 Base64, 글자 깨짐까지. 데이터 형식 30여 개를 구조 그림으로 보는 시각 사전.">
+<meta property="og:description" content="JSON과 JSON Schema·JSONC, CSV·YAML·프런트매터, 엑셀 자동 변환, 부동소수점 오차, ISO 8601·시간대·로캘, UUID·슬러그, UTF-8·BOM·줄바꿈·NFC까지. 데이터 형식 40여 개를 구조 그림으로 보는 시각 사전.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/data/formats">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -136,7 +136,7 @@
 <header class="page-hero">
   <span class="eyebrow">04 · 데이터 형식</span>
   <h1>데이터 형식 그림 사전</h1>
-  <p>JSON, CSV, YAML, 날짜·시간, 인코딩을 모양으로 보고 이름을 찾아요.</p>
+  <p>JSON, CSV, YAML, 날짜·시간, 인코딩과 보이지 않는 글자까지 모양으로 보고 이름을 찾아요.</p>
   <div class="stats" id="pageStats"></div>
 </header>
 
@@ -225,6 +225,66 @@
     <p>줄마다 독립된 JSON. 로그, 대용량 데이터.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="pretty-minified" data-k="pretty print 예쁘게 출력 들여쓰기 정렬 minify minified 한 줄 JSON 압축 JSON.stringify null 2 포맷팅 보기 좋게">
+  <div class="stage ">
+    <div class="col g4" style="align-items:center">
+      <span class="dt-ann hl-t">pretty · 들여쓰기 2칸</span>
+      <div class="cw dt-cw "><div class="bd"><span class="cl">{</span><span class="cl"><span class="dt-ind">  </span><span class="tk-fn">"name"</span>: <span class="tk-s">"민지"</span>,</span><span class="cl"><span class="dt-ind">  </span><span class="tk-fn">"age"</span>: <span class="tk-n">31</span></span><span class="cl">}</span></div></div>
+      <span class="dt-ann m" style="margin-top:6px">minified · 공백 없이 한 줄</span>
+      <div class="cw dt-q lg">{<span class="tk-fn">"name"</span>:<span class="tk-s">"민지"</span>,<span class="tk-fn">"age"</span>:<span class="tk-n">31</span>}</div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Pretty print · Minify<small>보기 좋게 출력 · 한 줄로 압축</small></h3>
+    <p>내용은 같고 공백만 다르다. 사람은 pretty, 전송은 minified.</p>
+    <div class="detail"><ul><li>JS <code>JSON.stringify(obj, null, 2)</code> → 2칸 들여쓰기, <code>JSON.stringify(obj)</code> → 한 줄</li><li>터미널에서 <code>jq .</code>로 펼쳐 보기, Python <code>json.dumps(obj, indent=2, ensure_ascii=False)</code></li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="jsonc" data-k="JSONC JSON5 주석 되는 json comments tsconfig settings.json vscode 설정 json with comments 작은따옴표 허용">
+  <div class="stage ">
+    <div class="col g4" style="align-items:flex-start">
+      <div class="cw dt-cw "><div class="tb">tsconfig.json</div><div class="bd"><span class="cl">{</span><span class="cl">  <span class="dt-hl hl-t">// 엄격한 타입 검사</span></span><span class="cl">  <span class="tk-fn">"strict"</span>: <span class="tk-k">true</span>,</span><span class="cl">  <span class="tk-fn">"target"</span>: <span class="tk-s">"ES2022"</span></span><span class="cl">}</span></div></div>
+      <span class="dt-ann">JSONC = 주석을 허용하는 JSON</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>JSONC · JSON5<small>주석 되는 JSON</small></h3>
+    <p>주석을 쓸 수 있는 JSON 변형. tsconfig·VS Code 설정 파일.</p>
+    <div class="detail"><ul><li><b>JSONC</b> JSON + <code>//</code> 주석. <code>tsconfig.json</code>, VS Code <code>settings.json</code></li><li><b>JSON5</b> 작은따옴표, 따옴표 없는 키, 마지막 쉼표까지 허용</li><li>일반 <code>JSON.parse</code>와 <code>package.json</code>은 주석이 있으면 오류예요.</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="json-schema" data-k="JSON Schema 제이슨 스키마 데이터 규칙 검증 validation 필수 필드 required 타입 정의 structured output 응답 형식 openapi">
+  <div class="stage ">
+    <div class="col g4" style="align-items:flex-start">
+      <div class="cw dt-cw "><div class="tb">user.schema.json</div><div class="bd"><span class="cl">{</span><span class="cl">  <span class="tk-fn">"type"</span>: <span class="tk-s">"object"</span>,</span><span class="cl">  <span class="dt-hl hl-t"><span class="tk-fn">"required"</span>: [<span class="tk-s">"name"</span>]</span>,</span><span class="cl">  <span class="tk-fn">"properties"</span>: {</span><span class="cl">    <span class="tk-fn">"age"</span>: { <span class="dt-hl hl-t"><span class="tk-fn">"type"</span>: <span class="tk-s">"integer"</span></span> }</span><span class="cl">  }</span><span class="cl">}</span></div></div>
+      <span class="dt-ann">데이터가 지킬 규칙 · 필수 키와 타입</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>JSON Schema<small>JSON 스키마 · 검증 규칙</small></h3>
+    <p>JSON이 어떤 모양이어야 하는지 JSON으로 적은 규칙.</p>
+    <div class="detail"><ul><li>API 요청 검증, 폼 검증, OpenAPI 문서, AI 구조화 출력(structured output)</li><li>TypeScript에서는 Zod 같은 도구로 스키마와 타입을 함께 만들어요.</li></ul><div class="say"><b>AI에게:</b> “응답은 이 JSON Schema를 지키게 해줘: name은 필수 문자열, age는 0 이상의 정수.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="serialization" data-k="직렬화 역직렬화 serialization deserialization serialize JSON.stringify JSON.parse 객체를 문자열로 저장 전송 마샬링 marshal 파싱">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <span class="dt-ann m">메모리 속 객체</span>
+      <div class="m p" style="font:600 10px/1.6 var(--mono);text-align:left;padding:5px 10px">name → 민지<br>age → 31</div>
+      <div class="row" style="gap:26px">
+        <div class="col g2" style="align-items:center"><span class="ar d sub" style="--len:18px"></span><span class="dt-ann">stringify</span><span class="dt-ann">직렬화</span></div>
+        <div class="col g2" style="align-items:center"><span class="ar u" style="--len:18px"></span><span class="dt-ann m">parse</span><span class="dt-ann m">역직렬화</span></div>
+      </div>
+      <span class="dt-sample sm">'{"name":"민지","age":31}'</span>
+      <span class="dt-ann m">저장·전송용 글자</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Serialization<small>직렬화 · 역직렬화 · stringify · parse</small></h3>
+    <p>객체를 글자(바이트)로 바꿔 저장·전송하고, 다시 객체로.</p>
+    <div class="detail"><ul><li>localStorage, API 요청 본문, 파일 저장 전에 직렬화해요.</li><li>날짜(Date)는 문자열로 바뀌고 함수는 사라져요. 읽을 때 다시 변환이 필요해요.</li></ul></div>
+  </figcaption>
+</figure>
   </div>
 </section>
 
@@ -255,6 +315,19 @@
     <p>엑셀에서 복사하면 이 형식. 쉼표가 든 값도 안전.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="excel-auto-format" data-k="엑셀 자동 변환 앞자리 0 사라짐 leading zeros 전화번호 0 없어짐 우편번호 지수 표기 1.23E+15 카드번호 날짜로 바뀜 CSV 엑셀 열기">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <table class="dt-t lg"><thead><tr><th>CSV 원본</th><th></th><th>엑셀에서 열면</th></tr></thead><tbody><tr><td class="k">01234</td><td class="dt-dim">→</td><td class="k hl-s">1234</td></tr><tr><td class="k">01012345678</td><td class="dt-dim">→</td><td class="k hl-s">1012345678</td></tr><tr><td class="k">1234567890123456</td><td class="dt-dim">→</td><td class="k hl-s">1.23457E+15</td></tr><tr><td class="k">1-2</td><td class="dt-dim">→</td><td class="k hl-s">01월 02일</td></tr></tbody></table>
+      <span class="dt-ann m">숫자·날짜처럼 보이면 마음대로 바꾼다</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Excel auto-formatting<small>엑셀 자동 변환 · 앞자리 0 사라짐</small></h3>
+    <p>앞자리 0을 지우고 긴 숫자는 지수로. 코드·번호는 텍스트로.</p>
+    <div class="detail"><ul><li>15자리를 넘는 숫자는 뒷자리가 0으로 바뀌어 되돌릴 수 없어요.</li><li>CSV를 더블클릭하지 말고 [데이터 → 텍스트/CSV 가져오기]에서 열 형식을 텍스트로</li><li>내보낼 때 xlsx로 만들고 셀 서식을 텍스트로 지정하면 안전해요.</li></ul><div class="say"><b>AI에게:</b> “엑셀 다운로드는 xlsx로 만들고 전화번호·우편번호 열은 텍스트 서식으로 해줘.”</div></div>
+  </figcaption>
+</figure>
 <figure class="fig" id="yaml" data-k="YAML yml 들여쓰기 indentation 설정 파일 docker compose github actions 하이픈 목록">
   <div class="stage ">
     <div class="col g4" style="align-items:flex-start">
@@ -265,6 +338,19 @@
   <figcaption>
     <h3>YAML<small>야믈 · 들여쓰기로 구조</small></h3>
     <p>괄호 대신 들여쓰기(스페이스). 설정 파일에 흔하다.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="yaml-implicit-typing" data-k="YAML 함정 자동 형 변환 implicit typing norway problem 노르웨이 문제 NO false yes true 1.10 1.1 버전 숫자 따옴표 탭 들여쓰기 오류">
+  <div class="stage ">
+    <div class="col g4" style="align-items:flex-start">
+      <div class="cw dt-cw "><div class="tb">config.yaml</div><div class="bd"><span class="cl"><span class="tk-k">version</span>: <span class="dt-hl hl-t">1.10</span>    <span class="tk-m"># → 1.1</span></span><span class="cl"><span class="tk-k">country</span>: <span class="dt-hl hl-t">NO</span>      <span class="tk-m"># → false</span></span><span class="cl"><span class="tk-k">version</span>: <span class="tk-s">"1.10"</span>  <span class="tk-m"># 문자열</span></span><span class="cl"><span class="tk-k">country</span>: <span class="tk-s">"NO"</span>    <span class="tk-m"># 문자열</span></span></div></div>
+      <span class="dt-ann">따옴표가 없으면 숫자·참거짓으로 읽힌다</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>YAML implicit typing<small>YAML 자동 형 변환 · Norway problem</small></h3>
+    <p>버전·국가 코드가 숫자·false로 바뀐다. 문자열은 따옴표로.</p>
+    <div class="detail"><ul><li><code>NO</code>·<code>yes</code>·<code>on</code> → 참거짓은 YAML 1.1 방식 파서(PyYAML 등)에서 일어나요.</li><li>들여쓰기에 탭을 쓰면 오류예요. 스페이스만 쓰세요.</li></ul></div>
   </figcaption>
 </figure>
 <figure class="fig" id="toml" data-k="TOML 설정 파일 대괄호 섹션 table pyproject cargo 키 값">
@@ -301,6 +387,19 @@
   <figcaption>
     <h3>Markdown<small>마크다운 · .md</small></h3>
     <p>기호로 서식을 적는 글. README, AI 답변.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="frontmatter" data-k="프런트매터 프론트매터 front matter frontmatter 마크다운 머리말 --- 메타데이터 제목 날짜 태그 블로그 글 정보 astro hugo jekyll">
+  <div class="stage ">
+    <div class="col g4" style="align-items:flex-start">
+      <div class="cw dt-cw "><div class="tb">post.md</div><div class="bd"><span class="cl on"><span class="hl-t" style="font-weight:800">---</span></span><span class="cl on"><span class="tk-k">title</span>: 첫 글</span><span class="cl on"><span class="tk-k">date</span>: 2026-12-18</span><span class="cl on"><span class="tk-k">tags</span>: [일기, 개발]</span><span class="cl on"><span class="hl-t" style="font-weight:800">---</span></span><span class="cl"># 본문 시작</span><span class="cl tk-m">오늘은 …</span></div></div>
+      <span class="dt-ann">--- 사이 = 글의 정보(YAML)</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Frontmatter<small>프런트매터 · 문서 머리말</small></h3>
+    <p>마크다운 맨 위 --- 사이에 적는 제목·날짜·태그.</p>
+    <div class="detail"><ul><li>블로그(Astro, Next.js, Hugo, Jekyll)가 목록·정렬·태그 페이지를 여기서 만들어요.</li><li>보통 YAML, 가끔 TOML(<code>+++</code>)을 써요.</li></ul><div class="say"><b>AI에게:</b> “글마다 frontmatter에 title, date, tags, draft를 두고 draft: true는 목록에서 빼줘.”</div></div>
   </figcaption>
 </figure>
 <figure class="fig" id="env-file" data-k=".env 환경 변수 파일 environment variables API 키 비밀 secret gitignore dotenv">
@@ -433,6 +532,20 @@
     <p>같은 순간도 지역마다 시각이 다르다. 저장은 UTC로.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="locale" data-k="로캘 로케일 locale ko-KR en-US 지역 형식 날짜 순서 월 일 년 소수점 쉼표 Intl toLocaleString 국가별 표기 i18n 국제화">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <span class="tx s mute">같은 값 <span class="mono">2026-12-18</span> · <span class="mono">1234.5</span></span>
+      <table class="dt-t lg"><thead><tr><th>로캘</th><th>날짜</th><th>숫자</th></tr></thead><tbody><tr><td class="k hl-s">ko-KR</td><td class="k">2026. 12. 18.</td><td class="k">1,234.5</td></tr><tr><td class="k hl-s">en-US</td><td class="k">12/18/2026</td><td class="k">1,234.5</td></tr><tr><td class="k hl-s">de-DE</td><td class="k">18.12.2026</td><td class="k">1.234,5</td></tr></tbody></table>
+      <span class="dt-ann m">03/04는 3월 4일? 4월 3일?</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Locale<small>로캘 · 지역별 표기 · ko-KR</small></h3>
+    <p>같은 값도 나라마다 표기가 다르다. 저장은 표준, 표시는 로캘로.</p>
+    <div class="detail"><ul><li>JS <code>Intl.DateTimeFormat('ko-KR')</code>, <code>n.toLocaleString('ko-KR')</code></li><li>저장·전송은 ISO 8601과 소수점 숫자로, 화면에서만 로캘 형식으로 바꿔요.</li></ul><div class="say"><b>AI에게:</b> “날짜와 숫자는 사용자 locale로 Intl을 써서 표시하고, 저장은 ISO 8601로 해줘.”</div></div>
+  </figcaption>
+</figure>
   </div>
 </section>
 
@@ -449,6 +562,21 @@
   <figcaption>
     <h3>UUID<small>범용 고유 식별자 · GUID</small></h3>
     <p>중앙 번호표 없이 어디서든 만드는 고유 ID.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="slug" data-k="슬러그 slug url 슬러그 주소용 이름 permalink 퍼머링크 하이픈 소문자 글 주소 블로그 url slugify 케밥 케이스">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <span class="dt-box" style="font-family:var(--font);font-size:11px;height:28px;padding:0 10px">My First Post: Hello!</span>
+      <span class="ar d" style="--len:18px"><b>slugify</b></span>
+      <span class="mono tx">/blog/<span class="dt-hl hl-t">my-first-post-hello</span></span>
+      <span class="dt-ann m">소문자 · 띄어쓰기는 하이픈 · 기호 삭제</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Slug<small>슬러그 · 주소용 이름</small></h3>
+    <p>제목을 주소에 쓰기 좋게 바꾼 이름. 소문자와 하이픈.</p>
+    <div class="detail"><ul><li>글 주소, 상품 주소, 파일 이름에 써요. 한 번 정하면 바꾸지 않는 게 좋아요.</li><li>한글 제목은 그대로 두면 주소가 %ED%95%9C…로 길어져요. 영문 슬러그나 <code>/posts/42</code>처럼 번호를 함께.</li></ul><div class="say"><b>AI에게:</b> “글 주소는 제목에서 slug를 만들고, 겹치면 끝에 -2를 붙여줘.”</div></div>
   </figcaption>
 </figure>
 <figure class="fig" id="utf-8" data-k="UTF-8 유니코드 unicode 인코딩 바이트 한글 3바이트 영문 1바이트 문자 코드">
@@ -520,6 +648,71 @@
   <figcaption>
     <h3>Encoding · Encryption · Hashing<small>인코딩 · 암호화 · 해시</small></h3>
     <p>비밀번호는 암호화가 아니라 해시로 저장한다.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="hidden-chars">
+  <header class="sec-h"><h2 data-short="숨은 글자">보이지 않는 글자</h2><p>눈에 안 보이는 바이트가 글자 수, 비교, 엑셀을 바꾼다.</p></header>
+  <div class="figs m">
+<figure class="fig" id="bom" data-k="BOM byte order mark 바이트 순서 표시 UTF-8 BOM EF BB BF utf-8-sig 엑셀 CSV 한글 깨짐 해결 ufeff 첫 열 이름 이상함">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g2"><span class="dt-hex sub">EF</span><span class="dt-hex sub">BB</span><span class="dt-hex sub">BF</span><span class="dt-hex">6E</span><span class="dt-hex">61</span><span class="dt-hex">6D</span><span class="dt-hex">65</span><span class="dt-hex">2C</span></div>
+      <div class="row g2"><span class="dt-ann" style="width:70px;text-align:center">BOM</span><span class="mono tx s" style="width:22px;text-align:center">n</span><span class="mono tx s" style="width:22px;text-align:center">a</span><span class="mono tx s" style="width:22px;text-align:center">m</span><span class="mono tx s" style="width:22px;text-align:center">e</span><span class="mono tx s" style="width:22px;text-align:center">,</span></div>
+      <span class="dt-ann m">파일 맨 앞 3바이트 · 화면엔 안 보임</span>
+      <div class="row g6"><span class="pkt sub">엑셀: 한글 안 깨짐</span><span class="pkt">코드: 첫 열 이름에 섞임</span></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>BOM<small>바이트 순서 표시 · UTF-8 BOM</small></h3>
+    <p>파일 맨 앞의 숨은 표식. 엑셀용 한글 CSV에는 필요하다.</p>
+    <div class="detail"><ul><li>엑셀은 BOM이 없으면 CSV를 CP949로 읽어 한글이 깨져요.</li><li>Python은 <code>encoding="utf-8-sig"</code>로 쓰면 BOM이 붙어요.</li><li>코드로 읽을 때 첫 열 이름이 <code>"\ufeffname"</code>이 되어 못 찾는 버그가 생겨요.</li></ul><div class="say"><b>AI에게:</b> “CSV 다운로드는 엑셀에서 한글이 안 깨지게 UTF-8 BOM을 붙여서 만들어줘.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="line-endings" data-k="줄바꿈 문자 line endings CRLF LF \r\n \n 윈도우 맥 리눅스 개행 git diff 전체 변경 gitattributes eol 캐리지 리턴">
+  <div class="stage ">
+    <div class="col g6" style="align-items:stretch;width:208px">
+      <div class="row g6"><span class="pkt" style="width:42px">CRLF</span><span class="mono tx" style="flex:1">첫 줄<span class="dt-hl hl-t">\r\n</span></span><span class="dt-ann m">Windows</span></div>
+      <div class="row g6"><span class="pkt" style="width:42px">LF</span><span class="mono tx" style="flex:1">첫 줄<span class="dt-hl hl-t">\n</span></span><span class="dt-ann m">Mac · Linux</span></div>
+      <div class="cw dt-cw" style="margin-top:4px"><div class="tb">git diff</div><div class="bd"><span class="cl del">-첫 줄</span><span class="cl add">+첫 줄</span><span class="cl del">-둘째 줄</span><span class="cl add">+둘째 줄</span></div></div>
+      <span class="dt-ann m" style="text-align:center">글자는 같은데 모든 줄이 바뀐 것으로 보임</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Line endings · CRLF vs LF<small>줄바꿈 문자 · 개행</small></h3>
+    <p>줄 끝의 숨은 글자. 윈도는 \r\n, 맥·리눅스는 \n.</p>
+    <div class="detail"><ul><li>에디터 오른쪽 아래 상태 표시줄에 CRLF/LF가 보여요.</li><li>저장소에 <code>.gitattributes</code>로 <code>* text=auto eol=lf</code>를 두면 한쪽으로 맞춰져요.</li><li>셸 스크립트가 CRLF면 <code>\r: command not found</code> 오류가 나요.</li></ul><div class="say"><b>AI에게:</b> “저장소 줄바꿈을 LF로 통일하는 .gitattributes를 추가해줘.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="unicode-normalization" data-k="유니코드 정규화 unicode normalization NFC NFD 한글 자모 분리 맥 파일 이름 ㅎㅏㄴㄱㅡㄹ 풀어짐 조합형 분해형 normalize 같은 글자 비교 실패">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row" style="gap:14px;align-items:flex-start">
+        <div class="col g4" style="align-items:center"><span class="pkt">NFC · 한 글자</span><span class="dt-box" style="font-family:var(--font);font-size:14px;height:30px;width:34px">한</span><span class="dt-hex">D55C</span></div>
+        <div class="col g4" style="align-items:center"><span class="pkt sub">NFD · 자모 셋</span><div class="row g2"><span class="dt-box hl-s" style="font-family:var(--font);font-size:14px;height:30px;width:28px">ᄒ</span><span class="dt-box hl-s" style="font-family:var(--font);font-size:14px;height:30px;width:28px">ᅡ</span><span class="dt-box hl-s" style="font-family:var(--font);font-size:14px;height:30px;width:28px">ᆫ</span></div><div class="row g2"><span class="dt-hex sub" style="width:28px">1112</span><span class="dt-hex sub" style="width:28px">1161</span><span class="dt-hex sub" style="width:28px">11AB</span></div></div>
+      </div>
+      <span class="dt-ann m">맥에서 만든 파일 이름이 다른 곳에서 자모로 풀린다</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Unicode normalization<small>유니코드 정규화 · NFC · NFD</small></h3>
+    <p>같아 보이는 '한'이 1글자 또는 자모 3개. 비교 전 NFC로.</p>
+    <div class="detail"><ul><li>맥에서 올린 파일 이름이 “ㅎㅏㄴㄱㅡㄹ”로 보이거나 검색에 안 걸릴 때</li><li>JS <code>str.normalize('NFC')</code>, Python <code>unicodedata.normalize('NFC', s)</code></li></ul><div class="say"><b>AI에게:</b> “업로드한 파일 이름은 저장 전에 NFC로 normalize 해줘.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="grapheme-cluster" data-k="그래핌 클러스터 grapheme cluster 글자 수 세기 문자열 길이 length 이모지 길이 emoji 글자 수 제한 코드 포인트 code point Intl.Segmenter 서로게이트">
+  <div class="stage ">
+    <div class="row g10" style="align-items:center">
+      <span class="dt-box hl-s" style="font-family:var(--font);font-size:24px;height:46px;width:56px">👨‍👩‍👧</span>
+      <table class="dt-t lg"><tbody><tr class="hl-s"><td>보이는 글자</td><td class="k">1</td></tr><tr><td>코드 포인트</td><td class="k">5</td></tr><tr><td>JS .length</td><td class="k">8</td></tr><tr><td>UTF-8 바이트</td><td class="k">18</td></tr></tbody></table>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Grapheme cluster<small>보이는 한 글자 · 문자열 길이</small></h3>
+    <p>눈에는 한 글자여도 .length는 8일 수 있다. 글자 수 제한 주의.</p>
+    <div class="detail"><ul><li>이모지 가족은 사람 3명 + 잇는 글자(ZWJ) 2개 = 코드 포인트 5개</li><li><code>[...str].length</code>는 코드 포인트, <code>Intl.Segmenter</code>로 세면 보이는 글자 수</li></ul><div class="say"><b>AI에게:</b> “닉네임 글자 수 제한은 Intl.Segmenter로 grapheme 단위로 세줘.”</div></div>
   </figcaption>
 </figure>
   </div>

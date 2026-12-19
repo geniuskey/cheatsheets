@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에디터 그림 사전 — VS Code 화면과 편집 기능 · Cheatsheets</title>
-<meta name="description" content="액티비티 바, 사이드 바, 브레드크럼, 거터, 미니맵, 상태 표시줄 같은 VS Code·Cursor 화면 부위와 커맨드 팔레트, 멀티 커서, diff 편집기, 인라인 제안, 빠른 수정까지. 에디터 용어 30여 개를 그림으로 찾아요.">
+<meta name="description" content="액티비티 바, 사이드 바, 거터, 미니맵 같은 VS Code·Cursor 화면 부위와 커맨드 팔레트, 멀티 커서, diff 편집기, 인라인 채팅, 충돌 해결 버튼, 타임라인, 스티키 스크롤까지. 에디터 용어 40여 개를 그림으로 찾아요.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/dev/editor">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="에디터 그림 사전 — VS Code 화면과 편집 기능">
-<meta property="og:description" content="액티비티 바, 사이드 바, 브레드크럼, 거터, 미니맵, 상태 표시줄 같은 VS Code·Cursor 화면 부위와 커맨드 팔레트, 멀티 커서, diff 편집기, 인라인 제안, 빠른 수정까지. 에디터 용어 30여 개를 그림으로 찾아요.">
+<meta property="og:description" content="액티비티 바, 사이드 바, 거터, 미니맵 같은 VS Code·Cursor 화면 부위와 커맨드 팔레트, 멀티 커서, diff 편집기, 인라인 채팅, 충돌 해결 버튼, 타임라인, 스티키 스크롤까지. 에디터 용어 40여 개를 그림으로 찾아요.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/dev/editor">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -129,6 +129,33 @@
 .dv-bp{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:1px}
 .dv-paused{background:color-mix(in srgb,var(--amber) 30%,transparent);box-shadow:inset 2px 0 var(--amber)}
 .dv-dbg{position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:6px;padding:2px 6px;background:var(--surface);border-radius:4px;box-shadow:var(--m-sh-lg);font-size:8px;color:#1f6feb}
+.dv-vs-sec{display:flex;flex-direction:column;gap:1px;border-radius:3px;margin:1px 0}
+.dv-sym{font-style:normal;width:7px;height:7px;flex:none;display:grid;place-items:center;border-radius:1.5px;font:700 5.5px/1 var(--mono);color:#fff;background:#8b5cf6}.dv-sym.v{background:#3b82f6}
+.dv-vs-row.dv-fm{color:#b7791f}.dv-vs-row.dv-fu{color:var(--green)}.dv-vs-row.dv-fe{color:var(--red)}.dv-vs-row.dv-fi{opacity:.45}
+.dv-vs-row em.dv-e{background:none;color:var(--red)}
+[data-theme="dark"] .dv-vs-row.dv-fm{color:#e2c08d}
+.dv-tm{background:none!important;font-weight:400!important;color:var(--muted)}
+.dv-tld{width:5px;height:5px;border-radius:50%;flex:none;border:1px solid var(--m-fill-3);margin:0 1px}.dv-tld.g{border-radius:1px;background:var(--m-fill-3)}
+.dv-rows{flex-direction:column}
+.dv-r2{display:flex;height:11px;white-space:pre;color:var(--m-ink)}
+.dv-r2>i{width:20px;flex:none;text-align:right;padding-right:6px;font-style:normal;color:var(--m-fill-3)}
+.dv-r2>span{min-width:0;overflow:hidden}
+.dv-stick{position:relative;z-index:1;background:var(--surface);box-shadow:0 3px 4px -2px rgba(0,0,0,.25);margin-bottom:2px}
+.dv-ih{display:inline-block;font:500 5.8px/8px var(--font);padding:0 2px;border-radius:2px;color:var(--muted);background:var(--m-fill-2);vertical-align:1px;white-space:nowrap}
+.dv-vs .dv-ih.hl-s{color:var(--text-2)}
+.dv-wrap{display:block}
+.dv-ichat{position:absolute;left:4px;right:22px;top:36px;z-index:6;display:flex;flex-direction:column;gap:2px;padding:3px 4px;background:var(--surface);border:1px solid var(--m-line-2);border-radius:4px;box-shadow:var(--m-sh-lg);font-family:var(--font)}
+.dv-ich-in{display:flex;align-items:center;gap:3px;height:12px;padding:0 4px;border:1px solid #1f6feb;border-radius:3px;font-size:6.8px;color:var(--m-ink)}.dv-ich-in .ico{width:7px;height:7px;color:#8b5cf6}
+.dv-ich-b{display:flex;gap:4px;font-size:6.5px}.dv-ich-b b{background:#1f6feb;color:#fff;border-radius:2px;padding:1px 5px}.dv-ich-b em{font-style:normal;border:1px solid var(--m-line-2);border-radius:2px;padding:0 4px}
+.dv-lensrow>span{font:6.5px/11px var(--font);color:var(--muted)}
+.dv-lens{display:inline-block;padding:0 3px;border-radius:2px;line-height:10px}
+.dv-cur-h{background:color-mix(in srgb,var(--green) 30%,transparent)}.dv-cur-b{background:color-mix(in srgb,var(--green) 14%,transparent)}
+.dv-inc-h{background:color-mix(in srgb,#3b82f6 30%,transparent)}.dv-inc-b{background:color-mix(in srgb,#3b82f6 14%,transparent)}
+.dv-trust{position:absolute;inset:15px 0 0;z-index:7;display:grid;place-items:center;background:color-mix(in srgb,#000 28%,transparent)}
+.dv-dlg{width:190px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 8px;background:var(--surface);border:1px solid var(--m-line-2);border-radius:6px;box-shadow:var(--m-sh-lg);text-align:center;font-size:7px;color:var(--m-ink)}
+.dv-dlg .ico{color:#1f6feb}.dv-dlg-s{font-size:6.2px;color:var(--muted);line-height:1.35}
+.dv-dlg .dv-vs-btn{align-self:stretch;padding:2px 0;margin:2px 0 0}
+.dv-btn-o{align-self:stretch;text-align:center;font-size:6.5px;font-weight:600;padding:1px 0;border:1px solid var(--m-line-2);border-radius:2px}
 </style>
 </head>
 <body>
@@ -282,6 +309,45 @@
       <figcaption>
         <h3>Command Center<small>커맨드 센터 · 제목 표시줄</small></h3>
         <p>맨 위 가운데 검색 칸. 누르면 파일 찾기.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="views">
+  <header class="sec-h"><h2 data-short="탐색기 보기">탐색기 속 보기</h2><p>사이드바 아래 접힌 칸들과 파일 이름 색.</p></header>
+  <div class="figs l">
+    <figure class="fig" id="outline-view" data-k="개요 outline 아웃라인 함수 목록 심볼 목록 파일 구조 보기 이 파일에 있는 함수 변수 목록">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side" style="width:78px"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-right xs"></i>APP</span><div class="dv-vs-sec hl-s"><span class="dv-vs-row b"><i class="ico chev-down xs"></i>개요</span><span class="dv-vs-row " style="padding-left:4px"><i class="dv-sym f">ƒ</i>Cart</span><span class="dv-vs-row " style="padding-left:10px"><i class="dv-sym v">x</i>open</span><span class="dv-vs-row " style="padding-left:10px"><i class="dv-sym v">x</i>setOpen</span><span class="dv-vs-row " style="padding-left:10px"><i class="dv-sym v">x</i>total</span></div><span class="dv-vs-row b"><i class="ico chev-right xs"></i>타임라인</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span><span class="">  <span class="tk-k">return</span> &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Outline view<small>개요 · 파일 속 함수 목록</small></h3>
+        <p>이 파일의 함수·변수 목록. 누르면 그 줄로 가요.</p>
+        <div class="detail"><ul><li>탐색기 아래 접힌 <b>개요(OUTLINE)</b> 칸을 펴요</li><li>⇧⌘O(Go to Symbol)로 같은 목록을 검색창처럼 열 수 있어요</li><li>긴 파일에서 함수 이름으로 바로 이동</li></ul></div>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="file-decorations" data-k="파일 이름 색 노란색 초록색 빨간색 회색 파일 M U 글자 탐색기 색깔 의미 gitignore 흐린 파일 file decorations">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side" style="width:80px"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><div class="dv-vs-sec hl-s"><span class="dv-vs-row dv-fm" style="padding-left:6px"><i class="ico file xs"></i>Cart.jsx <em class="dv-m">M</em></span><span class="dv-vs-row dv-fu" style="padding-left:6px"><i class="ico file xs"></i>Drawer.jsx <em class="dv-u">U</em></span><span class="dv-vs-row dv-fe" style="padding-left:6px"><i class="ico file xs"></i>App.jsx <em class="dv-e">2</em></span><span class="dv-vs-row dv-fi"><i class="ico file xs"></i>.env</span><span class="dv-vs-row dv-fi"><i class="ico folder xs"></i>dist</span></div><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span><span class="">  <span class="tk-k">return</span> &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>File decorations<small>파일 이름 색 · M U 표시</small></h3>
+        <p>노랑 M은 수정, 초록 U는 새 파일, 빨강은 오류, 흐린 건 무시됨.</p>
+        <div class="detail"><ul><li><b>M</b> Modified 고친 파일 · <b>U</b> Untracked 아직 Git에 없는 새 파일</li><li>빨간 이름과 숫자는 그 파일의 오류 개수</li><li>흐린 회색은 <code>.gitignore</code>에 있어 커밋되지 않는 파일</li></ul></div>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="timeline-view" data-k="타임라인 timeline 로컬 기록 local history 파일 이전 버전 되돌리기 저장 기록 AI가 망친 파일 복구">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side" style="width:100px"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-right xs"></i>APP</span><span class="dv-vs-row b"><i class="ico chev-right xs"></i>개요</span><div class="dv-vs-sec hl-s"><span class="dv-vs-row b"><i class="ico chev-down xs"></i>타임라인</span><span class="dv-vs-row " style="padding-left:4px"><i class="dv-tld"></i>파일 저장됨 <em class="dv-tm">2분</em></span><span class="dv-vs-row " style="padding-left:4px"><i class="dv-tld"></i>파일 저장됨 <em class="dv-tm">15분</em></span><span class="dv-vs-row " style="padding-left:4px"><i class="dv-tld g"></i>장바구니 수정 <em class="dv-tm">1시간</em></span><span class="dv-vs-row " style="padding-left:4px"><i class="dv-tld"></i>파일 저장됨 <em class="dv-tm">어제</em></span></div></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span><span class="">  <span class="tk-k">return</span> &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Timeline view · Local History<small>타임라인 · 로컬 기록</small></h3>
+        <p>이 파일의 저장·커밋 기록. 눌러 비교하고 되돌려요.</p>
+        <div class="detail"><ul><li>저장할 때마다 <b>파일 저장됨</b>이 쌓여요 (커밋 전이라도)</li><li>항목을 누르면 그때와 지금을 diff로 비교</li><li>항목 우클릭 → 그 내용으로 복원</li></ul><div class="say"><b>AI에게:</b> “AI가 Cart.jsx를 고친 뒤 망가졌어. 타임라인의 15분 전 버전과 지금을 비교해서, 망가진 부분만 되돌려 줘.”</div></div>
       </figcaption>
     </figure>
   </div>
@@ -452,11 +518,61 @@
         <p>⌘. 고칠 방법을 골라 바로 적용.</p>
       </figcaption>
     </figure>
+    <figure class="fig" id="inline-chat" data-k="인라인 채팅 inline chat cmd i 코드 안에서 AI에게 묻기 copilot cursor cmd k 바로 고치기 수락 취소 inline edit">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><span class="dv-vs-row on"><i class="ico file xs"></i>Cart.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>App.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span><span class="">  <span class="tk-k">return</span> &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div><div class="dv-ichat hl"><span class="dv-ich-in"><i class="ico sparkles xs"></i>할인 10% 적용해 줘</span><span class="dv-dl del">  const total = sum(items)</span><span class="dv-dl add">  const total = sum(items) * 0.9</span><span class="dv-ich-b"><b>수락</b><em>취소</em></span></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Inline Chat<small>인라인 채팅 · ⌘I · Cursor ⌘K</small></h3>
+        <p>코드 자리에서 ⌘I로 AI에게 고쳐 달라고 해요.</p>
+        <div class="detail"><ul><li>줄을 고른 뒤 ⌘I(Windows Ctrl+I). Cursor는 ⌘K</li><li>바뀔 부분을 diff로 보여 주고 <b>수락</b>/<b>취소</b></li><li>채팅 창보다 작은 수정에 빨라요. 큰 작업은 채팅·에이전트로</li></ul></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="reading">
+  <header class="sec-h"><h2 data-short="읽기 도우미">코드 읽기 도우미</h2><p>긴 코드를 읽기 쉽게 해 주는 표시와 설정.</p></header>
+  <div class="figs l">
+    <figure class="fig" id="sticky-scroll" data-k="sticky scroll 스티키 스크롤 위에 고정된 줄 함수 이름 고정 스크롤해도 위에 남는 줄 지금 어느 함수 안인지">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><span class="dv-vs-row on"><i class="ico file xs"></i>Cart.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>App.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code dv-rows"><span class="dv-r2 dv-stick hl-s"><i>3</i><span><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span></span><span class="dv-r2 "><i>14</i><span>  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span></span><span class="dv-r2 "><i>15</i><span>  <span class="tk-k">if</span> (!open) <span class="tk-k">return</span> <span class="tk-n">null</span></span></span><span class="dv-r2 "><i>16</i><span>  <span class="tk-k">return</span> (</span></span><span class="dv-r2 "><i>17</i><span>    &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span></span><span class="dv-r2 "><i>18</i><span>      &lt;<span class="tk-fn">List</span> items={items} /&gt;</span></span><span class="dv-r2 "><i>19</i><span>    &lt;/<span class="tk-fn">Drawer</span>&gt;</span></span></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Sticky Scroll<small>스티키 스크롤 · 위에 붙는 줄</small></h3>
+        <p>스크롤해도 지금 있는 함수 첫 줄이 위에 붙어 있어요.</p>
+        <div class="detail"><ul><li>긴 함수 안에서 “여기가 어느 함수였지?”를 바로 알려 줘요</li><li>붙은 줄을 누르면 그 함수 시작으로 이동</li><li>보기 → 스티키 스크롤로 켜고 꺼요</li></ul></div>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="inlay-hints" data-k="inlay hints 인레이 힌트 회색 글자 매개변수 이름 타입 표시 코드에 없는 글자 list: number 흐린 라벨">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><span class="dv-vs-row on"><i class="ico file xs"></i>Cart.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>App.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(<span class="dv-ih hl-s">list:</span> items)</span><span class="">  <span class="tk-k">const</span> tax<span class="dv-ih hl-s">: number</span> = total * <span class="tk-n">0.1</span></span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Inlay hints<small>인레이 힌트 · 회색 매개변수 이름</small></h3>
+        <p>코드 사이 회색 이름표. 실제로 쓴 글자는 아니에요.</p>
+        <div class="detail"><ul><li>매개변수 이름(<code>list:</code>)과 추론한 타입(<code>: number</code>)을 보여 줘요</li><li>복사해도 따라오지 않아요. 지워지지도 않아요</li><li>거슬리면 설정에서 <code>editor.inlayHints.enabled</code>를 꺼요</li></ul></div>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="word-wrap" data-k="word wrap 자동 줄 바꿈 줄 넘김 긴 줄 접기 가로 스크롤 없애기 alt z 옆으로 긴 코드">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><span class="dv-vs-row on"><i class="ico file xs"></i>Cart.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>App.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span></span><span>6</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="dv-wrap hl-s">  <span class="tk-k">const</span> msg = <span class="tk-s">`장바구니에 담은 상품 ${n}개가</span></span><span class="dv-wrap hl-s">    <span class="tk-s">결제를 기다리고 있어요`</span></span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div><span class="dv-tag" style="right:26px;top:4px">⌥Z</span></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Word wrap<small>자동 줄 바꿈 · 줄 넘김</small></h3>
+        <p>긴 줄을 창 폭에서 접어 보여 줘요. ⌥Z(Alt+Z).</p>
+        <div class="detail"><ul><li>파일 내용은 그대로, 보이는 모양만 접혀요</li><li>접힌 아랫줄엔 줄 번호가 없어요</li><li>항상 켜려면 설정 <code>editor.wordWrap: "on"</code></li></ul></div>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sec" id="workspace">
-  <header class="sec-h"><h2 data-short="작업 공간">작업 공간</h2><p>저장, 설정, 확장, 디버깅.</p></header>
+  <header class="sec-h"><h2 data-short="작업 공간">작업 공간</h2><p>저장, 설정, 확장, 디버깅, 충돌 해결, 폴더 신뢰.</p></header>
   <div class="figs l">
     <figure class="fig" id="source-control" data-k="소스 제어 source control git 패널 변경 사항 커밋 버튼 M U 표시">
       <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
@@ -510,6 +626,28 @@
       <figcaption>
         <h3>Breakpoint · Debugger<small>중단점 · 디버거</small></h3>
         <p>줄 번호 옆 빨간 점에서 실행이 멈춰요. 값을 살펴보기.</p>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="merge-conflict-actions" data-k="충돌 해결 버튼 accept current change accept incoming change 현재 변경 사항 수락 수신 변경 사항 수락 둘 다 merge conflict codelens 병합 충돌">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm"></i><i class="ico search sm"></i><i class="ico layers sm on"></i><i class="ico play sm"></i><i class="ico box sm"></i></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code dv-rows"><span class="dv-r2 "><i>7</i><span>  <span class="tk-k">const</span> title = (</span></span><span class="dv-r2 dv-lensrow"><i></i><span><span class="dv-lens hl-s">현재 변경 사항 수락 | 수신 변경 사항 수락 | 두 변경 사항 모두 수락</span></span></span><span class="dv-r2 dv-cur-h"><i>8</i><span>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (현재 변경 사항)</span></span><span class="dv-r2 dv-cur-b"><i>9</i><span>    <span class="tk-s">"장바구니"</span></span></span><span class="dv-r2 "><i>10</i><span>=======</span></span><span class="dv-r2 dv-inc-b"><i>11</i><span>    <span class="tk-s">"카트"</span></span></span><span class="dv-r2 dv-inc-h"><i>12</i><span>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature (수신 변경 사항)</span></span><span class="dv-r2 "><i>13</i><span>  )</span></span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div></div></div>
+      <figcaption>
+        <h3>Accept Current · Incoming Change<small>충돌 해결 버튼 · 현재/수신 변경 수락</small></h3>
+        <p>충돌 위 작은 글자 버튼. 내 것·들어온 것·둘 다 고르기.</p>
+        <div class="detail"><ul><li><b>현재(Current)</b> 초록, 지금 내 브랜치 내용</li><li><b>수신(Incoming)</b> 파랑, 합치려고 들어온 내용</li><li>어렵다면 <b>Resolve in Merge Editor</b>로 3칸 편집기를 열어요</li></ul><div class="say"><b>AI에게:</b> “Header.jsx 충돌에서 Accept Incoming Change를 골랐어. 내 쪽(현재 변경)에 있던 장바구니 아이콘이 빠졌는지 확인하고 합쳐 줘.”</div></div>
+      </figcaption>
+    </figure>
+    <figure class="fig" id="workspace-trust" data-k="작업 영역 신뢰 workspace trust 제한 모드 restricted mode 이 폴더 작성자를 신뢰합니까 폴더 열 때 뜨는 창 확장 안 됨">
+      <div class="stage w"><div class="dv-vs" style="width:292px;height:172px;position:relative"><div class="dv-vs-title"><i></i><span class="dv-vs-cc"><i class="ico search xs"></i>app</span></div>
+<div class="dv-vs-main"><div class="dv-vs-act"><i class="ico file sm on"></i><i class="ico search sm"></i><i class="ico layers sm"></i><i class="ico play sm"></i><i class="ico box sm"></i></div><div class="dv-vs-side"><span class="dv-vs-sh">탐색기</span><span class="dv-vs-row b"><i class="ico chev-down xs"></i>APP</span><span class="dv-vs-row "><i class="ico folder xs"></i>src</span><span class="dv-vs-row on"><i class="ico file xs"></i>Cart.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>App.jsx</span><span class="dv-vs-row "><i class="ico file xs"></i>package.json</span></div>
+<div class="dv-vs-ed"><div class="dv-vs-tabs"><span class="on">Cart.jsx</span><span class="">App.jsx</span></div><div class="dv-vs-bc">src › components › Cart.jsx</div>
+<div class="dv-vs-code"><div class="dv-vs-gut"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="dv-vs-lines"><span class=""><span class="tk-k">import</span> { useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span></span><span class="">&nbsp;</span><span class=""><span class="tk-k">export function</span> <span class="tk-fn">Cart</span>({ items }) {</span><span class="">  <span class="tk-k">const</span> [open, setOpen] = <span class="tk-fn">useState</span>(<span class="tk-n">false</span>)</span><span class="">  <span class="tk-k">const</span> total = <span class="tk-fn">sum</span>(items)</span><span class="">  <span class="tk-k">return</span> &lt;<span class="tk-fn">Drawer</span> open={open}&gt;</span><span class="">}</span></div><div class="dv-vs-mm"><i style="width:60%"></i><i style="width:0%"></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:20%"></i><i style="width:50%"></i><i style="width:75%"></i><i style="width:40%"></i><i style="width:65%"></i></div></div><div class="dv-vs-panel"><span class="dv-vs-ptabs"><b>문제</b><b>출력</b><b class="on">터미널</b></span><span class="mono"><span class="tk-p">~/app $</span> npm run dev</span></div></div></div><div class="dv-vs-status"><span>⎇ main</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">줄 4, 열 12</span><span>UTF-8</span><span>JSX</span></div><div class="dv-trust"><div class="dv-dlg hl"><i class="ico shield lg"></i><b>이 폴더에 있는 파일의 작성자를 신뢰합니까?</b><span class="dv-dlg-s">신뢰하지 않으면 제한 모드로 열려 작업·디버깅·일부 확장이 꺼져요.</span><span class="dv-vs-btn">예, 작성자를 신뢰합니다</span><span class="dv-btn-o">아니요, 작성자를 신뢰하지 않습니다</span></div></div></div></div>
+      <figcaption>
+        <h3>Workspace Trust · Restricted Mode<small>작업 영역 신뢰 · 제한 모드</small></h3>
+        <p>처음 연 폴더를 믿을지 묻는 창. 아니요면 제한 모드.</p>
+        <div class="detail"><ul><li>내가 만들었거나 믿는 저장소면 <b>신뢰</b></li><li>모르는 곳에서 받은 코드는 제한 모드로 먼저 살펴보기</li><li>제한 모드에선 상태 표시줄 왼쪽에 <b>제한 모드</b>가 떠요</li></ul></div>
       </figcaption>
     </figure>
   </div>

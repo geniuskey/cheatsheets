@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL 그림 사전 — 조인, GROUP BY, 인덱스 · Cheatsheets</title>
-<meta name="description" content="테이블과 기본 키·외래 키, 1:N·N:M 관계, INNER·LEFT·FULL JOIN, WHERE와 HAVING, 서브쿼리와 CTE, 윈도 함수, 인덱스와 트랜잭션, N+1 쿼리까지. SQL 용어 40여 개를 표 위에 직접 표시해 보여 줘요.">
+<meta name="description" content="기본 키·외래 키와 1:N·N:M 관계, INNER·LEFT JOIN, GROUP BY와 HAVING, CTE·윈도 함수, CRUD와 UPSERT, 인덱스와 EXPLAIN, 트랜잭션, 행 수준 보안까지. SQL 용어 50개 가까이를 표 위에 표시해 보여 줘요.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/data/sql">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="SQL 그림 사전 — 조인, GROUP BY, 인덱스">
-<meta property="og:description" content="테이블과 기본 키·외래 키, 1:N·N:M 관계, INNER·LEFT·FULL JOIN, WHERE와 HAVING, 서브쿼리와 CTE, 윈도 함수, 인덱스와 트랜잭션, N+1 쿼리까지. SQL 용어 40여 개를 표 위에 직접 표시해 보여 줘요.">
+<meta property="og:description" content="기본 키·외래 키와 1:N·N:M 관계, INNER·LEFT JOIN, GROUP BY와 HAVING, CTE·윈도 함수, CRUD와 UPSERT, 인덱스와 EXPLAIN, 트랜잭션, 행 수준 보안까지. SQL 용어 50개 가까이를 표 위에 표시해 보여 줘요.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/data/sql">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -83,6 +83,10 @@
 .dt-file{font:700 8.5px var(--mono);color:var(--muted);margin-bottom:2px}
 .dt-cw{font-size:9px;line-height:1.55}
 .dt-cw .bd{padding:4px 0}
+.dt-t tr.dt-gone td{text-decoration:line-through;text-decoration-color:var(--sub);text-decoration-thickness:1.5px;color:var(--sub);background:var(--sub-soft)}
+.dt-grid{display:grid;gap:5px 10px;align-items:center;justify-items:start}
+.dt-grid>.dt-h{font:750 8px var(--font);color:var(--muted);letter-spacing:.03em}
+.dt-kw{font:700 10px var(--mono);color:var(--m-ink)}
 </style>
 </head>
 <body>
@@ -575,6 +579,124 @@
     <p>두 결과를 위아래로. UNION은 중복을 지우고, ALL은 남긴다.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="like" data-k="like ilike 패턴 검색 포함 검색 와일드카드 퍼센트 % 밑줄 _ 글자 포함 찾기 대소문자 무시 부분 일치 contains">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> products <span class="tk-k">WHERE</span> name <span class="hl-t"><b>LIKE</b> '%케이스%'</span></div>
+      <div class="row g10" style="align-items:center">
+        <table class="dt-t "><thead><tr><th>name</th></tr></thead><tbody><tr class="hl-s"><td>아이폰 <span class="dt-m">케이스</span></td></tr><tr class="hl-s"><td><span class="dt-m">케이스</span> 거치대</td></tr><tr class="dt-x"><td>충전기</td></tr><tr class="hl-s"><td>갤럭시 <span class="dt-m">케이스</span> 블루</td></tr></tbody></table>
+        <div class="dt-grid" style="grid-template-columns:auto auto"><span class="dt-kw">'케이스%'</span><span class="dt-cap">로 시작</span><span class="dt-kw">'%케이스'</span><span class="dt-cap">로 끝남</span><span class="dt-kw">'%케이스%'</span><span class="dt-cap">포함</span><span class="dt-kw">'_자'</span><span class="dt-cap">_ = 아무 한 글자</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>LIKE · ILIKE<small>패턴 검색 · % 와일드카드</small></h3>
+    <p>%는 아무 글자 여럿, _는 한 글자. ILIKE는 대소문자 무시.</p>
+    <div class="detail"><ul><li><code>ILIKE</code>는 PostgreSQL에만 있어요. MySQL의 LIKE는 보통 처음부터 대소문자를 무시해요</li><li>앞에 %가 붙은 <code>'%…'</code>는 일반 인덱스를 못 타서 데이터가 많으면 느려요. 그때는 전문 검색(full-text search)이나 검색 엔진</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="case-when" data-k="case when then else end 조건 분기 sql if 문 조건에 따라 다른 값 라벨 붙이기 구간 나누기 등급">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="tk-k">SELECT</span> name, age,
+  <span class="hl-t"><b>CASE WHEN</b> age &gt;= 30 <b>THEN</b> '30대+'
+       <b>ELSE</b> '20대' <b>END</b></span> <span class="tk-k">AS</span> 그룹
+<span class="tk-k">FROM</span> people</div>
+      <table class="dt-t "><thead><tr><th>name</th><th>age</th><th class="hl-s">그룹</th></tr></thead><tbody><tr><td>민지</td><td class="num">31</td><td class="hl-s">30대+</td></tr><tr><td>준호</td><td class="num">24</td><td class="hl-s">20대</td></tr><tr><td>서연</td><td class="num">28</td><td class="hl-s">20대</td></tr><tr><td>도윤</td><td class="num">35</td><td class="hl-s">30대+</td></tr></tbody></table>
+    </div>
+  </div>
+  <figcaption>
+    <h3>CASE WHEN<small>조건 분기 · SQL의 if</small></h3>
+    <p>조건마다 다른 값을 내는 식. 등급·상태 라벨 붙이기.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="coalesce" data-k="coalesce 코얼레스 null 대신 기본값 빈값 채우기 ifnull nvl null이면 0 null 처리 대체 값">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="tk-k">SELECT</span> <span class="hl-t"><b>COALESCE</b>(nickname, name)</span> <span class="tk-k">AS</span> 표시_이름
+<span class="tk-k">FROM</span> users</div>
+      <div class="row g8" style="align-items:center"><table class="dt-t "><thead><tr><th>name</th><th>nickname</th></tr></thead><tbody><tr><td>민지</td><td>밍디</td></tr><tr><td>준호</td><td class="dt-null">NULL</td></tr><tr><td>서연</td><td>서니</td></tr></tbody></table><span class="ar"></span><table class="dt-t "><thead><tr><th class="hl-s">표시_이름</th></tr></thead><tbody><tr><td class="hl-s">밍디</td></tr><tr><td class="hl-s">준호</td></tr><tr><td class="hl-s">서니</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>COALESCE<small>NULL 대신 값 · IFNULL</small></h3>
+    <p>앞에서부터 NULL이 아닌 첫 값. 빈칸에 기본값 채우기.</p>
+    <div class="detail"><p>합계가 없을 때 NULL 대신 0을 보이려면 <code>COALESCE(SUM(price), 0)</code>.</p></div>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="writes">
+  <header class="sec-h"><h2 data-short="쓰기·삭제">넣고 고치고 지우기</h2><p>데이터를 바꾸는 문장과, 지울 때 미리 정해 두는 규칙.</p></header>
+  <div class="figs l">
+<figure class="fig" id="crud" data-k="CRUD 크루드 생성 조회 수정 삭제 create read update delete insert into update set delete from 데이터 넣기 고치기 지우기 기본 기능 게시판">
+  <div class="stage ">
+    <div class="dt-grid" style="grid-template-columns:auto auto auto auto;gap:7px 12px">
+      <span></span><span></span><span class="dt-h">SQL</span><span class="dt-h">HTTP</span>
+      <span class="dt-box hl-f">C</span><span class="tx b">Create · 만들기</span><span class="dt-kw">INSERT INTO</span><span class="dt-cap">POST</span>
+      <span class="dt-box hl-f">R</span><span class="tx b">Read · 읽기</span><span class="dt-kw">SELECT</span><span class="dt-cap">GET</span>
+      <span class="dt-box hl-f">U</span><span class="tx b">Update · 고치기</span><span class="dt-kw">UPDATE … SET</span><span class="dt-cap">PATCH · PUT</span>
+      <span class="dt-box hl-f">D</span><span class="tx b">Delete · 지우기</span><span class="dt-kw">DELETE FROM</span><span class="dt-cap">DELETE</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>CRUD<small>생성·조회·수정·삭제 · INSERT · UPDATE · DELETE</small></h3>
+    <p>만들기·읽기·고치기·지우기. 대부분의 앱 기능이 이 넷.</p>
+    <div class="detail"><ul><li><code>INSERT INTO posts (title) VALUES ('안녕')</code></li><li><code>UPDATE posts SET title = '수정' WHERE id = 3</code></li><li><code>DELETE FROM posts WHERE id = 3</code></li><li>UPDATE·DELETE에서 WHERE를 빼면 모든 행이 바뀌어요. 먼저 같은 WHERE로 SELECT 해 보기</li></ul><div class="say"><b>AI에게:</b> “posts 테이블 CRUD를 만들어 줘. 목록·상세·작성·수정·삭제 API와 화면, 수정·삭제는 작성자 본인만.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="upsert" data-k="upsert 업서트 insert or update 있으면 수정 없으면 추가 on conflict do update on duplicate key update merge 중복이면 갱신">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="tk-k">INSERT INTO</span> users (email, name)
+<span class="tk-k">VALUES</span> (<span class="tk-s">'minji@ex.kr'</span>, <span class="tk-s">'민지K'</span>)
+<span class="hl-t"><b>ON CONFLICT</b> (email) <b>DO UPDATE</b></span>
+  <span class="tk-k">SET</span> name = EXCLUDED.name</div>
+      <div class="row g8" style="align-items:center">
+        <table class="dt-t "><thead><tr><th>email</th><th>name</th></tr></thead><tbody><tr class="hl-s"><td>minji@ex.kr</td><td><span style="text-decoration:line-through;opacity:.5">민지</span> 민지K</td></tr><tr><td>junho@ex.kr</td><td>준호</td></tr></tbody></table>
+        <div class="col g2"><span class="dt-cap sub">이미 있으면 → 수정</span><span class="dt-cap">없으면 → 새 행</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>UPSERT<small>있으면 수정, 없으면 삽입 · ON CONFLICT</small></h3>
+    <p>같은 키가 있으면 고치고, 없으면 새로 넣는 한 문장.</p>
+    <div class="detail"><ul><li>PostgreSQL·SQLite: <code>ON CONFLICT (열) DO UPDATE</code> · MySQL: <code>ON DUPLICATE KEY UPDATE</code></li><li>기준 열에 UNIQUE 제약이 있어야 해요. “조회 후 없으면 INSERT”를 두 번에 나눠 하면 동시 요청에서 중복이 생겨요</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="soft-delete" data-k="소프트 삭제 soft delete 논리 삭제 deleted_at 휴지통 복구 가능 삭제 표시 is_deleted 진짜 안 지우기 hard delete">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="tk-m">-- 삭제 버튼</span>
+<span class="tk-k">UPDATE</span> posts <span class="tk-k">SET</span> <span class="hl-t">deleted_at = now()</span> <span class="tk-k">WHERE</span> id = 2</div>
+      <table class="dt-t "><thead><tr><th>id</th><th>title</th><th class="hl-s">deleted_at</th></tr></thead><tbody><tr><td>1</td><td>공지</td><td class="dt-null">NULL</td></tr><tr class="dt-dim"><td>2</td><td>일기</td><td class="hl-s" style="opacity:1">2026-12-01 09:12</td></tr><tr><td>3</td><td>메모</td><td class="dt-null">NULL</td></tr></tbody></table>
+      <span class="dt-cap">목록은 <span class="mono">WHERE deleted_at IS NULL</span> · 행은 그대로 남음</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Soft delete<small>소프트 삭제 · 논리 삭제 · deleted_at</small></h3>
+    <p>진짜 지우지 않고 지운 시각만 표시. 휴지통·복구용.</p>
+    <div class="detail"><ul><li>반대는 행을 실제로 없애는 hard delete(<code>DELETE FROM</code>)</li><li>모든 조회에 <code>deleted_at IS NULL</code>을 붙여야 해서 빠뜨리기 쉬워요. 뷰나 ORM 기본 조건으로 묶어 두기</li><li>개인정보 삭제 요청처럼 정말 지워야 할 때는 따로 처리</li></ul><div class="say"><b>AI에게:</b> “게시글 삭제는 soft delete로 해 줘. deleted_at 열을 두고, 목록·검색에서는 빼고, 휴지통 화면에서 복구할 수 있게.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="on-delete-cascade" data-k="on delete cascade 연쇄 삭제 캐스케이드 부모 지우면 자식도 삭제 외래키 옵션 restrict set null 같이 지워짐 고아 데이터">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q ">user_id <span class="tk-k">REFERENCES</span> users <span class="hl-t"><b>ON DELETE CASCADE</b></span></div>
+      <div class="row g10" style="align-items:flex-start">
+        <div><div class="dt-tn">users</div><table class="dt-t "><thead><tr><th>id</th><th>name</th></tr></thead><tbody><tr class="dt-x"><td>1</td><td>민지</td></tr><tr><td>2</td><td>준호</td></tr></tbody></table><span class="dt-cap" style="display:block;margin-top:3px">DELETE id = 1</span></div>
+        <span class="ar sub" style="--len:40px;margin-top:26px"><b>같이</b></span>
+        <div><div class="dt-tn sub">orders</div><table class="dt-t "><thead><tr><th>user_id</th><th>item</th></tr></thead><tbody><tr class="dt-gone"><td>1</td><td>커피</td></tr><tr class="dt-gone"><td>1</td><td>빵</td></tr><tr><td>2</td><td>우유</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>ON DELETE CASCADE<small>연쇄 삭제 · 외래 키 옵션</small></h3>
+    <p>부모 행을 지우면 그 행을 가리키던 자식 행도 같이 지워요.</p>
+    <div class="detail"><ul><li>기본값(RESTRICT·NO ACTION)은 자식이 남아 있으면 부모 삭제를 거부해요</li><li><code>ON DELETE SET NULL</code>은 자식을 남기고 user_id만 NULL로</li><li>주문·결제 기록처럼 남겨야 하는 데이터에 CASCADE를 걸면 같이 사라지니 조심</li></ul></div>
+  </figcaption>
+</figure>
   </div>
 </section>
 
@@ -604,6 +726,20 @@
     <div class="detail"><p>자주 WHERE·JOIN·ORDER BY 하는 열에 만든다. 대신 쓰기(INSERT·UPDATE)는 조금 느려지고 공간을 쓴다.</p></div>
   </figcaption>
 </figure>
+<figure class="fig" id="explain" data-k="explain analyze 실행 계획 query plan 쿼리 플랜 느린 쿼리 원인 seq scan index scan 풀 스캔 쿼리 분석 튜닝">
+  <div class="stage ">
+    <div class="col g6" style="align-items:stretch;width:260px">
+      <div class="cw dt-q "><span class="hl-f" style="border-radius:3px;padding:1px 3px"><b>EXPLAIN ANALYZE</b></span>
+<span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> orders <span class="tk-k">WHERE</span> user_id = 7</div>
+      <div class="term"><div class="tb">실행 계획</div><div class="bd"><span class="l"><span class="tk-e">Seq Scan</span> on orders  rows=1000000</span><span class="l tk-m">  Execution Time: <span class="tk-e">812 ms</span></span><span class="l tk-m">-- 인덱스 추가 후</span><span class="l"><span class="tk-g">Index Scan</span> using orders_user_id_idx</span><span class="l tk-m">  Execution Time: <span class="tk-g">0.4 ms</span></span></div></div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>EXPLAIN<small>실행 계획 · EXPLAIN ANALYZE</small></h3>
+    <p>DB가 쿼리를 어떻게 실행하는지 보여 줘요. 느린 쿼리 진단.</p>
+    <div class="detail"><ul><li><b>Seq Scan</b>(전체 훑기)이 큰 테이블에 보이면 인덱스가 필요하다는 신호</li><li><code>EXPLAIN</code>은 계획만, <code>EXPLAIN ANALYZE</code>는 실제로 실행해서 시간까지 재요. 그래서 UPDATE·DELETE에는 조심</li></ul><div class="say"><b>AI에게:</b> “이 쿼리가 느려. EXPLAIN ANALYZE 결과를 붙일 테니 어디서 시간이 드는지 보고 필요한 인덱스를 제안해 줘.”</div></div>
+  </figcaption>
+</figure>
 <figure class="fig" id="transaction" data-k="트랜잭션 transaction begin commit rollback 송금 이체 전부 아니면 전무 되돌리기 묶음">
   <div class="stage " style="--ref:250px">
     <div class="col g6" style="align-items:center">
@@ -626,6 +762,27 @@
   <figcaption>
     <h3>ACID<small>원자성 · 일관성 · 격리성 · 지속성</small></h3>
     <p>믿을 수 있는 트랜잭션의 네 가지 성질.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="race-condition" data-k="race condition 경쟁 상태 레이스 컨디션 lost update 갱신 손실 동시 수정 동시성 재고 마이너스 초과 판매 중복 차감 select for update 행 잠금 lock 락 동시에 두 명">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="dt-grid" style="grid-template-columns:auto auto auto;gap:5px 12px;justify-items:center">
+        <span></span><span class="dt-h">요청 A</span><span class="dt-h">요청 B</span>
+        <span class="dt-cap">1. 읽기</span><span class="pkt">stock = 1</span><span class="pkt">stock = 1</span>
+        <span class="dt-cap">2. 남았네!</span><span class="pkt">1 − 1</span><span class="pkt">1 − 1</span>
+        <span class="dt-cap">3. 쓰기</span><span class="pkt">stock = 0</span><span class="pkt hl">stock = 0</span>
+      </div>
+      <span class="tx s hl-t"><b>2개 팔렸는데 재고는 0</b> · 한쪽 차감이 사라짐</span>
+      <div class="cw dt-q "><span class="tk-m">-- 막기: 읽고 계산하지 말고 DB에서 한 번에</span>
+<span class="tk-k">UPDATE</span> products <span class="tk-k">SET</span> stock = stock - 1
+<span class="tk-k">WHERE</span> id = 7 <span class="tk-k">AND</span> stock &gt; 0</div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Race condition<small>경쟁 상태 · Lost update · 동시 수정</small></h3>
+    <p>둘이 동시에 읽고 고쳐서 한쪽 변경이 사라져요.</p>
+    <div class="detail"><ul><li>재고·좌석·포인트·조회수처럼 “읽고 → 계산하고 → 쓰기”를 하는 곳에서 생겨요</li><li>막는 법: 조건 붙은 한 문장 UPDATE, 트랜잭션 안에서 <code>SELECT … FOR UPDATE</code>(행 잠금), 또는 version 열로 낙관적 잠금</li></ul><div class="say"><b>AI에게:</b> “동시에 주문이 들어와도 재고가 음수가 되거나 초과 판매되지 않게 해 줘. 재고 차감은 조건부 UPDATE나 SELECT FOR UPDATE로.”</div></div>
   </figcaption>
 </figure>
 <figure class="fig" id="normalization" data-k="정규화 normalization 중복 제거 테이블 나누기 반복 데이터 분리 비정규화 denormalization">
@@ -667,6 +824,24 @@
   <figcaption>
     <h3>SQL injection<small>SQL 인젝션 · 매개변수 쿼리로 막기</small></h3>
     <p>입력을 문자열로 이어 붙이면 명령이 된다. 항상 ? 자리표시자.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="row-level-security" data-k="row level security RLS 행 수준 보안 정책 policy 내 데이터만 보이게 supabase rls auth.uid 권한 다른 사람 데이터 노출 anon key">
+  <div class="stage ">
+    <div class="col g8" style="align-items:center">
+      <div class="cw dt-q "><span class="hl-t"><b>CREATE POLICY</b> "내 글만" <b>ON</b> posts
+  <b>USING</b> (owner_id = auth.uid())</span></div>
+      <div class="row g10" style="align-items:center">
+        <div class="col g4" style="align-items:center"><span class="nd sm col"><i class="ico user xs"></i>준호<small>id 2</small></span><span class="dt-cap">SELECT * FROM posts</span></div>
+        <span class="ar" style="--len:20px"></span>
+        <table class="dt-t "><thead><tr><th>id</th><th>title</th><th>owner_id</th></tr></thead><tbody><tr class="dt-dim"><td>1</td><td>회의록</td><td>1</td></tr><tr class="hl-s"><td>2</td><td>일기</td><td>2</td></tr><tr class="dt-dim"><td>3</td><td>메모</td><td>1</td></tr><tr class="hl-s"><td>4</td><td>사진</td><td>2</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Row-level security<small>행 수준 보안 · RLS · Policy</small></h3>
+    <p>누가 어떤 행을 보고 고칠 수 있는지 DB가 직접 걸러요.</p>
+    <div class="detail"><ul><li>Supabase처럼 브라우저가 DB에 바로 접근하는 구조에서는 필수. 켜지 않으면 공개 키(anon key)로 모든 행을 읽을 수 있어요</li><li>테이블마다 RLS를 켜고 SELECT·INSERT·UPDATE·DELETE 정책을 따로 정해요. 예시의 <code>auth.uid()</code>는 Supabase의 로그인 사용자 함수</li></ul><div class="say"><b>AI에게:</b> “모든 테이블에 RLS를 켜고, 사용자는 owner_id가 자기 id인 행만 조회·수정·삭제할 수 있게 정책을 만들어 줘.”</div></div>
   </figcaption>
 </figure>
 <figure class="fig" id="migration" data-k="마이그레이션 migration 스키마 변경 열 추가 alter table 버전 관리 DB 변경 이력">

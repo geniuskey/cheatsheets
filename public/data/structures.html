@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자료구조 그림 사전 — 스택, 큐, 해시, 트리 · Cheatsheets</title>
-<meta name="description" content="배열과 연결 리스트, 스택·큐·덱, 해시 맵과 충돌, 이진 탐색 트리·힙·트라이, 그래프와 BFS·DFS, 정렬과 재귀, Big-O 복잡도까지. 자료구조와 알고리즘 25개를 그림으로 보고 이름을 찾는 시각 사전.">
+<meta name="description" content="배열·스택·큐·링 버퍼, 해시 맵과 LRU 캐시, 트리·B-트리·그래프와 위상 정렬, 투 포인터·슬라이딩 윈도우, map·filter·reduce, 얕은 복사와 깊은 복사까지. 자료구조와 알고리즘 40여 개를 그림으로 찾는 시각 사전.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/data/structures">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="자료구조 그림 사전 — 스택, 큐, 해시, 트리">
-<meta property="og:description" content="배열과 연결 리스트, 스택·큐·덱, 해시 맵과 충돌, 이진 탐색 트리·힙·트라이, 그래프와 BFS·DFS, 정렬과 재귀, Big-O 복잡도까지. 자료구조와 알고리즘 25개를 그림으로 보고 이름을 찾는 시각 사전.">
+<meta property="og:description" content="배열·스택·큐·링 버퍼, 해시 맵과 LRU 캐시, 트리·B-트리·그래프와 위상 정렬, 투 포인터·슬라이딩 윈도우, map·filter·reduce, 얕은 복사와 깊은 복사까지. 자료구조와 알고리즘 40여 개를 그림으로 찾는 시각 사전.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/data/structures">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -128,7 +128,7 @@
 <header class="page-hero">
   <span class="eyebrow">03 · 자료구조</span>
   <h1>자료구조 그림 사전</h1>
-  <p>배열, 스택, 큐, 해시, 트리, 그래프와 Big-O를 그림으로 보고 이름을 찾아요.</p>
+  <p>배열, 스택, 큐, 해시, 트리, 그래프, Big-O부터 map·filter와 깊은 복사까지 그림으로 보고 이름을 찾아요.</p>
   <div class="stats" id="pageStats"></div>
 </header>
 
@@ -215,6 +215,16 @@
     <p>양쪽 끝 모두에서 넣고 뺀다.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="circular-buffer" data-k="원형 버퍼 링 버퍼 circular buffer ring buffer 고정 크기 최근 n개 덮어쓰기 로그 최근 기록 순환 큐">
+  <div class="stage ">
+    <svg class="dt-svg" viewBox="0 0 224 156" width="224" height="156" aria-hidden="true"><g class="sub"><circle cx="100" cy="72" r="50" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="3 3"/></g><rect x="89" y="13" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="100" y="25" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">9</text><rect x="124.4" y="27.6" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="135.4" y="39.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">10</text><g class="sub"><rect x="139" y="63" width="22" height="18" rx="3" fill="var(--sub)" stroke="var(--sub)"/><text x="150" y="75" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff" class="mono">3</text></g><rect x="124.4" y="98.4" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="135.4" y="110.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><rect x="89" y="113" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="100" y="125" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><rect x="53.6" y="98.4" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="64.6" y="110.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">6</text><rect x="39" y="63" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="50" y="75" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">7</text><rect x="53.6" y="27.6" width="22" height="18" rx="3" fill="var(--surface)" stroke="var(--m-line-2)"/><text x="64.6" y="39.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">8</text><text x="100" y="70" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--text-2)">칸 8개</text><text x="100" y="81" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)">크기 고정</text><text x="151" y="27" font-size="8" font-weight="600" text-anchor="start" fill="var(--muted)">방금 씀</text><text x="165" y="70" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">다음 쓰기</text><text x="165" y="81" font-size="8" font-weight="600" text-anchor="start" fill="var(--muted)">가장 오래됨</text><text x="112" y="150" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">꽉 차면 가장 오래된 칸부터 덮어쓴다</text></svg>
+  </div>
+  <figcaption>
+    <h3>Circular buffer<small>원형 버퍼 · 링 버퍼 · Ring buffer</small></h3>
+    <p>크기가 정해진 고리. 꽉 차면 가장 오래된 것을 덮는다.</p>
+    <div class="detail"><ul><li>최근 로그 100줄, 최근 검색어 10개, 실시간 차트의 최근 1분</li><li>메모리가 일정하게 유지돼요. 오래된 값은 저절로 사라져요.</li></ul><div class="say"><b>AI에게:</b> “최근 로그는 크기 200짜리 ring buffer로 들고, 넘치면 가장 오래된 줄부터 버려줘.”</div></div>
+  </figcaption>
+</figure>
 <figure class="fig" id="matrix" data-k="2차원 배열 2D array matrix 행렬 격자 grid 행 열 인덱스 [1][2]">
   <div class="stage ">
     <div class="col g6" style="align-items:center">
@@ -279,6 +289,21 @@
     <p>이름표(키)와 내용(값)이 한 쌍. 해시 맵·JSON·환경 변수의 기본 단위.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="lru-cache" data-k="LRU 캐시 lru cache least recently used 가장 오래 안 쓴 것 버리기 캐시 교체 eviction 축출 용량 제한 최근 사용">
+  <div class="stage ">
+    <div class="col g6" style="align-items:flex-start">
+      <div class="row g4" style="padding-left:48px;width:172px;justify-content:space-between"><span class="dt-lbl">최근 사용</span><span class="dt-lbl">오래됨</span></div>
+      <div class="row g4"><span class="pkt" style="width:44px">get B</span><div class="dt-pipe"><span class="dt-box f">B</span><span class="dt-box f">A</span><span class="dt-box f">C</span><span class="dt-box f">D</span></div></div>
+      <div class="row g4"><span class="pkt" style="width:44px">put E</span><div class="dt-pipe"><span class="dt-box">E</span><span class="dt-box f">B</span><span class="dt-box f">A</span><span class="dt-box f">C</span></div><span class="ar sub" style="--len:12px"></span><span class="dt-box hl-s" style="text-decoration:line-through">D</span></div>
+      <span class="dt-lbl sub" style="padding-left:48px">꽉 차면 가장 오래 안 쓴 것부터 버림</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>LRU cache<small>LRU 캐시 · 가장 오래 안 쓴 것 버리기</small></h3>
+    <p>쓸 때마다 맨 앞으로. 자리가 없으면 맨 뒤를 버린다.</p>
+    <div class="detail"><ul><li>LRU = Least Recently Used. 메모리 한도가 있는 캐시의 기본 규칙</li><li>보통 해시 맵 + 이중 연결 리스트로 만들어 찾기·옮기기 모두 O(1)</li><li>JS의 <code>Map</code>은 넣은 순서를 기억해서 간단한 LRU를 만들 수 있어요.</li></ul><div class="say"><b>AI에게:</b> “이미지 캐시는 최대 50개 LRU cache로 해줘. 넘치면 가장 오래 안 쓴 것부터 지워.”</div></div>
+  </figcaption>
+</figure>
   </div>
 </section>
 
@@ -321,6 +346,29 @@
     <p>글자 하나씩 가지를 탄다. 자동완성에 쓴다.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="b-tree" data-k="B 트리 B-tree b+tree 비트리 데이터베이스 인덱스 DB index 노드에 키 여러 개 넓고 얕은 트리 균형 트리 balanced tree 디스크">
+  <div class="stage ">
+    <svg class="dt-svg" viewBox="0 0 224 118" width="224" height="118" aria-hidden="true"><line x1="82" y1="30" x2="39" y2="64" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="142" y1="30" x2="185" y2="64" stroke="var(--m-fill-3)" stroke-width="1.4"/><g class="sub"><line x1="112" y1="30" x2="112" y2="64" stroke="var(--sub)" stroke-width="2"/><rect x="82" y="8" width="60" height="22" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><line x1="112" y1="8" x2="112" y2="30" stroke="var(--sub)" stroke-width="1.2"/><text x="97" y="22.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">20</text><text x="127" y="22.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">40</text><rect x="86" y="64" width="52" height="22" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><line x1="112" y1="64" x2="112" y2="86" stroke="var(--sub)" stroke-width="1.2"/><text x="99" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">25</text><rect x="114" y="66" width="22" height="18" rx="3" fill="var(--sub)"/><text x="125" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" class="mono">30</text></g><rect x="6" y="64" width="66" height="22" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><line x1="28" y1="64" x2="28" y2="86" stroke="var(--m-line-2)"/><line x1="50" y1="64" x2="50" y2="86" stroke="var(--m-line-2)"/><text x="17" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">5</text><text x="39" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">10</text><text x="61" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">15</text><rect x="152" y="64" width="66" height="22" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><line x1="174" y1="64" x2="174" y2="86" stroke="var(--m-line-2)"/><line x1="196" y1="64" x2="196" y2="86" stroke="var(--m-line-2)"/><text x="163" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">45</text><text x="185" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">50</text><text x="207" y="78.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">60</text><text x="4" y="22" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">30 찾기</text><text x="117" y="50" font-size="7.5" font-weight="700" text-anchor="start" fill="var(--sub)">20과 40 사이</text><text x="112" y="110" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">칸 하나에 키 여러 개 → 층이 얕다</text></svg>
+  </div>
+  <figcaption>
+    <h3>B-tree<small>B-트리 · DB 인덱스의 구조</small></h3>
+    <p>노드 하나에 키를 여러 개. 넓고 얕아 몇 번 만에 찾는다.</p>
+    <div class="detail"><ul><li>데이터베이스 인덱스 대부분이 B-tree(정확히는 B+tree)예요.</li><li>수백만 행도 3~4층이면 닿아서, 디스크를 몇 번만 읽어요.</li><li>정렬돼 있어 범위 검색(<code>BETWEEN</code>, <code>ORDER BY</code>)도 빨라요.</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="tree-traversal" data-k="트리 순회 tree traversal 전위 순회 중위 순회 후위 순회 preorder inorder postorder 방문 순서 폴더 돌기">
+  <div class="stage ">
+    <div class="row g8" style="align-items:center">
+      <svg class="dt-svg" viewBox="0 0 100 104" width="92" height="96" aria-hidden="true"><line x1="43" y1="23" x2="33" y2="45" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="57" y1="23" x2="67" y2="45" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="21" y1="61" x2="16" y2="79" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="31" y1="61" x2="36" y2="79" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="50" cy="16" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="50" y="19.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="26" cy="52" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="26" y="55.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="74" cy="52" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="74" y="55.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="12" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="12" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle cx="40" cy="88" r="10" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="40" y="91.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">E</text><g class="sub"><circle cx="59" cy="7" r="6" fill="var(--sub)"/><text x="59" y="9.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">1</text><circle cx="35" cy="43" r="6" fill="var(--sub)"/><text x="35" y="45.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">2</text><circle cx="21" cy="79" r="6" fill="var(--sub)"/><text x="21" y="81.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">3</text><circle cx="49" cy="79" r="6" fill="var(--sub)"/><text x="49" y="81.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">4</text><circle cx="83" cy="43" r="6" fill="var(--sub)"/><text x="83" y="45.8" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">5</text></g></svg>
+      <table class="dt-t"><tbody><tr class="hl-s"><td>전위 pre</td><td class="k">A B D E C</td></tr><tr><td>중위 in</td><td class="k">D B E A C</td></tr><tr><td>후위 post</td><td class="k">D E B C A</td></tr></tbody></table>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Tree traversal<small>트리 순회 · 전위 · 중위 · 후위</small></h3>
+    <p>부모를 언제 들르느냐로 순서가 갈린다.</p>
+    <div class="detail"><ul><li><b>전위 preorder</b> 부모 먼저: 폴더 복사, 목차 출력</li><li><b>중위 inorder</b> 왼쪽·부모·오른쪽: BST를 정렬 순서로 읽기</li><li><b>후위 postorder</b> 자식 먼저: 폴더 삭제, 폴더 크기 합산</li></ul></div>
+  </figcaption>
+</figure>
 <figure class="fig" id="graph" data-k="그래프 graph 노드 node 정점 vertex 간선 edge 연결망 네트워크 친구 관계">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 216 130" width="216" height="130" aria-hidden="true"><line x1="40.9" y1="28.4" x2="99.1" y2="19.6" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="120.6" y1="21.1" x2="175.4" y2="36.9" stroke="var(--m-fill-3)" stroke-width="1.4"/><line x1="34.1" y1="40.2" x2="55.9" y2="93.8" stroke="var(--m-fill-3)" stroke-width="1.4"/><line class="sub" x1="71.0" y1="104.7" x2="139.0" y2="109.3" stroke="var(--sub)" stroke-width="2"/><line class="sub" x1="114.4" y1="28.1" x2="145.6" y2="99.9" stroke="var(--sub)" stroke-width="2"/><line class="sub" x1="181.0" y1="49.8" x2="155.0" y2="100.2" stroke="var(--sub)" stroke-width="2"/><line x1="104.5" y1="27.5" x2="65.5" y2="94.5" stroke="var(--m-fill-3)" stroke-width="1.4"/><circle cx="30" cy="30" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="30" y="33.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="110" cy="18" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="110" y="21.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="186" cy="40" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="186" y="43.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="60" cy="104" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="60" y="107.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle class="sub" cx="150" cy="110" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="150" y="113.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">E</text><text x="176" y="128" font-size="8" font-weight="700" text-anchor="start" fill="var(--sub)">node</text><text x="110" y="84" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">edge</text></svg>
@@ -330,7 +378,7 @@
     <p>점과 선의 연결망. 친구 관계, 지도, 링크.</p>
   </figcaption>
 </figure>
-<figure class="fig" id="directed-graph" data-k="방향 그래프 directed graph DAG 비순환 화살표 의존성 순서 위상 정렬 빌드 순서">
+<figure class="fig" id="directed-graph" data-k="방향 그래프 directed graph DAG 비순환 화살표 의존성 그래프 한 방향">
   <div class="stage ">
     <svg class="dt-svg" viewBox="0 0 220 128" width="220" height="128" aria-hidden="true"><defs><marker id="st-a8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker>
 <marker id="st-s8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><line class="sub" x1="33.2" y1="57.9" x2="73.6" y2="30.9" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="33.2" y1="70.1" x2="73.6" y2="97.1" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="93.4" y1="29.7" x2="139.3" y2="57.5" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="93.4" y1="98.3" x2="139.3" y2="70.5" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><line class="sub" x1="161.0" y1="64.0" x2="191.5" y2="64.0" stroke="var(--sub)" stroke-width="2" marker-end="url(#st-s8)"/><circle cx="24" cy="64" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="24" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">A</text><circle cx="84" cy="24" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="27.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">B</text><circle cx="84" cy="104" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="84" y="107.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">C</text><circle cx="150" cy="64" r="11" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.5"/><text x="150" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">D</text><circle class="sub" cx="204" cy="64" r="11" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="204" y="67.2" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">E</text><text x="110" y="124" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">되돌아오는 길이 없으면 DAG</text></svg>
@@ -347,6 +395,37 @@
   <figcaption>
     <h3>Weighted graph<small>가중 그래프 · 최단 경로</small></h3>
     <p>선마다 비용이 있다. 길찾기는 합이 가장 작은 길.</p>
+  </figcaption>
+</figure>
+<figure class="fig" id="adjacency-list-matrix" data-k="인접 리스트 인접 행렬 adjacency list adjacency matrix 그래프 저장 방법 이웃 목록 연결 표 0 1">
+  <div class="stage split">
+    <div class="half"><span class="vlabel sub">List</span>
+      <div class="col g4" style="align-items:flex-start">
+        <div class="row g2"><span class="dt-box sm hl-s">A</span><span class="ar" style="--len:12px"></span><span class="dt-box sm">B</span><span class="dt-box sm">C</span></div>
+        <div class="row g2"><span class="dt-box sm hl-s">B</span><span class="ar" style="--len:12px"></span><span class="dt-box sm">C</span></div>
+        <div class="row g2"><span class="dt-box sm hl-s">C</span><span class="ar" style="--len:12px"></span><span class="dt-box sm">A</span></div>
+        <span class="dt-lbl sub" style="margin-top:2px">이웃만 적음</span>
+      </div></div>
+    <div class="half"><span class="vlabel">Matrix</span>
+      <div class="col g4" style="align-items:center">
+        <div class="dt-grid" style="grid-template-columns:repeat(4,auto)"><span class="h"></span><span class="h">A</span><span class="h">B</span><span class="h">C</span><span class="h">A</span><span>0</span><span class="r">1</span><span class="r">1</span><span class="h">B</span><span>0</span><span>0</span><span class="r">1</span><span class="h">C</span><span class="r">1</span><span>0</span><span>0</span></div>
+        <span class="dt-lbl">모든 쌍을 0/1로</span>
+      </div></div>
+  </div>
+  <figcaption>
+    <h3>Adjacency list · matrix<small>인접 리스트 · 인접 행렬</small></h3>
+    <p>그래프를 저장하는 두 방법. 보통은 이웃 목록(리스트).</p>
+    <div class="detail"><ul><li><b>리스트</b> 노드마다 이웃 배열. 연결이 드문 그래프(대부분)에 알맞음</li><li><b>행렬</b> n×n 표. “A와 C가 이어졌나?”가 O(1)이지만 칸이 n²개</li><li>DB에서는 <code>follows(from_id, to_id)</code> 같은 간선 테이블로 저장해요.</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="topological-sort" data-k="위상 정렬 topological sort 의존성 순서 dependency order 선행 작업 빌드 순서 설치 순서 DAG 순서 정하기 작업 순서">
+  <div class="stage ">
+    <svg class="dt-svg" viewBox="0 0 228 110" width="228" height="110" aria-hidden="true"><defs><marker id="st-a20" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker></defs><line x1="48" y1="24" x2="64" y2="40" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="48" y1="68" x2="64" y2="52" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="110" y1="46" x2="124" y2="46" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><line x1="170" y1="46" x2="182" y2="46" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a20)"/><rect x="4" y="12" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="26" y="25.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">설치</text><rect x="4" y="60" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="26" y="73.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">설정</text><rect x="66" y="36" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="88" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">빌드</text><rect x="126" y="36" width="44" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="148" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">테스트</text><rect x="184" y="36" width="36" height="20" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.3"/><text x="202" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">배포</text><g class="sub"><circle cx="47" cy="12" r="6.5" fill="var(--sub)"/><text x="47" y="15" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">1</text><circle cx="47" cy="60" r="6.5" fill="var(--sub)"/><text x="47" y="63" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">2</text><circle cx="109" cy="36" r="6.5" fill="var(--sub)"/><text x="109" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">3</text><circle cx="169" cy="36" r="6.5" fill="var(--sub)"/><text x="169" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">4</text><circle cx="219" cy="36" r="6.5" fill="var(--sub)"/><text x="219" y="39" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="114" y="104" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">설치 → 설정 → 빌드 → 테스트 → 배포</text></g><text x="114" y="90" font-size="8" font-weight="600" text-anchor="middle" fill="var(--muted)">화살표를 거스르지 않게 한 줄로</text></svg>
+  </div>
+  <figcaption>
+    <h3>Topological sort<small>위상 정렬 · 의존성 순서</small></h3>
+    <p>먼저 해야 할 것부터 한 줄로 세운다. 순환이 있으면 불가.</p>
+    <div class="detail"><ul><li>패키지 설치 순서, 빌드 단계, 작업 선후 관계, 엑셀 수식 계산 순서</li><li>A가 B를 기다리고 B가 A를 기다리면(순환 의존) 순서를 정할 수 없어요.</li></ul></div>
   </figcaption>
 </figure>
   </div>
@@ -400,6 +479,70 @@
     <p>이웃끼리 바꾸기 vs 나눠서 합치기.</p>
   </figcaption>
 </figure>
+<figure class="fig" id="stable-sort" data-k="안정 정렬 stable sort 같은 값 순서 유지 여러 기준 정렬 2차 정렬 동점 순서 정렬 후 순서 바뀜">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g8" style="align-items:center">
+        <div class="col g2"><span class="dt-lbl">정렬 전</span><table class="dt-t"><tbody><tr><td class="k">1</td><td>민지</td><td class="k">B</td></tr><tr><td class="k">2</td><td>준호</td><td class="k">A</td></tr><tr><td class="k">3</td><td>서연</td><td class="k">B</td></tr><tr><td class="k">4</td><td>도윤</td><td class="k">A</td></tr></tbody></table></div>
+        <span class="ar sub" style="--len:30px"><b>등급순</b></span>
+        <div class="col g2"><span class="dt-lbl sub">정렬 후</span><table class="dt-t"><tbody><tr class="hl-s"><td class="k">2</td><td>준호</td><td class="k">A</td></tr><tr class="hl-s"><td class="k">4</td><td>도윤</td><td class="k">A</td></tr><tr><td class="k">1</td><td>민지</td><td class="k">B</td></tr><tr><td class="k">3</td><td>서연</td><td class="k">B</td></tr></tbody></table></div>
+      </div>
+      <span class="dt-lbl sub">같은 등급끼리는 원래 순서(2 → 4) 그대로</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Stable sort<small>안정 정렬 · 동점 순서 유지</small></h3>
+    <p>같은 값끼리는 원래 순서를 지킨다. 여러 기준 정렬의 바탕.</p>
+    <div class="detail"><ul><li>JS <code>Array.sort</code>(2019년 이후), Python <code>sorted</code>는 안정 정렬이에요.</li><li>“최신순으로 정렬한 뒤 등급순” → 같은 등급 안에서는 최신순이 유지돼요.</li></ul><div class="say"><b>AI에게:</b> “등급순으로 정렬하되 같은 등급은 최신순이 유지되게 stable sort로 해줘.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="shuffle" data-k="셔플 섞기 무작위 순서 랜덤 정렬 shuffle fisher yates knuth 카드 섞기 퀴즈 순서 Math.random sort 치우침">
+  <div class="stage ">
+    <svg class="dt-svg" viewBox="0 0 220 116" width="220" height="116" aria-hidden="true"><defs><marker id="st-s21" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><rect x="12" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">1</text><rect x="80" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="93" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">6</text><rect x="114" y="48" width="26" height="24" rx="4" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="127" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">4</text><rect x="182" y="48" width="26" height="24" rx="4" fill="var(--m-ink)" stroke="var(--m-ink)" stroke-width="1.4"/><text x="195" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--bg)" class="mono">3</text><g class="sub"><path d="M159 45C148 14 72 14 61 45" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-start="url(#st-s21)" marker-end="url(#st-s21)"/><rect x="46" y="48" width="26" height="24" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="59" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">2</text><rect x="148" y="48" width="26" height="24" rx="4" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="161" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="var(--sub)" class="mono">5</text><text x="110" y="17" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">자리 바꿈</text><text x="59" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">무작위 j</text><text x="161" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--sub)">i</text></g><text x="195" y="86" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">확정</text><text x="110" y="108" font-size="8" font-weight="700" text-anchor="middle" fill="var(--muted)">뒤에서부터 한 칸씩, 앞쪽 무작위 칸과 바꾼다</text></svg>
+  </div>
+  <figcaption>
+    <h3>Fisher–Yates shuffle<small>피셔–예이츠 셔플 · 공정하게 섞기</small></h3>
+    <p>모든 순서가 같은 확률로 나오는 표준 섞기.</p>
+    <div class="detail"><ul><li><code>arr.sort(() =&gt; Math.random() - 0.5)</code>는 순서가 한쪽으로 치우쳐요.</li><li>퀴즈 문제 순서, 카드 섞기, 추첨, A/B 그룹 나누기</li></ul><div class="say"><b>AI에게:</b> “배열은 Fisher–Yates shuffle로 섞어줘. sort와 Math.random 조합은 쓰지 마.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="two-pointers" data-k="투 포인터 two pointers 양 끝 포인터 left right 좁혀 오기 정렬된 배열 두 수의 합 팰린드롬">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <span class="pkt">합이 10인 두 수 찾기</span>
+      <div class="row g4" style="align-items:flex-start">
+        <div class="col g2" style="align-items:center"><span class="dt-box hl-s">1</span><span class="dt-lbl sub">L →</span></div>
+        <div class="col g2" style="align-items:center"><span class="dt-box">3</span><span class="dt-lbl">&nbsp;</span></div>
+        <div class="col g2" style="align-items:center"><span class="dt-box">4</span><span class="dt-lbl">&nbsp;</span></div>
+        <div class="col g2" style="align-items:center"><span class="dt-box">6</span><span class="dt-lbl">&nbsp;</span></div>
+        <div class="col g2" style="align-items:center"><span class="dt-box">8</span><span class="dt-lbl">&nbsp;</span></div>
+        <div class="col g2" style="align-items:center"><span class="dt-box hl-s">11</span><span class="dt-lbl sub">← R</span></div>
+      </div>
+      <span class="dt-lbl">1 + 11 = 12 → 크니까 R을 왼쪽으로</span>
+      <span class="dt-lbl">작으면 L을 오른쪽으로 · 만날 때까지</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Two pointers<small>투 포인터 · 양 끝에서 좁히기</small></h3>
+    <p>양 끝 두 손가락을 안쪽으로 옮기며 한 번만 훑는다.</p>
+    <div class="detail"><ul><li>이중 반복문 O(n²)을 O(n)으로 줄이는 흔한 기법</li><li>정렬된 배열의 두 수 합, 회문(앞뒤 같은 글) 검사, 중복 제거</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="sliding-window" data-k="슬라이딩 윈도우 sliding window 창 밀기 구간 합 이동 평균 moving average 최근 n개 연속 구간 rate limit 최근 1분">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <span class="ar sub" style="--len:40px;margin-left:20px"><b>한 칸씩</b></span>
+      <div class="row g2" style="align-items:center"><span class="dt-box f">2</span><span class="dt-box f">5</span><span class="row g2 hl-s" style="padding:3px;border:2px solid var(--sub);border-radius:7px"><span class="dt-box">1</span><span class="dt-box">4</span><span class="dt-box">6</span></span><span class="dt-box f">3</span><span class="dt-box f">7</span></div>
+      <span class="dt-lbl sub">창 크기 3 · 합 11</span>
+      <span class="dt-lbl">밀면 나간 1을 빼고 들어온 3을 더해 13</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Sliding window<small>슬라이딩 윈도우 · 구간 밀기</small></h3>
+    <p>고정 폭 창을 한 칸씩 밀며 매번 다시 세지 않는다.</p>
+    <div class="detail"><ul><li>최근 7일 이동 평균, 최근 1분 요청 수(레이트 리밋)</li><li>“연속된 구간 중 최대·최소”를 O(n)에 구하는 기법</li></ul><div class="say"><b>AI에게:</b> “최근 60초 요청 수를 sliding window로 세서 100회를 넘으면 막아줘.”</div></div>
+  </figcaption>
+</figure>
 <figure class="fig" id="recursion" data-k="재귀 recursion 자기 자신 호출 콜 스택 call stack 팩토리얼 종료 조건 base case 스택 오버플로">
   <div class="stage ">
     <div class="row g8" style="align-items:flex-end">
@@ -443,6 +586,138 @@
   <figcaption>
     <h3>Memoization<small>메모이제이션 · 결과 기억하기</small></h3>
     <p>한 번 계산한 답을 저장해 같은 계산을 건너뛴다.</p>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="collections">
+  <header class="sec-h"><h2 data-short="배열 다루기">배열 다루기</h2><p>목록을 바꾸고, 거르고, 합치고, 묶는 네 가지 동작.</p></header>
+  <div class="figs m">
+<figure class="fig" id="map" data-k="map 맵 함수 배열 변환 각각 바꾸기 하나씩 적용 .map() 리스트 컴프리헨션 list comprehension 매핑">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g4"><span class="dt-box">1</span><span class="dt-box">2</span><span class="dt-box">3</span><span class="dt-box">4</span></div>
+      <div class="row g6"><span class="ar d sub" style="--len:22px"></span><span class="pkt sub">.map(x =&gt; x * 2)</span></div>
+      <div class="row g4"><span class="dt-box hl-s">2</span><span class="dt-box hl-s">4</span><span class="dt-box hl-s">6</span><span class="dt-box hl-s">8</span></div>
+      <span class="dt-lbl">개수는 그대로, 하나씩 바꿈</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>map<small>맵 · 하나씩 바꾸기</small></h3>
+    <p>모든 항목에 같은 변환을 적용해 새 배열을 만든다.</p>
+    <div class="detail"><ul><li>React에서 목록 그리기: <code>items.map(item =&gt; &lt;li&gt;…&lt;/li&gt;)</code></li><li>Python은 <code>[x * 2 for x in items]</code>(리스트 컴프리헨션)</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="filter" data-k="filter 필터 거르기 조건 맞는 것만 남기기 .filter() 걸러내기 검색 결과 배열 줄이기">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g4"><span class="dt-box f" style="opacity:.35">3</span><span class="dt-box">8</span><span class="dt-box f" style="opacity:.35">1</span><span class="dt-box">9</span><span class="dt-box">4</span></div>
+      <div class="row g6"><span class="ar d sub" style="--len:22px"></span><span class="pkt sub">.filter(x =&gt; x &gt; 3)</span></div>
+      <div class="row g4"><span class="dt-box hl-s">8</span><span class="dt-box hl-s">9</span><span class="dt-box hl-s">4</span></div>
+      <span class="dt-lbl">조건이 참인 것만 남김</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>filter<small>필터 · 거르기</small></h3>
+    <p>조건에 맞는 항목만 남긴 새 배열. 개수가 줄어든다.</p>
+    <div class="detail"><ul><li>검색어로 목록 거르기, 완료된 할 일 숨기기, 빈 값 빼기</li><li>하나만 필요하면 <code>find</code>, 있는지만 보면 <code>some</code></li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="reduce" data-k="reduce 리듀스 합계 누적 accumulator 접기 fold 하나로 모으기 총합 sum .reduce()">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g4"><span class="dt-box">1</span><span class="dt-box">2</span><span class="dt-box">3</span><span class="dt-box">4</span></div>
+      <div class="row g6"><span class="ar d sub" style="--len:22px"></span><span class="pkt sub">.reduce((sum, x) =&gt; sum + x, 0)</span></div>
+      <span class="dt-box hl-f" style="min-width:40px">10</span>
+      <span class="dt-lbl">여러 값을 하나로 접기 · 0은 시작값</span>
+    </div>
+  </div>
+  <figcaption>
+    <h3>reduce<small>리듀스 · 누적 · 하나로 접기</small></h3>
+    <p>앞에서부터 누적해 값 하나로 만든다. 합계·개수 세기.</p>
+    <div class="detail"><ul><li>장바구니 총액, 항목별 개수 세기, 배열을 객체로 바꾸기</li><li>누적값(accumulator)과 시작값을 꼭 함께 적어요.</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="group-by" data-k="groupBy 그룹 묶기 분류 카테고리별 Object.groupBy lodash 종류별로 나누기 버킷 묶음">
+  <div class="stage ">
+    <div class="col g6" style="align-items:center">
+      <div class="row g4"><span class="dt-box">사과</span><span class="dt-box f">당근</span><span class="dt-box">배</span><span class="dt-box f">무</span></div>
+      <div class="row g6"><span class="ar d sub" style="--len:22px"></span><span class="pkt sub">groupBy(x =&gt; x.종류)</span></div>
+      <div class="col g4" style="align-items:flex-start">
+        <div class="row g4"><span class="pkt hl-s" style="width:36px">과일</span><span class="ar" style="--len:12px"></span><span class="dt-box">사과</span><span class="dt-box">배</span></div>
+        <div class="row g4"><span class="pkt hl-s" style="width:36px">채소</span><span class="ar" style="--len:12px"></span><span class="dt-box f">당근</span><span class="dt-box f">무</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3>Group by<small>그룹으로 묶기 · groupBy</small></h3>
+    <p>같은 키끼리 모아 { 키: [항목들] } 으로 만든다.</p>
+    <div class="detail"><ul><li>JS <code>Object.groupBy(items, fn)</code>(2024년 표준), lodash <code>_.groupBy</code></li><li>날짜별 목록 머리글, 카테고리별 섹션, 상태별 칸반 열</li></ul><div class="say"><b>AI에게:</b> “주문 목록을 날짜별로 group by 해서 날짜 머리글 아래에 보여줘.”</div></div>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="sec" id="values">
+  <header class="sec-h"><h2 data-short="값·참조">값 · 참조 · 복사</h2><p>“복사했는데 원본이 바뀌었어요”의 정체.</p></header>
+  <div class="figs m">
+<figure class="fig" id="reference-vs-value" data-k="참조 값 차이 reference value 참조 복사 call by reference 객체 공유 원본이 같이 바뀜 변수 대입 포인터">
+  <div class="stage split">
+    <div class="half"><span class="vlabel">값 복사</span>
+      <div class="col g6" style="align-items:center">
+        <div class="row g6"><span class="mono tx b">a</span><span class="dt-box">1</span></div>
+        <div class="row g6"><span class="mono tx b">b</span><span class="dt-box">1</span></div>
+        <span class="dt-lbl">b를 바꿔도 a는 그대로</span>
+      </div></div>
+    <div class="half"><span class="vlabel sub">참조 공유</span>
+      <div class="col g4" style="align-items:center">
+        <svg class="dt-svg" viewBox="0 0 112 80" width="112" height="80" aria-hidden="true"><defs><marker id="st-s22" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><text x="8" y="20" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">a</text><text x="8" y="66" font-size="10" font-weight="700" text-anchor="middle" fill="var(--m-ink)" class="mono">b</text><g class="sub"><path d="M16 17C30 17 34 32 50 34" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s22)"/><path d="M16 63C30 63 34 48 50 46" fill="none" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s22)"/><rect x="54" y="26" width="54" height="28" rx="5" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="81" y="43.5" font-size="9" font-weight="700" text-anchor="middle" fill="var(--sub)">{ 객체 }</text></g></svg>
+        <span class="dt-lbl sub">b를 바꾸면 a도 바뀜</span>
+      </div></div>
+  </div>
+  <figcaption>
+    <h3>Reference vs value<small>참조 vs 값 · 같은 객체 공유</small></h3>
+    <p>객체·배열은 대입해도 같은 것을 가리킨다.</p>
+    <div class="detail"><ul><li>숫자·문자열은 값이 복사되고, 객체·배열은 위치(참조)가 복사돼요.</li><li>함수에 객체를 넘겨 고치면 바깥의 원본도 바뀌어요.</li></ul></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="shallow-deep-copy" data-k="얕은 복사 깊은 복사 shallow copy deep copy structuredClone 스프레드 spread 중첩 객체 복사 원본 같이 바뀜 deepcopy">
+  <div class="stage split">
+    <div class="half"><span class="vlabel sub">Shallow</span>
+      <div class="col g4" style="align-items:center">
+        <svg class="dt-svg" viewBox="0 0 112 92" width="104" height="86" aria-hidden="true"><defs><marker id="st-a23" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--m-fill-3)"/></marker><marker id="st-s23" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--sub)"/></marker></defs><rect x="2" y="4" width="46" height="30" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="17" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">원본</text><text x="25" y="28" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)" class="mono">tags •</text><rect x="2" y="58" width="46" height="30" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="71" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">복사본</text><text x="25" y="82" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)" class="mono">tags •</text><line x1="42" y1="25" x2="66" y2="40" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a23)"/><g class="sub"><line x1="42" y1="79" x2="66" y2="52" stroke="var(--sub)" stroke-width="1.8" marker-end="url(#st-s23)"/><rect x="68" y="34" width="42" height="24" rx="5" fill="var(--sub-soft)" stroke="var(--sub)" stroke-width="1.5"/><text x="89" y="49.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sub)">[커피]</text></g></svg>
+        <span class="dt-lbl sub">안쪽 배열은 공유</span>
+      </div></div>
+    <div class="half"><span class="vlabel">Deep</span>
+      <div class="col g4" style="align-items:center">
+        <svg class="dt-svg" viewBox="0 0 112 92" width="104" height="86" aria-hidden="true"><rect x="2" y="4" width="46" height="30" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="17" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">원본</text><text x="25" y="28" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)" class="mono">tags •</text><rect x="2" y="58" width="46" height="30" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="25" y="71" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">복사본</text><text x="25" y="82" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--muted)" class="mono">tags •</text><line x1="42" y1="25" x2="66" y2="20" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a23)"/><line x1="42" y1="79" x2="66" y2="74" stroke="var(--m-fill-3)" stroke-width="1.4" marker-end="url(#st-a23)"/><rect x="68" y="8" width="42" height="22" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="89" y="22.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">[커피]</text><rect x="68" y="62" width="42" height="22" rx="5" fill="var(--surface)" stroke="var(--m-line-2)" stroke-width="1.4"/><text x="89" y="76.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--m-ink)">[커피]</text></svg>
+        <span class="dt-lbl">안쪽까지 새로 만듦</span>
+      </div></div>
+  </div>
+  <figcaption>
+    <h3>Shallow copy · Deep copy<small>얕은 복사 · 깊은 복사</small></h3>
+    <p>겉만 새로 만들면 안쪽 객체는 원본과 함께 바뀐다.</p>
+    <div class="detail"><ul><li><b>얕은</b> <code>{...obj}</code>, <code>[...arr]</code>, <code>Object.assign</code>, Python <code>copy.copy</code></li><li><b>깊은</b> <code>structuredClone(obj)</code>, Python <code>copy.deepcopy</code></li><li><code>JSON.parse(JSON.stringify(x))</code>는 날짜가 문자열이 되고 함수가 사라져요.</li></ul><div class="say"><b>AI에게:</b> “설정 객체를 편집용으로 deep copy(structuredClone) 해서, 취소하면 원본이 그대로 남게 해줘.”</div></div>
+  </figcaption>
+</figure>
+<figure class="fig" id="immutable-update" data-k="불변 업데이트 불변성 immutable immutability 원본 수정 금지 mutate 상태 업데이트 setState 리액트 화면 안 바뀜 spread 새 객체 immer">
+  <div class="stage split">
+    <div class="half"><span class="vlabel no">Mutate</span>
+      <div class="col g6" style="align-items:center">
+        <div class="cw dt-cw"><div class="bd"><span class="cl"><span class="tk-v">user</span>.name = <span class="tk-s">"준호"</span></span><span class="cl"><span class="tk-fn">setUser</span>(<span class="tk-v">user</span>)</span></div></div>
+        <span class="dt-lbl">같은 객체라 화면이 그대로</span>
+      </div></div>
+    <div class="half"><span class="vlabel ok">Immutable</span>
+      <div class="col g6" style="align-items:center">
+        <div class="cw dt-cw"><div class="bd"><span class="cl"><span class="tk-fn">setUser</span>({</span><span class="cl">  <span class="dt-hl hl-t">...user</span>,</span><span class="cl">  name: <span class="tk-s">"준호"</span></span><span class="cl">})</span></div></div>
+        <span class="dt-lbl sub">새 객체 → 다시 그림</span>
+      </div></div>
+  </div>
+  <figcaption>
+    <h3>Immutable update<small>불변 업데이트 · Immutability</small></h3>
+    <p>원본을 고치지 않고 바뀐 사본을 새로 만든다. React 상태의 규칙.</p>
+    <div class="detail"><ul><li>배열은 <code>push</code> 대신 <code>[...arr, x]</code>, 정렬은 <code>toSorted()</code></li><li>React·Redux·Zustand는 “새 객체인가”로 바뀜을 알아채요.</li><li>중첩이 깊으면 Immer 같은 도구를 써요.</li></ul><div class="say"><b>AI에게:</b> “상태를 직접 고치지 말고 immutable update로 새 객체를 만들어 setState 해줘.”</div></div>
   </figcaption>
 </figure>
   </div>

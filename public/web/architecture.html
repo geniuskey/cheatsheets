@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서비스 구조 그림 사전 — API, DB, 캐시, 인증 · Cheatsheets</title>
-<meta name="description" content="클라이언트와 서버, 프론트엔드·백엔드·API, 서버리스와 엣지, 로드 밸런서, 캐시와 CDN, 메시지 큐와 웹훅, WebSocket, 세션·JWT·OAuth까지. 웹 서비스 구조 용어 30여 개를 구조도로 보고 이름을 찾아요.">
+<meta name="description" content="프론트엔드·백엔드·API, 서버리스와 수평 확장, 로드 밸런서, 캐시·CDN·읽기 복제본, 메시지 큐와 웹훅, 멱등성 키와 재시도, 세션·JWT·리프레시 토큰·OAuth까지. 웹 서비스 구조 용어 40여 개를 구조도로 보고 이름을 찾아요.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/web/architecture">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="서비스 구조 그림 사전 — API, DB, 캐시, 인증">
-<meta property="og:description" content="클라이언트와 서버, 프론트엔드·백엔드·API, 서버리스와 엣지, 로드 밸런서, 캐시와 CDN, 메시지 큐와 웹훅, WebSocket, 세션·JWT·OAuth까지. 웹 서비스 구조 용어 30여 개를 구조도로 보고 이름을 찾아요.">
+<meta property="og:description" content="프론트엔드·백엔드·API, 서버리스와 수평 확장, 로드 밸런서, 캐시·CDN·읽기 복제본, 메시지 큐와 웹훅, 멱등성 키와 재시도, 세션·JWT·리프레시 토큰·OAuth까지. 웹 서비스 구조 용어 40여 개를 구조도로 보고 이름을 찾아요.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/web/architecture">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -327,6 +327,25 @@
       </figcaption>
     </figure>
 
+    <figure class="fig" id="scaling" data-k="스케일 업 스케일 아웃 수직 확장 수평 확장 scale up scale out vertical horizontal scaling 서버 늘리기 사양 올리기 오토스케일링 autoscaling stateless">
+      <div class="stage split">
+        <div class="half"><span class="vlabel sub">Scale up</span>
+          <div class="row g6" style="align-items:flex-end;margin-top:10px">
+            <span class="nd sm k">서버</span><span class="ar" style="--len:18px;margin-bottom:8px"></span><span class="nd k hl col" style="height:62px;justify-content:center">큰 서버<small>CPU·메모리 ↑</small></span>
+          </div></div>
+        <div class="half"><span class="vlabel sub">Scale out</span>
+          <div class="row g6" style="align-items:center;margin-top:10px">
+            <span class="nd sm k">서버</span><span class="ar" style="--len:18px"></span>
+            <div class="col g3"><span class="nd sm k">서버</span><span class="nd sm k hl">서버</span><span class="nd sm k hl">서버</span></div>
+          </div></div>
+      </div>
+      <figcaption>
+        <h3>Scale up · Scale out<small>수직 확장 · 수평 확장</small></h3>
+        <p>서버를 더 크게 바꾸거나, 같은 서버를 여러 대로.</p>
+        <div class="detail"><ul><li><b>Scale up</b>은 코드 수정이 없지만 한계와 비용이 금방 와요</li><li><b>Scale out</b>은 로드 밸런서 뒤에 서버를 늘려요. 서버가 상태를 들고 있지 않아야(stateless) 쉬워요</li><li>세션은 Redis·DB에, 업로드 파일은 오브젝트 스토리지에 두기</li></ul><div class="say"><b>AI에게:</b> “서버를 여러 대로 수평 확장해도 되게, 세션과 업로드 파일을 서버 메모리·디스크가 아니라 Redis와 S3에 저장해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
   </div>
 </section>
 
@@ -423,6 +442,84 @@
       </figcaption>
     </figure>
 
+    <figure class="fig" id="read-replica" data-k="읽기 복제본 read replica 레플리카 primary replica 마스터 슬레이브 DB 복제 replication 읽기 분산 복제 지연">
+      <div class="stage" style="--ref:270px">
+        <div class="row g0" style="align-items:center">
+          <span class="nd k col lg">앱</span>
+          <div class="col" style="margin:0 4px;gap:52px"><span class="ar" style="--len:56px"><b>쓰기</b></span><span class="ar sub" style="--len:56px"><b>읽기</b></span></div>
+          <div class="col g4" style="align-items:center">
+            <span class="nd db col">Primary<small>원본 · 읽기·쓰기</small></span>
+            <span class="ar d dash" style="--len:16px"><b>복사</b></span>
+            <div class="row g6"><span class="nd sm db hl-s col">Replica<small>읽기 전용</small></span><span class="nd sm db hl-s col">Replica<small>읽기 전용</small></span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Read replica<small>읽기 복제본 · Primary · Replica</small></h3>
+        <p>원본 DB를 복사한 읽기 전용 DB. 읽기 부하를 나눠요.</p>
+        <div class="detail"><ul><li>쓰기는 원본(Primary)에만, 목록·검색 같은 읽기는 복제본으로</li><li>복사에 잠깐 시간이 걸려요(replication lag). 방금 저장한 값을 바로 다시 읽는 화면은 원본에서 읽기</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="connection-pool" data-k="커넥션 풀 connection pool DB 연결 재사용 PgBouncer Supavisor too many connections 연결 수 초과 서버리스 DB 연결 pooler">
+      <div class="stage" style="--ref:270px">
+        <div class="row g0" style="align-items:center">
+          <div class="col g3"><span class="nd sm f"><i class="ico zap xs"></i>함수</span><span class="nd sm f"><i class="ico zap xs"></i>함수</span><span class="nd sm f"><i class="ico zap xs"></i>함수</span><span class="nd sm f"><i class="ico zap xs"></i>함수</span></div>
+          <svg width="30" height="96" viewBox="0 0 30 96" aria-hidden="true"><g stroke="var(--m-fill-3)" stroke-width="1.4" fill="none"><path d="M0 12 L30 48"/><path d="M0 36 L30 48"/><path d="M0 60 L30 48"/><path d="M0 84 L30 48"/></g></svg>
+          <div class="grp sub" style="padding:16px 8px 8px"><span class="gl">커넥션 풀</span>
+            <div class="col g3" style="align-items:center"><div class="row g3"><span class="pkt sub">연결</span><span class="pkt sub">연결</span></div><div class="row g3"><span class="pkt">연결</span><span class="pkt">연결</span></div><span class="wb-cap">미리 열어 두고 돌려 씀</span></div></div>
+          <span class="ar" style="--len:22px"></span>
+          <span class="nd db col">DB<small>연결 한도 100</small></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Connection pool<small>커넥션 풀 · PgBouncer · Pooler</small></h3>
+        <p>DB 연결을 미리 열어 두고 빌려 써요. 서버리스에 필수.</p>
+        <div class="detail"><ul><li>요청마다 새 연결을 열면 느리고, DB 연결 한도를 넘으면 <code>too many connections</code> 오류</li><li>서버리스·엣지 함수는 DB 주소 대신 풀러(pooler) 주소로 접속해요</li></ul><div class="say"><b>AI에게:</b> “서버리스 함수에서 DB에 붙을 때 직접 연결 대신 connection pooler 주소를 쓰고, 연결은 요청마다 새로 만들지 말고 재사용해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="search-engine" data-k="검색 엔진 search engine 검색 인덱스 Elasticsearch OpenSearch Meilisearch Algolia Typesense 오타 허용 전문 검색 full text 검색 서버">
+      <div class="stage" style="--ref:270px">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center">
+            <span class="nd db col">DB<small>원본 데이터</small></span>
+            <span class="ar dash" style="--len:44px"><b>동기화</b></span>
+            <div class="nd hl-s col" style="padding:6px 10px">검색 인덱스<small>Meilisearch · Algolia</small></div>
+          </div>
+          <div class="row g0" style="align-items:center">
+            <span class="wb-url" style="height:22px"><i class="ico search xs"></i><b>아이퐁 케이스</b></span>
+            <span class="ar sub" style="--len:30px"></span>
+            <div class="col g2"><span class="tx s"><b>아이폰</b> 16 케이스</span><span class="tx s mute">아이폰 15 케이스</span></div>
+          </div>
+          <span class="wb-cap">오타 허용 · 관련도 순 · 밀리초</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Search engine<small>검색 엔진 · 검색 인덱스 · Elasticsearch</small></h3>
+        <p>검색용 색인을 따로 둬서 오타·순위까지 빠르게.</p>
+        <div class="detail"><ul><li>DB의 <code>LIKE '%…%'</code>는 데이터가 많아지면 느리고 오타를 못 잡아요</li><li>작게는 Postgres 전문 검색(full-text search)부터, 크면 Meilisearch·Algolia·Elasticsearch</li><li>DB가 바뀌면 인덱스도 갱신해야 해요(동기화)</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="multi-tenancy" data-k="멀티테넌시 멀티 테넌트 multi tenant tenant 테넌트 워크스페이스 조직 팀별 데이터 분리 SaaS 회사별 tenant_id org_id">
+      <div class="stage" style="--ref:270px">
+        <div class="row g10" style="align-items:center">
+          <div class="col g4"><span class="nd sm col">A 회사</span><span class="nd sm col">B 회사</span></div>
+          <span class="ar" style="--len:18px"></span>
+          <div class="col g4" style="align-items:center">
+            <span class="wb-cap">DB 하나 · 테이블 하나</span>
+            <table style="font-size:8.5px"><tr><th class="hl-t">tenant_id</th><th>문서</th></tr><tr><td class="hl-t"><b>A</b></td><td>회의록</td></tr><tr><td class="hl-t"><b>B</b></td><td>견적서</td></tr><tr><td class="hl-t"><b>A</b></td><td>계약서</td></tr><tr><td class="hl-t"><b>B</b></td><td>메모</td></tr></table>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Multi-tenancy<small>멀티테넌시 · 테넌트 · 워크스페이스</small></h3>
+        <p>한 앱·한 DB를 여러 조직이 같이 쓰고 데이터는 칸막이.</p>
+        <div class="detail"><ul><li>모든 테이블에 <code>tenant_id</code>(또는 <code>org_id</code>)를 두고, 모든 조회에 그 조건을 붙여요</li><li>빠뜨리면 다른 회사 데이터가 보이는 사고. DB의 <a href="/data/sql#row-level-security">행 수준 보안</a>으로 강제하면 안전</li></ul><div class="say"><b>AI에게:</b> “멀티테넌트 SaaS로 만들어 줘. 사용자는 여러 workspace에 속하고, 모든 테이블에 workspace_id를 두고 RLS로 자기 workspace 행만 보이게.”</div></div>
+      </figcaption>
+    </figure>
+
   </div>
 </section>
 
@@ -443,6 +540,23 @@
       <figcaption>
         <h3>Message queue<small>메시지 큐 · 대기열</small></h3>
         <p>할 일을 줄 세워 두고, 처리하는 쪽이 차례로 꺼내 가요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="pub-sub" data-k="pub sub 펍섭 발행 구독 publish subscribe 이벤트 기반 event driven 이벤트 버스 토픽 topic 구독자 여러 곳에 동시에 알림 fan out Kafka SNS">
+      <div class="stage">
+        <div class="row g0" style="align-items:center">
+          <span class="nd k col">주문 서버<small>발행</small></span>
+          <span class="ar" style="--len:22px"></span>
+          <span class="pkt sub" style="height:22px">주문 완료</span>
+          <svg width="34" height="84" viewBox="0 0 34 84" aria-hidden="true"><g class="sub" stroke="var(--sub)" stroke-width="1.5" fill="none"><path d="M0 42 L30 10"/><path d="M0 42 L30 42"/><path d="M0 42 L30 74"/></g></svg>
+          <div class="col g4"><span class="nd sm col">메일<small>구독</small></span><span class="nd sm col">재고<small>구독</small></span><span class="nd sm col">통계<small>구독</small></span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Pub/Sub<small>발행·구독 · 이벤트 기반</small></h3>
+        <p>이벤트 하나를 구독한 모든 곳이 각자 받아요.</p>
+        <div class="detail"><ul><li><b>메시지 큐</b>: 일 하나를 일꾼 하나가 처리</li><li><b>Pub/Sub</b>: 소식 하나를 구독자 모두가 받음. 보내는 쪽은 누가 듣는지 몰라도 돼요</li><li>새 기능(포인트 적립)을 붙일 때 주문 코드를 안 고치고 구독만 추가</li></ul></div>
       </figcaption>
     </figure>
 
@@ -549,6 +663,70 @@
   </div>
 </section>
 
+<section class="sec" id="reliability">
+  <header class="sec-h"><h2 data-short="장애 대비">실패해도 안전하게</h2><p>네트워크는 끊기고 외부 API는 죽어요. 다시 시도해도 사고가 안 나게 하는 이름들.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="idempotency-key" data-k="멱등성 키 idempotency key 멱등 idempotent 중복 결제 방지 두 번 눌러도 한 번 재시도 안전 중복 요청 방지 Idempotency-Key 헤더">
+      <div class="stage" style="--ref:228px">
+        <div class="col" style="align-items:stretch;gap:14px">
+          <span class="pkt hl" style="align-self:center;height:20px">Idempotency-Key: <b>ord_7f3a</b></span>
+          <div class="row g0" style="align-items:center"><span class="nd sm">앱</span><span class="ar" style="--len:84px"><b>결제 요청</b></span><span class="nd sm k">서버</span><span class="tx s" style="margin-left:6px">결제 처리</span></div>
+          <div class="row g0" style="align-items:center"><span class="nd sm">앱</span><span class="ar dash" style="--len:84px"><b>같은 키로 재시도</b></span><span class="nd sm k">서버</span><span class="tx s wb-ok" style="margin-left:6px">이미 처리 · 같은 답</span></div>
+          <span class="wb-cap">두 번 보내도 돈은 한 번만 빠져요</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Idempotency key<small>멱등성 키 · 중복 요청 방지</small></h3>
+        <p>같은 요청이 두 번 와도 한 번만 처리하게 붙이는 번호.</p>
+        <div class="detail"><ul><li>결제·주문·메일 발송처럼 두 번 되면 안 되는 POST에 써요</li><li>클라이언트가 요청마다 고유 키를 만들고, 서버는 키와 결과를 저장해 두었다가 같은 키면 저장된 결과를 돌려줘요</li><li>GET·PUT·DELETE는 원래 여러 번 해도 결과가 같은(멱등) 메서드</li></ul><div class="say"><b>AI에게:</b> “주문 생성 API에 Idempotency-Key 헤더를 받아서, 같은 키로 다시 오면 주문을 새로 만들지 말고 처음 결과를 그대로 돌려줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="exponential-backoff" data-k="지수 백오프 exponential backoff 재시도 retry 다시 시도 간격 늘리기 jitter 지터 1초 2초 4초 일시적 오류 429 503">
+      <div class="stage">
+        <svg width="232" height="120" viewBox="0 0 232 120" aria-hidden="true">
+          <path d="M6 60 H226" stroke="var(--m-fill-3)" stroke-width="1.5"/>
+          <g class="sub" stroke="var(--sub)" stroke-width="1.8" fill="none"><path d="M12 55 Q18.5 36 25 55"/><path d="M25 55 Q38 28 51 55"/><path d="M51 55 Q77 16 103 55"/><path d="M103 55 Q155 0 207 55"/></g>
+          <g fill="var(--red)"><circle cx="12" cy="60" r="5"/><circle cx="25" cy="60" r="5"/><circle cx="51" cy="60" r="5"/><circle cx="103" cy="60" r="5"/></g>
+          <g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M9.5 57.5l5 5M14.5 57.5l-5 5M22.5 57.5l5 5M27.5 57.5l-5 5M48.5 57.5l5 5M53.5 57.5l-5 5M100.5 57.5l5 5M105.5 57.5l-5 5"/></g>
+          <circle cx="207" cy="60" r="5" fill="var(--green)"/><path d="M204.5 60l2 2 3.5-3.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <g font-size="9" font-weight="750" fill="var(--sub)" text-anchor="middle" font-family="inherit"><text x="16" y="40">1초</text><text x="38" y="35">2초</text><text x="77" y="29">4초</text><text x="155" y="21">8초</text></g>
+          <g font-size="8" fill="var(--muted)" text-anchor="middle" font-family="inherit"><text x="14" y="78">실패</text><text x="207" y="78">성공</text></g>
+          <text x="116" y="102" font-size="8.5" fill="var(--muted)" text-anchor="middle" font-family="inherit">기다리는 시간을 두 배씩 늘려 다시</text>
+        </svg>
+      </div>
+      <figcaption>
+        <h3>Exponential backoff<small>지수 백오프 · 재시도 간격 늘리기</small></h3>
+        <p>실패하면 1초, 2초, 4초… 간격을 늘려 다시 시도.</p>
+        <div class="detail"><ul><li>429·503·네트워크 끊김처럼 잠깐 생긴 오류만 재시도. 400·401·404는 다시 해도 같아요</li><li>모두가 같은 순간 재시도하지 않게 무작위 시간(jitter)을 더해요</li><li>최대 횟수를 정하고, 결제처럼 중복이 위험하면 멱등성 키와 같이</li></ul><div class="say"><b>AI에게:</b> “외부 API 호출이 429나 5xx로 실패하면 지수 백오프(1·2·4·8초, jitter 포함)로 최대 4번 재시도하고, 그래도 실패하면 오류를 기록해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="circuit-breaker" data-k="서킷 브레이커 circuit breaker 차단기 장애 전파 막기 연쇄 장애 외부 API 죽었을 때 fallback 대체 응답 half open">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center">
+            <span class="nd k col">내 서버</span>
+            <span class="ar" style="--len:20px"></span>
+            <span class="nd hl-s col">차단기<small>열림 · 30초</small></span>
+            <span class="ar dash" style="--len:20px"></span>
+            <span class="nd col" style="opacity:.6">추천 API<small class="wb-bad">5번 연속 실패</small></span>
+          </div>
+          <div class="row g0" style="align-items:center"><span class="ar l sub" style="--len:104px"><b>바로 실패 · 기본 목록</b></span><span class="wb-cap" style="margin-left:6px">기다리지 않음</span></div>
+          <div class="row g4 wb-cap" style="color:var(--muted)"><span>닫힘(정상)</span><span>→</span><b style="color:var(--sub)">열림(차단)</b><span>→</span><span>반열림(한 번 시험)</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Circuit breaker<small>서킷 브레이커 · 차단기</small></h3>
+        <p>계속 실패하는 상대는 잠시 부르지 않고 바로 대체 응답.</p>
+        <div class="detail"><ul><li>죽은 API를 계속 기다리면 내 서버까지 느려지고 같이 죽어요(연쇄 장애)</li><li>실패가 쌓이면 열림 → 잠시 후 한 번만 시험(반열림) → 되면 다시 닫힘</li></ul></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
 <section class="sec" id="auth">
   <header class="sec-h"><h2 data-short="인증">로그인과 권한</h2><p>누구인지 확인하고, 무엇을 할 수 있는지 정하는 방법들.</p></header>
   <div class="figs m">
@@ -614,6 +792,57 @@
       <figcaption>
         <h3>OAuth<small>소셜 로그인 · OAuth 2.0</small></h3>
         <p>비밀번호는 Google이 확인하고, 내 앱은 결과만 받아요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="refresh-token" data-k="리프레시 토큰 refresh token 액세스 토큰 갱신 access token 만료 토큰 재발급 로그인 유지 자동 로그인 토큰 만료 401">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g6" style="align-items:center"><span class="pkt" style="height:20px"><span class="wb-strike">access · 15분</span></span><span class="tx s wb-bad">만료 → 401</span></div>
+          <div class="row g0" style="align-items:center"><span class="pkt hl-f" style="height:22px">refresh · 30일</span><span class="ar" style="--len:40px"><b>교환</b></span><span class="nd sm k">서버</span></div>
+          <div class="row g6" style="align-items:center"><span class="pkt" style="height:20px">새 access · 15분</span><span class="tx s wb-ok">다시 로그인 안 해도 OK</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Refresh token<small>리프레시 토큰 · 토큰 갱신</small></h3>
+        <p>짧은 액세스 토큰이 끝나면 새로 받아 오는 긴 열쇠.</p>
+        <div class="detail"><ul><li>액세스 토큰은 짧게(분 단위) 써서 털려도 피해를 줄이고, 리프레시 토큰으로 조용히 다시 발급</li><li>리프레시 토큰은 HttpOnly 쿠키처럼 JS가 못 읽는 곳에. 로그아웃하면 서버에서 폐기</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="sso" data-k="SSO 싱글 사인온 single sign on 통합 로그인 한 번 로그인 회사 계정 로그인 SAML OIDC IdP Okta Google Workspace 사내 계정">
+      <div class="stage">
+        <div class="row g0" style="align-items:center">
+          <span class="nd col"><i class="ico user sm"></i>직원</span>
+          <span class="ar" style="--len:20px"><b>1번</b></span>
+          <span class="nd hl-s col">회사 계정<small>IdP · Okta</small></span>
+          <svg width="30" height="84" viewBox="0 0 30 84" aria-hidden="true"><g stroke="var(--sub)" stroke-width="1.5" fill="none" class="sub"><path d="M0 42 L26 10"/><path d="M0 42 L26 42"/><path d="M0 42 L26 74"/></g></svg>
+          <div class="col g4"><span class="nd sm col"><i class="ico mail xs"></i>메일</span><span class="nd sm col"><i class="ico file xs"></i>위키</span><span class="nd sm col"><i class="ico calendar xs"></i>일정</span></div>
+          <span class="wb-cap" style="margin-left:6px;text-align:left">모두<br>로그인됨</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>SSO<small>싱글 사인온 · 통합 로그인 · SAML · OIDC</small></h3>
+        <p>한 번 로그인하면 여러 서비스에 같이 들어가져요.</p>
+        <div class="detail"><ul><li>B2B 서비스에서 “회사 계정으로 로그인”을 요구받을 때 나오는 말</li><li>계정을 관리하는 곳(IdP)과 서비스가 SAML이나 OIDC로 연결돼요. 퇴사자는 IdP에서 한 번에 차단</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="csrf" data-k="CSRF 사이트 간 요청 위조 cross site request forgery CSRF 토큰 csrf token 다른 사이트가 몰래 요청 쿠키 자동 전송 SameSite XSRF">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center">
+            <span class="nd col">나쁜 사이트<small>숨은 폼</small></span>
+            <span class="ar sub" style="--len:104px"><b>POST /송금 + 내 쿠키</b></span>
+            <span class="nd k col">은행 서버<small>로그인된 줄 앎</small></span>
+          </div>
+          <div class="row g6" style="align-items:center"><span class="tx s mute">막기:</span><span class="pkt">csrf_token=9xk2…</span><span class="pkt">SameSite=Lax</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>CSRF<small>사이트 간 요청 위조 · CSRF 토큰</small></h3>
+        <p>다른 사이트가 내 로그인 쿠키로 몰래 요청을 보내요.</p>
+        <div class="detail"><ul><li>쿠키는 어느 사이트에서 보낸 요청이든 자동으로 붙어서 생기는 문제</li><li>폼마다 서버가 준 CSRF 토큰을 같이 보내게 하고, 쿠키는 <a href="/web/http#cookie-attributes">SameSite</a>로</li><li>상태를 바꾸는 일은 GET이 아니라 POST로</li></ul></div>
       </figcaption>
     </figure>
 

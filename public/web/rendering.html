@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>렌더링·성능 그림 사전 — CSR, SSR, Web Vitals · Cheatsheets</title>
-<meta name="description" content="CSR·SSR·SSG·ISR, 하이드레이션, 스트리밍과 아일랜드, 서버 컴포넌트, TTFB·LCP·CLS·INP, 코드 스플리팅과 트리 셰이킹, 지연 로딩, 캐시 버스팅까지. 화면이 그려지는 과정과 성능 용어를 타임라인으로 봐요.">
+<meta name="description" content="CSR·SSR·SSG·ISR과 하이드레이션, 리플로우·리페인트, 가상 DOM과 리렌더, TTFB·LCP·CLS·INP, async·defer, 코드 스플리팅, 서비스 워커까지. 렌더링·성능 용어 43개를 타임라인과 그림으로 봐요.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/web/rendering">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="렌더링·성능 그림 사전 — CSR, SSR, Web Vitals">
-<meta property="og:description" content="CSR·SSR·SSG·ISR, 하이드레이션, 스트리밍과 아일랜드, 서버 컴포넌트, TTFB·LCP·CLS·INP, 코드 스플리팅과 트리 셰이킹, 지연 로딩, 캐시 버스팅까지. 화면이 그려지는 과정과 성능 용어를 타임라인으로 봐요.">
+<meta property="og:description" content="CSR·SSR·SSG·ISR과 하이드레이션, 리플로우·리페인트, 가상 DOM과 리렌더, TTFB·LCP·CLS·INP, async·defer, 코드 스플리팅, 서비스 워커까지. 렌더링·성능 용어 43개를 타임라인과 그림으로 봐요.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/web/rendering">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -82,6 +82,30 @@
 .wb-good{font:700 8px var(--font);color:var(--green);white-space:nowrap}
 .wb-btnd{display:inline-block;width:18px;height:7px;border-radius:2px;background:var(--m-fill-2)}
 .wb-btnd.on{background:var(--sub)}
+/* rendering page (rd-) */
+.rd-trk{position:relative;height:14px;flex:1;border-radius:3px;background:var(--m-fill)}
+.rd-trk>i{position:absolute;height:5px;border-radius:2px}
+.rd-trk>i.h{top:1.5px;background:var(--m-fill-3)}
+.rd-trk>i.dl{top:7.5px;background:color-mix(in srgb,var(--dim) 40%,transparent)}
+.rd-trk>i.x{top:7.5px;background:var(--m-ink)}
+.rd-trk>i.x.sub{background:var(--sub)}
+.rd-sw{display:inline-block;width:10px;height:5px;border-radius:2px;vertical-align:middle;margin:0 3px 0 6px}
+.rd-lane{position:relative;height:9px;width:150px;background:var(--m-fill);border-radius:2px;flex:none}
+.rd-lane>i{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--m-fill-3)}
+.rd-lane>i.sub{background:var(--sub)}
+.rd-lbl{font:600 8px/1 var(--mono);color:var(--text-2);width:64px;white-space:nowrap;flex:none}
+.rd-lbl.sub{color:var(--sub)}
+.rd-box{width:62px;border-radius:4px;background:var(--surface);border:1px solid var(--m-line-2);display:flex;flex-direction:column;gap:3px;padding:4px 5px;flex:none}
+.rd-box .ln{height:3.5px}
+.rd-box.paint{background:var(--sub-soft)}
+.rd-tm{display:flex;flex-direction:column;justify-content:flex-end;padding:4px;border-radius:3px;background:var(--m-fill-2);font:600 7.5px/1.25 var(--mono);color:var(--text-2);overflow:hidden;min-width:0}
+.rd-tm>b{font:750 8px var(--font);color:var(--m-ink)}
+.rd-tm.k{background:var(--m-ink);color:var(--surface)}.rd-tm.k>b{color:var(--surface)}
+.rd-row{height:12px;border-radius:2px;background:var(--m-fill);display:flex;align-items:center;gap:4px;padding:0 4px;flex:none}
+.rd-row .ln{height:3px}
+.rd-row.ghost{background:none;border:1px dashed var(--m-fill-3)}
+.rd-font{font:600 13px/1.2 Georgia,'Times New Roman',serif;color:var(--m-ink);letter-spacing:.01em}
+.rd-font.inv{color:transparent;border-bottom:1.5px dashed var(--m-fill-3)}
 </style>
 </head>
 <body>
@@ -110,7 +134,7 @@
 <header class="page-hero">
   <span class="eyebrow">03 · 렌더링·성능</span>
   <h1>렌더링·성능 그림 사전</h1>
-  <p>CSR, SSR, SSG, 하이드레이션, Core Web Vitals를 타임라인으로</p>
+  <p>CSR, SSR, 하이드레이션, 리렌더, Core Web Vitals를 타임라인으로</p>
   <div class="stats" id="pageStats"></div>
 </header>
 
@@ -272,6 +296,83 @@
   </div>
 </section>
 
+<section class="sec" id="paint">
+  <header class="sec-h"><h2 data-short="그리는 과정">브라우저가 화면을 그리는 과정</h2><p>HTML과 CSS가 픽셀이 되기까지. 어느 단계를 다시 하느냐가 속도를 갈라요.</p></header>
+  <div class="figs l">
+
+    <figure class="fig" id="critical-rendering-path" data-k="크리티컬 렌더링 패스 critical rendering path 주요 렌더링 경로 DOM CSSOM 렌더 트리 render tree 레이아웃 페인트 합성 composite 브라우저가 그리는 순서 픽셀">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g6"><span class="pkt">HTML</span><span class="pkt">CSS</span><span class="tx s mute">도착</span></div>
+          <span class="ar d" style="--len:10px"></span>
+          <div class="grp sub" style="padding:16px 6px 6px"><span class="gl">critical rendering path</span>
+            <div class="row g0" style="align-items:center">
+              <div class="col g3"><span class="nd sm">DOM</span><span class="nd sm">CSSOM</span></div><span class="ar" style="--len:9px"></span>
+              <span class="nd sm col">Render<small>tree</small></span><span class="ar" style="--len:9px"></span>
+              <span class="nd sm col">Layout<small>배치</small></span><span class="ar" style="--len:9px"></span>
+              <span class="nd sm col">Paint<small>칠하기</small></span><span class="ar" style="--len:9px"></span>
+              <span class="nd sm col">Composite<small>합성</small></span>
+            </div>
+          </div>
+          <span class="wb-cap">이 길이 짧을수록 첫 화면이 빨리 떠요</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Critical rendering path<small>주요 렌더링 경로 · DOM → 픽셀</small></h3>
+        <p>DOM·CSSOM → 렌더 트리 → 배치 → 칠하기 → 합성.</p>
+        <div class="detail"><ul><li><b>DOM</b> HTML을 읽어 만든 요소 나무, <b>CSSOM</b> CSS를 읽어 만든 스타일 나무.</li><li><b>Layout</b>(reflow) 위치·크기 계산 → <b>Paint</b> 픽셀 칠하기 → <b>Composite</b> 층(layer) 합치기.</li><li>CSS와 &lt;head&gt;의 동기 JS가 이 길을 막아요(렌더 블로킹).</li></ul><div class="say"><b>AI에게:</b> “첫 화면을 막는 리소스를 찾아 critical rendering path를 줄여 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="reflow-repaint" data-k="리플로우 리페인트 reflow repaint layout 다시 계산 다시 칠하기 레이아웃 변경 색만 변경 버벅임 애니메이션 느림">
+      <div class="stage split">
+        <div class="half"><span class="vlabel sub">Reflow</span>
+          <div class="col g3" style="align-items:center">
+            <span class="rd-box"><span class="ln" style="--w:70%"></span></span>
+            <span class="rd-box hl"><span class="ln" style="--w:80%"></span><span class="ln" style="--w:60%"></span><span class="ln" style="--w:75%"></span></span>
+            <span class="ar d" style="--len:8px"></span>
+            <span class="rd-box"><span class="ln" style="--w:50%"></span></span>
+            <span class="wb-cap" style="margin-top:3px">크기가 바뀌어 아래가 밀림<br>배치부터 다시</span>
+          </div></div>
+        <div class="half"><span class="vlabel sub">Repaint</span>
+          <div class="col g3" style="align-items:center">
+            <span class="rd-box"><span class="ln" style="--w:70%"></span></span>
+            <span class="rd-box paint hl"><span class="ln" style="--w:80%"></span></span>
+            <span class="rd-box"><span class="ln" style="--w:50%"></span></span>
+            <span class="wb-cap" style="margin-top:3px">색만 바뀜<br>칠만 다시</span>
+          </div></div>
+      </div>
+      <figcaption>
+        <h3>Reflow · Repaint<small>리플로우(레이아웃) · 리페인트</small></h3>
+        <p>크기·위치가 바뀌면 배치부터, 색만 바뀌면 칠만 다시.</p>
+        <div class="detail"><ul><li><b>Reflow</b>를 부르는 것: width, height, top, margin, 글자 크기, 요소 추가·삭제.</li><li><b>Repaint</b>만 부르는 것: color, background, visibility.</li><li>transform·opacity는 둘 다 건너뛰고 합성만 해서 애니메이션에 가장 가벼워요.</li></ul><div class="say"><b>AI에게:</b> “이 애니메이션이 reflow를 일으키지 않게 left/top 대신 transform으로 바꿔 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="web-worker" data-k="웹 워커 web worker 백그라운드 스레드 메인 스레드 안 막기 무거운 계산 postMessage 화면 멈춤 방지 worker thread">
+      <div class="stage">
+        <div class="col g6" style="width:280px">
+          <span class="wb-cap" style="text-align:left">메인 스레드 · 화면과 클릭 담당</span>
+          <div class="row g2" style="height:16px;align-items:stretch">
+            <span style="width:14px;background:var(--m-fill-3);border-radius:2px"></span><span style="width:20px;background:var(--m-fill-3);border-radius:2px"></span><span style="width:8px;background:var(--m-fill-3);border-radius:2px"></span><span style="width:16px;background:var(--m-fill-3);border-radius:2px"></span><span style="width:10px;background:var(--m-fill-3);border-radius:2px"></span><span style="width:18px;background:var(--m-fill-3);border-radius:2px"></span><span class="tx s mute" style="align-self:center;margin-left:4px">클릭·스크롤 계속 반응</span>
+          </div>
+          <div class="row g10" style="padding-left:24px"><span class="ar d dash" style="--len:14px"><b>postMessage</b></span><span class="ar u dash" style="--len:14px;margin-left:120px"><b>결과</b></span></div>
+          <span class="wb-cap" style="text-align:left;color:var(--sub)">Web Worker · 뒤에서 따로</span>
+          <div class="row" style="height:16px;align-items:stretch">
+            <span class="sub" style="width:240px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--sub) 0 4px,color-mix(in srgb,var(--sub) 70%,transparent) 4px 8px);color:#fff;font:700 8px/16px var(--font);text-align:center">이미지 압축 · 900ms</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Web Worker<small>웹 워커 · 백그라운드 스레드</small></h3>
+        <p>무거운 계산을 별도 스레드로 빼서 화면이 안 멈춰요.</p>
+        <div class="detail"><ul><li>압축, 파싱, 암호화, 큰 정렬처럼 50ms 넘는 계산에.</li><li>워커는 DOM을 만질 수 없어요. postMessage로 데이터만 주고받아요.</li><li>쉽게 쓰려면 Comlink 같은 라이브러리.</li></ul><div class="say"><b>AI에게:</b> “이 CSV 파싱을 Web Worker로 옮겨서 메인 스레드를 막지 않게 해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
 <section class="sec" id="vitals">
   <header class="sec-h"><h2 data-short="성능 지표">성능 지표</h2><p>“느려요”를 숫자로. 페이지를 여는 순간부터의 타임라인 위에 표시했어요.</p></header>
   <div class="figs m">
@@ -389,6 +490,26 @@
       <figcaption>
         <h3>Lighthouse<small>라이트하우스 · PageSpeed Insights</small></h3>
         <p>페이지를 검사해 100점 만점으로 매기는 도구.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="field-vs-lab" data-k="필드 데이터 랩 데이터 field data lab data CrUX 실사용자 데이터 RUM 서치 콘솔 Core Web Vitals 보고서 라이트하우스는 좋은데 실제는 나쁨 75번째 백분위">
+      <div class="stage split">
+        <div class="half"><span class="vlabel">Lab</span>
+          <div class="col g4" style="align-items:center">
+            <div class="scr" style="width:66px;height:44px"><div class="body" style="display:grid;place-items:center"><b style="font:800 14px var(--font);color:var(--green)">98</b></div></div>
+            <span class="wb-cap">Lighthouse<br>내 컴퓨터 · 한 번</span>
+          </div></div>
+        <div class="half"><span class="vlabel sub">Field</span>
+          <div class="col g4" style="align-items:center">
+            <svg width="92" height="44" viewBox="0 0 92 44" aria-hidden="true"><g fill="var(--m-fill-3)"><rect x="2" y="26" width="9" height="16" rx="1.5"/><rect x="13" y="10" width="9" height="32" rx="1.5"/><rect x="24" y="4" width="9" height="38" rx="1.5"/><rect x="35" y="14" width="9" height="28" rx="1.5"/><rect x="46" y="24" width="9" height="18" rx="1.5"/></g><g class="sub" fill="var(--sub)"><rect x="57" y="28" width="9" height="14" rx="1.5"/><rect x="68" y="32" width="9" height="10" rx="1.5"/><rect x="79" y="36" width="9" height="6" rx="1.5"/></g></svg>
+            <span class="wb-cap">실제 사용자 28일<br><b style="color:var(--sub)">p75 LCP 3.4s</b></span>
+          </div></div>
+      </div>
+      <figcaption>
+        <h3>Field data · Lab data<small>필드 데이터 · 랩 데이터 · CrUX</small></h3>
+        <p>실험실 점수와 실제 사용자 기록. 검색 순위는 필드 기준.</p>
+        <div class="detail"><ul><li><b>Lab</b> Lighthouse처럼 한 기기·한 번 재는 값. 원인 찾기에 좋아요.</li><li><b>Field</b> 실제 Chrome 사용자 기록(CrUX). 느린 폰·느린 망이 섞여요. 75번째 백분위로 판정.</li><li>Search Console의 Core Web Vitals 보고서와 PageSpeed Insights 위쪽 칸이 필드 데이터예요.</li></ul><div class="say"><b>AI에게:</b> “Lighthouse는 98점인데 필드 데이터 LCP가 3.4초야. 느린 모바일 기준으로 원인을 찾아 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -576,6 +697,197 @@
       <figcaption>
         <h3>Cache busting<small>캐시 무효화 · 파일 이름 해시</small></h3>
         <p>내용이 바뀌면 파일 이름도 바꿔 옛 캐시를 피해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="async-defer" data-k="async defer 스크립트 속성 script 태그 비동기 로딩 지연 실행 렌더 블로킹 해결 HTML 파싱 멈춤 type=module">
+      <div class="stage">
+        <div class="col g6" style="width:206px">
+          <div class="row g4"><span class="pkt" style="width:46px;justify-content:center">script</span><span class="rd-trk"><i class="h" style="left:2%;width:30%"></i><i class="dl" style="left:32%;width:26%"></i><i class="x" style="left:58%;width:14%"></i><i class="h" style="left:72%;width:26%"></i></span></div>
+          <div class="row g4"><span class="pkt sub" style="width:46px;justify-content:center">async</span><span class="rd-trk"><i class="h" style="left:2%;width:54%"></i><i class="dl" style="left:10%;width:46%"></i><i class="x sub" style="left:56%;width:14%"></i><i class="h" style="left:70%;width:28%"></i></span></div>
+          <div class="row g4"><span class="pkt sub" style="width:46px;justify-content:center">defer</span><span class="rd-trk"><i class="h" style="left:2%;width:80%"></i><i class="dl" style="left:10%;width:46%"></i><i class="x sub" style="left:82%;width:14%"></i></span></div>
+          <span class="wb-cap" style="margin-top:2px"><i class="rd-sw" style="background:var(--m-fill-3);margin-left:0"></i>HTML 읽기<i class="rd-sw" style="background:color-mix(in srgb,var(--dim) 40%,transparent)"></i>JS 받기<i class="rd-sw" style="background:var(--sub)"></i>JS 실행</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>async · defer<small>스크립트 비동기 · 지연 실행</small></h3>
+        <p>JS를 받는 동안 HTML 읽기를 멈추지 않게 하는 속성.</p>
+        <div class="detail"><ul><li><b>defer</b> 받기는 나란히, 실행은 HTML을 다 읽은 뒤 순서대로. 대부분의 앱 코드에.</li><li><b>async</b> 다 받자마자 실행, 순서 보장 없음. 분석 태그처럼 독립된 스크립트에.</li><li><code>type="module"</code> 스크립트는 기본이 defer처럼 동작해요.</li></ul><div class="say"><b>AI에게:</b> “&lt;head&gt;의 스크립트에 defer를 붙이고, 광고·분석 스크립트는 async로 바꿔 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="preconnect" data-k="프리커넥트 preconnect dns-prefetch 미리 연결 외부 도메인 폰트 CDN API 서버 연결 시간 줄이기 resource hints 리소스 힌트">
+      <div class="stage">
+        <div class="col g8" style="align-items:center">
+          <div class="row g0" style="align-items:center"><span class="nd sm">브라우저</span><span class="ar lr sub" style="--len:52px"><i></i><b>미리 연결</b></span><span class="nd sm col">fonts.gstatic.com<small>외부 서버</small></span></div>
+          <span class="pkt">&lt;link rel="<span class="hl-t">preconnect</span>" href="…"&gt;</span>
+          <span class="wb-cap">DNS · TCP · TLS를 필요하기 전에 끝내 둬요<br>dns-prefetch는 DNS만</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Preconnect · dns-prefetch<small>프리커넥트 · 미리 연결</small></h3>
+        <p>곧 쓸 외부 서버와 미리 연결해 두는 힌트.</p>
+        <div class="detail"><ul><li>폰트·이미지 CDN·API처럼 첫 화면에 꼭 쓰는 다른 도메인에.</li><li>남발하면 오히려 손해예요. 2~4곳까지.</li><li>preload(이 파일을 받아라)와 다르게 preconnect는 연결만 해요.</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="font-display" data-k="font-display swap FOUT FOIT 웹폰트 로딩 글자 안 보임 글꼴 깜빡임 폰트 바뀜 보이지 않는 텍스트 fallback font">
+      <div class="stage split">
+        <div class="half"><span class="vlabel">block</span>
+          <div class="col g6" style="align-items:center">
+            <span class="rd-font inv">안녕하세요</span>
+            <span class="wb-cap">글자가 안 보여요<br><b>FOIT</b></span>
+          </div></div>
+        <div class="half"><span class="vlabel sub">swap</span>
+          <div class="col g6" style="align-items:center">
+            <span class="rd-font hl" style="padding:1px 4px;border-radius:4px">안녕하세요</span>
+            <span class="wb-cap">기본 글꼴로 먼저<br><b>FOUT</b> 후 교체</span>
+          </div></div>
+      </div>
+      <figcaption>
+        <h3>font-display<small>FOUT · FOIT · swap</small></h3>
+        <p>웹폰트를 받는 동안 글자를 숨길지, 기본 글꼴로 보일지.</p>
+        <div class="detail"><ul><li><b>FOIT</b>(보이지 않는 글자) 폰트가 올 때까지 빈칸. <b>FOUT</b>(스타일 없는 글자) 기본 글꼴 → 웹폰트로 바뀜.</li><li>본문엔 보통 <code>font-display: swap</code>. 바뀔 때 밀림(CLS)이 싫으면 <code>optional</code>.</li><li>한글 폰트는 크니까 서브셋·woff2와 함께.</li></ul><div class="say"><b>AI에게:</b> “@font-face에 font-display: swap을 넣고 폰트 파일을 preload해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="service-worker" data-k="서비스 워커 service worker PWA 오프라인 동작 캐시 가로채기 앱처럼 설치 푸시 알림 배포했는데 옛 화면 workbox">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <div class="row g0" style="align-items:center"><span class="nd sm">페이지</span><span class="ar" style="--len:14px"></span><span class="nd hl-s col">Service worker<small>요청을 가로챔</small></span><span class="ar dash" style="--len:14px"></span><span class="nd sm f col"><i class="ico wifi-off xs"></i>네트워크</span></div>
+          <span class="ar d" style="--len:12px"></span>
+          <span class="nd sm db">캐시</span>
+          <span class="wb-cap">인터넷이 끊겨도 저장해 둔 걸로 열려요</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Service worker<small>서비스 워커 · PWA 오프라인</small></h3>
+        <p>페이지와 네트워크 사이에서 요청을 가로채는 스크립트.</p>
+        <div class="detail"><ul><li>오프라인 화면, 캐시 우선 로딩, 푸시 알림, 설치형 앱(PWA)의 바탕.</li><li>HTTPS(또는 localhost)에서만 동작해요.</li><li>잘못 캐시하면 배포 뒤에도 옛 화면이 남아요. 업데이트 전략부터 정해요.</li></ul><div class="say"><b>AI에게:</b> “Workbox로 service worker를 넣어 정적 파일은 cache-first, API는 network-first로 해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="bundle-analyzer" data-k="번들 분석기 bundle analyzer 번들 크기 시각화 트리맵 treemap 어떤 라이브러리가 큰지 rollup-plugin-visualizer webpack-bundle-analyzer 용량 범인">
+      <div class="stage">
+        <div class="col g6" style="align-items:center">
+          <div class="hl" style="width:196px;height:104px;display:grid;grid-template-columns:5fr 3fr 2fr;grid-template-rows:3fr 2fr;gap:2px;padding:2px;border-radius:5px;background:var(--surface)">
+            <span class="rd-tm k" style="grid-row:span 2">moment.js<b>290KB</b></span>
+            <span class="rd-tm" style="grid-column:span 2">react-dom<b>130KB</b></span>
+            <span class="rd-tm">lodash<b>70KB</b></span>
+            <span class="rd-tm">app<b>40KB</b></span>
+          </div>
+          <span class="wb-cap">넓은 칸 = 큰 파일. 큰 것부터 의심</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Bundle analyzer<small>번들 분석기 · 트리맵</small></h3>
+        <p>번들 속 라이브러리 크기를 넓이로 보여 줘요.</p>
+        <div class="detail"><ul><li>Vite는 rollup-plugin-visualizer, Next.js는 @next/bundle-analyzer.</li><li>큰 범인은 가벼운 대체(moment → dayjs)나 코드 분할로 줄여요.</li></ul><div class="say"><b>AI에게:</b> “bundle analyzer를 돌려서 가장 큰 의존성 3개와 줄이는 방법을 알려 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="rerender">
+  <header class="sec-h"><h2 data-short="다시 그리기">컴포넌트가 다시 그릴 때</h2><p>React 같은 프레임워크 안에서 화면이 갱신되는 방식과, 느려지거나 깨지는 지점.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="virtual-dom" data-k="가상 DOM virtual DOM VDOM 재조정 reconciliation diff 비교 바뀐 부분만 업데이트 React Vue 렌더링 원리">
+      <div class="stage">
+        <div class="col g6" style="align-items:center">
+          <svg width="220" height="96" viewBox="0 0 220 96" aria-hidden="true">
+            <g stroke="var(--m-fill-3)" stroke-width="1.4" fill="none"><path d="M40 16L20 46M40 16L60 46M20 46L10 76M20 46L30 76M60 46L60 76"/><path d="M180 16L160 46M180 16L200 46M160 46L150 76M160 46L170 76M200 46L200 76"/></g>
+            <g fill="var(--m-fill-3)"><circle cx="40" cy="16" r="6"/><circle cx="20" cy="46" r="6"/><circle cx="60" cy="46" r="6"/><circle cx="10" cy="76" r="6"/><circle cx="30" cy="76" r="6"/><circle cx="60" cy="76" r="6"/><circle cx="180" cy="16" r="6"/><circle cx="160" cy="46" r="6"/><circle cx="200" cy="46" r="6"/><circle cx="150" cy="76" r="6"/><circle cx="170" cy="76" r="6"/></g>
+            <g class="sub"><circle cx="200" cy="76" r="7" fill="var(--sub)"/><circle cx="200" cy="76" r="11" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+            <g stroke="var(--m-ink)" stroke-width="1.4" fill="none"><path d="M88 44h40M122 39l6 5-6 5"/></g>
+            <text x="108" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--m-ink)" font-family="inherit">diff</text>
+            <text x="40" y="94" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" font-family="inherit">이전</text>
+            <text x="180" y="94" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" font-family="inherit">새로 그린 것</text>
+          </svg>
+          <span class="wb-cap">달라진 <b style="color:var(--sub)">한 곳</b>만 실제 DOM에 반영</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Virtual DOM · Reconciliation<small>가상 DOM · 재조정 · diff</small></h3>
+        <p>새 화면을 메모리에서 그려 보고 달라진 곳만 고쳐요.</p>
+        <div class="detail"><ul><li>React·Vue가 쓰는 방식. 비교하는 과정을 React는 <b>reconciliation</b>이라 불러요.</li><li>목록에 <code>key</code>를 주면 어떤 항목이 같은지 알아봐서 비교가 정확해져요.</li><li>Svelte·Solid는 가상 DOM 없이 바뀐 곳을 바로 고쳐요.</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="re-render" data-k="리렌더 리렌더링 re-render rerender 불필요한 리렌더 React.memo useMemo useCallback state 바뀌면 다시 그림 자식 컴포넌트 렌더링 느림">
+      <div class="stage">
+        <div class="col g4" style="align-items:center">
+          <div class="row g6" style="align-items:center"><span class="nd sm hl">App</span><span class="pkt">count 1 → 2</span></div>
+          <div class="row g8" style="align-items:flex-start">
+            <div class="col g2" style="align-items:center"><span class="ar d" style="--len:12px"></span><span class="nd sm hl col">Header<small>다시 그림</small></span></div>
+            <div class="col g2" style="align-items:center"><span class="ar d" style="--len:12px"></span><span class="nd sm hl col">List<small>다시 그림</small></span></div>
+            <div class="col g2" style="align-items:center"><span class="ar d dash" style="--len:12px"></span><span class="nd sm f col">Footer<small class="mono">memo · 건너뜀</small></span></div>
+          </div>
+          <span class="wb-cap" style="margin-top:4px">부모가 다시 그리면 자식도 따라 그려요</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Re-render<small>리렌더 · 다시 그리기</small></h3>
+        <p>state·props가 바뀌면 그 컴포넌트와 자식을 다시 그려요.</p>
+        <div class="detail"><ul><li>안 바뀐 자식까지 다시 그리는 게 <b>불필요한 리렌더</b>. 화면이 버벅이면 의심해요.</li><li>고치는 법: state를 쓰는 곳 가까이 내리기, <code>React.memo</code>, <code>useMemo</code>·<code>useCallback</code>.</li><li>React DevTools의 Highlight updates로 깜빡이는 컴포넌트를 볼 수 있어요.</li></ul><div class="say"><b>AI에게:</b> “입력할 때마다 목록 전체가 re-render돼. 원인을 찾고 불필요한 리렌더를 없애 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="list-virtualization" data-k="리스트 가상화 virtualization virtual list windowing 가상 스크롤 긴 목록 느림 만 개 행 react-window TanStack Virtual 보이는 것만 렌더">
+      <div class="stage">
+        <div class="row g10" style="align-items:center">
+          <div class="col g2" style="width:96px">
+            <span class="rd-row ghost"></span><span class="rd-row ghost"></span>
+            <div class="col g2 hl" style="padding:3px;border-radius:4px;margin:0 -3px">
+              <span class="rd-row"><span class="ln" style="--w:60%"></span></span><span class="rd-row"><span class="ln" style="--w:75%"></span></span><span class="rd-row"><span class="ln" style="--w:50%"></span></span><span class="rd-row"><span class="ln" style="--w:70%"></span></span><span class="rd-row"><span class="ln" style="--w:55%"></span></span>
+            </div>
+            <span class="rd-row ghost"></span><span class="rd-row ghost"></span><span class="rd-row ghost"></span>
+          </div>
+          <div class="col g6"><span class="wb-cap" style="text-align:left">점선 · 자리만 계산</span><span class="wb-cap" style="text-align:left;color:var(--sub)">화면 안 · 실제로 그림</span><span class="pkt" style="margin-top:2px">10,000줄 중 5줄만 DOM</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>List virtualization<small>리스트 가상화 · Windowing</small></h3>
+        <p>긴 목록에서 화면에 보이는 줄만 실제로 그려요.</p>
+        <div class="detail"><ul><li>수천 줄짜리 표·피드·채팅 기록이 버벅일 때.</li><li>라이브러리: TanStack Virtual, react-window, react-virtuoso.</li><li>줄 높이가 제각각이면 높이 측정 옵션을 켜요.</li></ul><div class="say"><b>AI에게:</b> “이 5,000줄 목록을 TanStack Virtual로 가상화해서 보이는 줄만 렌더링해 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="request-waterfall" data-k="요청 워터폴 request waterfall 데이터 페칭 워터폴 순차 요청 fetch 줄줄이 로딩 느림 Promise.all 병렬 요청 useEffect 안에서 fetch">
+      <div class="stage">
+        <div class="col g4" style="width:220px">
+          <div class="row g4"><span class="rd-lbl sub">/me</span><span class="rd-lane"><i class="sub" style="left:0;width:32%"></i></span></div>
+          <div class="row g4"><span class="rd-lbl sub">/posts</span><span class="rd-lane"><i class="sub" style="left:33%;width:32%"></i></span></div>
+          <div class="row g4"><span class="rd-lbl sub">/comments</span><span class="rd-lane"><i class="sub" style="left:66%;width:32%"></i></span></div>
+          <span class="wb-cap" style="text-align:left;margin:2px 0 4px">앞이 끝나야 다음 시작 · 0.9s</span>
+          <div class="row g4"><span class="rd-lbl">Promise.all</span><span class="rd-lane" style="height:16px;background:none"><i style="left:0;width:32%;top:0;bottom:11px;background:var(--dim)"></i><i style="left:0;width:30%;top:5.5px;bottom:5.5px;background:var(--dim)"></i><i style="left:0;width:28%;top:11px;bottom:0;background:var(--dim)"></i></span></div>
+          <span class="wb-cap" style="text-align:left">한꺼번에 · 0.3s</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Request waterfall<small>요청 워터폴 · 순차 데이터 요청</small></h3>
+        <p>앞 요청이 끝나야 다음을 시작해 줄줄이 느려져요.</p>
+        <div class="detail"><ul><li>부모 컴포넌트가 받고 나서야 자식이 자기 데이터를 요청할 때 잘 생겨요.</li><li>서로 기다릴 필요 없는 요청은 <code>Promise.all</code>로 한꺼번에.</li><li>더 근본적으로는 데이터 요청을 라우트·서버로 올려 한 번에 받아요.</li></ul><div class="say"><b>AI에게:</b> “이 페이지의 request waterfall을 없애고 독립적인 요청은 병렬로 보내 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="error-boundary" data-k="에러 바운더리 error boundary 컴포넌트 오류 격리 흰 화면 대신 일부만 오류 error.tsx fallback UI 앱 전체 죽음 방지">
+      <div class="stage">
+        <div class="wb-pg" style="width:200px;gap:5px;padding:8px">
+          <span class="ln t" style="--w:40%"></span>
+          <div class="row g6" style="align-items:stretch">
+            <div class="col g3" style="flex:1;padding:5px;border-radius:4px;background:var(--m-fill)"><span class="ln" style="--w:80%"></span><span class="ln" style="--w:60%"></span><span class="ln" style="--w:70%"></span></div>
+            <div class="col g3 hl-s" style="flex:1;padding:5px;border-radius:4px;align-items:center"><span class="tx s" style="font-size:7.5px;text-align:center"><i class="ico alert xs"></i> 불러오지 못했어요</span><span class="btn sm o" style="height:13px;font-size:7px;padding:0 5px">다시 시도</span></div>
+          </div>
+          <div class="col g3" style="padding:5px;border-radius:4px;background:var(--m-fill)"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span></div>
+          <span class="wb-cap" style="align-self:center">한 칸이 깨져도 나머지는 그대로</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Error boundary<small>에러 바운더리 · 오류 격리</small></h3>
+        <p>한 부분의 오류가 앱 전체를 흰 화면으로 만들지 않게.</p>
+        <div class="detail"><ul><li>React는 렌더 중 오류를 잡아 대신 보여 줄 화면(fallback)을 그려요. Next.js는 <code>error.tsx</code>.</li><li>클릭 처리·비동기 코드의 오류는 못 잡아요. try/catch를 따로.</li><li>위젯·카드·페이지 단위로 감싸면 피해가 그 칸에서 멈춰요.</li></ul><div class="say"><b>AI에게:</b> “대시보드의 각 위젯을 error boundary로 감싸고 ‘다시 시도’ 버튼이 있는 fallback을 보여 줘.”</div></div>
       </figcaption>
     </figure>
 

@@ -12,14 +12,14 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에이전트 그림 사전 — 도구 호출, MCP, 서브에이전트 · Cheatsheets</title>
-<meta name="description" content="에이전트 루프와 도구 호출, MCP 서버, 서브에이전트와 병렬 작업, 규칙 파일·메모리·훅, 권한 모드와 샌드박스까지. AI 에이전트 용어 30여 개를 구조도로 보고 정확한 이름을 찾는 시각 사전.">
+<meta name="description" content="에이전트 루프와 병렬 도구 호출, 하네스, MCP 서버, 서브에이전트, 규칙 파일·훅·스킬, 허용·차단 규칙과 샌드박스, 세션 이어가기와 중단까지. AI 에이전트 용어 40여 개를 구조도로 보고 이름을 찾는 시각 사전.">
 <link rel="canonical" href="https://cheatsheets.euiyun.com/ai/agents">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheatsheets">
 <meta property="og:title" content="에이전트 그림 사전 — 도구 호출, MCP, 서브에이전트">
-<meta property="og:description" content="에이전트 루프와 도구 호출, MCP 서버, 서브에이전트와 병렬 작업, 규칙 파일·메모리·훅, 권한 모드와 샌드박스까지. AI 에이전트 용어 30여 개를 구조도로 보고 정확한 이름을 찾는 시각 사전.">
+<meta property="og:description" content="에이전트 루프와 병렬 도구 호출, 하네스, MCP 서버, 서브에이전트, 규칙 파일·훅·스킬, 허용·차단 규칙과 샌드박스, 세션 이어가기와 중단까지. AI 에이전트 용어 40여 개를 구조도로 보고 이름을 찾는 시각 사전.">
 <meta property="og:url" content="https://cheatsheets.euiyun.com/ai/agents">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://cheatsheets.euiyun.com/og.jpg">
@@ -230,6 +230,75 @@
       </figcaption>
     </figure>
 
+    <figure class="fig" id="parallel-tool-calls" data-k="병렬 도구 호출 parallel tool calls 동시에 여러 도구 한 번에 파일 여러 개 읽기 동시 호출 빠르게">
+      <div class="stage">
+        <div class="row g6">
+          <span class="nd k">모델</span>
+          <svg viewBox="0 0 44 90" width="44" height="90"><g class="sub" fill="none" stroke="var(--sub)" stroke-width="1.8"><path d="M2 45 C24 45 20 12 40 12"/><path d="M2 45 H40"/><path d="M2 45 C24 45 20 78 40 78"/></g><g fill="var(--sub)"><polygon points="36,8 43,12 36,16"/><polygon points="36,41 43,45 36,49"/><polygon points="36,74 43,78 36,82"/></g></svg>
+          <div class="col g10"><span class="pkt sub">Read auth.ts</span><span class="pkt sub">Read login.ts</span><span class="pkt sub">Grep "token"</span></div>
+        </div>
+        <span class="abs ai-cap" style="left:50%;bottom:16px;transform:translateX(-50%)">한 턴에 셋 · 결과도 한꺼번에</span>
+      </div>
+      <figcaption>
+        <h3>Parallel tool calls<small>병렬 도구 호출 · 한 번에 여러 개</small></h3>
+        <p>서로 상관없는 호출은 한 턴에 동시에 보내 빨라요.</p>
+        <div class="detail"><ul><li>앞 결과가 필요한 호출(찾은 뒤 고치기)은 차례로</li><li>파일 여러 개 읽기, 여러 곳 검색처럼 독립적인 일에 써요</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="built-in-tools" data-k="기본 도구 built-in tools 코딩 에이전트 도구 Read Edit Write Bash Grep Glob WebFetch 파일 읽기 편집 셸 실행 검색 웹 가져오기">
+      <div class="stage">
+        <div class="grp sub" style="padding:20px 10px 10px"><span class="gl">코딩 에이전트의 기본 도구</span>
+          <div style="display:grid;grid-template-columns:repeat(3,auto);gap:5px">
+            <span class="nd sm"><i class="ico file xs"></i>Read</span>
+            <span class="nd sm"><i class="ico edit xs"></i>Edit</span>
+            <span class="nd sm"><i class="ico command xs"></i>Bash</span>
+            <span class="nd sm"><i class="ico search xs"></i>Grep</span>
+            <span class="nd sm"><i class="ico folder xs"></i>Glob</span>
+            <span class="nd sm"><i class="ico globe xs"></i>WebFetch</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Built-in tools<small>기본 도구 · 읽기 · 편집 · 셸 · 검색 · 웹</small></h3>
+        <p>파일 읽기·고치기, 명령 실행, 검색, 웹 읽기가 기본 장비.</p>
+        <div class="detail"><ul><li><b>Read · Edit · Write</b> 파일 읽기, 부분 수정, 새로 쓰기</li><li><b>Bash</b> 셸 명령 실행(테스트, 빌드, git)</li><li><b>Grep · Glob</b> 내용으로 찾기, 파일 이름 패턴으로 찾기</li><li><b>WebFetch · WebSearch</b> 웹 페이지 읽기, 검색</li></ul><p>이름은 제품마다 조금씩 달라도 갖춘 도구는 비슷해요.</p></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="agent-harness" data-k="하네스 agent harness 스캐폴드 scaffold 에이전트 프레임워크 모델을 감싼 프로그램 같은 모델 다른 성능 런타임 agent SDK">
+      <div class="stage">
+        <div class="grp sub" style="padding:20px 10px 10px"><span class="gl">harness</span>
+          <div class="col g6" style="align-items:center">
+            <div class="row g4"><span class="nd sm f">루프</span><span class="nd sm f">도구</span><span class="nd sm f">권한</span></div>
+            <span class="nd k lg">모델</span>
+            <div class="row g4"><span class="nd sm f">컨텍스트 관리</span><span class="nd sm f">프롬프트</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Agent harness<small>하네스 · 모델을 감싼 실행 틀</small></h3>
+        <p>같은 모델도 감싼 틀(루프·도구·권한)에 따라 결과가 달라요.</p>
+        <div class="detail"><ul><li>터미널·IDE 코딩 에이전트는 각자 다른 하네스에 모델을 넣은 것</li><li>직접 만들 때 쓰는 라이브러리는 Agent SDK · 에이전트 프레임워크라고 불러요</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="agentic-search" data-k="에이전트식 검색 agentic search grep으로 찾기 파일 검색하며 읽기 코드베이스 탐색 색인 없이 codebase index 인덱싱 비교">
+      <div class="stage split">
+        <div class="half"><span class="vlabel sub">찾으며 읽기</span>
+          <div class="col g3" style="align-items:center"><span class="pkt sub">grep "login"</span><span class="ar d" style="--len:10px"></span><span class="pkt sub">read auth.ts</span><span class="ar d" style="--len:10px"></span><span class="pkt sub">grep "session"</span></div>
+        </div>
+        <div class="half"><span class="vlabel">미리 색인</span>
+          <div class="col g3" style="align-items:center"><span class="nd db" style="min-width:54px">색인</span><span class="ai-cap">임베딩으로</span><span class="ai-cap">비슷한 코드 검색</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Agentic search<small>에이전트식 검색 · 찾아 가며 읽기</small></h3>
+        <p>grep·파일 읽기를 되풀이하며 필요한 코드를 직접 찾아가요.</p>
+        <div class="detail"><ul><li>색인이 필요 없고 늘 지금 파일을 봐요</li><li>미리 만든 색인(코드베이스 인덱싱)은 뜻으로 찾기에 강해요. 둘을 섞어 쓰는 도구도 많아요</li></ul><p><a href="/ai/llm#semantic-search">시맨틱 검색 보기 →</a></p></div>
+      </figcaption>
+    </figure>
+
   </div>
 </section>
 
@@ -312,6 +381,21 @@
       <figcaption>
         <h3>MCP server config<small>MCP 서버 설정</small></h3>
         <p>어떤 서버를 어떻게 띄울지 적어 두면 앱이 연결해요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="tool-overload" data-k="도구 과다 tool overload 도구가 너무 많음 MCP 서버 너무 많이 연결 컨텍스트 차지 도구 설명 토큰 잘못된 도구 선택 tool bloat">
+      <div class="stage">
+        <div class="col g6" style="align-items:center">
+          <span class="tx s b">MCP 서버 12개 · 도구 180개</span>
+          <div class="ai-ctx" style="width:206px;height:28px;border-width:1.5px"><span class="hl-s" style="--f:4;color:var(--sub)">도구 설명</span><span class="a" style="--f:1">규칙</span><span class="b" style="--f:2">대화</span><span class="e" style="--f:1.2"></span></div>
+          <span class="ai-cap">시작부터 절반 가까이 · 비슷한 도구끼리 헷갈림</span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Tool overload<small>도구 과다 · 컨텍스트 낭비</small></h3>
+        <p>서버를 많이 붙이면 도구 설명이 컨텍스트를 먹고 헷갈려요.</p>
+        <div class="detail"><ul><li>이 프로젝트에 필요한 서버만 켜기</li><li>도구 설명을 필요할 때만 불러오는 기능(도구 검색)을 지원하는 앱도 있어요</li></ul></div>
       </figcaption>
     </figure>
 
@@ -594,6 +678,114 @@
       <figcaption>
         <h3>Least privilege<small>최소 권한</small></h3>
         <p>일에 꼭 필요한 권한만 준 키·토큰을 쥐여 줘요.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="allow-deny-rules" data-k="허용 목록 차단 목록 allowlist denylist allow deny 권한 규칙 permission rules 항상 허용 명령 금지 명령 settings.json">
+      <div class="stage">
+        <div class="cw" style="width:214px"><div class="tb">settings.json</div><div class="bd">
+          <span class="cl"><i>1</i><span class="tk-v hl-t">"allow"</span>: [<span class="tk-s">"Bash(npm test)"</span>,</span>
+          <span class="cl"><i>2</i>          <span class="tk-s">"Bash(git diff)"</span>],</span>
+          <span class="cl"><i>3</i><span class="tk-v hl-t">"deny"</span>: [<span class="tk-s">"Read(.env)"</span>,</span>
+          <span class="cl"><i>4</i>         <span class="tk-s">"Bash(rm -rf *)"</span>]</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Allow · Deny rules<small>허용 목록 · 차단 목록 · 권한 규칙</small></h3>
+        <p>안전한 명령은 미리 허용하고, 위험한 건 아예 막아요.</p>
+        <div class="detail"><ul><li>허용: 매번 묻지 않아도 되는 테스트·조회 명령</li><li>차단: 비밀 파일 읽기, 강제 푸시, 지우기</li><li>파일 이름과 문법은 도구마다 달라요</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="workspace-trust" data-k="폴더 신뢰 workspace trust 이 폴더를 신뢰할까요 trust this folder 남의 저장소 열기 악성 설정 클론한 저장소 보안 확인">
+      <div class="stage">
+        <div class="ai-dlg hl" style="width:196px">
+          <span class="row g4 tx b"><i class="ico shield sm"></i>이 폴더를 신뢰할까요?</span>
+          <span class="ai-file" style="align-self:flex-start"><i class="ico folder"></i>~/Downloads/cool-repo</span>
+          <span class="tx s mute wrap">이 저장소의 설정 파일이 명령을 실행할 수 있어요.</span>
+          <span class="row g4" style="justify-content:flex-end"><span class="btn sm o">나가기</span><span class="btn sm">신뢰</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Workspace trust<small>폴더 신뢰 확인</small></h3>
+        <p>처음 여는 저장소는 그 안의 설정을 믿을지 먼저 물어요.</p>
+        <div class="detail"><ul><li>저장소에 든 MCP 설정·훅·규칙 파일은 명령을 실행하거나 지시를 넣을 수 있어요</li><li>출처를 모르는 저장소는 신뢰 전에 설정 파일부터 열어 보기</li></ul></div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sec" id="session">
+  <header class="sec-h"><h2 data-short="세션 다루기">세션 다루기</h2><p>에이전트가 일하는 중에 멈추고, 방향을 바꾸고, 나중에 이어 가고, 한 일을 되짚는 방법.</p></header>
+  <div class="figs m">
+
+    <figure class="fig" id="ask-agent-mode" data-k="질문 모드 에이전트 모드 ask mode agent mode chat mode 채팅 모드 전환 편집 모드 읽기만 직접 수정 모드 선택 드롭다운">
+      <div class="stage">
+        <div class="col g4" style="width:200px">
+          <div class="menu m hl" style="padding:3px;font-size:9px;align-self:flex-start;width:170px">
+            <div class="li"><b>Ask</b><span class="mute" style="margin-left:auto">읽고 답만</span></div>
+            <div class="li sel"><b>Agent</b><span class="mute" style="margin-left:auto">고치고 실행</span></div>
+          </div>
+          <div class="inp" style="width:100%;height:24px;gap:4px"><span class="chip on" style="height:15px;font-size:8px">Agent <i class="ico chev-down xs"></i></span><span class="tx s mute">무엇을 할까요?</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Ask mode · Agent mode<small>질문 모드 · 에이전트 모드</small></h3>
+        <p>답만 받을지, 직접 고치고 실행하게 할지 고르는 스위치.</p>
+        <div class="detail"><ul><li><b>Ask</b> 코드를 읽고 설명·제안만, 파일은 안 바꿈</li><li><b>Agent</b> 파일을 고치고 명령을 실행하며 끝까지 진행</li><li>계획만 세우는 Plan 모드를 함께 두는 도구도 많아요</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="interrupt-steer" data-k="중단 interrupt 멈추기 Esc 방향 바꾸기 steer 끼어들기 작업 중 지시 추가 잘못 가고 있을 때 stop">
+      <div class="stage">
+        <div class="term" style="width:214px"><div class="tb">~/my-app</div><div class="bd">
+          <span class="l tk-m">● 31개 파일 수정 중…</span>
+          <span class="l"><span class="hl-f">Esc · 중단됨</span></span>
+          <span class="l"><span class="tk-p">❯</span> 잠깐, auth 폴더만 고쳐 줘</span>
+          <span class="l tk-m">● 알겠어요. auth/만 다시 볼게요</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Interrupt · Steer<small>중단하고 방향 바꾸기</small></h3>
+        <p>엉뚱한 쪽으로 가면 끝날 때까지 기다리지 말고 바로 멈춰요.</p>
+        <div class="detail"><ul><li>터미널 에이전트는 보통 Esc, 앱은 정지 버튼</li><li>멈춘 뒤 이미 바뀐 파일은 diff로 확인하거나 되돌리기</li></ul><div class="say"><b>AI에게:</b> “멈춰. 지금까지 바꾼 건 되돌리고, auth 폴더만 고쳐 줘.”</div></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="resume-session" data-k="세션 이어가기 resume continue 지난 대화 다시 열기 이전 세션 불러오기 --resume --continue 대화 기록 이어서">
+      <div class="stage">
+        <div class="term" style="width:214px"><div class="tb">zsh</div><div class="bd">
+          <span class="l"><span class="tk-p">$</span> <span class="tk-c">agent</span> <span class="tk-f">--resume</span></span>
+          <span class="l tk-m">이어서 할 세션을 고르세요</span>
+          <span class="l"><span class="hl-f">❯ 로그인 버그 · 2시간 전</span></span>
+          <span class="l">  결제 테스트 · 어제</span>
+          <span class="l">  문서 정리 · 3일 전</span>
+        </div></div>
+      </div>
+      <figcaption>
+        <h3>Resume session<small>세션 이어가기 · --resume · --continue</small></h3>
+        <p>닫았던 대화를 맥락 그대로 다시 열어 이어서 해요.</p>
+        <div class="detail"><ul><li>보통 <code>--continue</code>는 마지막 세션, <code>--resume</code>은 목록에서 골라 열기</li><li>오래된 세션은 낡은 맥락일 수 있어요. 파일을 다시 읽게 하기</li></ul></div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig" id="transcript" data-k="작업 기록 transcript trajectory 트래젝토리 세션 로그 에이전트가 한 일 기록 도구 호출 기록 무엇을 실행했나 확인">
+      <div class="stage">
+        <div class="ai-doc hl" style="width:190px;gap:3px;padding:7px 9px">
+          <span class="tx s b" style="color:var(--sub)">작업 기록</span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">생각</b> 만료 처리가 빠진 듯</span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">Read</b> src/auth.ts</span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">Edit</b> auth.ts +3 −1</span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">Bash</b> npm test <span class="ai-x">✕</span></span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">Edit</b> auth.ts +1</span>
+          <span class="tx s mono"><b style="color:var(--muted);display:inline-block;width:30px">Bash</b> npm test <span class="ai-ok">✓</span></span>
+        </div>
+      </div>
+      <figcaption>
+        <h3>Transcript<small>작업 기록 · 트래젝토리</small></h3>
+        <p>에이전트의 생각·도구 호출·결과가 순서대로 남은 기록.</p>
+        <div class="detail"><ul><li>“다 됐어요”가 의심되면 테스트를 실제로 돌렸는지 여기서 확인</li><li>평가나 디버깅에선 이 흐름을 트래젝토리(trajectory)라고도 불러요</li></ul></div>
       </figcaption>
     </figure>
 
