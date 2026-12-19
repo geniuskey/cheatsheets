@@ -49,6 +49,21 @@ async function interactions() {
       check(one('#result-0')?.hash === '#bottom-sheet', 'descriptive search');
       for (let i = 0; i < 30 && !one('#result-0 .preview')?.shadowRoot; i++) await new Promise(r => setTimeout(r, 100));
       check(one('#result-0 .preview')?.shadowRoot?.querySelector('.art')?.offsetWidth, 'cross-page preview');
+      const input = one('#paletteInput');
+      for (const [query, target] of [
+        ['AI가 자꾸 같은 실수', '/ai/workflow#doom-loop'],
+        ['AI가 고쳤다는데 그대로', '/ai/workflow#false-success'],
+        ['버튼 색만 바꿔', '/ai/workflow#scope-creep'],
+        ['코드 되돌리기', '/ai/workflow#rollback'],
+        ['배포했는데 안 바뀜', '/web/deploy#cache-purge'],
+        ['상단 고정', '/ui-ux/components#sticky-header'],
+        ['결제가 두 번 됐어요', '/web/architecture#idempotency-key'],
+        ['폰에서 옆으로 밀려요', '/ui-ux/code#bug-100vw']
+      ]) {
+        input.value = query;
+        input.dispatchEvent(new Event('input'));
+        check(one('#result-0')?.getAttribute('href') === target, 'first result for ' + query);
+      }
       one('#palette').close();
       one('#comparisons').click();
       check(one('#result-0')?.hash.startsWith('#vs-'), 'comparisons');

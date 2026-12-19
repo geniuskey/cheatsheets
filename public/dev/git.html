@@ -193,10 +193,11 @@
       </figcaption>
     </figure>
     <figure class="fig" id="git-restore" data-k="git restore 변경 취소 되돌리기 수정 버리기 checkout 파일 원래대로">
-      <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div><div class="row g4" style="justify-content:flex-start;padding-left:22px"><span class="ar u sub" style="--len:22px"></span><span class="tx s hl-t b">변경 버리기 (restore)</span></div></div></div>
+      <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center"><span class="nd col" style="width:68px">작업 폴더<small>Working tree</small></span><span class="ar" style="--len:42px"><b>add</b></span><span class="nd col" style="width:68px">스테이징<small>Staging · Index</small></span><span class="ar" style="--len:42px"><b>commit</b></span><span class="nd col" style="width:68px">저장소<small>Repository</small></span></div><div class="row g4" style="justify-content:flex-start;padding-left:22px"><span class="ar u sub" style="--len:22px"></span><span class="tx s hl-t b">스테이징하지 않은 수정은 사라져요</span></div></div></div>
       <figcaption>
         <h3>git restore<small>변경 버리기 · 파일 되돌리기</small></h3>
-        <p>커밋 안 한 수정을 마지막 커밋 상태로. 되살릴 수 없어요.</p>
+        <p>기본 동작은 작업 폴더의 파일을 스테이징된 내용으로 되돌리는 거예요.</p>
+        <div class="detail"><p><code>git add app.js</code> 후에 한 번 더 수정했다면 <code>git restore app.js</code>는 그 두 번째 수정만 버려요. 먼저 <code>git diff -- app.js</code>로 사라질 부분을 확인하세요.</p></div>
       </figcaption>
     </figure>
     <figure class="fig" id="git-status" data-k="git status 상태 확인 변경된 파일 목록 untracked staged">
@@ -346,10 +347,11 @@
       </figcaption>
     </figure>
     <figure class="fig" id="reflog" data-k="reflog 리플로그 복구 지운 커밋 되살리기 HEAD 기록 실수 복구">
-      <div class="stage w"><div class="term" style="width:260px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> reflog</span><span class="l"><span class="tk-v">0d8e6f1</span> HEAD@{0}: reset: moving to HEAD~2</span><span class="l"><span class="tk-v">a7d9e01</span> <span class="hl-t">HEAD@{1}</span>: commit: 결제 화면</span><span class="l"><span class="tk-v">5e2c4b8</span> HEAD@{2}: commit: 장바구니</span><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> reset <span class="tk-f">--hard</span> <span class="hl">HEAD@{1}</span></span></div></div></div>
+      <div class="stage w"><div class="term" style="width:260px"><div class="tb">zsh — ~/app</div><div class="bd"><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> reflog</span><span class="l"><span class="tk-v">0d8e6f1</span> HEAD@{0}: reset: moving to HEAD~2</span><span class="l"><span class="hl-t">a7d9e01</span> HEAD@{1}: commit: 결제 화면</span><span class="l"><span class="tk-v">5e2c4b8</span> HEAD@{2}: commit: 장바구니</span><span class="l"><span class="tk-p">~/app $</span> <span class="tk-c">git</span> branch rescue <span class="hl">a7d9e01</span></span></div></div></div>
       <figcaption>
         <h3>Reflog<small>참조 기록 · 복구 생명줄</small></h3>
-        <p>HEAD가 지나온 모든 자리. 지운 커밋도 여기서 찾아요.</p>
+        <p>내 컴퓨터에 남은 HEAD 이동 기록에서 잃어버린 커밋을 찾아요.</p>
+        <div class="detail"><p>예시에서는 결제 화면을 만든 커밋에 <code>rescue</code> 브랜치를 만들어요. <code>a7d9e01</code>은 내 기록에서 찾은 커밋 ID로 바꿔 쓰세요. 작업 중인 파일은 그대로 남아요.</p></div>
       </figcaption>
     </figure>
   </div>
@@ -389,17 +391,18 @@
         <p>원격의 새 커밋을 받아만 둬요. 내 작업은 그대로.</p>
       </figcaption>
     </figure>
-    <figure class="fig" id="pull" data-k="git pull 풀 받아서 합치기 최신으로 업데이트 fetch merge">
+    <figure class="fig" id="pull" data-k="git pull 풀 받아서 합치기 최신으로 업데이트 fetch merge rebase fast-forward">
       <div class="stage w"><div class="col g4"><div class="row g0" style="justify-content:center">
 <span class="nd col db" style="width:62px">GitHub<small>origin</small></span>
 <span class="ar sub" style="--len:40px"><b>fetch</b></span>
 <span class="nd col dash" style="width:72px">origin/main<small>받아 둔 사본</small></span>
-<span class="ar sub" style="--len:40px"><b>merge</b></span>
+<span class="ar sub" style="--len:40px"><b>반영</b></span>
 <span class="nd col hl-s" style="width:62px">main<small>내 작업</small></span>
 </div></div></div>
       <figcaption>
         <h3>git pull<small>받아서 합치기</small></h3>
-        <p>fetch + merge. 받아서 내 브랜치에 바로 합쳐요.</p>
+        <p>원격 변경을 받아 현재 브랜치에 반영해요.</p>
+        <div class="detail"><p><code>fetch</code>로 가져온 뒤, 두 브랜치가 갈라졌다면 설정이나 옵션에 따라 <a href="#merge-commit">merge</a>하거나 <a href="#rebase">rebase</a>해요. <code>--ff-only</code>는 갈라진 경우 멈춰요.</p></div>
       </figcaption>
     </figure>
     <figure class="fig" id="push" data-k="git push 푸시 올리기 업로드 원격에 보내기">

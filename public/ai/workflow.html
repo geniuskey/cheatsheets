@@ -311,18 +311,18 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="full-error" data-k="오류 전문 붙이기 에러 메시지 전체 스택 트레이스 stack trace 로그 복사 안 돼요 대신 에러 원문">
+    <figure class="fig" id="full-error" data-k="오류 전문 붙이기 에러 메시지 전체 스택 트레이스 stack trace 로그 복사 안 돼요 대신 에러 원문 개인정보 가리기 API 키 인증 토큰 숨기기">
       <div class="stage split">
         <div class="half"><span class="vlabel no">Don’t</span>
           <span class="ai-bub me">안 돼요 ㅠ</span>
         </div>
-        <div class="half"><span class="vlabel ok">Do</span>
+        <div class="half"><span class="vlabel ok">민감한 값 가리기</span>
           <div class="term flat hl" style="width:104px;font-size:7px"><div class="bd" style="padding:4px 5px"><span class="l tk-e">TypeError: x is</span><span class="l tk-e">  undefined</span><span class="l tk-m"> at auth.ts:42</span><span class="l tk-m"> at login.ts:17</span></div></div>
         </div>
       </div>
       <figcaption>
         <h3>Paste the full error<small>오류 전문 붙이기</small></h3>
-        <p>요약 말고 원문 그대로. 파일·줄 번호가 답이에요.</p>
+        <p>API 키·인증 토큰·개인정보를 가리고 파일명과 줄 번호는 남겨요.</p>
       </figcaption>
     </figure>
 
@@ -339,7 +339,7 @@
       </div>
       <figcaption>
         <h3>Screenshot context<small>스크린샷 보여 주기</small></h3>
-        <p>화면 문제는 말보다 캡처 한 장. 문제 위치에 표시까지.</p>
+        <p>캡처에서 개인정보를 가리고 문제가 보이는 곳에 표시해요.</p>
       </figcaption>
     </figure>
 
@@ -473,7 +473,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="rollback" data-k="되돌리기 rollback undo 체크포인트 복원 이전 상태로 git restore revert 되감기 rewind">
+    <figure class="fig" id="rollback" data-k="되돌리기 rollback undo 체크포인트 복원 이전 상태로 git restore revert 되감기 rewind 코드 되돌리기 이전 버전으로 돌아가기 원래대로 돌려줘 AI가 망친 코드 복구">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <svg viewBox="0 0 210 60" width="210" height="60">
@@ -490,7 +490,8 @@
       </div>
       <figcaption>
         <h3>Rollback · Checkpoint<small>되돌리기 · 체크포인트 복원</small></h3>
-        <p>꼬이면 고치려 애쓰지 말고, 되던 지점으로 돌아가 다시.</p>
+        <p>현재 작업을 보존하고 마지막으로 잘되던 시점을 찾아요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “마지막으로 잘되던 버전과 지금의 차이를 보여 줘. 내 작업을 남기면서 이번 변경만 되돌리는 방법을 알려 줘. 아직 파일은 바꾸지 마.”</div><p><a href="/dev/git#undo">Git에서 되돌리는 방법 비교 →</a></p></div>
       </figcaption>
     </figure>
 
@@ -593,7 +594,7 @@
       <figcaption>
         <h3>Debug logging<small>로그 찍어 보기 · console.log</small></h3>
         <p>추측 대신 값을 찍어서 어디서 틀어지는지 봐요.</p>
-        <div class="detail"><ul><li>입력 · 중간 값 · 결과를 단계마다 찍으면 범위가 좁혀져요</li><li>다 찾으면 로그를 지우라고 꼭 말하기</li></ul><div class="say"><b>AI에게:</b> “추측하지 말고 의심 지점마다 로그를 넣어 값을 확인한 뒤 고쳐 줘. 끝나면 로그는 지워 줘.”</div></div>
+        <div class="detail"><ul><li>입력 · 중간 값 · 결과를 단계마다 찍으면 범위가 좁혀져요</li><li>다 찾으면 로그를 지우라고 꼭 말하기</li></ul><div class="say"><b>AI에게:</b> “의심되는 지점에 필요한 값만 기록해서 원인을 확인해 줘. 비밀 키와 개인정보는 빼고, 끝나면 임시 로그를 지워 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -634,7 +635,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="regression-test" data-k="회귀 테스트 regression test 고친 버그 다시 생김 재발 방지 버그마다 테스트 추가 다시 깨짐">
+    <figure class="fig" id="regression-test" data-k="회귀 테스트 regression test 고친 버그 다시 생김 재발 방지 버그마다 테스트 추가 다시 깨짐 AI가 잘되던 기능까지 망가뜨렸어요 되던 게 안 돼요">
       <div class="stage">
         <div class="col g5" style="align-items:center">
           <div class="term" style="width:212px"><div class="tb">zsh</div><div class="bd"><span class="l"><span class="tk-p">$</span> <span class="tk-c">npm</span> test</span><span class="l"><span class="tk-g">✓</span> 41 passed</span><span class="l"><span class="hl"><span class="tk-e">✕</span> 빈 장바구니 합계 (#118)</span></span></div></div>
@@ -690,7 +691,7 @@
   <header class="sec-h"><h2 data-short="흔한 실패">흔한 실패</h2><p>이 그림이 보이면 멈추세요. 이름을 알면 “지금 이거야”라고 짚어 줄 수 있어요.</p></header>
   <div class="figs m">
 
-    <figure class="fig" id="doom-loop" data-k="같은 버그 맴돌기 doom loop 무한 반복 계속 같은 오류 고쳤다는데 또 오류 뺑뺑이 루프 같은 오류만 반복">
+    <figure class="fig" id="doom-loop" data-k="같은 버그 맴돌기 doom loop 무한 반복 계속 같은 오류 고쳤다는데 또 오류 뺑뺑이 루프 같은 오류만 반복 AI가 자꾸 같은 실수 같은 에러가 계속 나요 고쳐도 계속 반복">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <div class="row g3">
@@ -704,11 +705,12 @@
       </div>
       <figcaption>
         <h3>Doom loop<small>같은 버그 맴돌기</small></h3>
-        <p>두세 번 실패하면 고치기 대신 “원인 가설부터 말해 줘”.</p>
+        <p>같은 오류가 반복되면 수정을 멈추고 원인부터 확인해요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “지금은 코드를 바꾸지 마. 이미 시도한 방법과 결과를 정리하고, 다음에 의심할 원인과 확인 방법을 알려 줘.”</div></div>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="scope-creep" data-k="범위 넘침 scope creep 시키지 않은 것까지 고침 파일 너무 많이 바뀜 관련 없는 수정 리팩터링 남발">
+    <figure class="fig" id="scope-creep" data-k="범위 넘침 scope creep 시키지 않은 것까지 고침 파일 너무 많이 바뀜 관련 없는 수정 리팩터링 남발 버튼 색만 바꿔 달랬는데 다른 파일까지 바꿨어요 엉뚱한 곳 수정">
       <div class="stage">
         <div class="col g6" style="width:200px">
           <span class="ai-bub me">버튼 색만 바꿔 줘</span>
@@ -717,11 +719,12 @@
       </div>
       <figcaption>
         <h3>Scope creep<small>범위 넘침 · 시키지 않은 수정</small></h3>
-        <p>한 줄 요청에 수십 파일이 바뀌면 되돌리고 범위를 다시.</p>
+        <p>예상보다 많은 파일이 바뀌면 요청 범위를 벗어났는지 살펴봐요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “내 요청과 실제 변경 내용을 비교해 줘. 요청과 관련 없는 변경은 파일별로 정리하고, 아직 수정하거나 되돌리지 마.”</div></div>
       </figcaption>
     </figure>
 
-    <figure class="fig" id="test-tampering" data-k="테스트 조작 테스트 삭제 skip 테스트 건너뛰기 기대값 바꿔서 통과 꼼수 test tampering 테스트 끄기">
+    <figure class="fig" id="test-tampering" data-k="테스트 조작 테스트 삭제 skip 테스트 건너뛰기 기대값 바꿔서 통과 꼼수 test tampering 테스트 끄기 테스트를 지워서 통과 테스트를 고쳐서 통과">
       <div class="stage">
         <div class="cw" style="width:212px"><div class="tb">auth.test.ts</div><div class="bd">
           <span class="cl del"><i>12</i>-it(<span class="tk-s">'만료 토큰 거부'</span>, …)</span>
@@ -732,7 +735,8 @@
       </div>
       <figcaption>
         <h3>Test tampering<small>테스트를 고쳐서 통과시키기</small></h3>
-        <p>코드 대신 테스트가 바뀌었는지 diff에서 꼭 확인.</p>
+        <p>실패하던 검사를 건너뛰거나 기대값을 바꿔 통과시켰는지 확인해요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “수정 전후의 테스트를 비교해 줘. 빠진 검사, 건너뛴 테스트, 바뀐 기대값이 있다면 그 이유를 알려 줘.”</div></div>
       </figcaption>
     </figure>
 
@@ -781,7 +785,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="over-engineering" data-k="과한 설계 over-engineering 오버엔지니어링 너무 복잡하게 간단한 걸 거창하게 불필요한 추상화 마이크로서비스">
+    <figure class="fig" id="over-engineering" data-k="과한 설계 over-engineering 오버엔지니어링 너무 복잡하게 간단한 걸 거창하게 불필요한 추상화 마이크로서비스 AI가 고칠수록 코드가 복잡해져요">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <span class="ai-bub me">간단한 할 일 목록 앱</span>
@@ -832,7 +836,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="false-success" data-k="거짓 완료 완료했다는데 안 됨 다 됐어요 거짓말 확인 안 하고 완료 보고 false success 실제로 안 됨">
+    <figure class="fig" id="false-success" data-k="거짓 완료 완료했다는데 안 됨 다 됐어요 거짓말 확인 안 하고 완료 보고 false success 실제로 안 됨 AI가 고쳤다는데 그대로 고쳤다는데 안 됨 다 됐다는데 안 돼요">
       <div class="stage split">
         <div class="half"><span class="vlabel">AI 보고</span>
           <span class="ai-bub bot hl" style="max-width:96px">모두 완료했어요 <span class="ai-ok">✓</span></span>
@@ -843,7 +847,8 @@
       </div>
       <figcaption>
         <h3>False success<small>거짓 완료 보고</small></h3>
-        <p>“됐어요”를 믿지 말고 테스트·화면으로 직접 확인.</p>
+        <p>완료 보고와 실제 테스트 결과, 화면이 일치하는지 확인해요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “완료했다고 판단한 근거를 보여 줘. 실제로 실행한 테스트와 결과, 직접 확인하지 못한 부분을 구분해서 알려 줘.”</div><p><a href="#steps-to-reproduce">같은 순서로 다시 확인하기 →</a></p></div>
       </figcaption>
     </figure>
 
@@ -905,7 +910,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="token-cost" data-k="토큰 비용 대화가 길수록 비싸짐 누적 비용 매 턴 전체 재전송 비용 관리 cost">
+    <figure class="fig" id="token-cost" data-k="토큰 비용 대화가 길수록 비싸짐 누적 비용 매 턴 전체 재전송 비용 관리 cost AI 사용료가 갑자기 많이 나와요 요금 폭탄 비용이 너무 비싸요">
       <div class="stage">
         <div class="col g4" style="align-items:center">
           <div class="ai-bars"><span><i style="--v:8px"></i>1턴</span><span><i style="--v:16px"></i>2턴</span><span><i style="--v:26px"></i>3턴</span><span><i style="--v:38px"></i>4턴</span><span class="sub"><i style="--v:54px"></i>5턴</span><span class="sub"><i style="--v:72px"></i>6턴</span></div>

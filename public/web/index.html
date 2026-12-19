@@ -220,7 +220,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="vs-cookie-storage" data-k="쿠키 localStorage sessionStorage 차이 브라우저 저장소 로그인 토큰 어디에 저장 웹 스토리지">
+    <figure class="fig" id="vs-cookie-storage" data-k="쿠키 localStorage sessionStorage 차이 브라우저 저장소 로그인 토큰 어디에 저장 웹 스토리지 새로고침하면 데이터가 사라져요 브라우저에 저장하기">
       <div style="--ref:250px" class="stage split three">
         <div class="half"><span class="vlabel sub">Cookie</span>
           <div class="col g4" style="align-items:center"><span class="nd sm hl-s col"><i class="ico cookie xs"></i>4KB</span><span class="wb-cap">요청마다<br>서버로 감</span></div></div>
@@ -231,8 +231,8 @@
       </div>
       <figcaption>
         <h3>Cookie · localStorage · sessionStorage<small>쿠키 · 로컬 스토리지 · 세션 스토리지</small></h3>
-        <p>서버로 따라가는가, 얼마나 남는가로 구분.</p>
-        <div class="detail"><p>로그인 토큰은 JS가 못 읽는 <b>HttpOnly 쿠키</b>가 안전해요. localStorage는 XSS로 털릴 수 있어요.</p></div>
+        <p>서버로 전송되는지, 얼마나 오래 남는지로 구분해요.</p>
+        <div class="detail"><p>새로고침하면 입력한 값이 사라지나요? <a href="/dev/devtools#application-panel">브라우저 저장소</a>에 값이 남아 있는지, 화면을 열 때 다시 읽는지 확인해요.</p><p>로그인 토큰은 JS가 못 읽는 <b>HttpOnly 쿠키</b>가 안전해요. localStorage는 XSS로 털릴 수 있어요.</p></div>
       </figcaption>
     </figure>
 

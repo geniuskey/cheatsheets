@@ -394,7 +394,8 @@
   </div>
   <figcaption>
     <h3>{n,m} · Between n and m<small>n번 이상 m번 이하</small></h3>
-    <p>{2,}는 2번 이상. 1234는 123과 4로 잘린다.</p>
+    <p>숫자 2~3개가 한 묶음. 1234에서 123만 일치하고 4는 남아요.</p>
+    <div class="detail"><p>마지막 4는 한 자리라서 최소 두 자리 조건에 못 미쳐요. 상한을 뺀 <code>\d{2,}</code>는 1234 전체와 일치해요.</p></div>
   </figcaption>
 </figure>
 <figure class="fig" id="greedy-lazy" data-k="욕심 많은 게으른 greedy lazy 최소 일치 .*? 탐욕적 non-greedy 태그 하나만">

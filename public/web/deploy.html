@@ -213,7 +213,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="rollback" data-k="롤백 rollback 되돌리기 이전 배포로 복구 배포 취소 revert 장애 복구">
+    <figure class="fig" id="rollback" data-k="롤백 rollback 되돌리기 이전 배포로 복구 배포 취소 revert 장애 복구 이전 버전으로 돌아가기 배포 되돌리기">
       <div class="stage">
         <div class="col g6" style="width:240px">
           <div class="row g6"><span class="badge r"><i class="d"></i>오류</span><span class="tx s"><b>v15</b> · 방금 배포</span><span class="tx s mute" style="margin-left:auto">5xx 급증</span></div>
@@ -241,7 +241,7 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="build-log" data-k="빌드 로그 배포 로그 build failed 빌드 실패 에러 로그 어디서 봐요 module not found">
+    <figure class="fig" id="build-log" data-k="빌드 로그 배포 로그 build failed 빌드 실패 에러 로그 어디서 봐요 module not found 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에서는 되는데 배포 실패">
       <div class="stage">
         <div class="term" style="width:260px"><div class="tb">Deploy log · main@3f9a1c</div><div class="bd">
           <span class="l tk-m">04:11  Installing dependencies…</span>
@@ -252,7 +252,7 @@
       </div>
       <figcaption>
         <h3>Build log<small>빌드 로그 · 배포 로그</small></h3>
-        <p>배포가 실패하면 여기 맨 처음 빨간 줄을 AI에게 보여 줘요.</p>
+        <p>배포가 실패하면 첫 오류를 찾아요. 공유 전 키·토큰·개인정보를 가려요.</p>
       </figcaption>
     </figure>
 
@@ -338,21 +338,21 @@
       </figcaption>
     </figure>
 
-    <figure class="fig" id="cache-purge" data-k="캐시 퍼지 cache purge CDN 캐시 비우기 캐시 무효화 invalidation 배포했는데 옛날 화면 Cloudflare purge everything 캐시 삭제">
+    <figure class="fig" id="cache-purge" data-k="캐시 퍼지 cache purge CDN 캐시 비우기 캐시 무효화 invalidation 배포했는데 옛날 화면 Cloudflare purge everything 캐시 삭제 배포했는데 안 바뀜 배포했는데 그대로 수정했는데 이전 화면이 보여요">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="m" style="width:212px;padding:8px;display:flex;flex-direction:column;gap:6px">
             <span class="tx b" style="font-size:9.5px">Caching › Purge cache</span>
-            <div class="row g4"><span class="pkt" style="flex:1">example.com/pricing</span><span class="btn sm o">Custom purge</span></div>
-            <span class="btn sm hl-f" style="align-self:flex-start">Purge everything</span>
+            <div class="row g4"><span class="pkt" style="flex:1">example.com/pricing</span><span class="btn sm hl-f">Custom purge</span></div>
+            <span class="btn sm o" style="align-self:flex-start">Purge everything</span>
           </div>
           <span class="wb-cap">CDN에 남은 옛 사본을 지워 새로 받게 해요</span>
         </div>
       </div>
       <figcaption>
         <h3>Cache purge<small>캐시 퍼지 · CDN 캐시 무효화</small></h3>
-        <p>배포했는데 옛 화면이 보이면 CDN 캐시를 비워요.</p>
-        <div class="detail"><ul><li>특정 주소만(custom purge) 또는 전부(purge everything).</li><li>전부 비우면 잠시 서버로 요청이 몰려요.</li><li>JS·CSS는 파일 이름 해시(캐시 버스팅)로, HTML은 짧은 캐시로 두면 퍼지할 일이 줄어요.</li></ul></div>
+        <p>CDN이 옛 화면을 보내고 있다면 해당 주소의 캐시를 비워요.</p>
+        <div class="detail"><ul><li>먼저 새 버전이 배포됐는지 보고, <a href="/dev/devtools#disable-cache">브라우저 캐시를 끄고</a> 다시 확인하세요.</li><li>전부 비우면 잠시 서버로 요청이 몰려요.</li><li>JS·CSS는 파일 이름 해시(캐시 버스팅)로, HTML은 짧은 캐시로 두면 퍼지할 일이 줄어요.</li></ul></div>
       </figcaption>
     </figure>
 
@@ -363,7 +363,7 @@
   <header class="sec-h"><h2 data-short="환경 변수">설정과 비밀</h2><p>코드에 적지 않고 밖에서 넣어 주는 값들.</p></header>
   <div class="figs">
 
-    <figure class="fig" id="env-vars" data-k="환경 변수 environment variables env process.env 설정값 환경마다 다른 값 DATABASE_URL">
+    <figure class="fig" id="env-vars" data-k="환경 변수 environment variables env process.env 설정값 환경마다 다른 값 DATABASE_URL 내 컴퓨터에서는 되는데 배포하면 안 돼요 로컬에선 되는데 배포 후 오류">
       <div class="stage">
         <div class="col g6" style="align-items:center">
           <div class="cw flat" style="width:200px"><div class="tb">.env</div><div class="bd" style="padding:3px 0"><span class="cl on"> <span class="tk-v">DATABASE_URL</span>=postgres://…</span><span class="cl"> <span class="tk-v">STRIPE_SECRET_KEY</span>=sk_test_…</span></div></div>
@@ -373,7 +373,8 @@
       </div>
       <figcaption>
         <h3>Environment variables<small>환경 변수 · .env</small></h3>
-        <p>코드 밖에서 넣는 설정값. 로컬·운영이 서로 달라요.</p>
+        <p>코드 밖에서 넣는 설정값. 로컬과 배포 환경에 따로 설정해요.</p>
+        <div class="detail"><div class="say"><b>AI에게:</b> “내 컴퓨터에서는 되는데 배포하면 안 돼. 배포 환경에 필요한 변수 이름과 확인 방법을 알려 줘. 실제 값은 출력하지 마.”</div><p><a href="#build-log">빌드 로그 확인 →</a> · <a href="/web/http#cors">브라우저의 CORS 오류 →</a></p></div>
       </figcaption>
     </figure>
 
