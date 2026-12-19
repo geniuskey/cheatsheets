@@ -66,7 +66,10 @@ Pull Request마다 GitHub Actions가 생성물이 최신인지 확인하고 `too
 
 ---
 
-MIT License · © 2026 [Euiyun Lab](https://euiyun.com)
+© 2026 [Euiyun Lab](https://euiyun.com)
+
+- **콘텐츠**: 글(설명·예문·프롬프트), 그림 카드, 도식, 이미지는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)([LICENSE-CONTENT](LICENSE-CONTENT))입니다. 출처를 밝히면 상업적 이용과 수정도 자유롭습니다. 표기 예: “Cheatsheets by Euiyun Lab (https://cheatsheets.euiyun.com), CC BY 4.0”
+- **코드**: `tools/`, `public/assets/`의 JS·CSS, HTML 마크업과 스크립트는 [MIT License](LICENSE)입니다.
 
 사이트에 포함된 Pretendard Variable 1.3.9 글꼴에는 [SIL Open Font License 1.1](public/assets/Pretendard-LICENSE.txt)이 적용됩니다.
 아이콘은 [Lucide](https://lucide.dev)(ISC License)에서 가져왔으며, 그중 일부는 [Feather](https://feathericons.com)(MIT License)에서 유래했습니다. 라이선스 전문은 [Lucide-LICENSE.txt](public/assets/Lucide-LICENSE.txt)에 있습니다.
